@@ -1,0 +1,706 @@
+{
+  "repo": "espressif/arduino-esp32",
+  "revision": "ac961f671abd5ae1da0a15fd4bee71ed807c2cf3",
+  "programs": [
+    {
+      "path": "libraries/ESP32/examples/AnalogOut/SigmaDelta/SigmaDelta.ino",
+      "bytes": 279,
+      "family": "AnalogOut",
+      "blob": "d244a4ee61fffbc6f9acfcf8e4e0ae164cf393a6",
+      "split": "held"
+    },
+    {
+      "path": "libraries/ESP32/examples/AnalogRead/AnalogRead.ino",
+      "bytes": 549,
+      "family": "AnalogRead",
+      "blob": "f887305bd31d8044f7d4907099a4a35ffa089b93",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/NetBIOS/examples/ESP_NBNST/ESP_NBNST.ino",
+      "bytes": 557,
+      "family": "NetBIOS",
+      "blob": "219901a7e2755f782ba50fa5abb8c48e95276f76",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/Wire/examples/WireScan/WireScan.ino",
+      "bytes": 617,
+      "family": "Wire",
+      "blob": "59f17af60fc85b41e2fb627a9a0dbcf2369e436c",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/Wire/examples/WireSlave/WireSlave.ino",
+      "bytes": 657,
+      "family": "Wire",
+      "blob": "9e8654966c6603098fec33bd4a5a6a3093cd9194",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/Wire/examples/WireMaster/WireMaster.ino",
+      "bytes": 722,
+      "family": "Wire",
+      "blob": "ea603e3c6496f32be4a11e5df7313e0920c3c1a5",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/WiFi/examples/FTM/FTM_Responder/FTM_Responder.ino",
+      "bytes": 727,
+      "family": "WiFi",
+      "blob": "fd6bf2f3529414f3f092dddcfe2239605124d039",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/WiFi/examples/WiFiMulti/WiFiMulti.ino",
+      "bytes": 731,
+      "family": "WiFi",
+      "blob": "00a24568e13e558eba02878c8806bcacf9d0c600",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/Ticker/examples/Blinker/Blinker.ino",
+      "bytes": 739,
+      "family": "Ticker",
+      "blob": "0afd2828cadfe4c762461eb1cbb5d7ad49d3cf14",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/WiFi/examples/WiFiSmartConfig/WiFiSmartConfig.ino",
+      "bytes": 863,
+      "family": "WiFi",
+      "blob": "724355c6a37f2ba2ed3f59c0a3b8beecc6cd1c31",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/ChipID/GetChipID/GetChipID.ino",
+      "bytes": 873,
+      "family": "ChipID",
+      "blob": "89a195b972fe98750f8a076ed759783480bd193d",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/GPIO/FunctionalInterruptStruct/FunctionalInterruptStruct.ino",
+      "bytes": 927,
+      "family": "GPIO",
+      "blob": "1b4d549c53f0823259cb1475828f6eb59d566917",
+      "split": "held"
+    },
+    {
+      "path": "libraries/ESP32/examples/GPIO/GPIOInterrupt/GPIOInterrupt.ino",
+      "bytes": 1065,
+      "family": "GPIO",
+      "blob": "2e94176224eac568d319e6620d9cc8325f373159",
+      "split": "held"
+    },
+    {
+      "path": "libraries/Ticker/examples/TickerParameter/TickerParameter.ino",
+      "bytes": 1092,
+      "family": "Ticker",
+      "blob": "439d0ab8932c499f00339d01b2c95a940d5c06f7",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/Timer/WatchdogTimer/WatchdogTimer.ino",
+      "bytes": 1125,
+      "family": "Timer",
+      "blob": "d7c9a38eb7102fb6e5255e4cdc10c674fc8c7b2c",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/GPIO/BlinkRGB/BlinkRGB.ino",
+      "bytes": 1155,
+      "family": "GPIO",
+      "blob": "9544ce7cc25689fc38c97ac74775d532dc190b32",
+      "split": "held"
+    },
+    {
+      "path": "libraries/HTTPClient/examples/ReuseConnection/ReuseConnection.ino",
+      "bytes": 1162,
+      "family": "HTTPClient",
+      "blob": "5b3137a0179fb9bdd96b4f7c8ba57253b2b67cc1",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/Ticker/examples/TickerBasic/TickerBasic.ino",
+      "bytes": 1162,
+      "family": "Ticker",
+      "blob": "eb25922613b748266e967e4fd0b8385f1573751f",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/AsyncUDP/examples/AsyncUDPServer/AsyncUDPServer.ino",
+      "bytes": 1287,
+      "family": "AsyncUDP",
+      "blob": "18cd66a5d44be43fcf99db745fdaa7052e501c4f",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/BLE/examples/Scan/Scan.ino",
+      "bytes": 1320,
+      "family": "BLE",
+      "blob": "6b8a1fa6f48107cf21be341462d8b786caf20a2d",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/WebServer/examples/PathArgServer/PathArgServer.ino",
+      "bytes": 1333,
+      "family": "WebServer",
+      "blob": "1debb1897dfb84fd2fd41d111d2540f34e98a3c8",
+      "split": "held"
+    },
+    {
+      "path": "libraries/AsyncUDP/examples/AsyncUDPClient/AsyncUDPClient.ino",
+      "bytes": 1347,
+      "family": "AsyncUDP",
+      "blob": "c842eab721da73c992a0dcd7a7b6f342bd62c5fc",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/AsyncUDP/examples/AsyncUDPMulticastServer/AsyncUDPMulticastServer.ino",
+      "bytes": 1363,
+      "family": "AsyncUDP",
+      "blob": "0da2f1f00e48f1da46ad3aca82223f6bbc937b67",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/ArduinoStackSize/ArduinoStackSize.ino",
+      "bytes": 1396,
+      "family": "ArduinoStackSize",
+      "blob": "c326f0a224d48b75e7017127fef113ae9ac2c1c8",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/AnalogOut/LEDCSoftwareFade/LEDCSoftwareFade.ino",
+      "bytes": 1412,
+      "family": "AnalogOut",
+      "blob": "c605a89bc0bbbcaaffc93a6bdeb26f24833fbafa",
+      "split": "held"
+    },
+    {
+      "path": "libraries/ESP32/examples/Serial/BaudRateDetect_Demo/BaudRateDetect_Demo.ino",
+      "bytes": 1418,
+      "family": "Serial",
+      "blob": "14cc59f4abc0dedf6734a71fa27a7bcec6482ab1",
+      "split": "held"
+    },
+    {
+      "path": "libraries/ESP32/examples/AnalogOut/LEDCSingleChannel/LEDCSingleChannel.ino",
+      "bytes": 1424,
+      "family": "AnalogOut",
+      "blob": "2317e32a11adbab5302d46f6ac8d4b9a2da587fa",
+      "split": "held"
+    },
+    {
+      "path": "libraries/Preferences/examples/StartCounter/StartCounter.ino",
+      "bytes": 1515,
+      "family": "Preferences",
+      "blob": "3f91a5e3de533a1624ad730bcd3417a2efc60ae2",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/BLE/examples/Server/Server.ino",
+      "bytes": 1572,
+      "family": "BLE",
+      "blob": "e86ed723267da85ce2fe5461b73de99082650cdb",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/Preferences/examples/Prefs2Struct/Prefs2Struct.ino",
+      "bytes": 1573,
+      "family": "Preferences",
+      "blob": "3b51924936258c7265799b2bd5b268330489318b",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/WebServer/examples/HelloServer/HelloServer.ino",
+      "bytes": 1650,
+      "family": "WebServer",
+      "blob": "3cf8a73df7d96c1d8175c69cb3cddb8251854252",
+      "split": "held"
+    },
+    {
+      "path": "libraries/ESP32/examples/FreeRTOS/Semaphore/Semaphore.ino",
+      "bytes": 1713,
+      "family": "FreeRTOS",
+      "blob": "077d20329e3eab78c6f4ec92a4772e24e2650fb9",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/SimpleBLE/examples/SimpleBleDevice/SimpleBleDevice.ino",
+      "bytes": 1723,
+      "family": "BLE",
+      "blob": "a92e576196d30fe5dee9c8f7ce2146c96fde3ccb",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/EEPROM/examples/eeprom_write/eeprom_write.ino",
+      "bytes": 1731,
+      "family": "EEPROM",
+      "blob": "b93146793b0d0af6f98d55c567d5ee397f9d7766",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/Serial/RS485_Echo_Demo/RS485_Echo_Demo.ino",
+      "bytes": 1789,
+      "family": "Serial",
+      "blob": "50ee6f53fe205a5deeecf03b0068dde921b3e07d",
+      "split": "held"
+    },
+    {
+      "path": "libraries/ESP32/examples/GPIO/FunctionalInterrupt/FunctionalInterrupt.ino",
+      "bytes": 1790,
+      "family": "GPIO",
+      "blob": "a38c6e6b5bc4a0dff16eb3ff8ab90e5588f48108",
+      "split": "held"
+    },
+    {
+      "path": "libraries/BLE/examples/Write/Write.ino",
+      "bytes": 1847,
+      "family": "BLE",
+      "blob": "3cc693618ab93210e30ba5b381c5c492d9db3dfe",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/WiFi/examples/WiFiClientBasic/WiFiClientBasic.ino",
+      "bytes": 1883,
+      "family": "WiFi",
+      "blob": "3cbfb4a652a731b8cb3e54b3c87eff598ebcb056",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/WiFi/examples/WiFiUDPClient/WiFiUDPClient.ino",
+      "bytes": 1891,
+      "family": "WiFi",
+      "blob": "f828ca264e71e1ca6a0733b30272f6341f486ebb",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/WiFi/examples/WiFiMultiAdvanced/WiFiMultiAdvanced.ino",
+      "bytes": 1905,
+      "family": "WiFi",
+      "blob": "80861611d7849740429a6748f007de4eddb94239",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/BLE/examples/BLE5_extended_scan/BLE5_extended_scan.ino",
+      "bytes": 1957,
+      "family": "BLE",
+      "blob": "42daff868358ebd21bc20e9937d0190ed7bab2be",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/DNSServer/examples/CaptivePortal/CaptivePortal.ino",
+      "bytes": 1963,
+      "family": "DNSServer",
+      "blob": "7759aa09a1c660f1eaa9ff2a5b2699ccadb00bd7",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESPmDNS/examples/mDNS-SD_Extended/mDNS-SD_Extended.ino",
+      "bytes": 1983,
+      "family": "ESPmDNS",
+      "blob": "e630d668cea9fed2d5bd668c196934088456ee3a",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/AnalogOut/LEDCFade/LEDCFade.ino",
+      "bytes": 2103,
+      "family": "AnalogOut",
+      "blob": "ea190e4f14002e22dc61e7d76a44a9c09d60779f",
+      "split": "held"
+    },
+    {
+      "path": "libraries/EEPROM/examples/eeprom_class/eeprom_class.ino",
+      "bytes": 2112,
+      "family": "EEPROM",
+      "blob": "386360ac6b3a37d84b2fb8a8f26320c8aae00bfa",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/WiFi/examples/WiFiExtender/WiFiExtender.ino",
+      "bytes": 2120,
+      "family": "WiFi",
+      "blob": "c7f95c1b416eeaef2a8e7a1aa49d2f9bdc858b63",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/Timer/RepeatTimer/RepeatTimer.ino",
+      "bytes": 2136,
+      "family": "Timer",
+      "blob": "e4ef7bc865bddfc3b3e5e1924281d41f38f6b283",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/Serial/Serial_All_CPU_Freqs/Serial_All_CPU_Freqs.ino",
+      "bytes": 2150,
+      "family": "Serial",
+      "blob": "26a5125bbbc244f3bb1a7699451604bd811aafd9",
+      "split": "held"
+    },
+    {
+      "path": "libraries/WebServer/examples/UploadHugeFile/UploadHugeFile.ino",
+      "bytes": 2162,
+      "family": "WebServer",
+      "blob": "54c94ed61d813457e2bceb30e10557f281a4adc3",
+      "split": "held"
+    },
+    {
+      "path": "libraries/ESP_I2S/examples/ES8388_loopback/ES8388_loopback.ino",
+      "bytes": 2183,
+      "family": "ESP_I2S",
+      "blob": "43232be8354b65ec686f5c919aee412d48cb06b3",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/HTTPClient/examples/StreamHttpClient/StreamHttpClient.ino",
+      "bytes": 2184,
+      "family": "HTTPClient",
+      "blob": "187526f6300d9fa2af3eb92153d07b511b1a22c1",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/WiFi/examples/WiFiClientStaticIP/WiFiClientStaticIP.ino",
+      "bytes": 2186,
+      "family": "WiFi",
+      "blob": "4d93d00df1bfd54fed2187f061a96629f8911bc7",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP_I2S/examples/Record_to_WAV/Record_to_WAV.ino",
+      "bytes": 2222,
+      "family": "ESP_I2S",
+      "blob": "e8f09554cb813a9cc20f1680a4486f809656d6ca",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/WiFi/examples/WiFiScan/WiFiScan.ino",
+      "bytes": 2248,
+      "family": "WiFi",
+      "blob": "15ce367c897eed4aba97509e6b1c0f5e75988109",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/Ethernet/examples/ETH_LAN8720/ETH_LAN8720.ino",
+      "bytes": 2285,
+      "family": "Ethernet",
+      "blob": "59a32750bf6a3c0ea74679efbc591b5e56c34580",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP_I2S/examples/Simple_tone/Simple_tone.ino",
+      "bytes": 2298,
+      "family": "ESP_I2S",
+      "blob": "bba7d4f4d9d9cc2d23f604f1597e3f9db3caf88e",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/Ethernet/examples/ETH_TLK110/ETH_TLK110.ino",
+      "bytes": 2298,
+      "family": "Ethernet",
+      "blob": "242281c3997973277ec2d20dcb3ddfc49e55df75",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/BLE/examples/BLE5_periodic_advertising/BLE5_periodic_advertising.ino",
+      "bytes": 2308,
+      "family": "BLE",
+      "blob": "0b9d4f87630348b0c46bbee9172596ae4b0339fb",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/WiFi/examples/WiFiScanDualAntenna/WiFiScanDualAntenna.ino",
+      "bytes": 2359,
+      "family": "WiFi",
+      "blob": "4db68d87d987f4213fa4fef3ea992a2b21df3e78",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/Ethernet/examples/ETH_WIFI_BRIDGE/ETH_WIFI_BRIDGE.ino",
+      "bytes": 2361,
+      "family": "Ethernet",
+      "blob": "ba89d5de60723c861d00bca15c875723b8a24fac",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/Time/SimpleTime/SimpleTime.ino",
+      "bytes": 2377,
+      "family": "Time",
+      "blob": "d82e5f2977d1d9984eb78fcd6bf6dab602789697",
+      "split": "held"
+    },
+    {
+      "path": "libraries/Ethernet/examples/ETH_W5500_Arduino_SPI/ETH_W5500_Arduino_SPI.ino",
+      "bytes": 2515,
+      "family": "Ethernet",
+      "blob": "d5d57333a55e4512b00ba7a506bf2548c2ac9488",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/WiFi/examples/WiFiClientConnect/WiFiClientConnect.ino",
+      "bytes": 2530,
+      "family": "WiFi",
+      "blob": "b2fdec604a1cf5dde87e4b2ac70f6fc73b617ed1",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/ResetReason/ResetReason2/ResetReason2.ino",
+      "bytes": 2541,
+      "family": "ResetReason",
+      "blob": "9b59f6216f69b40821e12768995e5d0b1cfe2287",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/Ethernet/examples/ETH_W5500_IDF_SPI/ETH_W5500_IDF_SPI.ino",
+      "bytes": 2660,
+      "family": "Ethernet",
+      "blob": "dad54a745b71960ca7fdb72ccc205988438312ce",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/AnalogReadContinuous/AnalogReadContinuous.ino",
+      "bytes": 2685,
+      "family": "AnalogRead",
+      "blob": "5011bebe798d7e4e2335eb038546a29cf25af8e4",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/SPI/examples/SPI_Multiple_Buses/SPI_Multiple_Buses.ino",
+      "bytes": 2746,
+      "family": "SPI",
+      "blob": "06765c64fd28575e3f35651414590f55c38d2784",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/WebServer/examples/Filters/Filters.ino",
+      "bytes": 2746,
+      "family": "WebServer",
+      "blob": "8974e55d322bc7c50cdd0c8e143d1309c4080918",
+      "split": "held"
+    },
+    {
+      "path": "libraries/ESP32/examples/AnalogOut/ledcFrequency/ledcFrequency.ino",
+      "bytes": 2799,
+      "family": "AnalogOut",
+      "blob": "8e86c6662e8b6498f553dbab3dbb75ca3af7b00c",
+      "split": "held"
+    },
+    {
+      "path": "libraries/WiFi/examples/WiFiScanAsync/WiFiScanAsync.ino",
+      "bytes": 2948,
+      "family": "WiFi",
+      "blob": "b5f4a0abe08093fa672a17ce286fcf089edb181f",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP_NOW/examples/ESP_NOW_Broadcast_Master/ESP_NOW_Broadcast_Master.ino",
+      "bytes": 2998,
+      "family": "ESP_NOW",
+      "blob": "7b71c0e432ddbf489b91d66b280519b33a4d0ec5",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP_NOW/examples/ESP_NOW_Serial/ESP_NOW_Serial.ino",
+      "bytes": 3044,
+      "family": "ESP_NOW",
+      "blob": "2a5406cd84401398081184abb6a45b99b3ca1f31",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESPmDNS/examples/mDNS_Web_Server/mDNS_Web_Server.ino",
+      "bytes": 3093,
+      "family": "ESPmDNS",
+      "blob": "759a62d569377bed1f65463fec0375c9e13eaa7d",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/HTTPClient/examples/BasicHttpClient/BasicHttpClient.ino",
+      "bytes": 3287,
+      "family": "HTTPClient",
+      "blob": "e8f5be624386bd4c99f30694d848a9d35688598b",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/WiFi/examples/FTM/FTM_Initiator/FTM_Initiator.ino",
+      "bytes": 3295,
+      "family": "WiFi",
+      "blob": "39322c07cdd9a1fec4c8ce2f06b2788bcf94fccb",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/MacAddress/GetMacAddress/GetMacAddress.ino",
+      "bytes": 3312,
+      "family": "MacAddress",
+      "blob": "effcd0e56422ba1763a26d2a1074bb6878034271",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/WiFi/examples/WPS/WPS.ino",
+      "bytes": 3359,
+      "family": "WiFi",
+      "blob": "aacdd14ddab2f55cb44a5574131d41ecdc2d9930",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/WiFi/examples/WiFiIPv6/WiFiIPv6.ino",
+      "bytes": 3368,
+      "family": "WiFi",
+      "blob": "d7241a2f1a474d224003243aa029e6a0e4aef1a6",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/AnalogOut/ledcWrite_RGB/ledcWrite_RGB.ino",
+      "bytes": 3383,
+      "family": "AnalogOut",
+      "blob": "b7ea8943487677471995341a3cb1287f0e0d25ed",
+      "split": "held"
+    },
+    {
+      "path": "libraries/BLE/examples/EddystoneTLM_Beacon/EddystoneTLM_Beacon.ino",
+      "bytes": 3412,
+      "family": "BLE",
+      "blob": "d66ceb53b696f07c1127c9335e74e6b68bf3918e",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/WebServer/examples/MultiHomedServers/MultiHomedServers.ino",
+      "bytes": 3522,
+      "family": "WebServer",
+      "blob": "300a651e3b19d5193c87006f807e0df6a6e5f51b",
+      "split": "held"
+    },
+    {
+      "path": "libraries/WiFi/examples/WiFiScanTime/WiFiScanTime.ino",
+      "bytes": 3524,
+      "family": "WiFi",
+      "blob": "93dba7905ae5534757e6156e7daa6c9f649a0af4",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/BLE/examples/Server_multiconnect/Server_multiconnect.ino",
+      "bytes": 3544,
+      "family": "BLE",
+      "blob": "afd15e9ae4f83a0767c9c75c4f777108f497696f",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/BLE/examples/BLE5_periodic_sync/BLE5_periodic_sync.ino",
+      "bytes": 3570,
+      "family": "BLE",
+      "blob": "9e976e6ca6af83621f0cc2319bf916b48bd73259",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/WiFi/examples/WiFiAccessPoint/WiFiAccessPoint.ino",
+      "bytes": 3631,
+      "family": "WiFi",
+      "blob": "19fd105b3f8fef6c451980a19948b36cefc65ad7",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/WebServer/examples/WebUpdate/WebUpdate.ino",
+      "bytes": 3635,
+      "family": "WebServer",
+      "blob": "9e45de7d985351036c4cbdf9df93895528b679a1",
+      "split": "held"
+    },
+    {
+      "path": "libraries/WiFi/examples/SimpleWiFiServer/SimpleWiFiServer.ino",
+      "bytes": 3669,
+      "family": "WiFi",
+      "blob": "ad5bdee6ec5553446b39218a9e18593145350734",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/FreeRTOS/Mutex/Mutex.ino",
+      "bytes": 3685,
+      "family": "FreeRTOS",
+      "blob": "f368e0e864c88db47d7174de81ac28b8a2ce56ca",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/BLE/examples/EddystoneURL_Beacon/EddystoneURL_Beacon.ino",
+      "bytes": 3696,
+      "family": "BLE",
+      "blob": "d520c844b30c3129dd29d19094be60b8fdf2fd6b",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/WiFi/examples/WiFiBlueToothSwitch/WiFiBlueToothSwitch.ino",
+      "bytes": 3697,
+      "family": "WiFi",
+      "blob": "805458ce694c77cfb7f49427a186392c552ff9ba",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/BLE/examples/Notify/Notify.ino",
+      "bytes": 3705,
+      "family": "BLE",
+      "blob": "6b552b01d1124c55a87250999f51e4f11724798d",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/WiFi/examples/WiFiClientEnterprise/WiFiClientEnterprise.ino",
+      "bytes": 3719,
+      "family": "WiFi",
+      "blob": "198f97e2805ab19a4932ecf912199dcc7502d265",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/TWAI/TWAItransmit/TWAItransmit.ino",
+      "bytes": 3751,
+      "family": "TWAI",
+      "blob": "1c65bcc2d3e4ce8fec42741e919a94a85145e18c",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/BLE/examples/iBeacon/iBeacon.ino",
+      "bytes": 3790,
+      "family": "BLE",
+      "blob": "d5db613dcb0c848f3adb108e22a84880b896c64d",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/EEPROM/examples/eeprom_extra/eeprom_extra.ino",
+      "bytes": 3795,
+      "family": "EEPROM",
+      "blob": "78e8b269f962535cda70f2ec534896872e14c0cc",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/BLE/examples/UART/UART.ino",
+      "bytes": 3796,
+      "family": "BLE",
+      "blob": "71cc850db6651f5a6b26a5acf945d7598723f2d4",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/WiFi/examples/WiFiTelnetToSerial/WiFiTelnetToSerial.ino",
+      "bytes": 4057,
+      "family": "WiFi",
+      "blob": "c227da089109d8948fc842d84aea04f3d2cf02b0",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP_NOW/examples/ESP_NOW_Broadcast_Slave/ESP_NOW_Broadcast_Slave.ino",
+      "bytes": 4121,
+      "family": "ESP_NOW",
+      "blob": "ca0ece2fff88e606c69c944f122b7f216a137148",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/HTTPClient/examples/BasicHttpsClient/BasicHttpsClient.ino",
+      "bytes": 4124,
+      "family": "HTTPClient",
+      "blob": "73e127d1261dc92be695197cdd6708e7c94e47c7",
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/TWAI/TWAIreceive/TWAIreceive.ino",
+      "bytes": 4173,
+      "family": "TWAI",
+      "blob": "a1f906e9ba7c9f5e7b3a77f84c2aaf5b57d2cdf6",
+      "split": "dev"
+    }
+  ]
+}

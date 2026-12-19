@@ -21,7 +21,7 @@ HELD = (
     "ledcWrite_RGB",
     "ledcFrequency",
 )
-TARGET = "esp32:esp32:esp32c3"
+TARGET = "esp32:esp32:esp32c3:FlashMode=dio"
 
 
 def source(name):
@@ -39,10 +39,10 @@ def source(name):
     return data.decode()
 
 
-def build(name, loopback=False):
-    if loopback and name != "FunctionalInterruptStruct":
+def build(name, loopback=False, timer=False):
+    if (loopback or timer) and name != "FunctionalInterruptStruct":
         raise ValueError("loopback requires the two-button port")
-    out = ROOT / "build/c3" / ("loopback" if loopback else name)
+    out = ROOT / "build/c3" / ("loopback" if loopback else "timer" if timer else name)
     out.mkdir(exist_ok=True, parents=True)
     lib = export_c(compile_program(source(name), out, "rv32imc"), out, "rv32imc")
     sketch = out / "firmware"
@@ -52,11 +52,16 @@ def build(name, loopback=False):
         HERE / "driver.cpp",
         HERE / "ring.h",
         HERE / "loopback.h",
+        HERE / "stimulus.h",
         ROOT / "espbench/board/rattle.h",
     ]:
         shutil.copy(p, sketch)
     (sketch / "selection.h").write_text(
-        ("#define R2R_LOOPBACK 1\n" if loopback else "")
+        (
+            "#define R2R_LOOPBACK 1\n"
+            if loopback
+            else "#define R2R_TIMER_TEST 1\n" if timer else ""
+        )
         + f'#define R2R_NAME "{name}"\n'
     )
     subprocess.run(
@@ -87,8 +92,11 @@ def build(name, loopback=False):
             ):
                 raise ValueError(sym)
     binary = elf.with_suffix(".bin")
+    flash = elf.with_suffix(".merged.bin")
     manifest = {
+        "flash_sha256": hashlib.sha256(flash.read_bytes()).hexdigest(),
         "loopback": loopback,
+        "timer": timer,
         "program": name,
         "target": TARGET,
         "bytes": binary.stat().st_size,
@@ -101,9 +109,11 @@ def build(name, loopback=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("programs", nargs="*")
-    parser.add_argument("--loopback", action="store_true")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--loopback", action="store_true")
+    modes.add_argument("--timer", action="store_true")
     args = parser.parse_args()
     for name in args.programs or (
-        ("FunctionalInterruptStruct",) if args.loopback else DEV + HELD
+        ("FunctionalInterruptStruct",) if args.loopback or args.timer else DEV + HELD
     ):
-        build(name, args.loopback)
+        build(name, args.loopback, args.timer)

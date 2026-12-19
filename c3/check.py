@@ -2,16 +2,14 @@
 
 from build import ROOT, HERE, source
 from pathlib import Path
-import hashlib, json, subprocess, sys, tempfile, urllib.request
+import os, hashlib, json, subprocess, sys, tempfile, urllib.request
 
 
 def run(*args):
     subprocess.run(args, check=True)
 
 
-def main():
-    run("lean", HERE / "Stateful.lean")
-    name = "FunctionalInterruptStruct"
+def compare(name, expected):
     meta = json.loads((ROOT / "espbench/programs.json").read_text())
     row = next(r for r in meta["programs"] if r["path"].endswith("/" + name + ".ino"))
     if len(sys.argv) == 2:
@@ -56,14 +54,42 @@ pub extern "C" fn dispatch(state:&mut [u32;128],event:u32,arg:u32){
             "-O2",
             "-fsanitize=undefined",
             "-fno-sanitize-recover=all",
-            HERE / "differential.cpp",
+            "-DDELTA=" + str(int(name == "SigmaDelta")),
+            HERE / ("outputs.cpp" if expected else "differential.cpp"),
             d / "libport.a",
             "-ldl",
             "-lpthread",
             "-o",
             d / "test",
         )
-        run(d / "test")
+        if expected:
+            actual = subprocess.check_output([d / "test"], text=True).splitlines()
+            if actual != expected + [expected[0]]:
+                raise ValueError("Lean orbit mismatch: " + name)
+            print(name, len(expected), "distinct states and wraparound passed")
+        else:
+            run(d / "test")
+
+
+def main():
+    with tempfile.TemporaryDirectory() as tmp:
+        env = dict(os.environ, LEAN_PATH=tmp)
+        for stem in ["Stateful", "Outputs"]:
+            subprocess.run(
+                ["lean", "-o", Path(tmp) / (stem + ".olean"), stem + ".lean"],
+                cwd=HERE,
+                env=env,
+                check=True,
+            )
+        table = subprocess.check_output(
+            ["lean", "--run", "Table.lean"], env=env, cwd=HERE, text=True
+        ).splitlines()
+        if len(table) != 460:
+            raise ValueError("wrong orbit lengths")
+    compare("FunctionalInterruptStruct", None)
+    compare("LEDCSingleChannel", table[:102])
+    compare("LEDCSoftwareFade", table[102:204])
+    compare("SigmaDelta", table[204:])
 
 
 if __name__ == "__main__":

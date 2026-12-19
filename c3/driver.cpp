@@ -4,9 +4,6 @@
 #include <Arduino.h>
 #include <Preferences.h>
 #include <Wire.h>
-#ifdef R2R_LOOPBACK
-#include "loopback.h"
-#endif
 
 #if !CONFIG_IDF_TARGET_ESP32C3
 #error "Pin map is specific to ESP32-C3"
@@ -209,17 +206,23 @@ extern "C" uint32_t r2r_device(uint32_t op, uint32_t a, uint32_t b) {
   return 0;
 }
 
+#ifdef R2R_TIMER_TEST
+#include "stimulus.h"
+#elif defined(R2R_LOOPBACK)
+#include "loopback.h"
+#endif
+
 void setup() {
   Serial.begin(115200);
   Serial.printf("R2R boot %s\n", R2R_NAME);
-#ifdef R2R_LOOPBACK
+#if defined(R2R_LOOPBACK) || defined(R2R_TIMER_TEST)
   prepareLoopback();
 #endif
   r2r_event(state, 0, 0);
 }
 
 void loop() {
-#ifdef R2R_LOOPBACK
+#if defined(R2R_LOOPBACK) || defined(R2R_TIMER_TEST)
   stimulate(polls);
 #endif
   // Bound the drain so an interrupt storm cannot starve the poll.
@@ -236,7 +239,7 @@ void loop() {
   }
   r2r_event(state, 1, 0);
   ++polls;
-#ifdef R2R_LOOPBACK
+#if defined(R2R_LOOPBACK) || defined(R2R_TIMER_TEST)
   if (polls <= 3) {
     portENTER_CRITICAL(&lock);
     uint32_t drops = queue.dropped;

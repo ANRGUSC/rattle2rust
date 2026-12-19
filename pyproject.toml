@@ -9,4 +9,7 @@ dependencies = ["z3-solver==4.15.4.0","pyelftools==0.33","unicorn==2.1.4"]
 [project.scripts]
 rattle2rust="r2r.cli:entry"
 [tool.setuptools]
-packages=["r2r"]
+packages=["r2r", "contracts", "contracts.core", "contracts.lean", "contracts.antt", "frontends", "frontends.rattle", "backends", "backends.rv2lean"]
+[tool.setuptools.package-data]
+"contracts.lean" = ["*.lean"]
+"contracts.antt" = ["*.antt"]

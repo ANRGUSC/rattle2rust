@@ -11,11 +11,17 @@ from .model import Model, attempt
 
 
 def main():
+    if sys.argv[1:2] == ["contracts"]:
+        from .contract_study import main as study
+
+        return study(sys.argv[2:])
+
     p = argparse.ArgumentParser(prog="rattle2rust")
     p.add_argument(
         "action",
         choices=[
             "translate",
+            "contracts",
             "build",
             "test",
             "verify",

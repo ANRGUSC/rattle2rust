@@ -1,7 +1,7 @@
 -- A closed denotation for the portable scalar fragment.
-from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌-◌, ◌*◌, ◌/◌, ◌%◌, ◌<◌, ◌≤◌
+from Prim.Native.Nat use ℕ, zero, ◌+◌, ◌-◌, ◌*◌, ◌/◌, ◌%◌, ◌<◌, ◌≤◌
 from native.Bool use eqb, leb, ltb, eqb-eq-true_iff, leb-eq-true_iff, ltb-eq-true_iff
-from std.Bool use Bool, true, false, not, cond, beq, So, and-eq-true_iff, ◌&&◌, false≢true
+from std.Bool use Bool, true, false, not, cond, beq, So, and-eq-true_iff, ◌&&◌
 from std.Logic use ◌↔◌
 from std.Path use refl, sym, ◌≡◌
 

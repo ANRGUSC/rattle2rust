@@ -30,6 +30,13 @@ inductive Formula where
   | pIff (a b : Formula)
 open Formula
 
+-- The computational equations below match the AnTT equations literally.
+abbrev eqb (x y : Nat) : Bool := x == y
+abbrev beq (x y : Bool) : Bool := x == y
+abbrev ltb (x y : Nat) : Bool := decide (x < y)
+abbrev leb (x y : Nat) : Bool := decide (x ≤ y)
+abbrev not (b : Bool) : Bool := !b
+
 def number (ns : Nat → Nat) (bs : Nat → Bool) : Number → Nat
   | nLit k => k
   | nRef i => ns i
@@ -40,18 +47,18 @@ def number (ns : Nat → Nat) (bs : Nat → Bool) : Number → Nat
   | nRem a b => number ns bs a % number ns bs b
   | nPick i a b => cond (bs i) (number ns bs a) (number ns bs b)
 
-def flag (ns : Nat → Nat) (bs : Nat → Bool) : Flag → Bool
+def flagValue (ns : Nat → Nat) (bs : Nat → Bool) : Flag → Bool
   | bYes => true
   | bNo => false
   | bRef i => bs i
-  | bNeg a => !(flag ns bs a)
-  | bSame a b => number ns bs a == number ns bs b
-  | bPick t a b => cond (flag ns bs t) (flag ns bs a) (flag ns bs b)
+  | bNeg a => not (flagValue ns bs a)
+  | bSame a b => eqb (number ns bs a) (number ns bs b)
+  | bPick t a b => cond (flagValue ns bs t) (flagValue ns bs a) (flagValue ns bs b)
 
 def holds (ns : Nat → Nat) (bs : Nat → Bool) : Formula → Prop
   | pTop => True
   | pEqN a b => number ns bs a = number ns bs b
-  | pEqB a b => flag ns bs a = flag ns bs b
+  | pEqB a b => flagValue ns bs a = flagValue ns bs b
   | pLt a b => number ns bs a < number ns bs b
   | pLe a b => number ns bs a ≤ number ns bs b
   | pBoth a b => holds ns bs a ∧ holds ns bs b
@@ -77,12 +84,12 @@ open Portable Portable.Number Portable.Flag Portable.Formula
 namespace Portable
 def accept (ns : Nat → Nat) (bs : Nat → Bool) : Formula → Bool
   | pTop => true
-  | pEqN a b => number ns bs a == number ns bs b
-  | pEqB a b => flag ns bs a == flag ns bs b
-  | pLt a b => decide (number ns bs a < number ns bs b)
-  | pLe a b => decide (number ns bs a ≤ number ns bs b)
+  | pEqN a b => eqb (number ns bs a) (number ns bs b)
+  | pEqB a b => beq (flagValue ns bs a) (flagValue ns bs b)
+  | pLt a b => ltb (number ns bs a) (number ns bs b)
+  | pLe a b => leb (number ns bs a) (number ns bs b)
   | pBoth a b => accept ns bs a && accept ns bs b
-  | pIff a b => accept ns bs a == accept ns bs b
+  | pIff a b => beq (accept ns bs a) (accept ns bs b)
 
 theorem reflects (ns : Nat → Nat) (bs : Nat → Bool) (p : Formula) :
     accept ns bs p = true ↔ holds ns bs p := by
@@ -90,7 +97,24 @@ theorem reflects (ns : Nat → Nat) (bs : Nat → Bool) (p : Formula) :
   | pIff a b h k =>
     rw [accept, holds, ← h, ← k]
     cases accept ns bs a <;> cases accept ns bs b <;> decide
-  | _ => simp_all [accept, holds]
+  | _ => simp_all [accept, holds, beq, eqb, ltb, leb]
 end Portable
 #print axioms Portable.reflects
 #print axioms Portable.normalOutcome
+
+namespace Portable
+theorem flagDomain (n : Nat) : n < 2 ↔ ∃ b : Bool, b.toNat = n := by
+  constructor
+  · intro h
+    have h' : n = 0 ∨ n = 1 := by omega
+    rcases h' with h'|h'
+    · exact ⟨false, h'.symm⟩
+    · exact ⟨true, h'.symm⟩
+  · rintro ⟨b,rfl⟩
+    cases b <;> decide
+
+theorem flagRoundTrip (b : Bool) : decide (b.toNat = 1) = b := by
+  cases b <;> rfl
+end Portable
+#print axioms Portable.flagDomain
+#print axioms Portable.flagRoundTrip

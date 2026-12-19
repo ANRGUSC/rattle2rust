@@ -24,5 +24,5 @@ if [[ "${1:-}" == --with-rattle || "${1:-}" == --corpus ]]; then
     get_source https://github.com/anthropics/rattle.git "$PWD/../rattle" "$RATTLE"
 fi
 if [[ "${1:-}" == --with-rattle ]]; then
-    (cd ../rattle/antt && CARGO_PROFILE_RELEASE_LTO=off CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16 CARGO_PROFILE_RELEASE_OPT_LEVEL=1 cargo build --locked --release -p antt -j1 --config 'profile.release.package.antt-elab.opt-level=0' --config 'profile.release.package.antt-elab.codegen-units=128')
+    (cd ../rattle/antt && CARGO_PROFILE_RELEASE_LTO=off CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16 CARGO_PROFILE_RELEASE_OPT_LEVEL=1 cargo build --locked --release -p antt -p antt-core -j1 --config 'profile.release.package.antt-elab.opt-level=0' --config 'profile.release.package.antt-elab.codegen-units=128')
 fi

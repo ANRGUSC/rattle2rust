@@ -43,6 +43,24 @@ class Pipeline(unittest.TestCase):
             with self.subTest(c=c), self.assertRaises(ValueError):
                 rust(parse("fn f(x:u32)->u32 " + c + " {x}"))
 
+    def test_bool_contracts(self):
+        f = parse(
+            "fn f(x:bool,y:bool)->bool requires {x ≡ true} ensures {result ≡ y} { y }"
+        )[0]
+        rust([f])
+        self.assertEqual({x for (x, y), v in vectors(f)}, {True})
+        with self.assertRaises(ValueError):
+            rust(parse("fn f(x:bool)->bool ensures {result ≡ x} { !x }"))
+        with self.assertRaises(ValueError):
+            rust(
+                parse(
+                    "fn f(x:bool)->u32 ensures {(result ≡ cond x 4 0) × (result ≤ 3)} {if x {4} else {0}}"
+                )
+            )
+        rust(
+            parse("fn dec(x:u32)->u32 ensures {result ≡ x - 8} { x.saturating_sub(8) }")
+        )
+
     def test_path(self):
         f = parse("fn dec(x:u32)->u32 { if x == 0 {0} else {x-1} }")[0]
         validate(f)

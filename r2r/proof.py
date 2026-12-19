@@ -17,7 +17,7 @@ def expr(e, d):
     if o == "num":
         return str(e.args[0])
     if o == "bool":
-        return str(e.args[0])
+        return "True" if e.args[0] else "False"
     if o == "seq":
         return expr(e.args[-1], d)
     a, *args = [expr(x, d) for x in e.args]
@@ -69,7 +69,34 @@ def expr(e, d):
     )
 
 
-def clause(t, d):
+def clause(t, d, bool_result=False):
+    if " × " in t:
+        return (
+            "("
+            + " ∧ ".join(clause(a[2:-2], d, bool_result) for a in t.split(" × "))
+            + ")"
+        )
+
+    def prop(n):
+        if n in ("true", "false"):
+            return n.title()
+        if n == "result" and bool_result:
+            return "(" + d[n] + " = 1)"
+        return d[n]
+
+    if m := re.fullmatch(r"(\w+) ≡ (\w+)", t):
+        a, b = m.groups()
+        if any(
+            t0 in ("true", "false")
+            or (t0 == "result" and bool_result)
+            or d.get(t0, "").endswith(" = 1)")
+            for t0 in (a, b)
+        ):
+            return f"({prop(a)} ↔ {prop(b)})"
+    if m := re.fullmatch(r"result ≡ cond (\w+) (\w+) \( not (\w+) \)", t):
+        a, b, c = map(prop, m.groups())
+        return f"({prop('result')} ↔ (if {a} then {b} else ¬ {c}))"
+
     def atom(s):
         return d[s] if s in d else str(int(s))
 
@@ -81,6 +108,11 @@ def clause(t, d):
         )
 
     def term(s):
+        if m := re.fullmatch(r"(\w+) - (\w+)", s):
+            return f"({atom(m[1])} - {atom(m[2])})"
+        if m := re.fullmatch(r"cond (\w+) (\w+) (\w+)", s):
+            return f"(if {prop(m[1])} then {atom(m[2])} else {atom(m[3])})"
+
         if m := re.fullmatch(r"(\w+) % 65536 \* 65536 \+ (\w+) / 65536", s):
             return f"({atom(m[1])} % 65536 * 65536 + {atom(m[2])} / 65536)"
         if m := re.fullmatch(r"(\w+) \* 3 \+ 8", s):
@@ -162,7 +194,11 @@ def bridge(f, name, c):
     if f.ret == B:
         body = f"(if {body} then 1 else 0)"
     req = abi + [clause(t, d) for k, _, t in f.clauses if k == "requires"]
-    post = [clause(t, dict(d, result="v")) for k, _, t in f.clauses if k == "ensures"]
+    post = [
+        clause(t, dict(d, result="v"), f.ret == B)
+        for k, _, t in f.clauses
+        if k == "ensures"
+    ]
     hypotheses = " ".join(f"(h{i} : {h})" for i, h in enumerate(req))
     correct = "C.Correct" if c else "Correct"
     src = f"""

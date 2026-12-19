@@ -146,6 +146,35 @@ def symbolic(e, d, checks, path=True):
 
 # Contracts use unbounded naturals. Only a deliberately small grammar is accepted.
 def formula(text, env):
+    if " × " in text:
+        parts = text.split(" × ")
+        demand(
+            all(t.startswith("( ") and t.endswith(" )") for t in parts),
+            "contract conjunction",
+        )
+        vals = [formula(t[2:-2], env) for t in parts]
+        return z.And(*vals) if any(z.is_expr(v) for v in vals) else all(vals)
+
+    def boolean(n):
+        if n in ("true", "false"):
+            return n == "true"
+        demand(
+            n in env and (type(env[n]) == bool or z.is_bool(env[n])),
+            "boolean term " + n,
+        )
+        return env[n]
+
+    if m := re.fullmatch(r"(\w+) ≡ (\w+)", text):
+        a, b = m.groups()
+        if any(
+            t in ("true", "false") or type(env.get(t)) == bool or z.is_bool(env.get(t))
+            for t in (a, b)
+        ):
+            return boolean(a) == boolean(b)
+    if m := re.fullmatch(r"result ≡ cond (\w+) (\w+) \( not (\w+) \)", text):
+        a, b, c = map(boolean, m.groups())
+        return boolean("result") == z.If(a, b, z.Not(c))
+
     def atom(s):
         if re.fullmatch("[0-9]+", s):
             demand(int(s) <= M, "contract constant")
@@ -169,7 +198,18 @@ def formula(text, env):
         )
         return z.And(env[b] != 0, env["result"] == ((z.UDiv(env[a], env[b]) & 1) == 1))
 
+    def bv(n):
+        return z.BitVecVal(n, 66) if type(n) == int else n
+
     def term(s):
+        if m := re.fullmatch(r"(\w+) - (\w+)", s):
+            a, b = map(atom, m.groups())
+            return z.If(a >= b, a - b, 0) if z.is_expr(a >= b) else max(a - b, 0)
+        if m := re.fullmatch(r"cond (\w+) (\w+) (\w+)", s):
+            flag = boolean(m[1])
+            a, b = atom(m[2]), atom(m[3])
+            return z.If(flag, bv(a), bv(b)) if z.is_expr(flag) else (a if flag else b)
+
         if m := re.fullmatch(r"(\w+) % 65536 \* 65536 \+ (\w+) / 65536", s):
             a, b = map(atom, m.groups())
             return (
@@ -181,7 +221,9 @@ def formula(text, env):
             return atom(m[1]) * 3 + 8
         if m := re.fullmatch(r"cond \( ltb (\w+) (\w+) \) (\w+) (\w+)", s):
             a, b, c, d = map(atom, m.groups())
-            return z.If(a < b, c, d) if z.is_expr(a < b) else (c if a < b else d)
+            return (
+                z.If(a < b, bv(c), bv(d)) if z.is_expr(a < b) else (c if a < b else d)
+            )
         if m := re.fullmatch(r"(\w+) ([+*]) (\w+)", s):
             a, op, b = m.groups()
             return atom(a) + atom(b) if op == "+" else atom(a) * atom(b)
@@ -198,6 +240,7 @@ def formula(text, env):
 
 
 def allowed(f, d):
+    d = {k: (bool(v) if f.args[k] == B else v) for k, v in d.items()}
     return all(formula(t, d) for k, _, t in f.clauses if k == "requires")
 
 

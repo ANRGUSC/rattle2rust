@@ -1,0 +1,10 @@
+pub fn program(s: &mut [u32], event: u32, arg: u32, io: fn(u32,u32,u32) -> u32) {
+    if event == 0 {
+        io(619,18,312500);
+        io(620,18,0);
+    } else if event == 1 {
+        io(620,18,s[0]);
+        s[0] = (s[0]+1) & 255;
+        io(2,100,0);
+    }
+}

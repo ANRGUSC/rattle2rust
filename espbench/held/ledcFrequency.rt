@@ -1,0 +1,33 @@
+pub fn program(s: &mut [u32], event: u32, arg: u32, io: fn(u32,u32,u32) -> u32) {
+    if event == 0 {
+        io(621,2,1000);
+        let mut phase = 0;
+        while phase < 2 {
+            let mut bits = 1u32;
+            while bits <= 14 {
+                let j = bits as usize;
+                let mut low = 0u32;
+                let mut high = 4294967295u32;
+                if phase == 1 { high = s[j]; }
+                while low != high && low + 1 != high {
+                    let mid = low + (high-low)/2;
+                    let ok = io(622,mid,bits);
+                    if (phase == 0 && ok != 0) || (phase == 1 && ok == 0) {
+                        low = mid;
+                    } else { high = mid; }
+                }
+                if phase == 0 { s[j] = low; } else { s[j+14] = high; }
+                bits += 1;
+            }
+            phase += 1;
+        }
+        io(623,0,0);
+        let mut r = 1;
+        while r <= 14 {
+            io(624,r,s[r as usize + 14]);
+            io(625,r,s[r as usize]);
+            r += 1;
+        }
+        io(626,2,0);
+    } else if event == 1 { io(2,1000,0); }
+}

@@ -1,0 +1,37 @@
+pub fn program(s: &mut [u32], event: u32, arg: u32, io: fn(u32,u32,u32) -> u32) {
+    if event == 0 {
+        io(1,115200,0);
+        io(2,1000,0);
+        io(645,10,32);
+        io(217,0,0);
+        let mut pass = 0;
+        let mut freq = 160;
+        while pass <= 5 {
+            if pass > 0 {
+                io(643,freq,0);
+                io(217,0,0);
+                io(641,freq,0);
+                io(642,115200,0);
+                freq = freq/2;
+            }
+            let cpu = io(638,0,0);
+            io(644,67,0);
+            io(57,cpu,0);
+            io(645,32,77);
+            let xtal = io(639,0,0);
+            io(644,88,0);
+            io(57,xtal,0);
+            io(645,32,77);
+            let apb = io(640,0,0);
+            io(644,65,0);
+            io(57,apb,0);
+            io(645,32,72);
+            if pass == 0 { io(2,500,0); }
+            else if pass < 5 { io(645,77,111); io(2,2000,0); }
+            pass += 1;
+        }
+        io(645,10,45);
+        io(645,69,110);
+        io(645,10,45);
+    }
+}

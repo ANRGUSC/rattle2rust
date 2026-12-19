@@ -1,0 +1,289 @@
+-- A closed denotation for the portable scalar fragment.
+from Prim.Native.Nat use ℕ, zero, ◌+◌, ◌-◌, ◌*◌, ◌/◌, ◌%◌, ◌<◌, ◌≤◌
+from native.Bool use eqb, leb, ltb, eqb-eq-true_iff, leb-eq-true_iff, ltb-eq-true_iff
+from std.Bool use Bool, true, false, not, cond, beq, So, and-eq-true_iff, ◌&&◌
+from std.Logic use ◌↔◌
+from std.Path use refl, sym, ◌≡◌
+
+pub data Number : Type 0 where
+  nLit nRef : ℕ → Number
+  nPlus nMinus nTimes nDiv nRem : Number → Number → Number
+  nPick : ℕ → Number → Number → Number
+
+pub data Flag : Type 0 where
+  bYes bNo : Flag
+  bRef : ℕ → Flag
+  bNeg : Flag → Flag
+  bSame : Number → Number → Flag
+  bPick : Flag → Flag → Flag → Flag
+
+pub data Formula : Type 0 where
+  pTop : Formula
+  pEqN pLt pLe : Number → Number → Formula
+  pEqB : Flag → Flag → Formula
+  pBoth pIff : Formula → Formula → Formula
+
+abbrev pub number : (ℕ → ℕ) → (ℕ → Bool) → Number → ℕ
+number ns bs (nLit k) = k
+number ns bs (nRef i) = ns i
+number ns bs (nPlus a b) = number ns bs a + number ns bs b
+number ns bs (nMinus a b) = number ns bs a - number ns bs b
+number ns bs (nTimes a b) = number ns bs a * number ns bs b
+number ns bs (nDiv a b) = number ns bs a / number ns bs b
+number ns bs (nRem a b) = number ns bs a % number ns bs b
+number ns bs (nPick i a b) = cond (bs i) (number ns bs a) (number ns bs b)
+
+abbrev pub flagValue : (ℕ → ℕ) → (ℕ → Bool) → Flag → Bool
+flagValue ns bs bYes = true
+flagValue ns bs bNo = false
+flagValue ns bs (bRef i) = bs i
+flagValue ns bs (bNeg a) = not (flagValue ns bs a)
+flagValue ns bs (bSame a b) = eqb (number ns bs a) (number ns bs b)
+flagValue ns bs (bPick t a b) = cond (flagValue ns bs t) (flagValue ns bs a) (flagValue ns bs b)
+
+abbrev pub holds : (ℕ → ℕ) → (ℕ → Bool) → Formula → Type 0
+holds ns bs pTop = zero ≡ zero
+holds ns bs (pEqN a b) = number ns bs a ≡ number ns bs b
+holds ns bs (pEqB a b) = flagValue ns bs a ≡ flagValue ns bs b
+holds ns bs (pLt a b) = number ns bs a < number ns bs b
+holds ns bs (pLe a b) = number ns bs a ≤ number ns bs b
+holds ns bs (pBoth a b) = (holds ns bs a) × (holds ns bs b)
+holds ns bs (pIff a b) = (holds ns bs a) ↔ (holds ns bs b)
+
+abbrev pub accept : (ℕ → ℕ) → (ℕ → Bool) → Formula → Bool
+accept ns bs pTop = true
+accept ns bs (pEqN a b) = eqb (number ns bs a) (number ns bs b)
+accept ns bs (pEqB a b) = beq (flagValue ns bs a) (flagValue ns bs b)
+accept ns bs (pLt a b) = ltb (number ns bs a) (number ns bs b)
+accept ns bs (pLe a b) = leb (number ns bs a) (number ns bs b)
+accept ns bs (pBoth a b) = accept ns bs a && accept ns bs b
+accept ns bs (pIff a b) = beq (accept ns bs a) (accept ns bs b)
+
+sameFlag : (a b : Bool) → So (beq a b) ↔ (a ≡ b)
+sameFlag true true = (λ _. refl, λ _. refl)
+sameFlag true false = (sym, sym)
+sameFlag false true = (λ e. e, λ e. e)
+sameFlag false false = (λ _. refl, λ _. refl)
+
+sameTruth : (a b : Bool) → So (beq a b) ↔ (So a ↔ So b)
+sameTruth true true = (λ _. (λ e. e, λ e. e), λ _. refl)
+sameTruth false false = (λ _. (λ e. e, λ e. e), λ _. refl)
+sameTruth true false = (λ e. (λ _. e, λ _. refl), λ h. h.0 refl)
+sameTruth false true = (λ e. (λ _. refl, λ _. e), λ h. h.1 refl)
+
+bothRule : (a b : Bool) (p q : Type 0) → (So a ↔ p) → (So b ↔ q) → So (a && b) ↔ (p × q)
+bothRule a b p q h k =
+  (λ e. (h.0 ((and-eq-true_iff a b).0 e).0, k.0 ((and-eq-true_iff a b).0 e).1),
+   λ e. (and-eq-true_iff a b).1 (h.1 e.0, k.1 e.1))
+
+iffRule : (a b : Bool) (p q : Type 0) → (So a ↔ p) → (So b ↔ q) → So (beq a b) ↔ (p ↔ q)
+iffRule a b p q h k =
+  (λ e. (λ u. k.0 (((sameTruth a b).0 e).0 (h.1 u)), λ v. h.0 (((sameTruth a b).0 e).1 (k.1 v))),
+   λ e. (sameTruth a b).1 (λ u. k.1 (e.0 (h.0 u)), λ v. h.1 (e.1 (k.0 v))))
+
+pub reflects : (ns : ℕ → ℕ) (bs : ℕ → Bool) (p : Formula) → So (accept ns bs p) ↔ holds ns bs p
+reflects ns bs pTop = (λ _. refl, λ _. refl)
+reflects ns bs (pEqN a b) = eqb-eq-true_iff (number ns bs a) (number ns bs b)
+reflects ns bs (pEqB a b) = sameFlag (flagValue ns bs a) (flagValue ns bs b)
+reflects ns bs (pLt a b) = ltb-eq-true_iff (number ns bs a) (number ns bs b)
+reflects ns bs (pLe a b) = leb-eq-true_iff (number ns bs a) (number ns bs b)
+reflects ns bs (pBoth a b) =
+  bothRule (accept ns bs a) (accept ns bs b) (holds ns bs a) (holds ns bs b) (reflects ns bs a) (reflects ns bs b)
+reflects ns bs (pIff a b) =
+  iffRule (accept ns bs a) (accept ns bs b) (holds ns bs a) (holds ns bs b) (reflects ns bs a) (reflects ns bs b)
+
+abbrev pub checks_domain_tree : Formula
+checks_domain_tree = (pLt (nRef 1) (nLit 1000))
+
+pub checks_domain : (x : ℕ) → (x < 1000) ↔ So (accept (λ index. cond (eqb index 1) x (0)) (λ index. false) checks_domain_tree)
+checks_domain x =
+  ((reflects (λ index. cond (eqb index 1) x (0)) (λ index. false) checks_domain_tree).1, (reflects (λ index. cond (eqb index 1) x (0)) (λ index. false) checks_domain_tree).0)
+
+abbrev pub checks_relation_tree : Formula
+checks_relation_tree = (pEqN (nRef 0) (nPlus (nTimes (nRef 1) (nLit 3)) (nLit 8)))
+
+pub checks_relation : (result : ℕ) (x : ℕ) → (result ≡ x * 3 + 8) ↔ So (accept (λ index. cond (eqb index 0) result (cond (eqb index 1) x (0))) (λ index. false) checks_relation_tree)
+checks_relation result x =
+  ((reflects (λ index. cond (eqb index 0) result (cond (eqb index 1) x (0))) (λ index. false) checks_relation_tree).1, (reflects (λ index. cond (eqb index 0) result (cond (eqb index 1) x (0))) (λ index. false) checks_relation_tree).0)
+
+abbrev pub is_at_most_domain_tree : Formula
+is_at_most_domain_tree = pTop
+
+pub is_at_most_domain : (a : ℕ) (b : ℕ) → (zero ≡ zero) ↔ So (accept (λ index. cond (eqb index 1) a (cond (eqb index 2) b (0))) (λ index. false) is_at_most_domain_tree)
+is_at_most_domain a b =
+  ((reflects (λ index. cond (eqb index 1) a (cond (eqb index 2) b (0))) (λ index. false) is_at_most_domain_tree).1, (reflects (λ index. cond (eqb index 1) a (cond (eqb index 2) b (0))) (λ index. false) is_at_most_domain_tree).0)
+
+abbrev pub is_at_most_relation_tree : Formula
+is_at_most_relation_tree = (pIff (pEqB (bRef 0) bYes) (pLe (nRef 1) (nRef 2)))
+
+pub is_at_most_relation : (result : Bool) (a : ℕ) (b : ℕ) → ((result ≡ true) ↔ (a ≤ b)) ↔ So (accept (λ index. cond (eqb index 1) a (cond (eqb index 2) b (0))) (λ index. cond (eqb index 0) result (false)) is_at_most_relation_tree)
+is_at_most_relation result a b =
+  ((reflects (λ index. cond (eqb index 1) a (cond (eqb index 2) b (0))) (λ index. cond (eqb index 0) result (false)) is_at_most_relation_tree).1, (reflects (λ index. cond (eqb index 1) a (cond (eqb index 2) b (0))) (λ index. cond (eqb index 0) result (false)) is_at_most_relation_tree).0)
+
+abbrev pub is_at_least_domain_tree : Formula
+is_at_least_domain_tree = pTop
+
+pub is_at_least_domain : (a : ℕ) (b : ℕ) → (zero ≡ zero) ↔ So (accept (λ index. cond (eqb index 1) a (cond (eqb index 2) b (0))) (λ index. false) is_at_least_domain_tree)
+is_at_least_domain a b =
+  ((reflects (λ index. cond (eqb index 1) a (cond (eqb index 2) b (0))) (λ index. false) is_at_least_domain_tree).1, (reflects (λ index. cond (eqb index 1) a (cond (eqb index 2) b (0))) (λ index. false) is_at_least_domain_tree).0)
+
+abbrev pub is_at_least_relation_tree : Formula
+is_at_least_relation_tree = (pIff (pEqB (bRef 0) bYes) (pLe (nRef 2) (nRef 1)))
+
+pub is_at_least_relation : (result : Bool) (a : ℕ) (b : ℕ) → ((result ≡ true) ↔ (b ≤ a)) ↔ So (accept (λ index. cond (eqb index 1) a (cond (eqb index 2) b (0))) (λ index. cond (eqb index 0) result (false)) is_at_least_relation_tree)
+is_at_least_relation result a b =
+  ((reflects (λ index. cond (eqb index 1) a (cond (eqb index 2) b (0))) (λ index. cond (eqb index 0) result (false)) is_at_least_relation_tree).1, (reflects (λ index. cond (eqb index 1) a (cond (eqb index 2) b (0))) (λ index. cond (eqb index 0) result (false)) is_at_least_relation_tree).0)
+
+abbrev pub through_big_endian_domain_tree : Formula
+through_big_endian_domain_tree = pTop
+
+pub through_big_endian_domain : (n : ℕ) → (zero ≡ zero) ↔ So (accept (λ index. cond (eqb index 1) n (0)) (λ index. false) through_big_endian_domain_tree)
+through_big_endian_domain n =
+  ((reflects (λ index. cond (eqb index 1) n (0)) (λ index. false) through_big_endian_domain_tree).1, (reflects (λ index. cond (eqb index 1) n (0)) (λ index. false) through_big_endian_domain_tree).0)
+
+abbrev pub through_big_endian_relation_tree : Formula
+through_big_endian_relation_tree = (pEqN (nRef 0) (nRef 1))
+
+pub through_big_endian_relation : (result : ℕ) (n : ℕ) → (result ≡ n) ↔ So (accept (λ index. cond (eqb index 0) result (cond (eqb index 1) n (0))) (λ index. false) through_big_endian_relation_tree)
+through_big_endian_relation result n =
+  ((reflects (λ index. cond (eqb index 0) result (cond (eqb index 1) n (0))) (λ index. false) through_big_endian_relation_tree).1, (reflects (λ index. cond (eqb index 0) result (cond (eqb index 1) n (0))) (λ index. false) through_big_endian_relation_tree).0)
+
+abbrev pub swap_halves_domain_tree : Formula
+swap_halves_domain_tree = pTop
+
+pub swap_halves_domain : (n : ℕ) → (zero ≡ zero) ↔ So (accept (λ index. cond (eqb index 1) n (0)) (λ index. false) swap_halves_domain_tree)
+swap_halves_domain n =
+  ((reflects (λ index. cond (eqb index 1) n (0)) (λ index. false) swap_halves_domain_tree).1, (reflects (λ index. cond (eqb index 1) n (0)) (λ index. false) swap_halves_domain_tree).0)
+
+abbrev pub swap_halves_relation_tree : Formula
+swap_halves_relation_tree = (pEqN (nRef 0) (nPlus (nTimes (nRem (nRef 1) (nLit 65536)) (nLit 65536)) (nDiv (nRef 1) (nLit 65536))))
+
+pub swap_halves_relation : (result : ℕ) (n : ℕ) → (result ≡ n % 65536 * 65536 + n / 65536) ↔ So (accept (λ index. cond (eqb index 0) result (cond (eqb index 1) n (0))) (λ index. false) swap_halves_relation_tree)
+swap_halves_relation result n =
+  ((reflects (λ index. cond (eqb index 0) result (cond (eqb index 1) n (0))) (λ index. false) swap_halves_relation_tree).1, (reflects (λ index. cond (eqb index 0) result (cond (eqb index 1) n (0))) (λ index. false) swap_halves_relation_tree).0)
+
+abbrev pub through_memory_order_domain_tree : Formula
+through_memory_order_domain_tree = pTop
+
+pub through_memory_order_domain : (n : ℕ) → (zero ≡ zero) ↔ So (accept (λ index. cond (eqb index 1) n (0)) (λ index. false) through_memory_order_domain_tree)
+through_memory_order_domain n =
+  ((reflects (λ index. cond (eqb index 1) n (0)) (λ index. false) through_memory_order_domain_tree).1, (reflects (λ index. cond (eqb index 1) n (0)) (λ index. false) through_memory_order_domain_tree).0)
+
+abbrev pub through_memory_order_relation_tree : Formula
+through_memory_order_relation_tree = (pEqN (nRef 0) (nRef 1))
+
+pub through_memory_order_relation : (result : ℕ) (n : ℕ) → (result ≡ n) ↔ So (accept (λ index. cond (eqb index 0) result (cond (eqb index 1) n (0))) (λ index. false) through_memory_order_relation_tree)
+through_memory_order_relation result n =
+  ((reflects (λ index. cond (eqb index 0) result (cond (eqb index 1) n (0))) (λ index. false) through_memory_order_relation_tree).1, (reflects (λ index. cond (eqb index 0) result (cond (eqb index 1) n (0))) (λ index. false) through_memory_order_relation_tree).0)
+
+abbrev pub has_flag_domain_tree : Formula
+has_flag_domain_tree = (pLt (nLit 0) (nRef 2))
+
+pub has_flag_domain : (flags : ℕ) (flag : ℕ) → (0 < flag) ↔ So (accept (λ index. cond (eqb index 1) flags (cond (eqb index 2) flag (0))) (λ index. false) has_flag_domain_tree)
+has_flag_domain flags flag =
+  ((reflects (λ index. cond (eqb index 1) flags (cond (eqb index 2) flag (0))) (λ index. false) has_flag_domain_tree).1, (reflects (λ index. cond (eqb index 1) flags (cond (eqb index 2) flag (0))) (λ index. false) has_flag_domain_tree).0)
+
+abbrev pub has_flag_relation_tree : Formula
+has_flag_relation_tree = (pEqB (bRef 0) (bSame (nRem (nDiv (nRef 1) (nRef 2)) (nLit 2)) (nLit 1)))
+
+pub has_flag_relation : (result : Bool) (flags : ℕ) (flag : ℕ) → (result ≡ eqb (flags / flag % 2) 1) ↔ So (accept (λ index. cond (eqb index 1) flags (cond (eqb index 2) flag (0))) (λ index. cond (eqb index 0) result (false)) has_flag_relation_tree)
+has_flag_relation result flags flag =
+  ((reflects (λ index. cond (eqb index 1) flags (cond (eqb index 2) flag (0))) (λ index. cond (eqb index 0) result (false)) has_flag_relation_tree).1, (reflects (λ index. cond (eqb index 1) flags (cond (eqb index 2) flag (0))) (λ index. cond (eqb index 0) result (false)) has_flag_relation_tree).0)
+
+abbrev pub word_above_domain_tree : Formula
+word_above_domain_tree = pTop
+
+pub word_above_domain : (depth : ℕ) → (zero ≡ zero) ↔ So (accept (λ index. cond (eqb index 1) depth (0)) (λ index. false) word_above_domain_tree)
+word_above_domain depth =
+  ((reflects (λ index. cond (eqb index 1) depth (0)) (λ index. false) word_above_domain_tree).1, (reflects (λ index. cond (eqb index 1) depth (0)) (λ index. false) word_above_domain_tree).0)
+
+abbrev pub word_above_relation_tree : Formula
+word_above_relation_tree = (pEqN (nRef 0) (nMinus (nRef 1) (nLit 8)))
+
+pub word_above_relation : (result : ℕ) (depth : ℕ) → (result ≡ depth - 8) ↔ So (accept (λ index. cond (eqb index 0) result (cond (eqb index 1) depth (0))) (λ index. false) word_above_relation_tree)
+word_above_relation result depth =
+  ((reflects (λ index. cond (eqb index 0) result (cond (eqb index 1) depth (0))) (λ index. false) word_above_relation_tree).1, (reflects (λ index. cond (eqb index 0) result (cond (eqb index 1) depth (0))) (λ index. false) word_above_relation_tree).0)
+
+abbrev pub half_way_domain_tree : Formula
+half_way_domain_tree = pTop
+
+pub half_way_domain : (high : Bool) → (zero ≡ zero) ↔ So (accept (λ index. 0) (λ index. cond (eqb index 1) high (false)) half_way_domain_tree)
+half_way_domain high =
+  ((reflects (λ index. 0) (λ index. cond (eqb index 1) high (false)) half_way_domain_tree).1, (reflects (λ index. 0) (λ index. cond (eqb index 1) high (false)) half_way_domain_tree).0)
+
+abbrev pub half_way_relation_tree : Formula
+half_way_relation_tree = (pBoth (pEqN (nRef 0) (nPick 1 (nLit 4) (nLit 0))) (pLe (nRef 0) (nLit 4)))
+
+pub half_way_relation : (result : ℕ) (high : Bool) → ((result ≡ cond high 4 0) × (result ≤ 4)) ↔ So (accept (λ index. cond (eqb index 0) result (0)) (λ index. cond (eqb index 1) high (false)) half_way_relation_tree)
+half_way_relation result high =
+  ((reflects (λ index. cond (eqb index 0) result (0)) (λ index. cond (eqb index 1) high (false)) half_way_relation_tree).1, (reflects (λ index. cond (eqb index 0) result (0)) (λ index. cond (eqb index 1) high (false)) half_way_relation_tree).0)
+
+abbrev pub lower_row_domain_tree : Formula
+lower_row_domain_tree = pTop
+
+pub lower_row_domain : (row : ℕ) (is_high : Bool) → (zero ≡ zero) ↔ So (accept (λ index. cond (eqb index 1) row (0)) (λ index. cond (eqb index 2) is_high (false)) lower_row_domain_tree)
+lower_row_domain row is_high =
+  ((reflects (λ index. cond (eqb index 1) row (0)) (λ index. cond (eqb index 2) is_high (false)) lower_row_domain_tree).1, (reflects (λ index. cond (eqb index 1) row (0)) (λ index. cond (eqb index 2) is_high (false)) lower_row_domain_tree).0)
+
+abbrev pub lower_row_relation_tree : Formula
+lower_row_relation_tree = (pLe (nRef 0) (nRef 1))
+
+pub lower_row_relation : (result : ℕ) (row : ℕ) (is_high : Bool) → (result ≤ row) ↔ So (accept (λ index. cond (eqb index 0) result (cond (eqb index 1) row (0))) (λ index. cond (eqb index 2) is_high (false)) lower_row_relation_tree)
+lower_row_relation result row is_high =
+  ((reflects (λ index. cond (eqb index 0) result (cond (eqb index 1) row (0))) (λ index. cond (eqb index 2) is_high (false)) lower_row_relation_tree).1, (reflects (λ index. cond (eqb index 0) result (cond (eqb index 1) row (0))) (λ index. cond (eqb index 2) is_high (false)) lower_row_relation_tree).0)
+
+abbrev pub alike_domain_tree : Formula
+alike_domain_tree = pTop
+
+pub alike_domain : (p : Bool) (q : Bool) → (zero ≡ zero) ↔ So (accept (λ index. 0) (λ index. cond (eqb index 1) p (cond (eqb index 2) q (false))) alike_domain_tree)
+alike_domain p q =
+  ((reflects (λ index. 0) (λ index. cond (eqb index 1) p (cond (eqb index 2) q (false))) alike_domain_tree).1, (reflects (λ index. 0) (λ index. cond (eqb index 1) p (cond (eqb index 2) q (false))) alike_domain_tree).0)
+
+abbrev pub alike_relation_tree : Formula
+alike_relation_tree = (pEqB (bRef 0) (bPick (bRef 1) (bRef 2) (bNeg (bRef 2))))
+
+pub alike_relation : (result : Bool) (p : Bool) (q : Bool) → (result ≡ cond p q (not q)) ↔ So (accept (λ index. 0) (λ index. cond (eqb index 0) result (cond (eqb index 1) p (cond (eqb index 2) q (false)))) alike_relation_tree)
+alike_relation result p q =
+  ((reflects (λ index. 0) (λ index. cond (eqb index 0) result (cond (eqb index 1) p (cond (eqb index 2) q (false)))) alike_relation_tree).1, (reflects (λ index. 0) (λ index. cond (eqb index 0) result (cond (eqb index 1) p (cond (eqb index 2) q (false)))) alike_relation_tree).0)
+
+abbrev pub only_if_domain_tree : Formula
+only_if_domain_tree = pTop
+
+pub only_if_domain : (holds : Bool) (weight : ℕ) → (zero ≡ zero) ↔ So (accept (λ index. cond (eqb index 2) weight (0)) (λ index. cond (eqb index 1) holds (false)) only_if_domain_tree)
+only_if_domain holds weight =
+  ((reflects (λ index. cond (eqb index 2) weight (0)) (λ index. cond (eqb index 1) holds (false)) only_if_domain_tree).1, (reflects (λ index. cond (eqb index 2) weight (0)) (λ index. cond (eqb index 1) holds (false)) only_if_domain_tree).0)
+
+abbrev pub only_if_relation_tree : Formula
+only_if_relation_tree = (pLe (nRef 0) (nRef 2))
+
+pub only_if_relation : (result : ℕ) (holds : Bool) (weight : ℕ) → (result ≤ weight) ↔ So (accept (λ index. cond (eqb index 0) result (cond (eqb index 2) weight (0))) (λ index. cond (eqb index 1) holds (false)) only_if_relation_tree)
+only_if_relation result holds weight =
+  ((reflects (λ index. cond (eqb index 0) result (cond (eqb index 2) weight (0))) (λ index. cond (eqb index 1) holds (false)) only_if_relation_tree).1, (reflects (λ index. cond (eqb index 0) result (cond (eqb index 2) weight (0))) (λ index. cond (eqb index 1) holds (false)) only_if_relation_tree).0)
+
+abbrev pub alone_domain_tree : Formula
+alone_domain_tree = pTop
+
+pub alone_domain : (flag : Bool) → (zero ≡ zero) ↔ So (accept (λ index. 0) (λ index. cond (eqb index 1) flag (false)) alone_domain_tree)
+alone_domain flag =
+  ((reflects (λ index. 0) (λ index. cond (eqb index 1) flag (false)) alone_domain_tree).1, (reflects (λ index. 0) (λ index. cond (eqb index 1) flag (false)) alone_domain_tree).0)
+
+abbrev pub alone_relation_tree : Formula
+alone_relation_tree = (pEqB (bRef 0) (bRef 1))
+
+pub alone_relation : (result : Bool) (flag : Bool) → (result ≡ flag) ↔ So (accept (λ index. 0) (λ index. cond (eqb index 0) result (cond (eqb index 1) flag (false))) alone_relation_tree)
+alone_relation result flag =
+  ((reflects (λ index. 0) (λ index. cond (eqb index 0) result (cond (eqb index 1) flag (false))) alone_relation_tree).1, (reflects (λ index. 0) (λ index. cond (eqb index 0) result (cond (eqb index 1) flag (false))) alone_relation_tree).0)
+
+abbrev pub latter_domain_tree : Formula
+latter_domain_tree = (pEqB (bRef 1) bYes)
+
+pub latter_domain : (first : Bool) (second : Bool) → (first ≡ true) ↔ So (accept (λ index. 0) (λ index. cond (eqb index 1) first (cond (eqb index 2) second (false))) latter_domain_tree)
+latter_domain first second =
+  ((reflects (λ index. 0) (λ index. cond (eqb index 1) first (cond (eqb index 2) second (false))) latter_domain_tree).1, (reflects (λ index. 0) (λ index. cond (eqb index 1) first (cond (eqb index 2) second (false))) latter_domain_tree).0)
+
+abbrev pub latter_relation_tree : Formula
+latter_relation_tree = (pEqB (bRef 0) (bRef 2))
+
+pub latter_relation : (result : Bool) (first : Bool) (second : Bool) → (result ≡ second) ↔ So (accept (λ index. 0) (λ index. cond (eqb index 0) result (cond (eqb index 1) first (cond (eqb index 2) second (false)))) latter_relation_tree)
+latter_relation result first second =
+  ((reflects (λ index. 0) (λ index. cond (eqb index 0) result (cond (eqb index 1) first (cond (eqb index 2) second (false)))) latter_relation_tree).1, (reflects (λ index. 0) (λ index. cond (eqb index 0) result (cond (eqb index 1) first (cond (eqb index 2) second (false)))) latter_relation_tree).0)

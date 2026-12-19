@@ -57,11 +57,11 @@ unfolding {opens}
 
 def render(items):
     # Only definitions explicitly marked unfoldable by the pinned grammar.
-    dir = REPO / "rattle/reference/mounts/syntax/src"
+    source_dir = REPO / "rattle/reference/mounts/syntax/src"
     imports = []
     names = []
-    for path in sorted(dir.rglob("*.antt")):
-        mod = ".".join(path.relative_to(dir).with_suffix("").parts)
+    for path in sorted(source_dir.rglob("*.antt")):
+        mod = ".".join(path.relative_to(source_dir).with_suffix("").parts)
         keys = re.findall(r"^\s*unfoldable pub (\S+) :", path.read_text(), re.M)
         if not keys:
             continue
@@ -74,4 +74,4 @@ def render(items):
         + "\n"
         + HEADER
         + "".join(extraction(b, m, " ".join(names)) for b, m in items)
-    )
+    ).rstrip() + "\n"

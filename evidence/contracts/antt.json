@@ -1,0 +1,44 @@
+{
+  "functions": 14,
+  "statements": [
+    "ContractStudy.reflects",
+    "ContractStudy.checks_domain",
+    "ContractStudy.checks_relation",
+    "ContractStudy.is_at_most_domain",
+    "ContractStudy.is_at_most_relation",
+    "ContractStudy.is_at_least_domain",
+    "ContractStudy.is_at_least_relation",
+    "ContractStudy.through_big_endian_domain",
+    "ContractStudy.through_big_endian_relation",
+    "ContractStudy.swap_halves_domain",
+    "ContractStudy.swap_halves_relation",
+    "ContractStudy.through_memory_order_domain",
+    "ContractStudy.through_memory_order_relation",
+    "ContractStudy.has_flag_domain",
+    "ContractStudy.has_flag_relation",
+    "ContractStudy.word_above_domain",
+    "ContractStudy.word_above_relation",
+    "ContractStudy.half_way_domain",
+    "ContractStudy.half_way_relation",
+    "ContractStudy.lower_row_domain",
+    "ContractStudy.lower_row_relation",
+    "ContractStudy.alike_domain",
+    "ContractStudy.alike_relation",
+    "ContractStudy.only_if_domain",
+    "ContractStudy.only_if_relation",
+    "ContractStudy.alone_domain",
+    "ContractStudy.alone_relation",
+    "ContractStudy.latter_domain",
+    "ContractStudy.latter_relation"
+  ],
+  "kernels": [
+    "new",
+    "proved"
+  ],
+  "native": [
+    "nat"
+  ],
+  "axioms": [],
+  "sha256": "3628b77959eedafaabcf4eef7c6f989bc6f34a94f1ed5e6c0d86ccd8938d04d2",
+  "seconds": 4.703
+}

@@ -1,0 +1,14 @@
+{
+  "rv32im": {
+    "audited": 216,
+    "checked_functions": 14,
+    "seconds": 13.147,
+    "sha256": "0fc3c637a6cfc93d911e7a4d247a6f5ab06751e1aad1cdc14e10c6b93fd02a36"
+  },
+  "rv32imc": {
+    "audited": 216,
+    "checked_functions": 14,
+    "seconds": 13.383,
+    "sha256": "1da3b5676fc5c382c0acac6cf209e758de9e47902fa23e102350342c333b178c"
+  }
+}

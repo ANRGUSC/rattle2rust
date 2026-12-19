@@ -1,0 +1,26 @@
+[
+  {
+    "name": "checks",
+    "side": "domain",
+    "before": "(nLit 1000)",
+    "after": "(nLit 999)",
+    "antt_rejected": "checks_domain",
+    "lean_rejected": "Cert_checks_rv32im.domainEquivalent"
+  },
+  {
+    "name": "is_at_most",
+    "side": "relation",
+    "before": "(pLe (nRef 1) (nRef 2))",
+    "after": "(pLe (nRef 2) (nRef 1))",
+    "antt_rejected": "is_at_most_relation",
+    "lean_rejected": "Cert_is_at_most_rv32im.relationEquivalent"
+  },
+  {
+    "name": "alike",
+    "side": "relation",
+    "before": "(bNeg (bRef 2))",
+    "after": "(bRef 2)",
+    "antt_rejected": "alike_relation",
+    "lean_rejected": "Cert_alike_rv32im.relationEquivalent"
+  }
+]

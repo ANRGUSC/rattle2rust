@@ -1,0 +1,31 @@
+{
+  "functions": 14,
+  "statements": [
+    "RattleCheck.checks_extracted",
+    "RattleCheck.is_at_most_extracted",
+    "RattleCheck.is_at_least_extracted",
+    "RattleCheck.through_big_endian_extracted",
+    "RattleCheck.swap_halves_extracted",
+    "RattleCheck.through_memory_order_extracted",
+    "RattleCheck.has_flag_extracted",
+    "RattleCheck.word_above_extracted",
+    "RattleCheck.half_way_extracted",
+    "RattleCheck.lower_row_extracted",
+    "RattleCheck.alike_extracted",
+    "RattleCheck.only_if_extracted",
+    "RattleCheck.alone_extracted",
+    "RattleCheck.latter_extracted"
+  ],
+  "kernels": [
+    "new",
+    "proved"
+  ],
+  "native": [
+    "nat",
+    "char",
+    "string"
+  ],
+  "axioms": [],
+  "sha256": "5f44ee8f9897a6f68f64dbde28c37c8fbba704724ad762416bd3c0fe2b73940d",
+  "seconds": 14.381
+}

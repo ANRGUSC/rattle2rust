@@ -56,6 +56,37 @@
     "accept ns bs (pBoth a b) = accept ns bs a && accept ns bs b",
     "accept ns bs (pIff a b) = beq (accept ns bs a) (accept ns bs b)"
   ],
+  "unary_equations": [
+    "num (nLit k) = m.nat k",
+    "num (nRef i) = m.nat (ns i)",
+    "num (nPlus a b) = m.plus (num a) (num b)",
+    "num (nMinus a b) = m.minus (num a) (num b)",
+    "num (nTimes a b) = m.times (num a) (num b)",
+    "num (nDiv a b) = m.divide (num a) (num b)",
+    "num (nRem a b) = m.rem (num a) (num b)",
+    "num (nPick i a b) = m.chooseN (m.bit (bs i)) (num a) (num b)",
+    "flag (bYes) = m.bit true",
+    "flag (bNo) = m.bit false",
+    "flag (bRef i) = m.bit (bs i)",
+    "flag (bNeg a) = m.neg (flag a)",
+    "flag (bSame a b) = m.eq (m.num ns bs a) (m.num ns bs b)",
+    "flag (bPick t a b) = m.chooseB (flag t) (flag a) (flag b)",
+    "run (pTop) = m.bit true",
+    "run (pEqN a b) = m.eq (m.num ns bs a) (m.num ns bs b)",
+    "run (pEqB a b) = m.same (m.flag ns bs a) (m.flag ns bs b)",
+    "run (pLt a b) = m.lt (m.num ns bs a) (m.num ns bs b)",
+    "run (pLe a b) = m.le (m.num ns bs a) (m.num ns bs b)",
+    "run (pBoth a b) = m.both (run a) (run b)",
+    "run (pIff a b) = m.same (run a) (run b)"
+  ],
+  "recurrence_laws": {
+    "addition": "∀ x y, add x 0 = x ∧ add x (y+1) = (add x y).succ",
+    "subtraction": "∀ x y, sub x 0 = x ∧ sub x (y+1) = (sub x y).pred",
+    "multiplication": "∀ x y, mul x 0 = 0 ∧ mul x (y+1) = add (mul x y) x",
+    "zero_divisor": "∀ x, quot x 0 = 0 ∧ rem x 0 = x",
+    "euclidean": "∀ x y, 0 < y → add (rem x y) (mul y (quot x y)) = x ∧ rem x y < y",
+    "comparisons": "∀ x y, (eq x y = true ↔ x = y) ∧ (le x y = true ↔ x ≤ y) ∧ (lt x y = true ↔ x < y)"
+  },
   "contracts": [
     {
       "name": "checks",

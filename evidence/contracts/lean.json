@@ -1,14 +1,14 @@
 {
   "rv32im": {
-    "audited": 216,
+    "audited": 261,
     "checked_functions": 14,
-    "seconds": 13.147,
-    "sha256": "0fc3c637a6cfc93d911e7a4d247a6f5ab06751e1aad1cdc14e10c6b93fd02a36"
+    "seconds": 17.209,
+    "sha256": "02e557b00fc153263b93c9d96785116cc6d2fd11ab034c4e3184fb0a7c0a8d79"
   },
   "rv32imc": {
-    "audited": 216,
+    "audited": 261,
     "checked_functions": 14,
-    "seconds": 13.383,
-    "sha256": "1da3b5676fc5c382c0acac6cf209e758de9e47902fa23e102350342c333b178c"
+    "seconds": 15.201,
+    "sha256": "8c73028afaa977a804fd48890ba7ea84c142c8c10fa19c685e7d6a52bef315fc"
   }
 }

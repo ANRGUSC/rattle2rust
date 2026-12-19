@@ -6,7 +6,7 @@
 
 Anthropic's [pinned implementation](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/README.md#L25) targets x86-64 Linux. A small scalar subset can be translated through no_std Rust and LLVM and executed on two 32-bit RISC-V instruction sets. RV2Lean checks the bytes independently of rustc. Of 96 screened upstream declarations, 18 now run on both targets and 16 have application proofs on both. Fourteen of those 16 have explicit postconditions checked in Lean.
 
-The [contract study](docs/Rattle2Rust-Contracts.md) adds proofs on both sides of a shared language for all 14. The two AnTT kernels checked the original declaration bytes against the upstream grammar and verified the original scalar clauses in a standalone context. Lean checked the corresponding formulas and both executable variants. Consistent interpretation of native primitives and bindings across proof assistants is still trusted. Full compiler elaboration, MIR simulation and whole-crate effects remain open.
+The [contract study](docs/Rattle2Rust-Contracts.md) adds proofs on both sides of a shared language for all 14. Both AnTT kernels checked 179 statements covering grammar, native semantics, standalone clauses and scalar headers elaborated through Rattle’s AnTT interface. Lean derived the scalar operations from the shared laws and verified both RV32 variants for all 14 contracts. The optimized Rust arithmetic implementation and the identification of data across proof assistants remain trusted. The restricted host supplies the signatures and modes. Whole-crate resolution and MIR simulation remain open.
 
 ## Datasets and denominators
 
@@ -39,7 +39,7 @@ The proof index assigns the strongest selected result per ELF. Levels are cumula
 | Scalar or better | 1,824 | 0 | 16 | 17 |
 | Application equality | 32 | 0 | 16 | 16 |
 | Explicit postcondition | 0 | 0 | 14 | 14 |
-| Scalar contract correspondence under shared primitive semantics | 0 | 0 | 14 | 14 |
+| Scalar correspondence for re-elaborated headers | 0 | 0 | 14 | 14 |
 | End-to-end Rattle correspondence | 0 | 0 | 0 | 0 |
 
 The three development scalar runs completed 60, 300 and 1,464 ELF checks. The final run stalled during the last group of 256 rotate-based variants, which retain their checked state theorems. Across the entire index, 2,308 ELFs have state correspondence, 1,857 have scalar results or better, and 64 have application theorems. All selected results passed byte and dependency checks. No second full kernel pass was used to derive these counts.
@@ -102,6 +102,6 @@ Development scalar batches used 34.22, 108.60 and 476.49 seconds to their last c
 
 ## Remaining research risks
 
-The next experiment is to check the compiler's elaborated obligations against these standalone clauses, including contextual bindings, effects and target restrictions. A separate proof must connect typed Rattle bodies and MIR to the Lean source expressions. The upstream bootstrap documents 32 GiB of memory and four to six hours on 12 cores. AnTT and antt-core built successfully in the 9.7 GiB environment with reduced compiler parallelism. Full Rattle bootstrap and native source execution remain outstanding.
+The next experiment is to compare the re-elaborated headers with the compiler’s exports from the original crates, including contextual bindings, inferred allowances and target restrictions. A separate proof must connect typed Rattle bodies and MIR to the Lean source expressions. The upstream bootstrap documents 32 GiB of memory and four to six hours on 12 cores. AnTT and antt-core built successfully in the 9.7 GiB environment with reduced compiler parallelism. Full Rattle bootstrap and native source execution remain outstanding.
 
 The C caller and generated RV32IMC object passed four integration checks under QEMU user mode. ESP-IDF and a physical ESP32-C3 were unavailable. Board bring-up and revalidation after final firmware relocation remain necessary. See docs/coverage.md for the feature inventory and next experiments.

@@ -1,0 +1,220 @@
+-- This file is appended to Language.antt. U is the independent unary
+-- natural-number library. The sole conversion of a numeral is to_ℕ.
+use std.Nat as U
+from native.Bridge use
+  from_ℕ, to_ℕ, from_ℕ-to_ℕ, to_ℕ-from_ℕ, from_ℕ-+, from_ℕ--, from_ℕ-*, from_le, from_le⁻¹
+from native.DivMod use from_ℕ-/, from_ℕ-%
+from std.Path use ap, ap₂, ◌∙◌
+from std.Bool use false≢true
+
+abbrev pub truth : {P : Type 0} → Dec P → Bool
+truth (yes _) = true
+truth (no _) = false
+
+pub truth_spec : {P : Type 0} (d : Dec P) → So (truth d) ↔ P
+truth_spec (yes h) = (λ _. h, λ _. refl)
+truth_spec (no h) = (λ e. absurd (false≢true e), λ p. absurd (h p))
+
+bool_ext : (x y : Bool) → (So x ↔ So y) → x ≡ y
+bool_ext true true _ = refl
+bool_ext false false _ = refl
+bool_ext true false h = sym (h.0 refl)
+bool_ext false true h = h.1 refl
+
+abbrev pub uLe : U.ℕ → U.ℕ → Bool
+uLe x y = truth (U.dec_le x y)
+
+abbrev pub uLt : U.ℕ → U.ℕ → Bool
+uLt x y = uLe (U.suc x) y
+
+abbrev pub uEq : U.ℕ → U.ℕ → Bool
+uEq x y = uLe x y && uLe y x
+
+pub le_ok : (x y : U.ℕ) → leb (from_ℕ x) (from_ℕ y) ≡ uLe x y
+le_ok x y =
+  let h = leb-eq-true_iff (from_ℕ x) (from_ℕ y) in
+  let k = truth_spec (U.dec_le x y) in
+  bool_ext _ _ (λ e. k.1 (from_le⁻¹ x y (h.0 e)), λ e. h.1 (from_le (k.0 e)))
+
+pub lt_ok : (x y : U.ℕ) → ltb (from_ℕ x) (from_ℕ y) ≡ uLt x y
+lt_ok x y = le_ok (U.suc x) y
+
+eq_unary : (x y : U.ℕ) → So (uEq x y) ↔ (x ≡ y)
+eq_unary x y =
+  let h = and-eq-true_iff (uLe x y) (uLe y x) in
+  let a = truth_spec (U.dec_le x y) in
+  let b = truth_spec (U.dec_le y x) in
+  (λ e. U.le_antisymm (a.0 (h.0 e).0) (b.0 (h.0 e).1),
+   λ e. h.1 (a.1 (U.le_of_eq e), b.1 (U.le_of_eq (sym e))))
+
+pub eq_ok : (x y : U.ℕ) → eqb (from_ℕ x) (from_ℕ y) ≡ uEq x y
+eq_ok x y =
+  let h = eqb-eq-true_iff (from_ℕ x) (from_ℕ y) in
+  let k = eq_unary x y in
+  bool_ext _ _
+    (λ e. k.1 (sym (to_ℕ-from_ℕ x) ∙ ap to_ℕ (h.0 e) ∙ to_ℕ-from_ℕ y),
+     λ e. h.1 (ap from_ℕ (k.0 e)))
+
+pub plus_ok : (x y : U.ℕ) → from_ℕ x + from_ℕ y ≡ from_ℕ (U.◌+◌ x y)
+plus_ok x y = sym (from_ℕ-+ x y)
+pub minus_ok : (x y : U.ℕ) → from_ℕ x - from_ℕ y ≡ from_ℕ (U.◌-◌ x y)
+minus_ok x y = sym (from_ℕ-- x y)
+pub times_ok : (x y : U.ℕ) → from_ℕ x * from_ℕ y ≡ from_ℕ (U.◌*◌ x y)
+times_ok x y = sym (from_ℕ-* x y)
+pub divide_ok : (x y : U.ℕ) → from_ℕ x / from_ℕ y ≡ from_ℕ (U.◌/◌ x y)
+divide_ok x y = sym (from_ℕ-/ x y)
+pub rem_ok : (x y : U.ℕ) → from_ℕ x % from_ℕ y ≡ from_ℕ (U.◌%◌ x y)
+rem_ok x y = sym (from_ℕ-% x y)
+
+-- The Boolean representation is unchanged. Specify its operators by cases.
+pub chooseN_ok : (t : Bool) (x y : U.ℕ) → cond t (from_ℕ x) (from_ℕ y) ≡ from_ℕ (cond t x y)
+chooseN_ok true x y = refl
+chooseN_ok false x y = refl
+
+abbrev pub uNeg : Bool → Bool
+uNeg x = cond x false true
+abbrev pub uBoth : Bool → Bool → Bool
+uBoth x y = cond x y false
+abbrev pub uSame : Bool → Bool → Bool
+uSame x y = cond x y (uNeg y)
+abbrev pub uPick : Bool → Bool → Bool → Bool
+uPick true x y = x
+uPick false x y = y
+
+pub faithful : (x y : Bool) → (So x ↔ So y) → x ≡ y
+faithful = bool_ext
+pub neg_ok : (x : Bool) → not x ≡ uNeg x
+neg_ok true = refl
+neg_ok false = refl
+pub both_ok : (x y : Bool) → (x && y) ≡ uBoth x y
+both_ok true true = refl
+both_ok true false = refl
+both_ok false true = refl
+both_ok false false = refl
+pub same_ok : (x y : Bool) → beq x y ≡ uSame x y
+same_ok true true = refl
+same_ok true false = refl
+same_ok false true = refl
+same_ok false false = refl
+pub chooseB_ok : (t x y : Bool) → cond t x y ≡ uPick t x y
+chooseB_ok true x y = refl
+chooseB_ok false x y = refl
+
+-- Numeric slots contain unary naturals. The syntax carries native indices.
+abbrev pub uNumber : (ℕ → U.ℕ) → (ℕ → Bool) → Number → U.ℕ
+uNumber ns bs (nLit k) = to_ℕ k
+uNumber ns bs (nRef i) = ns i
+uNumber ns bs (nPlus a b) = U.◌+◌ (uNumber ns bs a) (uNumber ns bs b)
+uNumber ns bs (nMinus a b) = U.◌-◌ (uNumber ns bs a) (uNumber ns bs b)
+uNumber ns bs (nTimes a b) = U.◌*◌ (uNumber ns bs a) (uNumber ns bs b)
+uNumber ns bs (nDiv a b) = U.◌/◌ (uNumber ns bs a) (uNumber ns bs b)
+uNumber ns bs (nRem a b) = U.◌%◌ (uNumber ns bs a) (uNumber ns bs b)
+uNumber ns bs (nPick i a b) = cond (bs i) (uNumber ns bs a) (uNumber ns bs b)
+
+abbrev pub uFlag : (ℕ → U.ℕ) → (ℕ → Bool) → Flag → Bool
+uFlag ns bs bYes = true
+uFlag ns bs bNo = false
+uFlag ns bs (bRef i) = bs i
+uFlag ns bs (bNeg a) = uNeg (uFlag ns bs a)
+uFlag ns bs (bSame a b) = uEq (uNumber ns bs a) (uNumber ns bs b)
+uFlag ns bs (bPick t a b) = uPick (uFlag ns bs t) (uFlag ns bs a) (uFlag ns bs b)
+
+abbrev pub uAccept : (ℕ → U.ℕ) → (ℕ → Bool) → Formula → Bool
+uAccept ns bs pTop = true
+uAccept ns bs (pEqN a b) = uEq (uNumber ns bs a) (uNumber ns bs b)
+uAccept ns bs (pEqB a b) = uSame (uFlag ns bs a) (uFlag ns bs b)
+uAccept ns bs (pLt a b) = uLt (uNumber ns bs a) (uNumber ns bs b)
+uAccept ns bs (pLe a b) = uLe (uNumber ns bs a) (uNumber ns bs b)
+uAccept ns bs (pBoth a b) = uBoth (uAccept ns bs a) (uAccept ns bs b)
+uAccept ns bs (pIff a b) = uSame (uAccept ns bs a) (uAccept ns bs b)
+
+abbrev pub encode : (ℕ → U.ℕ) → ℕ → ℕ
+encode ns i = from_ℕ (ns i)
+
+pub number_transport : (ns : ℕ → U.ℕ) (bs : ℕ → Bool) (a : Number)
+    → number (encode ns) bs a ≡ from_ℕ (uNumber ns bs a)
+number_transport ns bs (nLit k) = sym (from_ℕ-to_ℕ k)
+number_transport ns bs (nRef i) = refl
+number_transport ns bs (nPlus a b) =
+  ap₂ ◌+◌ (number_transport ns bs a) (number_transport ns bs b)
+  ∙ plus_ok (uNumber ns bs a) (uNumber ns bs b)
+number_transport ns bs (nMinus a b) =
+  ap₂ ◌-◌ (number_transport ns bs a) (number_transport ns bs b)
+  ∙ minus_ok (uNumber ns bs a) (uNumber ns bs b)
+number_transport ns bs (nTimes a b) =
+  ap₂ ◌*◌ (number_transport ns bs a) (number_transport ns bs b)
+  ∙ times_ok (uNumber ns bs a) (uNumber ns bs b)
+number_transport ns bs (nDiv a b) =
+  ap₂ ◌/◌ (number_transport ns bs a) (number_transport ns bs b)
+  ∙ divide_ok (uNumber ns bs a) (uNumber ns bs b)
+number_transport ns bs (nRem a b) =
+  ap₂ ◌%◌ (number_transport ns bs a) (number_transport ns bs b)
+  ∙ rem_ok (uNumber ns bs a) (uNumber ns bs b)
+number_transport ns bs (nPick i a b) =
+  ap₂ (cond (bs i)) (number_transport ns bs a) (number_transport ns bs b)
+  ∙ chooseN_ok (bs i) (uNumber ns bs a) (uNumber ns bs b)
+
+pub flag_transport : (ns : ℕ → U.ℕ) (bs : ℕ → Bool) (a : Flag)
+    → flagValue (encode ns) bs a ≡ uFlag ns bs a
+flag_transport ns bs bYes = refl
+flag_transport ns bs bNo = refl
+flag_transport ns bs (bRef i) = refl
+flag_transport ns bs (bNeg a) = ap not (flag_transport ns bs a) ∙ neg_ok (uFlag ns bs a)
+flag_transport ns bs (bSame a b) =
+  ap₂ eqb (number_transport ns bs a) (number_transport ns bs b)
+  ∙ eq_ok (uNumber ns bs a) (uNumber ns bs b)
+flag_transport ns bs (bPick t a b) =
+  (λ i. cond (flag_transport ns bs t i) (flag_transport ns bs a i) (flag_transport ns bs b i))
+  ∙ chooseB_ok (uFlag ns bs t) (uFlag ns bs a) (uFlag ns bs b)
+
+pub native_transport : (ns : ℕ → U.ℕ) (bs : ℕ → Bool) (p : Formula)
+    → accept (encode ns) bs p ≡ uAccept ns bs p
+native_transport ns bs pTop = refl
+native_transport ns bs (pEqN a b) =
+  ap₂ eqb (number_transport ns bs a) (number_transport ns bs b)
+  ∙ eq_ok (uNumber ns bs a) (uNumber ns bs b)
+native_transport ns bs (pEqB a b) =
+  ap₂ beq (flag_transport ns bs a) (flag_transport ns bs b)
+  ∙ same_ok (uFlag ns bs a) (uFlag ns bs b)
+native_transport ns bs (pLt a b) =
+  ap₂ ltb (number_transport ns bs a) (number_transport ns bs b)
+  ∙ lt_ok (uNumber ns bs a) (uNumber ns bs b)
+native_transport ns bs (pLe a b) =
+  ap₂ leb (number_transport ns bs a) (number_transport ns bs b)
+  ∙ le_ok (uNumber ns bs a) (uNumber ns bs b)
+native_transport ns bs (pBoth a b) =
+  ap₂ ◌&&◌ (native_transport ns bs a) (native_transport ns bs b)
+  ∙ both_ok (uAccept ns bs a) (uAccept ns bs b)
+native_transport ns bs (pIff a b) =
+  ap₂ beq (native_transport ns bs a) (native_transport ns bs b)
+  ∙ same_ok (uAccept ns bs a) (uAccept ns bs b)
+
+-- Eliminate the restriction to encoded environments by the native round trip.
+pub native_complete : (ns : ℕ → ℕ) (bs : ℕ → Bool) (p : Formula)
+    → accept ns bs p ≡ uAccept (λ j. to_ℕ (ns j)) bs p
+native_complete ns bs p =
+  ap (λ env. accept env bs p) (λ i j. sym (from_ℕ-to_ℕ (ns j)) i)
+  ∙ native_transport (λ j. to_ℕ (ns j)) bs p
+
+-- The unary algebra meets the recursion and Euclidean laws used by Lean.
+pub addition : (x y : U.ℕ) →
+    (U.◌+◌ x U.zero ≡ x) × (U.◌+◌ x (U.suc y) ≡ U.suc (U.◌+◌ x y))
+addition x y = (refl, refl)
+pub subtraction : (x y : U.ℕ) →
+    (U.◌-◌ x U.zero ≡ x) × (U.◌-◌ x (U.suc y) ≡ U.pred (U.◌-◌ x y))
+subtraction x y = (refl, refl)
+pub multiplication : (x y : U.ℕ) →
+    (U.◌*◌ x U.zero ≡ U.zero) × (U.◌*◌ x (U.suc y) ≡ U.◌+◌ (U.◌*◌ x y) x)
+multiplication x y = (refl, refl)
+pub zero_divisor : (x : U.ℕ) →
+    (U.◌/◌ x U.zero ≡ U.zero) × (U.◌%◌ x U.zero ≡ x)
+zero_divisor x = (U.div-zero x, U.mod-zero x)
+pub euclidean : (x y : U.ℕ) → U.◌<◌ U.zero y →
+    (U.◌+◌ (U.◌%◌ x y) (U.◌*◌ y (U.◌/◌ x y)) ≡ x) × U.◌<◌ (U.◌%◌ x y) y
+euclidean x y pos = (U.mod-add-div x y, U.mod-lt x pos)
+pub comparisons : (x y : U.ℕ) →
+    (So (uEq x y) ↔ (x ≡ y)) × (So (uLe x y) ↔ U.◌≤◌ x y) × (So (uLt x y) ↔ U.◌<◌ x y)
+comparisons x y = (eq_unary x y, truth_spec (U.dec_le x y), truth_spec (U.dec_lt x y))
+
+abbrev pub decodeEnv : (ℕ → ℕ) → ℕ → U.ℕ
+decodeEnv ns j = to_ℕ (ns j)

@@ -1,0 +1,14 @@
+checks	total	x	nat	nat	x < 1000	result ≡ x * 3 + 8
+is_at_most	partial	a,b	nat,nat	bool		(result ≡ true) ↔ (a ≤ b)
+is_at_least	partial	a,b	nat,nat	bool		(result ≡ true) ↔ (b ≤ a)
+through_big_endian	partial	n	nat	nat		result ≡ n
+swap_halves	partial	n	nat	nat		result ≡ n % 65536 * 65536 + n / 65536
+through_memory_order	total	n	nat	nat		result ≡ n
+has_flag	total	flags,flag	nat,nat	bool	0 < flag	result ≡ eqb (flags / flag % 2) 1
+word_above	noPanic	depth	nat	nat		result ≡ depth - 8
+half_way	total	high	bool	nat		(result ≡ cond high 4 0) × (result ≤ 4)
+lower_row	total	row,is_high	nat,bool	nat		result ≤ row
+alike	total	p,q	bool,bool	bool		result ≡ cond p q (not q)
+only_if	noPanic	holds,weight	bool,nat	nat		result ≤ weight
+alone	partial	flag	bool	bool		result ≡ flag
+latter	total	first,second	bool,bool	bool	first ≡ true	result ≡ second

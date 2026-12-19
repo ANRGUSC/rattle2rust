@@ -232,6 +232,120 @@ end Portable
 #print axioms Portable.ScalarModel.standard
 #print axioms Portable.ScalarModel.transport
 
+-- The shared presentation uses a zero/successor carrier. The AnTT side
+-- proves these equations on std.Nat after transport from Prim.Native.Nat.
+namespace Portable
+structure Recurrences where
+  add : Nat → Nat → Nat
+  sub : Nat → Nat → Nat
+  mul : Nat → Nat → Nat
+  quot : Nat → Nat → Nat
+  rem : Nat → Nat → Nat
+  eq : Nat → Nat → Bool
+  le : Nat → Nat → Bool
+  lt : Nat → Nat → Bool
+  addition : ∀ x y, add x 0 = x ∧ add x (y+1) = (add x y).succ
+  subtraction : ∀ x y, sub x 0 = x ∧ sub x (y+1) = (sub x y).pred
+  multiplication : ∀ x y, mul x 0 = 0 ∧ mul x (y+1) = add (mul x y) x
+  zero_divisor : ∀ x, quot x 0 = 0 ∧ rem x 0 = x
+  euclidean : ∀ x y, 0 < y → add (rem x y) (mul y (quot x y)) = x ∧ rem x y < y
+  comparisons : ∀ x y, (eq x y = true ↔ x = y) ∧ (le x y = true ↔ x ≤ y) ∧ (lt x y = true ↔ x < y)
+
+namespace Recurrences
+variable (r : Recurrences)
+
+theorem add_unique (x y : Nat) : r.add x y = x + y := by
+  induction y with
+  | zero => exact (r.addition x 0).1
+  | succ y ih => rw [(r.addition x y).2, ih]; rfl
+
+theorem sub_unique (x y : Nat) : r.sub x y = x - y := by
+  induction y with
+  | zero => exact (r.subtraction x 0).1
+  | succ y ih => rw [(r.subtraction x y).2, ih, Nat.sub_succ]
+
+theorem mul_unique (x y : Nat) : r.mul x y = x * y := by
+  induction y with
+  | zero => exact (r.multiplication x 0).1
+  | succ y ih => rw [(r.multiplication x y).2, r.add_unique, ih, Nat.mul_succ]
+
+theorem divmod_unique (x y : Nat) : r.quot x y = x / y ∧ r.rem x y = x % y := by
+  by_cases h : y = 0
+  · subst y
+    simpa using r.zero_divisor x
+  · have pos := Nat.pos_of_ne_zero h
+    have spec := r.euclidean x y pos
+    rw [r.add_unique, r.mul_unique] at spec
+    have p := (Nat.div_mod_unique pos).mpr spec
+    exact ⟨p.1.symm, p.2.symm⟩
+
+theorem decision (b : Bool) (p : Prop) [Decidable p] (h : b = true ↔ p) :
+    b = decide p := by
+  cases b <;> simp_all
+
+-- No arithmetic preservation fields are assumed. Each is derived above.
+def scalar (r : Recurrences) : ScalarModel where
+  N := Nat
+  B := Bool
+  nat := id
+  bit := id
+  plus := r.add
+  minus := r.sub
+  times := r.mul
+  divide := r.quot
+  rem := r.rem
+  eq := r.eq
+  lt := r.lt
+  le := r.le
+  neg := fun x => cond x false true
+  same := fun x y => cond x y (cond y false true)
+  both := fun x y => cond x y false
+  chooseN := cond
+  chooseB := fun t x y => match t with | true => x | false => y
+  faithful := fun _ _ h => h
+  plus_ok := r.add_unique
+  minus_ok := r.sub_unique
+  times_ok := r.mul_unique
+  divide_ok := fun x y => (r.divmod_unique x y).1
+  rem_ok := fun x y => (r.divmod_unique x y).2
+  eq_ok := by
+    intro x y
+    change r.eq x y = (x == y)
+    rw [decision _ (x = y) (r.comparisons x y).1]
+    apply Bool.eq_iff_iff.mpr; simp
+  lt_ok := fun x y => decision _ _ (r.comparisons x y).2.2
+  le_ok := fun x y => decision _ _ (r.comparisons x y).2.1
+  neg_ok := by intro x; cases x <;> rfl
+  same_ok := by intro x y; cases x <;> cases y <;> rfl
+  both_ok := by intro x y; cases x <;> rfl
+  chooseN_ok := by intro t x y; cases t <;> rfl
+  chooseB_ok := by intro t x y; cases t <;> rfl
+
+def canonical : Recurrences where
+  add := Nat.add
+  sub := Nat.sub
+  mul := Nat.mul
+  quot := Nat.div
+  rem := Nat.mod
+  eq := eqb
+  le := leb
+  lt := ltb
+  addition := fun _ _ => ⟨rfl, rfl⟩
+  subtraction := fun _ _ => ⟨rfl, rfl⟩
+  multiplication := fun _ _ => ⟨rfl, rfl⟩
+  zero_divisor := fun x => ⟨Nat.div_zero x, Nat.mod_zero x⟩
+  euclidean := fun x y h => ⟨Nat.mod_add_div x y, Nat.mod_lt x h⟩
+  comparisons := by intros; simp [eqb, leb, ltb]
+
+theorem agrees (ns : Nat → Nat) (bs : Nat → Bool) (p : Formula) :
+    r.scalar.run ns bs p = true ↔ holds ns bs p :=
+  (r.scalar.transport ns bs p).trans (reflects ns bs p)
+end Recurrences
+end Portable
+#print axioms Portable.Recurrences.scalar
+#print axioms Portable.Recurrences.canonical
+#print axioms Portable.Recurrences.agrees
+
 namespace Archive_Cert_checks_rv32imc
 -- RV32IMC. ELF SHA-256 56bc36a07d9aa65ae7868dcc138dd163d7dd50f7bcc4b3d1ea33028caedca713  file offset 4096
 
@@ -430,6 +544,15 @@ theorem modelCorrect (m : ScalarModel) (x y z : WordR) (s : State) (input : (che
   rw [checks_relation_transport]
   exact rel
 
+theorem unaryDomain (r : Recurrences) (x y z : WordR) :
+    ((checks_domain_model r.scalar x.val)) ↔ (((x.val < 1000))) := modelDomain r.scalar x y z
+
+theorem unaryRelation (r : Recurrences) (x y z : WordR) (v : Nat) (hv : v < 2^32) :
+    checks_relation_model r.scalar v x.val ↔ ((v = (x.val * 3 + 8))) := modelRelation r.scalar x y z v hv
+
+theorem unaryCorrect (r : Recurrences) (x y z : WordR) (s : State) (input : (checks_domain_model r.scalar x.val)) :
+    ∃ v, C.Correct image (enter image.entry x.val y.val z.val s) v ∧ v < 2^32 ∧ checks_relation_model r.scalar v x.val := modelCorrect r.scalar x y z s input
+
 theorem observedMode (x y z : WordR) (s : State) (input : inputDomain x y z) :
     ∃ v, C.Correct image (enter image.entry x.val y.val z.val s) v ∧ outcome .totalRun True False (outputRelation x y z v) := by
   obtain ⟨v, hret, _, hrel⟩ := portableCorrect x y z s input
@@ -437,6 +560,9 @@ theorem observedMode (x y z : WordR) (s : State) (input : inputDomain x y z) :
 #print axioms modelDomain
 #print axioms modelRelation
 #print axioms modelCorrect
+#print axioms unaryDomain
+#print axioms unaryRelation
+#print axioms unaryCorrect
 #print axioms observedMode
 #print axioms domainEquivalent
 #print axioms relationEquivalent
@@ -632,6 +758,15 @@ theorem modelCorrect (m : ScalarModel) (x y z : WordR) (s : State) (input : (is_
   rw [is_at_most_relation_transport]
   exact rel
 
+theorem unaryDomain (r : Recurrences) (x y z : WordR) :
+    ((is_at_most_domain_model r.scalar x.val y.val)) ↔ (True) := modelDomain r.scalar x y z
+
+theorem unaryRelation (r : Recurrences) (x y z : WordR) (v : Nat) (hv : v < 2) :
+    is_at_most_relation_model r.scalar (decide (v = 1)) x.val y.val ↔ (((v = 1) ↔ (x.val ≤ y.val))) := modelRelation r.scalar x y z v hv
+
+theorem unaryCorrect (r : Recurrences) (x y z : WordR) (s : State) (input : (is_at_most_domain_model r.scalar x.val y.val)) :
+    ∃ v, C.Correct image (enter image.entry x.val y.val z.val s) v ∧ v < 2 ∧ is_at_most_relation_model r.scalar (decide (v = 1)) x.val y.val := modelCorrect r.scalar x y z s input
+
 theorem observedMode (x y z : WordR) (s : State) (input : inputDomain x y z) :
     ∃ v, C.Correct image (enter image.entry x.val y.val z.val s) v ∧ outcome .partialRun True False (outputRelation x y z v) := by
   obtain ⟨v, hret, _, hrel⟩ := portableCorrect x y z s input
@@ -639,6 +774,9 @@ theorem observedMode (x y z : WordR) (s : State) (input : inputDomain x y z) :
 #print axioms modelDomain
 #print axioms modelRelation
 #print axioms modelCorrect
+#print axioms unaryDomain
+#print axioms unaryRelation
+#print axioms unaryCorrect
 #print axioms observedMode
 #print axioms domainEquivalent
 #print axioms relationEquivalent
@@ -834,6 +972,15 @@ theorem modelCorrect (m : ScalarModel) (x y z : WordR) (s : State) (input : (is_
   rw [is_at_least_relation_transport]
   exact rel
 
+theorem unaryDomain (r : Recurrences) (x y z : WordR) :
+    ((is_at_least_domain_model r.scalar x.val y.val)) ↔ (True) := modelDomain r.scalar x y z
+
+theorem unaryRelation (r : Recurrences) (x y z : WordR) (v : Nat) (hv : v < 2) :
+    is_at_least_relation_model r.scalar (decide (v = 1)) x.val y.val ↔ (((v = 1) ↔ (y.val ≤ x.val))) := modelRelation r.scalar x y z v hv
+
+theorem unaryCorrect (r : Recurrences) (x y z : WordR) (s : State) (input : (is_at_least_domain_model r.scalar x.val y.val)) :
+    ∃ v, C.Correct image (enter image.entry x.val y.val z.val s) v ∧ v < 2 ∧ is_at_least_relation_model r.scalar (decide (v = 1)) x.val y.val := modelCorrect r.scalar x y z s input
+
 theorem observedMode (x y z : WordR) (s : State) (input : inputDomain x y z) :
     ∃ v, C.Correct image (enter image.entry x.val y.val z.val s) v ∧ outcome .partialRun True False (outputRelation x y z v) := by
   obtain ⟨v, hret, _, hrel⟩ := portableCorrect x y z s input
@@ -841,6 +988,9 @@ theorem observedMode (x y z : WordR) (s : State) (input : inputDomain x y z) :
 #print axioms modelDomain
 #print axioms modelRelation
 #print axioms modelCorrect
+#print axioms unaryDomain
+#print axioms unaryRelation
+#print axioms unaryCorrect
 #print axioms observedMode
 #print axioms domainEquivalent
 #print axioms relationEquivalent
@@ -1024,6 +1174,15 @@ theorem modelCorrect (m : ScalarModel) (x y z : WordR) (s : State) (input : (thr
   rw [through_big_endian_relation_transport]
   exact rel
 
+theorem unaryDomain (r : Recurrences) (x y z : WordR) :
+    ((through_big_endian_domain_model r.scalar x.val)) ↔ (True) := modelDomain r.scalar x y z
+
+theorem unaryRelation (r : Recurrences) (x y z : WordR) (v : Nat) (hv : v < 2^32) :
+    through_big_endian_relation_model r.scalar v x.val ↔ ((v = x.val)) := modelRelation r.scalar x y z v hv
+
+theorem unaryCorrect (r : Recurrences) (x y z : WordR) (s : State) (input : (through_big_endian_domain_model r.scalar x.val)) :
+    ∃ v, C.Correct image (enter image.entry x.val y.val z.val s) v ∧ v < 2^32 ∧ through_big_endian_relation_model r.scalar v x.val := modelCorrect r.scalar x y z s input
+
 theorem observedMode (x y z : WordR) (s : State) (input : inputDomain x y z) :
     ∃ v, C.Correct image (enter image.entry x.val y.val z.val s) v ∧ outcome .partialRun True False (outputRelation x y z v) := by
   obtain ⟨v, hret, _, hrel⟩ := portableCorrect x y z s input
@@ -1031,6 +1190,9 @@ theorem observedMode (x y z : WordR) (s : State) (input : inputDomain x y z) :
 #print axioms modelDomain
 #print axioms modelRelation
 #print axioms modelCorrect
+#print axioms unaryDomain
+#print axioms unaryRelation
+#print axioms unaryCorrect
 #print axioms observedMode
 #print axioms domainEquivalent
 #print axioms relationEquivalent
@@ -1238,6 +1400,15 @@ theorem modelCorrect (m : ScalarModel) (x y z : WordR) (s : State) (input : (swa
   rw [swap_halves_relation_transport]
   exact rel
 
+theorem unaryDomain (r : Recurrences) (x y z : WordR) :
+    ((swap_halves_domain_model r.scalar x.val)) ↔ (True) := modelDomain r.scalar x y z
+
+theorem unaryRelation (r : Recurrences) (x y z : WordR) (v : Nat) (hv : v < 2^32) :
+    swap_halves_relation_model r.scalar v x.val ↔ ((v = (x.val % 65536 * 65536 + x.val / 65536))) := modelRelation r.scalar x y z v hv
+
+theorem unaryCorrect (r : Recurrences) (x y z : WordR) (s : State) (input : (swap_halves_domain_model r.scalar x.val)) :
+    ∃ v, C.Correct image (enter image.entry x.val y.val z.val s) v ∧ v < 2^32 ∧ swap_halves_relation_model r.scalar v x.val := modelCorrect r.scalar x y z s input
+
 theorem observedMode (x y z : WordR) (s : State) (input : inputDomain x y z) :
     ∃ v, C.Correct image (enter image.entry x.val y.val z.val s) v ∧ outcome .partialRun True False (outputRelation x y z v) := by
   obtain ⟨v, hret, _, hrel⟩ := portableCorrect x y z s input
@@ -1245,6 +1416,9 @@ theorem observedMode (x y z : WordR) (s : State) (input : inputDomain x y z) :
 #print axioms modelDomain
 #print axioms modelRelation
 #print axioms modelCorrect
+#print axioms unaryDomain
+#print axioms unaryRelation
+#print axioms unaryCorrect
 #print axioms observedMode
 #print axioms domainEquivalent
 #print axioms relationEquivalent
@@ -1428,6 +1602,15 @@ theorem modelCorrect (m : ScalarModel) (x y z : WordR) (s : State) (input : (thr
   rw [through_memory_order_relation_transport]
   exact rel
 
+theorem unaryDomain (r : Recurrences) (x y z : WordR) :
+    ((through_memory_order_domain_model r.scalar x.val)) ↔ (True) := modelDomain r.scalar x y z
+
+theorem unaryRelation (r : Recurrences) (x y z : WordR) (v : Nat) (hv : v < 2^32) :
+    through_memory_order_relation_model r.scalar v x.val ↔ ((v = x.val)) := modelRelation r.scalar x y z v hv
+
+theorem unaryCorrect (r : Recurrences) (x y z : WordR) (s : State) (input : (through_memory_order_domain_model r.scalar x.val)) :
+    ∃ v, C.Correct image (enter image.entry x.val y.val z.val s) v ∧ v < 2^32 ∧ through_memory_order_relation_model r.scalar v x.val := modelCorrect r.scalar x y z s input
+
 theorem observedMode (x y z : WordR) (s : State) (input : inputDomain x y z) :
     ∃ v, C.Correct image (enter image.entry x.val y.val z.val s) v ∧ outcome .totalRun True False (outputRelation x y z v) := by
   obtain ⟨v, hret, _, hrel⟩ := portableCorrect x y z s input
@@ -1435,6 +1618,9 @@ theorem observedMode (x y z : WordR) (s : State) (input : inputDomain x y z) :
 #print axioms modelDomain
 #print axioms modelRelation
 #print axioms modelCorrect
+#print axioms unaryDomain
+#print axioms unaryRelation
+#print axioms unaryCorrect
 #print axioms observedMode
 #print axioms domainEquivalent
 #print axioms relationEquivalent
@@ -1666,6 +1852,15 @@ theorem modelCorrect (m : ScalarModel) (x y z : WordR) (s : State) (input : (has
   rw [has_flag_relation_transport]
   exact rel
 
+theorem unaryDomain (r : Recurrences) (x y z : WordR) :
+    ((has_flag_domain_model r.scalar x.val y.val)) ↔ (((0 < y.val))) := modelDomain r.scalar x y z
+
+theorem unaryRelation (r : Recurrences) (x y z : WordR) (v : Nat) (hv : v < 2) :
+    has_flag_relation_model r.scalar (decide (v = 1)) x.val y.val ↔ ((v = (if x.val / y.val % 2 = 1 then 1 else 0))) := modelRelation r.scalar x y z v hv
+
+theorem unaryCorrect (r : Recurrences) (x y z : WordR) (s : State) (input : (has_flag_domain_model r.scalar x.val y.val)) :
+    ∃ v, C.Correct image (enter image.entry x.val y.val z.val s) v ∧ v < 2 ∧ has_flag_relation_model r.scalar (decide (v = 1)) x.val y.val := modelCorrect r.scalar x y z s input
+
 theorem observedMode (x y z : WordR) (s : State) (input : inputDomain x y z) :
     ∃ v, C.Correct image (enter image.entry x.val y.val z.val s) v ∧ outcome .totalRun True False (outputRelation x y z v) := by
   obtain ⟨v, hret, _, hrel⟩ := portableCorrect x y z s input
@@ -1673,6 +1868,9 @@ theorem observedMode (x y z : WordR) (s : State) (input : inputDomain x y z) :
 #print axioms modelDomain
 #print axioms modelRelation
 #print axioms modelCorrect
+#print axioms unaryDomain
+#print axioms unaryRelation
+#print axioms unaryCorrect
 #print axioms observedMode
 #print axioms domainEquivalent
 #print axioms relationEquivalent
@@ -1940,6 +2138,15 @@ theorem modelCorrect (m : ScalarModel) (x y z : WordR) (s : State) (input : (wor
   rw [word_above_relation_transport]
   exact rel
 
+theorem unaryDomain (r : Recurrences) (x y z : WordR) :
+    ((word_above_domain_model r.scalar x.val)) ↔ (True) := modelDomain r.scalar x y z
+
+theorem unaryRelation (r : Recurrences) (x y z : WordR) (v : Nat) (hv : v < 2^32) :
+    word_above_relation_model r.scalar v x.val ↔ ((v = (x.val - 8))) := modelRelation r.scalar x y z v hv
+
+theorem unaryCorrect (r : Recurrences) (x y z : WordR) (s : State) (input : (word_above_domain_model r.scalar x.val)) :
+    ∃ v, C.Correct image (enter image.entry x.val y.val z.val s) v ∧ v < 2^32 ∧ word_above_relation_model r.scalar v x.val := modelCorrect r.scalar x y z s input
+
 theorem observedMode (x y z : WordR) (s : State) (input : inputDomain x y z) :
     ∃ v, C.Correct image (enter image.entry x.val y.val z.val s) v ∧ outcome .noPanic True False (outputRelation x y z v) := by
   obtain ⟨v, hret, _, hrel⟩ := portableCorrect x y z s input
@@ -1947,6 +2154,9 @@ theorem observedMode (x y z : WordR) (s : State) (input : inputDomain x y z) :
 #print axioms modelDomain
 #print axioms modelRelation
 #print axioms modelCorrect
+#print axioms unaryDomain
+#print axioms unaryRelation
+#print axioms unaryCorrect
 #print axioms observedMode
 #print axioms domainEquivalent
 #print axioms relationEquivalent
@@ -2182,6 +2392,15 @@ theorem modelCorrect (m : ScalarModel) (x y z : WordR) (s : State) (input : (x.v
   rw [half_way_relation_transport]
   exact rel
 
+theorem unaryDomain (r : Recurrences) (x y z : WordR) :
+    ((x.val < 2) ∧ (half_way_domain_model r.scalar (decide (x.val = 1)))) ↔ (((x.val < 2))) := modelDomain r.scalar x y z
+
+theorem unaryRelation (r : Recurrences) (x y z : WordR) (v : Nat) (hv : v < 2^32) :
+    half_way_relation_model r.scalar v (decide (x.val = 1)) ↔ (((v = (if (x.val = 1) then 4 else 0)) ∧ (v ≤ 4))) := modelRelation r.scalar x y z v hv
+
+theorem unaryCorrect (r : Recurrences) (x y z : WordR) (s : State) (input : (x.val < 2) ∧ (half_way_domain_model r.scalar (decide (x.val = 1)))) :
+    ∃ v, C.Correct image (enter image.entry x.val y.val z.val s) v ∧ v < 2^32 ∧ half_way_relation_model r.scalar v (decide (x.val = 1)) := modelCorrect r.scalar x y z s input
+
 theorem observedMode (x y z : WordR) (s : State) (input : inputDomain x y z) :
     ∃ v, C.Correct image (enter image.entry x.val y.val z.val s) v ∧ outcome .totalRun True False (outputRelation x y z v) := by
   obtain ⟨v, hret, _, hrel⟩ := portableCorrect x y z s input
@@ -2189,6 +2408,9 @@ theorem observedMode (x y z : WordR) (s : State) (input : inputDomain x y z) :
 #print axioms modelDomain
 #print axioms modelRelation
 #print axioms modelCorrect
+#print axioms unaryDomain
+#print axioms unaryRelation
+#print axioms unaryCorrect
 #print axioms observedMode
 #print axioms domainEquivalent
 #print axioms relationEquivalent
@@ -2460,6 +2682,15 @@ theorem modelCorrect (m : ScalarModel) (x y z : WordR) (s : State) (input : (y.v
   rw [lower_row_relation_transport]
   exact rel
 
+theorem unaryDomain (r : Recurrences) (x y z : WordR) :
+    ((y.val < 2) ∧ (lower_row_domain_model r.scalar x.val (decide (y.val = 1)))) ↔ (((y.val < 2))) := modelDomain r.scalar x y z
+
+theorem unaryRelation (r : Recurrences) (x y z : WordR) (v : Nat) (hv : v < 2^32) :
+    lower_row_relation_model r.scalar v x.val (decide (y.val = 1)) ↔ ((v ≤ x.val)) := modelRelation r.scalar x y z v hv
+
+theorem unaryCorrect (r : Recurrences) (x y z : WordR) (s : State) (input : (y.val < 2) ∧ (lower_row_domain_model r.scalar x.val (decide (y.val = 1)))) :
+    ∃ v, C.Correct image (enter image.entry x.val y.val z.val s) v ∧ v < 2^32 ∧ lower_row_relation_model r.scalar v x.val (decide (y.val = 1)) := modelCorrect r.scalar x y z s input
+
 theorem observedMode (x y z : WordR) (s : State) (input : inputDomain x y z) :
     ∃ v, C.Correct image (enter image.entry x.val y.val z.val s) v ∧ outcome .totalRun True False (outputRelation x y z v) := by
   obtain ⟨v, hret, _, hrel⟩ := portableCorrect x y z s input
@@ -2467,6 +2698,9 @@ theorem observedMode (x y z : WordR) (s : State) (input : inputDomain x y z) :
 #print axioms modelDomain
 #print axioms modelRelation
 #print axioms modelCorrect
+#print axioms unaryDomain
+#print axioms unaryRelation
+#print axioms unaryCorrect
 #print axioms observedMode
 #print axioms domainEquivalent
 #print axioms relationEquivalent
@@ -2726,6 +2960,15 @@ theorem modelCorrect (m : ScalarModel) (x y z : WordR) (s : State) (input : (x.v
   rw [alike_relation_transport]
   exact rel
 
+theorem unaryDomain (r : Recurrences) (x y z : WordR) :
+    ((x.val < 2) ∧ (y.val < 2) ∧ (alike_domain_model r.scalar (decide (x.val = 1)) (decide (y.val = 1)))) ↔ (((x.val < 2)) ∧ ((y.val < 2))) := modelDomain r.scalar x y z
+
+theorem unaryRelation (r : Recurrences) (x y z : WordR) (v : Nat) (hv : v < 2) :
+    alike_relation_model r.scalar (decide (v = 1)) (decide (x.val = 1)) (decide (y.val = 1)) ↔ (((v = 1) ↔ (if (x.val = 1) then (y.val = 1) else ¬ (y.val = 1)))) := modelRelation r.scalar x y z v hv
+
+theorem unaryCorrect (r : Recurrences) (x y z : WordR) (s : State) (input : (x.val < 2) ∧ (y.val < 2) ∧ (alike_domain_model r.scalar (decide (x.val = 1)) (decide (y.val = 1)))) :
+    ∃ v, C.Correct image (enter image.entry x.val y.val z.val s) v ∧ v < 2 ∧ alike_relation_model r.scalar (decide (v = 1)) (decide (x.val = 1)) (decide (y.val = 1)) := modelCorrect r.scalar x y z s input
+
 theorem observedMode (x y z : WordR) (s : State) (input : inputDomain x y z) :
     ∃ v, C.Correct image (enter image.entry x.val y.val z.val s) v ∧ outcome .totalRun True False (outputRelation x y z v) := by
   obtain ⟨v, hret, _, hrel⟩ := portableCorrect x y z s input
@@ -2733,6 +2976,9 @@ theorem observedMode (x y z : WordR) (s : State) (input : inputDomain x y z) :
 #print axioms modelDomain
 #print axioms modelRelation
 #print axioms modelCorrect
+#print axioms unaryDomain
+#print axioms unaryRelation
+#print axioms unaryCorrect
 #print axioms observedMode
 #print axioms domainEquivalent
 #print axioms relationEquivalent
@@ -2974,6 +3220,15 @@ theorem modelCorrect (m : ScalarModel) (x y z : WordR) (s : State) (input : (x.v
   rw [only_if_relation_transport]
   exact rel
 
+theorem unaryDomain (r : Recurrences) (x y z : WordR) :
+    ((x.val < 2) ∧ (only_if_domain_model r.scalar (decide (x.val = 1)) y.val)) ↔ (((x.val < 2))) := modelDomain r.scalar x y z
+
+theorem unaryRelation (r : Recurrences) (x y z : WordR) (v : Nat) (hv : v < 2^32) :
+    only_if_relation_model r.scalar v (decide (x.val = 1)) y.val ↔ ((v ≤ y.val)) := modelRelation r.scalar x y z v hv
+
+theorem unaryCorrect (r : Recurrences) (x y z : WordR) (s : State) (input : (x.val < 2) ∧ (only_if_domain_model r.scalar (decide (x.val = 1)) y.val)) :
+    ∃ v, C.Correct image (enter image.entry x.val y.val z.val s) v ∧ v < 2^32 ∧ only_if_relation_model r.scalar v (decide (x.val = 1)) y.val := modelCorrect r.scalar x y z s input
+
 theorem observedMode (x y z : WordR) (s : State) (input : inputDomain x y z) :
     ∃ v, C.Correct image (enter image.entry x.val y.val z.val s) v ∧ outcome .noPanic True False (outputRelation x y z v) := by
   obtain ⟨v, hret, _, hrel⟩ := portableCorrect x y z s input
@@ -2981,6 +3236,9 @@ theorem observedMode (x y z : WordR) (s : State) (input : inputDomain x y z) :
 #print axioms modelDomain
 #print axioms modelRelation
 #print axioms modelCorrect
+#print axioms unaryDomain
+#print axioms unaryRelation
+#print axioms unaryCorrect
 #print axioms observedMode
 #print axioms domainEquivalent
 #print axioms relationEquivalent
@@ -3210,6 +3468,15 @@ theorem modelCorrect (m : ScalarModel) (x y z : WordR) (s : State) (input : (x.v
   rw [alone_relation_transport]
   exact rel
 
+theorem unaryDomain (r : Recurrences) (x y z : WordR) :
+    ((x.val < 2) ∧ (alone_domain_model r.scalar (decide (x.val = 1)))) ↔ (((x.val < 2))) := modelDomain r.scalar x y z
+
+theorem unaryRelation (r : Recurrences) (x y z : WordR) (v : Nat) (hv : v < 2) :
+    alone_relation_model r.scalar (decide (v = 1)) (decide (x.val = 1)) ↔ (((v = 1) ↔ (x.val = 1))) := modelRelation r.scalar x y z v hv
+
+theorem unaryCorrect (r : Recurrences) (x y z : WordR) (s : State) (input : (x.val < 2) ∧ (alone_domain_model r.scalar (decide (x.val = 1)))) :
+    ∃ v, C.Correct image (enter image.entry x.val y.val z.val s) v ∧ v < 2 ∧ alone_relation_model r.scalar (decide (v = 1)) (decide (x.val = 1)) := modelCorrect r.scalar x y z s input
+
 theorem observedMode (x y z : WordR) (s : State) (input : inputDomain x y z) :
     ∃ v, C.Correct image (enter image.entry x.val y.val z.val s) v ∧ outcome .partialRun True False (outputRelation x y z v) := by
   obtain ⟨v, hret, _, hrel⟩ := portableCorrect x y z s input
@@ -3217,6 +3484,9 @@ theorem observedMode (x y z : WordR) (s : State) (input : inputDomain x y z) :
 #print axioms modelDomain
 #print axioms modelRelation
 #print axioms modelCorrect
+#print axioms unaryDomain
+#print axioms unaryRelation
+#print axioms unaryCorrect
 #print axioms observedMode
 #print axioms domainEquivalent
 #print axioms relationEquivalent
@@ -3452,6 +3722,15 @@ theorem modelCorrect (m : ScalarModel) (x y z : WordR) (s : State) (input : (x.v
   rw [latter_relation_transport]
   exact rel
 
+theorem unaryDomain (r : Recurrences) (x y z : WordR) :
+    ((x.val < 2) ∧ (y.val < 2) ∧ (latter_domain_model r.scalar (decide (x.val = 1)) (decide (y.val = 1)))) ↔ (((x.val < 2)) ∧ ((y.val < 2)) ∧ (((x.val = 1) ↔ True))) := modelDomain r.scalar x y z
+
+theorem unaryRelation (r : Recurrences) (x y z : WordR) (v : Nat) (hv : v < 2) :
+    latter_relation_model r.scalar (decide (v = 1)) (decide (x.val = 1)) (decide (y.val = 1)) ↔ (((v = 1) ↔ (y.val = 1))) := modelRelation r.scalar x y z v hv
+
+theorem unaryCorrect (r : Recurrences) (x y z : WordR) (s : State) (input : (x.val < 2) ∧ (y.val < 2) ∧ (latter_domain_model r.scalar (decide (x.val = 1)) (decide (y.val = 1)))) :
+    ∃ v, C.Correct image (enter image.entry x.val y.val z.val s) v ∧ v < 2 ∧ latter_relation_model r.scalar (decide (v = 1)) (decide (x.val = 1)) (decide (y.val = 1)) := modelCorrect r.scalar x y z s input
+
 theorem observedMode (x y z : WordR) (s : State) (input : inputDomain x y z) :
     ∃ v, C.Correct image (enter image.entry x.val y.val z.val s) v ∧ outcome .totalRun True False (outputRelation x y z v) := by
   obtain ⟨v, hret, _, hrel⟩ := portableCorrect x y z s input
@@ -3459,6 +3738,9 @@ theorem observedMode (x y z : WordR) (s : State) (input : inputDomain x y z) :
 #print axioms modelDomain
 #print axioms modelRelation
 #print axioms modelCorrect
+#print axioms unaryDomain
+#print axioms unaryRelation
+#print axioms unaryCorrect
 #print axioms observedMode
 #print axioms domainEquivalent
 #print axioms relationEquivalent

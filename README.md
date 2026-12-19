@@ -2,7 +2,7 @@
 
 Run a scalar subset of Rattle on **32-bit RISC-V**. Rattle2Rust translates functions into safe, allocation-free `no_std` Rust, links one executable per function and checks the resulting RV32IM or RV32IMC machine code with [RV2Lean](https://github.com/ANRGUSC/rv2lean). It also supports constrained model proposals, offline replay, a C caller and an experimental ESP32-C3 project.
 
-[Anthropic's pinned compiler supports x86-64 Linux only](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/README.md#L25). Rattle2Rust supplies an experimental route to RV32. **All 14 upstream functions with explicit postcondition proofs now have corresponding AnTT and Lean checks** over a shared scalar contract language. Both AnTT kernels verify the grammar projections and clauses. Lean establishes domain and relation equivalences for all 28 RV32 images. The connection relies on shared primitive meanings and bindings. Full Rattle elaboration, MIR and effects remain open.
+[Anthropic's pinned compiler supports x86-64 Linux only](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/README.md#L25). Rattle2Rust supplies an experimental route to RV32. **All 14 upstream functions with explicit postcondition proofs now have corresponding AnTT and Lean checks** over a shared scalar contract language. Both AnTT kernels checked the native primitive laws and the scalar contracts in headers elaborated with Rattle’s clause builders. Lean proved the shared arithmetic laws determine the operations and verified the domains and result relations for 28 RV32 images. The header replay uses isolated declarations. Whole-crate resolution, MIR simulation and program effects remain open.
 
 [Contract study and trust assumptions](docs/Rattle2Rust-Contracts.md) · [Contract evidence](evidence/contracts/)
 
@@ -77,7 +77,7 @@ scripts/setup.sh --with-rattle
 ./rattle2rust contracts
 ```
 
-This builds AnTT and its core checker, uses Rattle's own grammar on the original declarations, runs both proof systems and checks three deliberate mismatches. The contract study reads the frozen source and ELF evidence. It leaves translator coverage unchanged. The separate `./rattle2rust grammar examples/max.rt` command checks syntax only.
+This builds AnTT and its core checker, uses Rattle's own grammar on the original declarations, replays the header builders, runs both proof systems and checks seven deliberate mismatches. The contract study reads the frozen source and ELF evidence. It leaves translator coverage unchanged. The separate `./rattle2rust grammar examples/max.rt` command checks syntax only.
 
 ## Model-assisted experiment
 

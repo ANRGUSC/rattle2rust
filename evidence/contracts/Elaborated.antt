@@ -1,0 +1,1246 @@
+from Bindings {0} use checks as item_checks, is_at_most as item_is_at_most, is_at_least as item_is_at_least, through_big_endian as item_through_big_endian, swap_halves as item_swap_halves, through_memory_order as item_through_memory_order, has_flag as item_has_flag, word_above as item_word_above, half_way as item_half_way, lower_row as item_lower_row, alike as item_alike, only_if as item_only_if, alone as item_alone, latter as item_latter
+from RattleDescriptions.Calls use ThisCall, panic
+from RattleDescriptions.Callable {0} use Regions, Stated
+from RattleGenerated.Source.Generics {0} use choose, function_of
+from RattleGenerated.Source.Functions {0} use callable_of
+from RattleGenerated.Source.Types {0} use Context, bool, unsigned
+from RattleLanguage.Syntax use u32
+from std.List use [], ◌∷◌
+from RattleOwnership.Model use Model, left_of, right_of, number_of, number as scalar, pair, nil
+from RattleOwnership.Formula.Forms {0} use Never, Trivial
+-- This file is appended to Language.antt. U is the independent unary
+-- natural-number library. The sole conversion of a numeral is to_ℕ.
+use std.Nat as U
+from native.Bridge use
+  from_ℕ, to_ℕ, from_ℕ-to_ℕ, to_ℕ-from_ℕ, from_ℕ-+, from_ℕ--, from_ℕ-*, from_le, from_le⁻¹
+from native.DivMod use from_ℕ-/, from_ℕ-%
+from std.Path use ap, ap₂, ◌∙◌
+from std.Bool use false≢true
+-- A closed denotation for the portable scalar fragment.
+from Prim.Native.Nat use ℕ, zero, ◌+◌, ◌-◌, ◌*◌, ◌/◌, ◌%◌, ◌<◌, ◌≤◌
+from native.Bool use eqb, leb, ltb, eqb-eq-true_iff, leb-eq-true_iff, ltb-eq-true_iff
+from std.Bool use Bool, true, false, not, cond, beq, So, and-eq-true_iff, ◌&&◌
+from std.Logic use ◌↔◌
+from std.Path use refl, sym, ◌≡◌
+
+pub data Number : Type 0 where
+  nLit nRef : ℕ → Number
+  nPlus nMinus nTimes nDiv nRem : Number → Number → Number
+  nPick : ℕ → Number → Number → Number
+
+pub data Flag : Type 0 where
+  bYes bNo : Flag
+  bRef : ℕ → Flag
+  bNeg : Flag → Flag
+  bSame : Number → Number → Flag
+  bPick : Flag → Flag → Flag → Flag
+
+pub data Formula : Type 0 where
+  pTop : Formula
+  pEqN pLt pLe : Number → Number → Formula
+  pEqB : Flag → Flag → Formula
+  pBoth pIff : Formula → Formula → Formula
+
+abbrev pub number : (ℕ → ℕ) → (ℕ → Bool) → Number → ℕ
+number ns bs (nLit k) = k
+number ns bs (nRef i) = ns i
+number ns bs (nPlus a b) = number ns bs a + number ns bs b
+number ns bs (nMinus a b) = number ns bs a - number ns bs b
+number ns bs (nTimes a b) = number ns bs a * number ns bs b
+number ns bs (nDiv a b) = number ns bs a / number ns bs b
+number ns bs (nRem a b) = number ns bs a % number ns bs b
+number ns bs (nPick i a b) = cond (bs i) (number ns bs a) (number ns bs b)
+
+abbrev pub flagValue : (ℕ → ℕ) → (ℕ → Bool) → Flag → Bool
+flagValue ns bs bYes = true
+flagValue ns bs bNo = false
+flagValue ns bs (bRef i) = bs i
+flagValue ns bs (bNeg a) = not (flagValue ns bs a)
+flagValue ns bs (bSame a b) = eqb (number ns bs a) (number ns bs b)
+flagValue ns bs (bPick t a b) = cond (flagValue ns bs t) (flagValue ns bs a) (flagValue ns bs b)
+
+abbrev pub holds : (ℕ → ℕ) → (ℕ → Bool) → Formula → Type 0
+holds ns bs pTop = zero ≡ zero
+holds ns bs (pEqN a b) = number ns bs a ≡ number ns bs b
+holds ns bs (pEqB a b) = flagValue ns bs a ≡ flagValue ns bs b
+holds ns bs (pLt a b) = number ns bs a < number ns bs b
+holds ns bs (pLe a b) = number ns bs a ≤ number ns bs b
+holds ns bs (pBoth a b) = (holds ns bs a) × (holds ns bs b)
+holds ns bs (pIff a b) = (holds ns bs a) ↔ (holds ns bs b)
+
+abbrev pub accept : (ℕ → ℕ) → (ℕ → Bool) → Formula → Bool
+accept ns bs pTop = true
+accept ns bs (pEqN a b) = eqb (number ns bs a) (number ns bs b)
+accept ns bs (pEqB a b) = beq (flagValue ns bs a) (flagValue ns bs b)
+accept ns bs (pLt a b) = ltb (number ns bs a) (number ns bs b)
+accept ns bs (pLe a b) = leb (number ns bs a) (number ns bs b)
+accept ns bs (pBoth a b) = accept ns bs a && accept ns bs b
+accept ns bs (pIff a b) = beq (accept ns bs a) (accept ns bs b)
+
+sameFlag : (a b : Bool) → So (beq a b) ↔ (a ≡ b)
+sameFlag true true = (λ _. refl, λ _. refl)
+sameFlag true false = (sym, sym)
+sameFlag false true = (λ e. e, λ e. e)
+sameFlag false false = (λ _. refl, λ _. refl)
+
+sameTruth : (a b : Bool) → So (beq a b) ↔ (So a ↔ So b)
+sameTruth true true = (λ _. (λ e. e, λ e. e), λ _. refl)
+sameTruth false false = (λ _. (λ e. e, λ e. e), λ _. refl)
+sameTruth true false = (λ e. (λ _. e, λ _. refl), λ h. h.0 refl)
+sameTruth false true = (λ e. (λ _. refl, λ _. e), λ h. h.1 refl)
+
+bothRule : (a b : Bool) (p q : Type 0) → (So a ↔ p) → (So b ↔ q) → So (a && b) ↔ (p × q)
+bothRule a b p q h k =
+  (λ e. (h.0 ((and-eq-true_iff a b).0 e).0, k.0 ((and-eq-true_iff a b).0 e).1),
+   λ e. (and-eq-true_iff a b).1 (h.1 e.0, k.1 e.1))
+
+iffRule : (a b : Bool) (p q : Type 0) → (So a ↔ p) → (So b ↔ q) → So (beq a b) ↔ (p ↔ q)
+iffRule a b p q h k =
+  (λ e. (λ u. k.0 (((sameTruth a b).0 e).0 (h.1 u)), λ v. h.0 (((sameTruth a b).0 e).1 (k.1 v))),
+   λ e. (sameTruth a b).1 (λ u. k.1 (e.0 (h.0 u)), λ v. h.1 (e.1 (k.0 v))))
+
+pub reflects : (ns : ℕ → ℕ) (bs : ℕ → Bool) (p : Formula) → So (accept ns bs p) ↔ holds ns bs p
+reflects ns bs pTop = (λ _. refl, λ _. refl)
+reflects ns bs (pEqN a b) = eqb-eq-true_iff (number ns bs a) (number ns bs b)
+reflects ns bs (pEqB a b) = sameFlag (flagValue ns bs a) (flagValue ns bs b)
+reflects ns bs (pLt a b) = ltb-eq-true_iff (number ns bs a) (number ns bs b)
+reflects ns bs (pLe a b) = leb-eq-true_iff (number ns bs a) (number ns bs b)
+reflects ns bs (pBoth a b) =
+  bothRule (accept ns bs a) (accept ns bs b) (holds ns bs a) (holds ns bs b) (reflects ns bs a) (reflects ns bs b)
+reflects ns bs (pIff a b) =
+  iffRule (accept ns bs a) (accept ns bs b) (holds ns bs a) (holds ns bs b) (reflects ns bs a) (reflects ns bs b)
+
+abbrev pub truth : {P : Type 0} → Dec P → Bool
+truth (yes _) = true
+truth (no _) = false
+
+pub truth_spec : {P : Type 0} (d : Dec P) → So (truth d) ↔ P
+truth_spec (yes h) = (λ _. h, λ _. refl)
+truth_spec (no h) = (λ e. absurd (false≢true e), λ p. absurd (h p))
+
+bool_ext : (x y : Bool) → (So x ↔ So y) → x ≡ y
+bool_ext true true _ = refl
+bool_ext false false _ = refl
+bool_ext true false h = sym (h.0 refl)
+bool_ext false true h = h.1 refl
+
+abbrev pub uLe : U.ℕ → U.ℕ → Bool
+uLe x y = truth (U.dec_le x y)
+
+abbrev pub uLt : U.ℕ → U.ℕ → Bool
+uLt x y = uLe (U.suc x) y
+
+abbrev pub uEq : U.ℕ → U.ℕ → Bool
+uEq x y = uLe x y && uLe y x
+
+pub le_ok : (x y : U.ℕ) → leb (from_ℕ x) (from_ℕ y) ≡ uLe x y
+le_ok x y =
+  let h = leb-eq-true_iff (from_ℕ x) (from_ℕ y) in
+  let k = truth_spec (U.dec_le x y) in
+  bool_ext _ _ (λ e. k.1 (from_le⁻¹ x y (h.0 e)), λ e. h.1 (from_le (k.0 e)))
+
+pub lt_ok : (x y : U.ℕ) → ltb (from_ℕ x) (from_ℕ y) ≡ uLt x y
+lt_ok x y = le_ok (U.suc x) y
+
+eq_unary : (x y : U.ℕ) → So (uEq x y) ↔ (x ≡ y)
+eq_unary x y =
+  let h = and-eq-true_iff (uLe x y) (uLe y x) in
+  let a = truth_spec (U.dec_le x y) in
+  let b = truth_spec (U.dec_le y x) in
+  (λ e. U.le_antisymm (a.0 (h.0 e).0) (b.0 (h.0 e).1),
+   λ e. h.1 (a.1 (U.le_of_eq e), b.1 (U.le_of_eq (sym e))))
+
+pub eq_ok : (x y : U.ℕ) → eqb (from_ℕ x) (from_ℕ y) ≡ uEq x y
+eq_ok x y =
+  let h = eqb-eq-true_iff (from_ℕ x) (from_ℕ y) in
+  let k = eq_unary x y in
+  bool_ext _ _
+    (λ e. k.1 (sym (to_ℕ-from_ℕ x) ∙ ap to_ℕ (h.0 e) ∙ to_ℕ-from_ℕ y),
+     λ e. h.1 (ap from_ℕ (k.0 e)))
+
+pub plus_ok : (x y : U.ℕ) → from_ℕ x + from_ℕ y ≡ from_ℕ (U.◌+◌ x y)
+plus_ok x y = sym (from_ℕ-+ x y)
+pub minus_ok : (x y : U.ℕ) → from_ℕ x - from_ℕ y ≡ from_ℕ (U.◌-◌ x y)
+minus_ok x y = sym (from_ℕ-- x y)
+pub times_ok : (x y : U.ℕ) → from_ℕ x * from_ℕ y ≡ from_ℕ (U.◌*◌ x y)
+times_ok x y = sym (from_ℕ-* x y)
+pub divide_ok : (x y : U.ℕ) → from_ℕ x / from_ℕ y ≡ from_ℕ (U.◌/◌ x y)
+divide_ok x y = sym (from_ℕ-/ x y)
+pub rem_ok : (x y : U.ℕ) → from_ℕ x % from_ℕ y ≡ from_ℕ (U.◌%◌ x y)
+rem_ok x y = sym (from_ℕ-% x y)
+
+-- The Boolean representation is unchanged. Specify its operators by cases.
+pub chooseN_ok : (t : Bool) (x y : U.ℕ) → cond t (from_ℕ x) (from_ℕ y) ≡ from_ℕ (cond t x y)
+chooseN_ok true x y = refl
+chooseN_ok false x y = refl
+
+abbrev pub uNeg : Bool → Bool
+uNeg x = cond x false true
+abbrev pub uBoth : Bool → Bool → Bool
+uBoth x y = cond x y false
+abbrev pub uSame : Bool → Bool → Bool
+uSame x y = cond x y (uNeg y)
+abbrev pub uPick : Bool → Bool → Bool → Bool
+uPick true x y = x
+uPick false x y = y
+
+pub faithful : (x y : Bool) → (So x ↔ So y) → x ≡ y
+faithful = bool_ext
+pub neg_ok : (x : Bool) → not x ≡ uNeg x
+neg_ok true = refl
+neg_ok false = refl
+pub both_ok : (x y : Bool) → (x && y) ≡ uBoth x y
+both_ok true true = refl
+both_ok true false = refl
+both_ok false true = refl
+both_ok false false = refl
+pub same_ok : (x y : Bool) → beq x y ≡ uSame x y
+same_ok true true = refl
+same_ok true false = refl
+same_ok false true = refl
+same_ok false false = refl
+pub chooseB_ok : (t x y : Bool) → cond t x y ≡ uPick t x y
+chooseB_ok true x y = refl
+chooseB_ok false x y = refl
+
+-- Numeric slots contain unary naturals. The syntax carries native indices.
+abbrev pub uNumber : (ℕ → U.ℕ) → (ℕ → Bool) → Number → U.ℕ
+uNumber ns bs (nLit k) = to_ℕ k
+uNumber ns bs (nRef i) = ns i
+uNumber ns bs (nPlus a b) = U.◌+◌ (uNumber ns bs a) (uNumber ns bs b)
+uNumber ns bs (nMinus a b) = U.◌-◌ (uNumber ns bs a) (uNumber ns bs b)
+uNumber ns bs (nTimes a b) = U.◌*◌ (uNumber ns bs a) (uNumber ns bs b)
+uNumber ns bs (nDiv a b) = U.◌/◌ (uNumber ns bs a) (uNumber ns bs b)
+uNumber ns bs (nRem a b) = U.◌%◌ (uNumber ns bs a) (uNumber ns bs b)
+uNumber ns bs (nPick i a b) = cond (bs i) (uNumber ns bs a) (uNumber ns bs b)
+
+abbrev pub uFlag : (ℕ → U.ℕ) → (ℕ → Bool) → Flag → Bool
+uFlag ns bs bYes = true
+uFlag ns bs bNo = false
+uFlag ns bs (bRef i) = bs i
+uFlag ns bs (bNeg a) = uNeg (uFlag ns bs a)
+uFlag ns bs (bSame a b) = uEq (uNumber ns bs a) (uNumber ns bs b)
+uFlag ns bs (bPick t a b) = uPick (uFlag ns bs t) (uFlag ns bs a) (uFlag ns bs b)
+
+abbrev pub uAccept : (ℕ → U.ℕ) → (ℕ → Bool) → Formula → Bool
+uAccept ns bs pTop = true
+uAccept ns bs (pEqN a b) = uEq (uNumber ns bs a) (uNumber ns bs b)
+uAccept ns bs (pEqB a b) = uSame (uFlag ns bs a) (uFlag ns bs b)
+uAccept ns bs (pLt a b) = uLt (uNumber ns bs a) (uNumber ns bs b)
+uAccept ns bs (pLe a b) = uLe (uNumber ns bs a) (uNumber ns bs b)
+uAccept ns bs (pBoth a b) = uBoth (uAccept ns bs a) (uAccept ns bs b)
+uAccept ns bs (pIff a b) = uSame (uAccept ns bs a) (uAccept ns bs b)
+
+abbrev pub encode : (ℕ → U.ℕ) → ℕ → ℕ
+encode ns i = from_ℕ (ns i)
+
+pub number_transport : (ns : ℕ → U.ℕ) (bs : ℕ → Bool) (a : Number)
+    → number (encode ns) bs a ≡ from_ℕ (uNumber ns bs a)
+number_transport ns bs (nLit k) = sym (from_ℕ-to_ℕ k)
+number_transport ns bs (nRef i) = refl
+number_transport ns bs (nPlus a b) =
+  ap₂ ◌+◌ (number_transport ns bs a) (number_transport ns bs b)
+  ∙ plus_ok (uNumber ns bs a) (uNumber ns bs b)
+number_transport ns bs (nMinus a b) =
+  ap₂ ◌-◌ (number_transport ns bs a) (number_transport ns bs b)
+  ∙ minus_ok (uNumber ns bs a) (uNumber ns bs b)
+number_transport ns bs (nTimes a b) =
+  ap₂ ◌*◌ (number_transport ns bs a) (number_transport ns bs b)
+  ∙ times_ok (uNumber ns bs a) (uNumber ns bs b)
+number_transport ns bs (nDiv a b) =
+  ap₂ ◌/◌ (number_transport ns bs a) (number_transport ns bs b)
+  ∙ divide_ok (uNumber ns bs a) (uNumber ns bs b)
+number_transport ns bs (nRem a b) =
+  ap₂ ◌%◌ (number_transport ns bs a) (number_transport ns bs b)
+  ∙ rem_ok (uNumber ns bs a) (uNumber ns bs b)
+number_transport ns bs (nPick i a b) =
+  ap₂ (cond (bs i)) (number_transport ns bs a) (number_transport ns bs b)
+  ∙ chooseN_ok (bs i) (uNumber ns bs a) (uNumber ns bs b)
+
+pub flag_transport : (ns : ℕ → U.ℕ) (bs : ℕ → Bool) (a : Flag)
+    → flagValue (encode ns) bs a ≡ uFlag ns bs a
+flag_transport ns bs bYes = refl
+flag_transport ns bs bNo = refl
+flag_transport ns bs (bRef i) = refl
+flag_transport ns bs (bNeg a) = ap not (flag_transport ns bs a) ∙ neg_ok (uFlag ns bs a)
+flag_transport ns bs (bSame a b) =
+  ap₂ eqb (number_transport ns bs a) (number_transport ns bs b)
+  ∙ eq_ok (uNumber ns bs a) (uNumber ns bs b)
+flag_transport ns bs (bPick t a b) =
+  (λ i. cond (flag_transport ns bs t i) (flag_transport ns bs a i) (flag_transport ns bs b i))
+  ∙ chooseB_ok (uFlag ns bs t) (uFlag ns bs a) (uFlag ns bs b)
+
+pub native_transport : (ns : ℕ → U.ℕ) (bs : ℕ → Bool) (p : Formula)
+    → accept (encode ns) bs p ≡ uAccept ns bs p
+native_transport ns bs pTop = refl
+native_transport ns bs (pEqN a b) =
+  ap₂ eqb (number_transport ns bs a) (number_transport ns bs b)
+  ∙ eq_ok (uNumber ns bs a) (uNumber ns bs b)
+native_transport ns bs (pEqB a b) =
+  ap₂ beq (flag_transport ns bs a) (flag_transport ns bs b)
+  ∙ same_ok (uFlag ns bs a) (uFlag ns bs b)
+native_transport ns bs (pLt a b) =
+  ap₂ ltb (number_transport ns bs a) (number_transport ns bs b)
+  ∙ lt_ok (uNumber ns bs a) (uNumber ns bs b)
+native_transport ns bs (pLe a b) =
+  ap₂ leb (number_transport ns bs a) (number_transport ns bs b)
+  ∙ le_ok (uNumber ns bs a) (uNumber ns bs b)
+native_transport ns bs (pBoth a b) =
+  ap₂ ◌&&◌ (native_transport ns bs a) (native_transport ns bs b)
+  ∙ both_ok (uAccept ns bs a) (uAccept ns bs b)
+native_transport ns bs (pIff a b) =
+  ap₂ beq (native_transport ns bs a) (native_transport ns bs b)
+  ∙ same_ok (uAccept ns bs a) (uAccept ns bs b)
+
+-- Eliminate the restriction to encoded environments by the native round trip.
+pub native_complete : (ns : ℕ → ℕ) (bs : ℕ → Bool) (p : Formula)
+    → accept ns bs p ≡ uAccept (λ j. to_ℕ (ns j)) bs p
+native_complete ns bs p =
+  ap (λ env. accept env bs p) (λ i j. sym (from_ℕ-to_ℕ (ns j)) i)
+  ∙ native_transport (λ j. to_ℕ (ns j)) bs p
+
+-- The unary algebra meets the recursion and Euclidean laws used by Lean.
+pub addition : (x y : U.ℕ) →
+    (U.◌+◌ x U.zero ≡ x) × (U.◌+◌ x (U.suc y) ≡ U.suc (U.◌+◌ x y))
+addition x y = (refl, refl)
+pub subtraction : (x y : U.ℕ) →
+    (U.◌-◌ x U.zero ≡ x) × (U.◌-◌ x (U.suc y) ≡ U.pred (U.◌-◌ x y))
+subtraction x y = (refl, refl)
+pub multiplication : (x y : U.ℕ) →
+    (U.◌*◌ x U.zero ≡ U.zero) × (U.◌*◌ x (U.suc y) ≡ U.◌+◌ (U.◌*◌ x y) x)
+multiplication x y = (refl, refl)
+pub zero_divisor : (x : U.ℕ) →
+    (U.◌/◌ x U.zero ≡ U.zero) × (U.◌%◌ x U.zero ≡ x)
+zero_divisor x = (U.div-zero x, U.mod-zero x)
+pub euclidean : (x y : U.ℕ) → U.◌<◌ U.zero y →
+    (U.◌+◌ (U.◌%◌ x y) (U.◌*◌ y (U.◌/◌ x y)) ≡ x) × U.◌<◌ (U.◌%◌ x y) y
+euclidean x y pos = (U.mod-add-div x y, U.mod-lt x pos)
+pub comparisons : (x y : U.ℕ) →
+    (So (uEq x y) ↔ (x ≡ y)) × (So (uLe x y) ↔ U.◌≤◌ x y) × (So (uLt x y) ↔ U.◌<◌ x y)
+comparisons x y = (eq_unary x y, truth_spec (U.dec_le x y), truth_spec (U.dec_lt x y))
+
+abbrev pub decodeEnv : (ℕ → ℕ) → ℕ → U.ℕ
+decodeEnv ns j = to_ℕ (ns j)
+
+abbrev pub checks_domain_tree : Formula
+checks_domain_tree = (pLt (nRef 1) (nLit 1000))
+
+pub checks_domain : (x : ℕ) → (x < 1000) ↔ So (accept (λ index. cond (eqb index 1) x (0)) (λ index. false) checks_domain_tree)
+checks_domain x =
+  ((reflects (λ index. cond (eqb index 1) x (0)) (λ index. false) checks_domain_tree).1, (reflects (λ index. cond (eqb index 1) x (0)) (λ index. false) checks_domain_tree).0)
+
+pub checks_domain_unary : (x : ℕ) → (x < 1000) ↔ So (uAccept (decodeEnv (λ index. cond (eqb index 1) x (0))) (λ index. false) checks_domain_tree)
+checks_domain_unary x =
+  let h = checks_domain x in
+  let e = native_complete (λ index. cond (eqb index 1) x (0)) (λ index. false) checks_domain_tree in
+  (λ p. sym e ∙ h.0 p, λ q. h.1 (e ∙ q))
+
+abbrev pub checks_relation_tree : Formula
+checks_relation_tree = (pEqN (nRef 0) (nPlus (nTimes (nRef 1) (nLit 3)) (nLit 8)))
+
+pub checks_relation : (result : ℕ) (x : ℕ) → (result ≡ x * 3 + 8) ↔ So (accept (λ index. cond (eqb index 0) result (cond (eqb index 1) x (0))) (λ index. false) checks_relation_tree)
+checks_relation result x =
+  ((reflects (λ index. cond (eqb index 0) result (cond (eqb index 1) x (0))) (λ index. false) checks_relation_tree).1, (reflects (λ index. cond (eqb index 0) result (cond (eqb index 1) x (0))) (λ index. false) checks_relation_tree).0)
+
+pub checks_relation_unary : (result : ℕ) (x : ℕ) → (result ≡ x * 3 + 8) ↔ So (uAccept (decodeEnv (λ index. cond (eqb index 0) result (cond (eqb index 1) x (0)))) (λ index. false) checks_relation_tree)
+checks_relation_unary result x =
+  let h = checks_relation result x in
+  let e = native_complete (λ index. cond (eqb index 0) result (cond (eqb index 1) x (0))) (λ index. false) checks_relation_tree in
+  (λ p. sym e ∙ h.0 p, λ q. h.1 (e ∙ q))
+
+abbrev pub is_at_most_domain_tree : Formula
+is_at_most_domain_tree = pTop
+
+pub is_at_most_domain : (a : ℕ) (b : ℕ) → (zero ≡ zero) ↔ So (accept (λ index. cond (eqb index 1) a (cond (eqb index 2) b (0))) (λ index. false) is_at_most_domain_tree)
+is_at_most_domain a b =
+  ((reflects (λ index. cond (eqb index 1) a (cond (eqb index 2) b (0))) (λ index. false) is_at_most_domain_tree).1, (reflects (λ index. cond (eqb index 1) a (cond (eqb index 2) b (0))) (λ index. false) is_at_most_domain_tree).0)
+
+pub is_at_most_domain_unary : (a : ℕ) (b : ℕ) → (zero ≡ zero) ↔ So (uAccept (decodeEnv (λ index. cond (eqb index 1) a (cond (eqb index 2) b (0)))) (λ index. false) is_at_most_domain_tree)
+is_at_most_domain_unary a b =
+  let h = is_at_most_domain a b in
+  let e = native_complete (λ index. cond (eqb index 1) a (cond (eqb index 2) b (0))) (λ index. false) is_at_most_domain_tree in
+  (λ p. sym e ∙ h.0 p, λ q. h.1 (e ∙ q))
+
+abbrev pub is_at_most_relation_tree : Formula
+is_at_most_relation_tree = (pIff (pEqB (bRef 0) bYes) (pLe (nRef 1) (nRef 2)))
+
+pub is_at_most_relation : (result : Bool) (a : ℕ) (b : ℕ) → ((result ≡ true) ↔ (a ≤ b)) ↔ So (accept (λ index. cond (eqb index 1) a (cond (eqb index 2) b (0))) (λ index. cond (eqb index 0) result (false)) is_at_most_relation_tree)
+is_at_most_relation result a b =
+  ((reflects (λ index. cond (eqb index 1) a (cond (eqb index 2) b (0))) (λ index. cond (eqb index 0) result (false)) is_at_most_relation_tree).1, (reflects (λ index. cond (eqb index 1) a (cond (eqb index 2) b (0))) (λ index. cond (eqb index 0) result (false)) is_at_most_relation_tree).0)
+
+pub is_at_most_relation_unary : (result : Bool) (a : ℕ) (b : ℕ) → ((result ≡ true) ↔ (a ≤ b)) ↔ So (uAccept (decodeEnv (λ index. cond (eqb index 1) a (cond (eqb index 2) b (0)))) (λ index. cond (eqb index 0) result (false)) is_at_most_relation_tree)
+is_at_most_relation_unary result a b =
+  let h = is_at_most_relation result a b in
+  let e = native_complete (λ index. cond (eqb index 1) a (cond (eqb index 2) b (0))) (λ index. cond (eqb index 0) result (false)) is_at_most_relation_tree in
+  (λ p. sym e ∙ h.0 p, λ q. h.1 (e ∙ q))
+
+abbrev pub is_at_least_domain_tree : Formula
+is_at_least_domain_tree = pTop
+
+pub is_at_least_domain : (a : ℕ) (b : ℕ) → (zero ≡ zero) ↔ So (accept (λ index. cond (eqb index 1) a (cond (eqb index 2) b (0))) (λ index. false) is_at_least_domain_tree)
+is_at_least_domain a b =
+  ((reflects (λ index. cond (eqb index 1) a (cond (eqb index 2) b (0))) (λ index. false) is_at_least_domain_tree).1, (reflects (λ index. cond (eqb index 1) a (cond (eqb index 2) b (0))) (λ index. false) is_at_least_domain_tree).0)
+
+pub is_at_least_domain_unary : (a : ℕ) (b : ℕ) → (zero ≡ zero) ↔ So (uAccept (decodeEnv (λ index. cond (eqb index 1) a (cond (eqb index 2) b (0)))) (λ index. false) is_at_least_domain_tree)
+is_at_least_domain_unary a b =
+  let h = is_at_least_domain a b in
+  let e = native_complete (λ index. cond (eqb index 1) a (cond (eqb index 2) b (0))) (λ index. false) is_at_least_domain_tree in
+  (λ p. sym e ∙ h.0 p, λ q. h.1 (e ∙ q))
+
+abbrev pub is_at_least_relation_tree : Formula
+is_at_least_relation_tree = (pIff (pEqB (bRef 0) bYes) (pLe (nRef 2) (nRef 1)))
+
+pub is_at_least_relation : (result : Bool) (a : ℕ) (b : ℕ) → ((result ≡ true) ↔ (b ≤ a)) ↔ So (accept (λ index. cond (eqb index 1) a (cond (eqb index 2) b (0))) (λ index. cond (eqb index 0) result (false)) is_at_least_relation_tree)
+is_at_least_relation result a b =
+  ((reflects (λ index. cond (eqb index 1) a (cond (eqb index 2) b (0))) (λ index. cond (eqb index 0) result (false)) is_at_least_relation_tree).1, (reflects (λ index. cond (eqb index 1) a (cond (eqb index 2) b (0))) (λ index. cond (eqb index 0) result (false)) is_at_least_relation_tree).0)
+
+pub is_at_least_relation_unary : (result : Bool) (a : ℕ) (b : ℕ) → ((result ≡ true) ↔ (b ≤ a)) ↔ So (uAccept (decodeEnv (λ index. cond (eqb index 1) a (cond (eqb index 2) b (0)))) (λ index. cond (eqb index 0) result (false)) is_at_least_relation_tree)
+is_at_least_relation_unary result a b =
+  let h = is_at_least_relation result a b in
+  let e = native_complete (λ index. cond (eqb index 1) a (cond (eqb index 2) b (0))) (λ index. cond (eqb index 0) result (false)) is_at_least_relation_tree in
+  (λ p. sym e ∙ h.0 p, λ q. h.1 (e ∙ q))
+
+abbrev pub through_big_endian_domain_tree : Formula
+through_big_endian_domain_tree = pTop
+
+pub through_big_endian_domain : (n : ℕ) → (zero ≡ zero) ↔ So (accept (λ index. cond (eqb index 1) n (0)) (λ index. false) through_big_endian_domain_tree)
+through_big_endian_domain n =
+  ((reflects (λ index. cond (eqb index 1) n (0)) (λ index. false) through_big_endian_domain_tree).1, (reflects (λ index. cond (eqb index 1) n (0)) (λ index. false) through_big_endian_domain_tree).0)
+
+pub through_big_endian_domain_unary : (n : ℕ) → (zero ≡ zero) ↔ So (uAccept (decodeEnv (λ index. cond (eqb index 1) n (0))) (λ index. false) through_big_endian_domain_tree)
+through_big_endian_domain_unary n =
+  let h = through_big_endian_domain n in
+  let e = native_complete (λ index. cond (eqb index 1) n (0)) (λ index. false) through_big_endian_domain_tree in
+  (λ p. sym e ∙ h.0 p, λ q. h.1 (e ∙ q))
+
+abbrev pub through_big_endian_relation_tree : Formula
+through_big_endian_relation_tree = (pEqN (nRef 0) (nRef 1))
+
+pub through_big_endian_relation : (result : ℕ) (n : ℕ) → (result ≡ n) ↔ So (accept (λ index. cond (eqb index 0) result (cond (eqb index 1) n (0))) (λ index. false) through_big_endian_relation_tree)
+through_big_endian_relation result n =
+  ((reflects (λ index. cond (eqb index 0) result (cond (eqb index 1) n (0))) (λ index. false) through_big_endian_relation_tree).1, (reflects (λ index. cond (eqb index 0) result (cond (eqb index 1) n (0))) (λ index. false) through_big_endian_relation_tree).0)
+
+pub through_big_endian_relation_unary : (result : ℕ) (n : ℕ) → (result ≡ n) ↔ So (uAccept (decodeEnv (λ index. cond (eqb index 0) result (cond (eqb index 1) n (0)))) (λ index. false) through_big_endian_relation_tree)
+through_big_endian_relation_unary result n =
+  let h = through_big_endian_relation result n in
+  let e = native_complete (λ index. cond (eqb index 0) result (cond (eqb index 1) n (0))) (λ index. false) through_big_endian_relation_tree in
+  (λ p. sym e ∙ h.0 p, λ q. h.1 (e ∙ q))
+
+abbrev pub swap_halves_domain_tree : Formula
+swap_halves_domain_tree = pTop
+
+pub swap_halves_domain : (n : ℕ) → (zero ≡ zero) ↔ So (accept (λ index. cond (eqb index 1) n (0)) (λ index. false) swap_halves_domain_tree)
+swap_halves_domain n =
+  ((reflects (λ index. cond (eqb index 1) n (0)) (λ index. false) swap_halves_domain_tree).1, (reflects (λ index. cond (eqb index 1) n (0)) (λ index. false) swap_halves_domain_tree).0)
+
+pub swap_halves_domain_unary : (n : ℕ) → (zero ≡ zero) ↔ So (uAccept (decodeEnv (λ index. cond (eqb index 1) n (0))) (λ index. false) swap_halves_domain_tree)
+swap_halves_domain_unary n =
+  let h = swap_halves_domain n in
+  let e = native_complete (λ index. cond (eqb index 1) n (0)) (λ index. false) swap_halves_domain_tree in
+  (λ p. sym e ∙ h.0 p, λ q. h.1 (e ∙ q))
+
+abbrev pub swap_halves_relation_tree : Formula
+swap_halves_relation_tree = (pEqN (nRef 0) (nPlus (nTimes (nRem (nRef 1) (nLit 65536)) (nLit 65536)) (nDiv (nRef 1) (nLit 65536))))
+
+pub swap_halves_relation : (result : ℕ) (n : ℕ) → (result ≡ n % 65536 * 65536 + n / 65536) ↔ So (accept (λ index. cond (eqb index 0) result (cond (eqb index 1) n (0))) (λ index. false) swap_halves_relation_tree)
+swap_halves_relation result n =
+  ((reflects (λ index. cond (eqb index 0) result (cond (eqb index 1) n (0))) (λ index. false) swap_halves_relation_tree).1, (reflects (λ index. cond (eqb index 0) result (cond (eqb index 1) n (0))) (λ index. false) swap_halves_relation_tree).0)
+
+pub swap_halves_relation_unary : (result : ℕ) (n : ℕ) → (result ≡ n % 65536 * 65536 + n / 65536) ↔ So (uAccept (decodeEnv (λ index. cond (eqb index 0) result (cond (eqb index 1) n (0)))) (λ index. false) swap_halves_relation_tree)
+swap_halves_relation_unary result n =
+  let h = swap_halves_relation result n in
+  let e = native_complete (λ index. cond (eqb index 0) result (cond (eqb index 1) n (0))) (λ index. false) swap_halves_relation_tree in
+  (λ p. sym e ∙ h.0 p, λ q. h.1 (e ∙ q))
+
+abbrev pub through_memory_order_domain_tree : Formula
+through_memory_order_domain_tree = pTop
+
+pub through_memory_order_domain : (n : ℕ) → (zero ≡ zero) ↔ So (accept (λ index. cond (eqb index 1) n (0)) (λ index. false) through_memory_order_domain_tree)
+through_memory_order_domain n =
+  ((reflects (λ index. cond (eqb index 1) n (0)) (λ index. false) through_memory_order_domain_tree).1, (reflects (λ index. cond (eqb index 1) n (0)) (λ index. false) through_memory_order_domain_tree).0)
+
+pub through_memory_order_domain_unary : (n : ℕ) → (zero ≡ zero) ↔ So (uAccept (decodeEnv (λ index. cond (eqb index 1) n (0))) (λ index. false) through_memory_order_domain_tree)
+through_memory_order_domain_unary n =
+  let h = through_memory_order_domain n in
+  let e = native_complete (λ index. cond (eqb index 1) n (0)) (λ index. false) through_memory_order_domain_tree in
+  (λ p. sym e ∙ h.0 p, λ q. h.1 (e ∙ q))
+
+abbrev pub through_memory_order_relation_tree : Formula
+through_memory_order_relation_tree = (pEqN (nRef 0) (nRef 1))
+
+pub through_memory_order_relation : (result : ℕ) (n : ℕ) → (result ≡ n) ↔ So (accept (λ index. cond (eqb index 0) result (cond (eqb index 1) n (0))) (λ index. false) through_memory_order_relation_tree)
+through_memory_order_relation result n =
+  ((reflects (λ index. cond (eqb index 0) result (cond (eqb index 1) n (0))) (λ index. false) through_memory_order_relation_tree).1, (reflects (λ index. cond (eqb index 0) result (cond (eqb index 1) n (0))) (λ index. false) through_memory_order_relation_tree).0)
+
+pub through_memory_order_relation_unary : (result : ℕ) (n : ℕ) → (result ≡ n) ↔ So (uAccept (decodeEnv (λ index. cond (eqb index 0) result (cond (eqb index 1) n (0)))) (λ index. false) through_memory_order_relation_tree)
+through_memory_order_relation_unary result n =
+  let h = through_memory_order_relation result n in
+  let e = native_complete (λ index. cond (eqb index 0) result (cond (eqb index 1) n (0))) (λ index. false) through_memory_order_relation_tree in
+  (λ p. sym e ∙ h.0 p, λ q. h.1 (e ∙ q))
+
+abbrev pub has_flag_domain_tree : Formula
+has_flag_domain_tree = (pLt (nLit 0) (nRef 2))
+
+pub has_flag_domain : (flags : ℕ) (flag : ℕ) → (0 < flag) ↔ So (accept (λ index. cond (eqb index 1) flags (cond (eqb index 2) flag (0))) (λ index. false) has_flag_domain_tree)
+has_flag_domain flags flag =
+  ((reflects (λ index. cond (eqb index 1) flags (cond (eqb index 2) flag (0))) (λ index. false) has_flag_domain_tree).1, (reflects (λ index. cond (eqb index 1) flags (cond (eqb index 2) flag (0))) (λ index. false) has_flag_domain_tree).0)
+
+pub has_flag_domain_unary : (flags : ℕ) (flag : ℕ) → (0 < flag) ↔ So (uAccept (decodeEnv (λ index. cond (eqb index 1) flags (cond (eqb index 2) flag (0)))) (λ index. false) has_flag_domain_tree)
+has_flag_domain_unary flags flag =
+  let h = has_flag_domain flags flag in
+  let e = native_complete (λ index. cond (eqb index 1) flags (cond (eqb index 2) flag (0))) (λ index. false) has_flag_domain_tree in
+  (λ p. sym e ∙ h.0 p, λ q. h.1 (e ∙ q))
+
+abbrev pub has_flag_relation_tree : Formula
+has_flag_relation_tree = (pEqB (bRef 0) (bSame (nRem (nDiv (nRef 1) (nRef 2)) (nLit 2)) (nLit 1)))
+
+pub has_flag_relation : (result : Bool) (flags : ℕ) (flag : ℕ) → (result ≡ eqb (flags / flag % 2) 1) ↔ So (accept (λ index. cond (eqb index 1) flags (cond (eqb index 2) flag (0))) (λ index. cond (eqb index 0) result (false)) has_flag_relation_tree)
+has_flag_relation result flags flag =
+  ((reflects (λ index. cond (eqb index 1) flags (cond (eqb index 2) flag (0))) (λ index. cond (eqb index 0) result (false)) has_flag_relation_tree).1, (reflects (λ index. cond (eqb index 1) flags (cond (eqb index 2) flag (0))) (λ index. cond (eqb index 0) result (false)) has_flag_relation_tree).0)
+
+pub has_flag_relation_unary : (result : Bool) (flags : ℕ) (flag : ℕ) → (result ≡ eqb (flags / flag % 2) 1) ↔ So (uAccept (decodeEnv (λ index. cond (eqb index 1) flags (cond (eqb index 2) flag (0)))) (λ index. cond (eqb index 0) result (false)) has_flag_relation_tree)
+has_flag_relation_unary result flags flag =
+  let h = has_flag_relation result flags flag in
+  let e = native_complete (λ index. cond (eqb index 1) flags (cond (eqb index 2) flag (0))) (λ index. cond (eqb index 0) result (false)) has_flag_relation_tree in
+  (λ p. sym e ∙ h.0 p, λ q. h.1 (e ∙ q))
+
+abbrev pub word_above_domain_tree : Formula
+word_above_domain_tree = pTop
+
+pub word_above_domain : (depth : ℕ) → (zero ≡ zero) ↔ So (accept (λ index. cond (eqb index 1) depth (0)) (λ index. false) word_above_domain_tree)
+word_above_domain depth =
+  ((reflects (λ index. cond (eqb index 1) depth (0)) (λ index. false) word_above_domain_tree).1, (reflects (λ index. cond (eqb index 1) depth (0)) (λ index. false) word_above_domain_tree).0)
+
+pub word_above_domain_unary : (depth : ℕ) → (zero ≡ zero) ↔ So (uAccept (decodeEnv (λ index. cond (eqb index 1) depth (0))) (λ index. false) word_above_domain_tree)
+word_above_domain_unary depth =
+  let h = word_above_domain depth in
+  let e = native_complete (λ index. cond (eqb index 1) depth (0)) (λ index. false) word_above_domain_tree in
+  (λ p. sym e ∙ h.0 p, λ q. h.1 (e ∙ q))
+
+abbrev pub word_above_relation_tree : Formula
+word_above_relation_tree = (pEqN (nRef 0) (nMinus (nRef 1) (nLit 8)))
+
+pub word_above_relation : (result : ℕ) (depth : ℕ) → (result ≡ depth - 8) ↔ So (accept (λ index. cond (eqb index 0) result (cond (eqb index 1) depth (0))) (λ index. false) word_above_relation_tree)
+word_above_relation result depth =
+  ((reflects (λ index. cond (eqb index 0) result (cond (eqb index 1) depth (0))) (λ index. false) word_above_relation_tree).1, (reflects (λ index. cond (eqb index 0) result (cond (eqb index 1) depth (0))) (λ index. false) word_above_relation_tree).0)
+
+pub word_above_relation_unary : (result : ℕ) (depth : ℕ) → (result ≡ depth - 8) ↔ So (uAccept (decodeEnv (λ index. cond (eqb index 0) result (cond (eqb index 1) depth (0)))) (λ index. false) word_above_relation_tree)
+word_above_relation_unary result depth =
+  let h = word_above_relation result depth in
+  let e = native_complete (λ index. cond (eqb index 0) result (cond (eqb index 1) depth (0))) (λ index. false) word_above_relation_tree in
+  (λ p. sym e ∙ h.0 p, λ q. h.1 (e ∙ q))
+
+abbrev pub half_way_domain_tree : Formula
+half_way_domain_tree = pTop
+
+pub half_way_domain : (high : Bool) → (zero ≡ zero) ↔ So (accept (λ index. 0) (λ index. cond (eqb index 1) high (false)) half_way_domain_tree)
+half_way_domain high =
+  ((reflects (λ index. 0) (λ index. cond (eqb index 1) high (false)) half_way_domain_tree).1, (reflects (λ index. 0) (λ index. cond (eqb index 1) high (false)) half_way_domain_tree).0)
+
+pub half_way_domain_unary : (high : Bool) → (zero ≡ zero) ↔ So (uAccept (decodeEnv (λ index. 0)) (λ index. cond (eqb index 1) high (false)) half_way_domain_tree)
+half_way_domain_unary high =
+  let h = half_way_domain high in
+  let e = native_complete (λ index. 0) (λ index. cond (eqb index 1) high (false)) half_way_domain_tree in
+  (λ p. sym e ∙ h.0 p, λ q. h.1 (e ∙ q))
+
+abbrev pub half_way_relation_tree : Formula
+half_way_relation_tree = (pBoth (pEqN (nRef 0) (nPick 1 (nLit 4) (nLit 0))) (pLe (nRef 0) (nLit 4)))
+
+pub half_way_relation : (result : ℕ) (high : Bool) → ((result ≡ cond high 4 0) × (result ≤ 4)) ↔ So (accept (λ index. cond (eqb index 0) result (0)) (λ index. cond (eqb index 1) high (false)) half_way_relation_tree)
+half_way_relation result high =
+  ((reflects (λ index. cond (eqb index 0) result (0)) (λ index. cond (eqb index 1) high (false)) half_way_relation_tree).1, (reflects (λ index. cond (eqb index 0) result (0)) (λ index. cond (eqb index 1) high (false)) half_way_relation_tree).0)
+
+pub half_way_relation_unary : (result : ℕ) (high : Bool) → ((result ≡ cond high 4 0) × (result ≤ 4)) ↔ So (uAccept (decodeEnv (λ index. cond (eqb index 0) result (0))) (λ index. cond (eqb index 1) high (false)) half_way_relation_tree)
+half_way_relation_unary result high =
+  let h = half_way_relation result high in
+  let e = native_complete (λ index. cond (eqb index 0) result (0)) (λ index. cond (eqb index 1) high (false)) half_way_relation_tree in
+  (λ p. sym e ∙ h.0 p, λ q. h.1 (e ∙ q))
+
+abbrev pub lower_row_domain_tree : Formula
+lower_row_domain_tree = pTop
+
+pub lower_row_domain : (row : ℕ) (is_high : Bool) → (zero ≡ zero) ↔ So (accept (λ index. cond (eqb index 1) row (0)) (λ index. cond (eqb index 2) is_high (false)) lower_row_domain_tree)
+lower_row_domain row is_high =
+  ((reflects (λ index. cond (eqb index 1) row (0)) (λ index. cond (eqb index 2) is_high (false)) lower_row_domain_tree).1, (reflects (λ index. cond (eqb index 1) row (0)) (λ index. cond (eqb index 2) is_high (false)) lower_row_domain_tree).0)
+
+pub lower_row_domain_unary : (row : ℕ) (is_high : Bool) → (zero ≡ zero) ↔ So (uAccept (decodeEnv (λ index. cond (eqb index 1) row (0))) (λ index. cond (eqb index 2) is_high (false)) lower_row_domain_tree)
+lower_row_domain_unary row is_high =
+  let h = lower_row_domain row is_high in
+  let e = native_complete (λ index. cond (eqb index 1) row (0)) (λ index. cond (eqb index 2) is_high (false)) lower_row_domain_tree in
+  (λ p. sym e ∙ h.0 p, λ q. h.1 (e ∙ q))
+
+abbrev pub lower_row_relation_tree : Formula
+lower_row_relation_tree = (pLe (nRef 0) (nRef 1))
+
+pub lower_row_relation : (result : ℕ) (row : ℕ) (is_high : Bool) → (result ≤ row) ↔ So (accept (λ index. cond (eqb index 0) result (cond (eqb index 1) row (0))) (λ index. cond (eqb index 2) is_high (false)) lower_row_relation_tree)
+lower_row_relation result row is_high =
+  ((reflects (λ index. cond (eqb index 0) result (cond (eqb index 1) row (0))) (λ index. cond (eqb index 2) is_high (false)) lower_row_relation_tree).1, (reflects (λ index. cond (eqb index 0) result (cond (eqb index 1) row (0))) (λ index. cond (eqb index 2) is_high (false)) lower_row_relation_tree).0)
+
+pub lower_row_relation_unary : (result : ℕ) (row : ℕ) (is_high : Bool) → (result ≤ row) ↔ So (uAccept (decodeEnv (λ index. cond (eqb index 0) result (cond (eqb index 1) row (0)))) (λ index. cond (eqb index 2) is_high (false)) lower_row_relation_tree)
+lower_row_relation_unary result row is_high =
+  let h = lower_row_relation result row is_high in
+  let e = native_complete (λ index. cond (eqb index 0) result (cond (eqb index 1) row (0))) (λ index. cond (eqb index 2) is_high (false)) lower_row_relation_tree in
+  (λ p. sym e ∙ h.0 p, λ q. h.1 (e ∙ q))
+
+abbrev pub alike_domain_tree : Formula
+alike_domain_tree = pTop
+
+pub alike_domain : (p : Bool) (q : Bool) → (zero ≡ zero) ↔ So (accept (λ index. 0) (λ index. cond (eqb index 1) p (cond (eqb index 2) q (false))) alike_domain_tree)
+alike_domain p q =
+  ((reflects (λ index. 0) (λ index. cond (eqb index 1) p (cond (eqb index 2) q (false))) alike_domain_tree).1, (reflects (λ index. 0) (λ index. cond (eqb index 1) p (cond (eqb index 2) q (false))) alike_domain_tree).0)
+
+pub alike_domain_unary : (p : Bool) (q : Bool) → (zero ≡ zero) ↔ So (uAccept (decodeEnv (λ index. 0)) (λ index. cond (eqb index 1) p (cond (eqb index 2) q (false))) alike_domain_tree)
+alike_domain_unary p q =
+  let h = alike_domain p q in
+  let e = native_complete (λ index. 0) (λ index. cond (eqb index 1) p (cond (eqb index 2) q (false))) alike_domain_tree in
+  (λ p. sym e ∙ h.0 p, λ q. h.1 (e ∙ q))
+
+abbrev pub alike_relation_tree : Formula
+alike_relation_tree = (pEqB (bRef 0) (bPick (bRef 1) (bRef 2) (bNeg (bRef 2))))
+
+pub alike_relation : (result : Bool) (p : Bool) (q : Bool) → (result ≡ cond p q (not q)) ↔ So (accept (λ index. 0) (λ index. cond (eqb index 0) result (cond (eqb index 1) p (cond (eqb index 2) q (false)))) alike_relation_tree)
+alike_relation result p q =
+  ((reflects (λ index. 0) (λ index. cond (eqb index 0) result (cond (eqb index 1) p (cond (eqb index 2) q (false)))) alike_relation_tree).1, (reflects (λ index. 0) (λ index. cond (eqb index 0) result (cond (eqb index 1) p (cond (eqb index 2) q (false)))) alike_relation_tree).0)
+
+pub alike_relation_unary : (result : Bool) (p : Bool) (q : Bool) → (result ≡ cond p q (not q)) ↔ So (uAccept (decodeEnv (λ index. 0)) (λ index. cond (eqb index 0) result (cond (eqb index 1) p (cond (eqb index 2) q (false)))) alike_relation_tree)
+alike_relation_unary result p q =
+  let h = alike_relation result p q in
+  let e = native_complete (λ index. 0) (λ index. cond (eqb index 0) result (cond (eqb index 1) p (cond (eqb index 2) q (false)))) alike_relation_tree in
+  (λ p. sym e ∙ h.0 p, λ q. h.1 (e ∙ q))
+
+abbrev pub only_if_domain_tree : Formula
+only_if_domain_tree = pTop
+
+pub only_if_domain : (holds : Bool) (weight : ℕ) → (zero ≡ zero) ↔ So (accept (λ index. cond (eqb index 2) weight (0)) (λ index. cond (eqb index 1) holds (false)) only_if_domain_tree)
+only_if_domain holds weight =
+  ((reflects (λ index. cond (eqb index 2) weight (0)) (λ index. cond (eqb index 1) holds (false)) only_if_domain_tree).1, (reflects (λ index. cond (eqb index 2) weight (0)) (λ index. cond (eqb index 1) holds (false)) only_if_domain_tree).0)
+
+pub only_if_domain_unary : (holds : Bool) (weight : ℕ) → (zero ≡ zero) ↔ So (uAccept (decodeEnv (λ index. cond (eqb index 2) weight (0))) (λ index. cond (eqb index 1) holds (false)) only_if_domain_tree)
+only_if_domain_unary holds weight =
+  let h = only_if_domain holds weight in
+  let e = native_complete (λ index. cond (eqb index 2) weight (0)) (λ index. cond (eqb index 1) holds (false)) only_if_domain_tree in
+  (λ p. sym e ∙ h.0 p, λ q. h.1 (e ∙ q))
+
+abbrev pub only_if_relation_tree : Formula
+only_if_relation_tree = (pLe (nRef 0) (nRef 2))
+
+pub only_if_relation : (result : ℕ) (holds : Bool) (weight : ℕ) → (result ≤ weight) ↔ So (accept (λ index. cond (eqb index 0) result (cond (eqb index 2) weight (0))) (λ index. cond (eqb index 1) holds (false)) only_if_relation_tree)
+only_if_relation result holds weight =
+  ((reflects (λ index. cond (eqb index 0) result (cond (eqb index 2) weight (0))) (λ index. cond (eqb index 1) holds (false)) only_if_relation_tree).1, (reflects (λ index. cond (eqb index 0) result (cond (eqb index 2) weight (0))) (λ index. cond (eqb index 1) holds (false)) only_if_relation_tree).0)
+
+pub only_if_relation_unary : (result : ℕ) (holds : Bool) (weight : ℕ) → (result ≤ weight) ↔ So (uAccept (decodeEnv (λ index. cond (eqb index 0) result (cond (eqb index 2) weight (0)))) (λ index. cond (eqb index 1) holds (false)) only_if_relation_tree)
+only_if_relation_unary result holds weight =
+  let h = only_if_relation result holds weight in
+  let e = native_complete (λ index. cond (eqb index 0) result (cond (eqb index 2) weight (0))) (λ index. cond (eqb index 1) holds (false)) only_if_relation_tree in
+  (λ p. sym e ∙ h.0 p, λ q. h.1 (e ∙ q))
+
+abbrev pub alone_domain_tree : Formula
+alone_domain_tree = pTop
+
+pub alone_domain : (flag : Bool) → (zero ≡ zero) ↔ So (accept (λ index. 0) (λ index. cond (eqb index 1) flag (false)) alone_domain_tree)
+alone_domain flag =
+  ((reflects (λ index. 0) (λ index. cond (eqb index 1) flag (false)) alone_domain_tree).1, (reflects (λ index. 0) (λ index. cond (eqb index 1) flag (false)) alone_domain_tree).0)
+
+pub alone_domain_unary : (flag : Bool) → (zero ≡ zero) ↔ So (uAccept (decodeEnv (λ index. 0)) (λ index. cond (eqb index 1) flag (false)) alone_domain_tree)
+alone_domain_unary flag =
+  let h = alone_domain flag in
+  let e = native_complete (λ index. 0) (λ index. cond (eqb index 1) flag (false)) alone_domain_tree in
+  (λ p. sym e ∙ h.0 p, λ q. h.1 (e ∙ q))
+
+abbrev pub alone_relation_tree : Formula
+alone_relation_tree = (pEqB (bRef 0) (bRef 1))
+
+pub alone_relation : (result : Bool) (flag : Bool) → (result ≡ flag) ↔ So (accept (λ index. 0) (λ index. cond (eqb index 0) result (cond (eqb index 1) flag (false))) alone_relation_tree)
+alone_relation result flag =
+  ((reflects (λ index. 0) (λ index. cond (eqb index 0) result (cond (eqb index 1) flag (false))) alone_relation_tree).1, (reflects (λ index. 0) (λ index. cond (eqb index 0) result (cond (eqb index 1) flag (false))) alone_relation_tree).0)
+
+pub alone_relation_unary : (result : Bool) (flag : Bool) → (result ≡ flag) ↔ So (uAccept (decodeEnv (λ index. 0)) (λ index. cond (eqb index 0) result (cond (eqb index 1) flag (false))) alone_relation_tree)
+alone_relation_unary result flag =
+  let h = alone_relation result flag in
+  let e = native_complete (λ index. 0) (λ index. cond (eqb index 0) result (cond (eqb index 1) flag (false))) alone_relation_tree in
+  (λ p. sym e ∙ h.0 p, λ q. h.1 (e ∙ q))
+
+abbrev pub latter_domain_tree : Formula
+latter_domain_tree = (pEqB (bRef 1) bYes)
+
+pub latter_domain : (first : Bool) (second : Bool) → (first ≡ true) ↔ So (accept (λ index. 0) (λ index. cond (eqb index 1) first (cond (eqb index 2) second (false))) latter_domain_tree)
+latter_domain first second =
+  ((reflects (λ index. 0) (λ index. cond (eqb index 1) first (cond (eqb index 2) second (false))) latter_domain_tree).1, (reflects (λ index. 0) (λ index. cond (eqb index 1) first (cond (eqb index 2) second (false))) latter_domain_tree).0)
+
+pub latter_domain_unary : (first : Bool) (second : Bool) → (first ≡ true) ↔ So (uAccept (decodeEnv (λ index. 0)) (λ index. cond (eqb index 1) first (cond (eqb index 2) second (false))) latter_domain_tree)
+latter_domain_unary first second =
+  let h = latter_domain first second in
+  let e = native_complete (λ index. 0) (λ index. cond (eqb index 1) first (cond (eqb index 2) second (false))) latter_domain_tree in
+  (λ p. sym e ∙ h.0 p, λ q. h.1 (e ∙ q))
+
+abbrev pub latter_relation_tree : Formula
+latter_relation_tree = (pEqB (bRef 0) (bRef 2))
+
+pub latter_relation : (result : Bool) (first : Bool) (second : Bool) → (result ≡ second) ↔ So (accept (λ index. 0) (λ index. cond (eqb index 0) result (cond (eqb index 1) first (cond (eqb index 2) second (false)))) latter_relation_tree)
+latter_relation result first second =
+  ((reflects (λ index. 0) (λ index. cond (eqb index 0) result (cond (eqb index 1) first (cond (eqb index 2) second (false)))) latter_relation_tree).1, (reflects (λ index. 0) (λ index. cond (eqb index 0) result (cond (eqb index 1) first (cond (eqb index 2) second (false)))) latter_relation_tree).0)
+
+pub latter_relation_unary : (result : Bool) (first : Bool) (second : Bool) → (result ≡ second) ↔ So (uAccept (decodeEnv (λ index. 0)) (λ index. cond (eqb index 0) result (cond (eqb index 1) first (cond (eqb index 2) second (false)))) latter_relation_tree)
+latter_relation_unary result first second =
+  let h = latter_relation result first second in
+  let e = native_complete (λ index. 0) (λ index. cond (eqb index 0) result (cond (eqb index 1) first (cond (eqb index 2) second (false)))) latter_relation_tree in
+  (λ p. sym e ∙ h.0 p, λ q. h.1 (e ∙ q))
+
+pub checks_signature : (ctx : Context) →
+    ((function_of (choose ctx item_checks tt)).signature.parameters ≡ [ unsigned u32 ]) ×
+    ((function_of (choose ctx item_checks tt)).signature.result ≡ unsigned u32)
+checks_signature ctx = (refl, refl)
+
+abbrev pub checks_stated : Context → Regions → Stated
+checks_stated ctx regions = (callable_of ctx (function_of (choose ctx item_checks tt)) 0).stated (regions, tt)
+
+pub checks_domain_elaborated : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) →
+    (checks_stated ctx regions).Requires call args ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 1) (number_of (left_of args)) (0))) (λ index. false) checks_domain_tree)
+checks_domain_elaborated ctx regions call args =
+  let h = checks_domain_unary (number_of (left_of args)) in
+  (λ p. h.0 p.lower, λ q. record { lower = h.1 q })
+
+pub checks_domain_packed : (ctx : Context) (regions : Regions) (call : ThisCall) (x : ℕ) →
+    (checks_stated ctx regions).Requires call (pair (scalar x) nil) ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 1) x (0))) (λ index. false) checks_domain_tree)
+checks_domain_packed ctx regions call x =
+  checks_domain_elaborated ctx regions call (pair (scalar x) nil)
+
+pub checks_relation_elaborated : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) (ret : Model) →
+    (checks_stated ctx regions).Ensures call args ret ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 0) (number_of ret) (cond (eqb index 1) (number_of (left_of args)) (0)))) (λ index. false) checks_relation_tree)
+checks_relation_elaborated ctx regions call args ret =
+  let h = checks_relation_unary (number_of ret) (number_of (left_of args)) in
+  (λ p. h.0 p.lower, λ q. record { lower = h.1 q })
+
+pub checks_relation_packed : (ctx : Context) (regions : Regions) (call : ThisCall) (x v : ℕ) →
+    (checks_stated ctx regions).Ensures call (pair (scalar x) nil) (scalar v) ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 0) v (cond (eqb index 1) x (0)))) (λ index. false) checks_relation_tree)
+checks_relation_packed ctx regions call x v =
+  checks_relation_elaborated ctx regions call (pair (scalar x) nil) (scalar v)
+
+pub checks_effects : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) →
+    ((checks_stated ctx regions).IsTotal call args ≡ Trivial) ×
+    ((checks_stated ctx regions).Allows call args panic ≡ Never)
+checks_effects ctx regions call args = (refl, refl)
+
+
+pub is_at_most_signature : (ctx : Context) →
+    ((function_of (choose ctx item_is_at_most tt)).signature.parameters ≡ [ unsigned u32, unsigned u32 ]) ×
+    ((function_of (choose ctx item_is_at_most tt)).signature.result ≡ bool)
+is_at_most_signature ctx = (refl, refl)
+
+abbrev pub is_at_most_stated : Context → Regions → Stated
+is_at_most_stated ctx regions = (callable_of ctx (function_of (choose ctx item_is_at_most tt)) 0).stated (regions, tt)
+
+pub is_at_most_domain_elaborated : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) →
+    (is_at_most_stated ctx regions).Requires call args ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 1) (number_of (left_of args)) (cond (eqb index 2) (number_of (left_of (right_of args))) (0)))) (λ index. false) is_at_most_domain_tree)
+is_at_most_domain_elaborated ctx regions call args =
+  let h = is_at_most_domain_unary (number_of (left_of args)) (number_of (left_of (right_of args))) in
+  (λ _. h.0 refl, λ _. tt)
+
+pub is_at_most_domain_packed : (ctx : Context) (regions : Regions) (call : ThisCall) (x y : ℕ) →
+    (is_at_most_stated ctx regions).Requires call (pair (scalar x) (pair (scalar y) nil)) ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 1) x (cond (eqb index 2) y (0)))) (λ index. false) is_at_most_domain_tree)
+is_at_most_domain_packed ctx regions call x y =
+  is_at_most_domain_elaborated ctx regions call (pair (scalar x) (pair (scalar y) nil))
+
+pub is_at_most_relation_elaborated : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) (ret : Model) →
+    (is_at_most_stated ctx regions).Ensures call args ret ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 1) (number_of (left_of args)) (cond (eqb index 2) (number_of (left_of (right_of args))) (0)))) (λ index. cond (eqb index 0) (eqb (number_of ret) 1) (false)) is_at_most_relation_tree)
+is_at_most_relation_elaborated ctx regions call args ret =
+  let h = is_at_most_relation_unary (eqb (number_of ret) 1) (number_of (left_of args)) (number_of (left_of (right_of args))) in
+  (λ p. h.0 p.lower, λ q. record { lower = h.1 q })
+
+pub is_at_most_relation_packed : (ctx : Context) (regions : Regions) (call : ThisCall) (x y v : ℕ) →
+    (is_at_most_stated ctx regions).Ensures call (pair (scalar x) (pair (scalar y) nil)) (scalar v) ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 1) x (cond (eqb index 2) y (0)))) (λ index. cond (eqb index 0) (eqb v 1) (false)) is_at_most_relation_tree)
+is_at_most_relation_packed ctx regions call x y v =
+  is_at_most_relation_elaborated ctx regions call (pair (scalar x) (pair (scalar y) nil)) (scalar v)
+
+pub is_at_most_effects : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) →
+    ((is_at_most_stated ctx regions).IsTotal call args ≡ Never) ×
+    ((is_at_most_stated ctx regions).Allows call args panic ≡ Trivial)
+is_at_most_effects ctx regions call args = (refl, refl)
+
+
+pub is_at_least_signature : (ctx : Context) →
+    ((function_of (choose ctx item_is_at_least tt)).signature.parameters ≡ [ unsigned u32, unsigned u32 ]) ×
+    ((function_of (choose ctx item_is_at_least tt)).signature.result ≡ bool)
+is_at_least_signature ctx = (refl, refl)
+
+abbrev pub is_at_least_stated : Context → Regions → Stated
+is_at_least_stated ctx regions = (callable_of ctx (function_of (choose ctx item_is_at_least tt)) 0).stated (regions, tt)
+
+pub is_at_least_domain_elaborated : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) →
+    (is_at_least_stated ctx regions).Requires call args ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 1) (number_of (left_of args)) (cond (eqb index 2) (number_of (left_of (right_of args))) (0)))) (λ index. false) is_at_least_domain_tree)
+is_at_least_domain_elaborated ctx regions call args =
+  let h = is_at_least_domain_unary (number_of (left_of args)) (number_of (left_of (right_of args))) in
+  (λ _. h.0 refl, λ _. tt)
+
+pub is_at_least_domain_packed : (ctx : Context) (regions : Regions) (call : ThisCall) (x y : ℕ) →
+    (is_at_least_stated ctx regions).Requires call (pair (scalar x) (pair (scalar y) nil)) ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 1) x (cond (eqb index 2) y (0)))) (λ index. false) is_at_least_domain_tree)
+is_at_least_domain_packed ctx regions call x y =
+  is_at_least_domain_elaborated ctx regions call (pair (scalar x) (pair (scalar y) nil))
+
+pub is_at_least_relation_elaborated : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) (ret : Model) →
+    (is_at_least_stated ctx regions).Ensures call args ret ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 1) (number_of (left_of args)) (cond (eqb index 2) (number_of (left_of (right_of args))) (0)))) (λ index. cond (eqb index 0) (eqb (number_of ret) 1) (false)) is_at_least_relation_tree)
+is_at_least_relation_elaborated ctx regions call args ret =
+  let h = is_at_least_relation_unary (eqb (number_of ret) 1) (number_of (left_of args)) (number_of (left_of (right_of args))) in
+  (λ p. h.0 p.lower, λ q. record { lower = h.1 q })
+
+pub is_at_least_relation_packed : (ctx : Context) (regions : Regions) (call : ThisCall) (x y v : ℕ) →
+    (is_at_least_stated ctx regions).Ensures call (pair (scalar x) (pair (scalar y) nil)) (scalar v) ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 1) x (cond (eqb index 2) y (0)))) (λ index. cond (eqb index 0) (eqb v 1) (false)) is_at_least_relation_tree)
+is_at_least_relation_packed ctx regions call x y v =
+  is_at_least_relation_elaborated ctx regions call (pair (scalar x) (pair (scalar y) nil)) (scalar v)
+
+pub is_at_least_effects : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) →
+    ((is_at_least_stated ctx regions).IsTotal call args ≡ Never) ×
+    ((is_at_least_stated ctx regions).Allows call args panic ≡ Trivial)
+is_at_least_effects ctx regions call args = (refl, refl)
+
+
+pub through_big_endian_signature : (ctx : Context) →
+    ((function_of (choose ctx item_through_big_endian tt)).signature.parameters ≡ [ unsigned u32 ]) ×
+    ((function_of (choose ctx item_through_big_endian tt)).signature.result ≡ unsigned u32)
+through_big_endian_signature ctx = (refl, refl)
+
+abbrev pub through_big_endian_stated : Context → Regions → Stated
+through_big_endian_stated ctx regions = (callable_of ctx (function_of (choose ctx item_through_big_endian tt)) 0).stated (regions, tt)
+
+pub through_big_endian_domain_elaborated : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) →
+    (through_big_endian_stated ctx regions).Requires call args ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 1) (number_of (left_of args)) (0))) (λ index. false) through_big_endian_domain_tree)
+through_big_endian_domain_elaborated ctx regions call args =
+  let h = through_big_endian_domain_unary (number_of (left_of args)) in
+  (λ _. h.0 refl, λ _. tt)
+
+pub through_big_endian_domain_packed : (ctx : Context) (regions : Regions) (call : ThisCall) (x : ℕ) →
+    (through_big_endian_stated ctx regions).Requires call (pair (scalar x) nil) ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 1) x (0))) (λ index. false) through_big_endian_domain_tree)
+through_big_endian_domain_packed ctx regions call x =
+  through_big_endian_domain_elaborated ctx regions call (pair (scalar x) nil)
+
+pub through_big_endian_relation_elaborated : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) (ret : Model) →
+    (through_big_endian_stated ctx regions).Ensures call args ret ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 0) (number_of ret) (cond (eqb index 1) (number_of (left_of args)) (0)))) (λ index. false) through_big_endian_relation_tree)
+through_big_endian_relation_elaborated ctx regions call args ret =
+  let h = through_big_endian_relation_unary (number_of ret) (number_of (left_of args)) in
+  (λ p. h.0 p.lower, λ q. record { lower = h.1 q })
+
+pub through_big_endian_relation_packed : (ctx : Context) (regions : Regions) (call : ThisCall) (x v : ℕ) →
+    (through_big_endian_stated ctx regions).Ensures call (pair (scalar x) nil) (scalar v) ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 0) v (cond (eqb index 1) x (0)))) (λ index. false) through_big_endian_relation_tree)
+through_big_endian_relation_packed ctx regions call x v =
+  through_big_endian_relation_elaborated ctx regions call (pair (scalar x) nil) (scalar v)
+
+pub through_big_endian_effects : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) →
+    ((through_big_endian_stated ctx regions).IsTotal call args ≡ Never) ×
+    ((through_big_endian_stated ctx regions).Allows call args panic ≡ Trivial)
+through_big_endian_effects ctx regions call args = (refl, refl)
+
+
+pub swap_halves_signature : (ctx : Context) →
+    ((function_of (choose ctx item_swap_halves tt)).signature.parameters ≡ [ unsigned u32 ]) ×
+    ((function_of (choose ctx item_swap_halves tt)).signature.result ≡ unsigned u32)
+swap_halves_signature ctx = (refl, refl)
+
+abbrev pub swap_halves_stated : Context → Regions → Stated
+swap_halves_stated ctx regions = (callable_of ctx (function_of (choose ctx item_swap_halves tt)) 0).stated (regions, tt)
+
+pub swap_halves_domain_elaborated : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) →
+    (swap_halves_stated ctx regions).Requires call args ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 1) (number_of (left_of args)) (0))) (λ index. false) swap_halves_domain_tree)
+swap_halves_domain_elaborated ctx regions call args =
+  let h = swap_halves_domain_unary (number_of (left_of args)) in
+  (λ _. h.0 refl, λ _. tt)
+
+pub swap_halves_domain_packed : (ctx : Context) (regions : Regions) (call : ThisCall) (x : ℕ) →
+    (swap_halves_stated ctx regions).Requires call (pair (scalar x) nil) ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 1) x (0))) (λ index. false) swap_halves_domain_tree)
+swap_halves_domain_packed ctx regions call x =
+  swap_halves_domain_elaborated ctx regions call (pair (scalar x) nil)
+
+pub swap_halves_relation_elaborated : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) (ret : Model) →
+    (swap_halves_stated ctx regions).Ensures call args ret ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 0) (number_of ret) (cond (eqb index 1) (number_of (left_of args)) (0)))) (λ index. false) swap_halves_relation_tree)
+swap_halves_relation_elaborated ctx regions call args ret =
+  let h = swap_halves_relation_unary (number_of ret) (number_of (left_of args)) in
+  (λ p. h.0 p.lower, λ q. record { lower = h.1 q })
+
+pub swap_halves_relation_packed : (ctx : Context) (regions : Regions) (call : ThisCall) (x v : ℕ) →
+    (swap_halves_stated ctx regions).Ensures call (pair (scalar x) nil) (scalar v) ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 0) v (cond (eqb index 1) x (0)))) (λ index. false) swap_halves_relation_tree)
+swap_halves_relation_packed ctx regions call x v =
+  swap_halves_relation_elaborated ctx regions call (pair (scalar x) nil) (scalar v)
+
+pub swap_halves_effects : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) →
+    ((swap_halves_stated ctx regions).IsTotal call args ≡ Never) ×
+    ((swap_halves_stated ctx regions).Allows call args panic ≡ Trivial)
+swap_halves_effects ctx regions call args = (refl, refl)
+
+
+pub through_memory_order_signature : (ctx : Context) →
+    ((function_of (choose ctx item_through_memory_order tt)).signature.parameters ≡ [ unsigned u32 ]) ×
+    ((function_of (choose ctx item_through_memory_order tt)).signature.result ≡ unsigned u32)
+through_memory_order_signature ctx = (refl, refl)
+
+abbrev pub through_memory_order_stated : Context → Regions → Stated
+through_memory_order_stated ctx regions = (callable_of ctx (function_of (choose ctx item_through_memory_order tt)) 0).stated (regions, tt)
+
+pub through_memory_order_domain_elaborated : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) →
+    (through_memory_order_stated ctx regions).Requires call args ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 1) (number_of (left_of args)) (0))) (λ index. false) through_memory_order_domain_tree)
+through_memory_order_domain_elaborated ctx regions call args =
+  let h = through_memory_order_domain_unary (number_of (left_of args)) in
+  (λ _. h.0 refl, λ _. tt)
+
+pub through_memory_order_domain_packed : (ctx : Context) (regions : Regions) (call : ThisCall) (x : ℕ) →
+    (through_memory_order_stated ctx regions).Requires call (pair (scalar x) nil) ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 1) x (0))) (λ index. false) through_memory_order_domain_tree)
+through_memory_order_domain_packed ctx regions call x =
+  through_memory_order_domain_elaborated ctx regions call (pair (scalar x) nil)
+
+pub through_memory_order_relation_elaborated : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) (ret : Model) →
+    (through_memory_order_stated ctx regions).Ensures call args ret ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 0) (number_of ret) (cond (eqb index 1) (number_of (left_of args)) (0)))) (λ index. false) through_memory_order_relation_tree)
+through_memory_order_relation_elaborated ctx regions call args ret =
+  let h = through_memory_order_relation_unary (number_of ret) (number_of (left_of args)) in
+  (λ p. h.0 p.lower, λ q. record { lower = h.1 q })
+
+pub through_memory_order_relation_packed : (ctx : Context) (regions : Regions) (call : ThisCall) (x v : ℕ) →
+    (through_memory_order_stated ctx regions).Ensures call (pair (scalar x) nil) (scalar v) ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 0) v (cond (eqb index 1) x (0)))) (λ index. false) through_memory_order_relation_tree)
+through_memory_order_relation_packed ctx regions call x v =
+  through_memory_order_relation_elaborated ctx regions call (pair (scalar x) nil) (scalar v)
+
+pub through_memory_order_effects : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) →
+    ((through_memory_order_stated ctx regions).IsTotal call args ≡ Trivial) ×
+    ((through_memory_order_stated ctx regions).Allows call args panic ≡ Never)
+through_memory_order_effects ctx regions call args = (refl, refl)
+
+
+pub has_flag_signature : (ctx : Context) →
+    ((function_of (choose ctx item_has_flag tt)).signature.parameters ≡ [ unsigned u32, unsigned u32 ]) ×
+    ((function_of (choose ctx item_has_flag tt)).signature.result ≡ bool)
+has_flag_signature ctx = (refl, refl)
+
+abbrev pub has_flag_stated : Context → Regions → Stated
+has_flag_stated ctx regions = (callable_of ctx (function_of (choose ctx item_has_flag tt)) 0).stated (regions, tt)
+
+pub has_flag_domain_elaborated : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) →
+    (has_flag_stated ctx regions).Requires call args ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 1) (number_of (left_of args)) (cond (eqb index 2) (number_of (left_of (right_of args))) (0)))) (λ index. false) has_flag_domain_tree)
+has_flag_domain_elaborated ctx regions call args =
+  let h = has_flag_domain_unary (number_of (left_of args)) (number_of (left_of (right_of args))) in
+  (λ p. h.0 p.lower, λ q. record { lower = h.1 q })
+
+pub has_flag_domain_packed : (ctx : Context) (regions : Regions) (call : ThisCall) (x y : ℕ) →
+    (has_flag_stated ctx regions).Requires call (pair (scalar x) (pair (scalar y) nil)) ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 1) x (cond (eqb index 2) y (0)))) (λ index. false) has_flag_domain_tree)
+has_flag_domain_packed ctx regions call x y =
+  has_flag_domain_elaborated ctx regions call (pair (scalar x) (pair (scalar y) nil))
+
+pub has_flag_relation_elaborated : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) (ret : Model) →
+    (has_flag_stated ctx regions).Ensures call args ret ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 1) (number_of (left_of args)) (cond (eqb index 2) (number_of (left_of (right_of args))) (0)))) (λ index. cond (eqb index 0) (eqb (number_of ret) 1) (false)) has_flag_relation_tree)
+has_flag_relation_elaborated ctx regions call args ret =
+  let h = has_flag_relation_unary (eqb (number_of ret) 1) (number_of (left_of args)) (number_of (left_of (right_of args))) in
+  (λ p. h.0 p.lower, λ q. record { lower = h.1 q })
+
+pub has_flag_relation_packed : (ctx : Context) (regions : Regions) (call : ThisCall) (x y v : ℕ) →
+    (has_flag_stated ctx regions).Ensures call (pair (scalar x) (pair (scalar y) nil)) (scalar v) ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 1) x (cond (eqb index 2) y (0)))) (λ index. cond (eqb index 0) (eqb v 1) (false)) has_flag_relation_tree)
+has_flag_relation_packed ctx regions call x y v =
+  has_flag_relation_elaborated ctx regions call (pair (scalar x) (pair (scalar y) nil)) (scalar v)
+
+pub has_flag_effects : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) →
+    ((has_flag_stated ctx regions).IsTotal call args ≡ Trivial) ×
+    ((has_flag_stated ctx regions).Allows call args panic ≡ Never)
+has_flag_effects ctx regions call args = (refl, refl)
+
+
+pub word_above_signature : (ctx : Context) →
+    ((function_of (choose ctx item_word_above tt)).signature.parameters ≡ [ unsigned u32 ]) ×
+    ((function_of (choose ctx item_word_above tt)).signature.result ≡ unsigned u32)
+word_above_signature ctx = (refl, refl)
+
+abbrev pub word_above_stated : Context → Regions → Stated
+word_above_stated ctx regions = (callable_of ctx (function_of (choose ctx item_word_above tt)) 0).stated (regions, tt)
+
+pub word_above_domain_elaborated : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) →
+    (word_above_stated ctx regions).Requires call args ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 1) (number_of (left_of args)) (0))) (λ index. false) word_above_domain_tree)
+word_above_domain_elaborated ctx regions call args =
+  let h = word_above_domain_unary (number_of (left_of args)) in
+  (λ _. h.0 refl, λ _. tt)
+
+pub word_above_domain_packed : (ctx : Context) (regions : Regions) (call : ThisCall) (x : ℕ) →
+    (word_above_stated ctx regions).Requires call (pair (scalar x) nil) ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 1) x (0))) (λ index. false) word_above_domain_tree)
+word_above_domain_packed ctx regions call x =
+  word_above_domain_elaborated ctx regions call (pair (scalar x) nil)
+
+pub word_above_relation_elaborated : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) (ret : Model) →
+    (word_above_stated ctx regions).Ensures call args ret ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 0) (number_of ret) (cond (eqb index 1) (number_of (left_of args)) (0)))) (λ index. false) word_above_relation_tree)
+word_above_relation_elaborated ctx regions call args ret =
+  let h = word_above_relation_unary (number_of ret) (number_of (left_of args)) in
+  (λ p. h.0 p.lower, λ q. record { lower = h.1 q })
+
+pub word_above_relation_packed : (ctx : Context) (regions : Regions) (call : ThisCall) (x v : ℕ) →
+    (word_above_stated ctx regions).Ensures call (pair (scalar x) nil) (scalar v) ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 0) v (cond (eqb index 1) x (0)))) (λ index. false) word_above_relation_tree)
+word_above_relation_packed ctx regions call x v =
+  word_above_relation_elaborated ctx regions call (pair (scalar x) nil) (scalar v)
+
+pub word_above_effects : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) →
+    ((word_above_stated ctx regions).IsTotal call args ≡ Never) ×
+    ((word_above_stated ctx regions).Allows call args panic ≡ Never)
+word_above_effects ctx regions call args = (refl, refl)
+
+
+pub half_way_signature : (ctx : Context) →
+    ((function_of (choose ctx item_half_way tt)).signature.parameters ≡ [ bool ]) ×
+    ((function_of (choose ctx item_half_way tt)).signature.result ≡ unsigned u32)
+half_way_signature ctx = (refl, refl)
+
+abbrev pub half_way_stated : Context → Regions → Stated
+half_way_stated ctx regions = (callable_of ctx (function_of (choose ctx item_half_way tt)) 0).stated (regions, tt)
+
+pub half_way_domain_elaborated : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) →
+    (half_way_stated ctx regions).Requires call args ↔
+    So (uAccept (decodeEnv (λ index. 0)) (λ index. cond (eqb index 1) (eqb (number_of (left_of args)) 1) (false)) half_way_domain_tree)
+half_way_domain_elaborated ctx regions call args =
+  let h = half_way_domain_unary (eqb (number_of (left_of args)) 1) in
+  (λ _. h.0 refl, λ _. tt)
+
+pub half_way_domain_packed : (ctx : Context) (regions : Regions) (call : ThisCall) (x : ℕ) →
+    (half_way_stated ctx regions).Requires call (pair (scalar x) nil) ↔
+    So (uAccept (decodeEnv (λ index. 0)) (λ index. cond (eqb index 1) (eqb x 1) (false)) half_way_domain_tree)
+half_way_domain_packed ctx regions call x =
+  half_way_domain_elaborated ctx regions call (pair (scalar x) nil)
+
+pub half_way_relation_elaborated : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) (ret : Model) →
+    (half_way_stated ctx regions).Ensures call args ret ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 0) (number_of ret) (0))) (λ index. cond (eqb index 1) (eqb (number_of (left_of args)) 1) (false)) half_way_relation_tree)
+half_way_relation_elaborated ctx regions call args ret =
+  let h = half_way_relation_unary (number_of ret) (eqb (number_of (left_of args)) 1) in
+  (λ p. h.0 p.lower, λ q. record { lower = h.1 q })
+
+pub half_way_relation_packed : (ctx : Context) (regions : Regions) (call : ThisCall) (x v : ℕ) →
+    (half_way_stated ctx regions).Ensures call (pair (scalar x) nil) (scalar v) ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 0) v (0))) (λ index. cond (eqb index 1) (eqb x 1) (false)) half_way_relation_tree)
+half_way_relation_packed ctx regions call x v =
+  half_way_relation_elaborated ctx regions call (pair (scalar x) nil) (scalar v)
+
+pub half_way_effects : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) →
+    ((half_way_stated ctx regions).IsTotal call args ≡ Trivial) ×
+    ((half_way_stated ctx regions).Allows call args panic ≡ Never)
+half_way_effects ctx regions call args = (refl, refl)
+
+
+pub lower_row_signature : (ctx : Context) →
+    ((function_of (choose ctx item_lower_row tt)).signature.parameters ≡ [ unsigned u32, bool ]) ×
+    ((function_of (choose ctx item_lower_row tt)).signature.result ≡ unsigned u32)
+lower_row_signature ctx = (refl, refl)
+
+abbrev pub lower_row_stated : Context → Regions → Stated
+lower_row_stated ctx regions = (callable_of ctx (function_of (choose ctx item_lower_row tt)) 0).stated (regions, tt)
+
+pub lower_row_domain_elaborated : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) →
+    (lower_row_stated ctx regions).Requires call args ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 1) (number_of (left_of args)) (0))) (λ index. cond (eqb index 2) (eqb (number_of (left_of (right_of args))) 1) (false)) lower_row_domain_tree)
+lower_row_domain_elaborated ctx regions call args =
+  let h = lower_row_domain_unary (number_of (left_of args)) (eqb (number_of (left_of (right_of args))) 1) in
+  (λ _. h.0 refl, λ _. tt)
+
+pub lower_row_domain_packed : (ctx : Context) (regions : Regions) (call : ThisCall) (x y : ℕ) →
+    (lower_row_stated ctx regions).Requires call (pair (scalar x) (pair (scalar y) nil)) ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 1) x (0))) (λ index. cond (eqb index 2) (eqb y 1) (false)) lower_row_domain_tree)
+lower_row_domain_packed ctx regions call x y =
+  lower_row_domain_elaborated ctx regions call (pair (scalar x) (pair (scalar y) nil))
+
+pub lower_row_relation_elaborated : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) (ret : Model) →
+    (lower_row_stated ctx regions).Ensures call args ret ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 0) (number_of ret) (cond (eqb index 1) (number_of (left_of args)) (0)))) (λ index. cond (eqb index 2) (eqb (number_of (left_of (right_of args))) 1) (false)) lower_row_relation_tree)
+lower_row_relation_elaborated ctx regions call args ret =
+  let h = lower_row_relation_unary (number_of ret) (number_of (left_of args)) (eqb (number_of (left_of (right_of args))) 1) in
+  (λ p. h.0 p.lower, λ q. record { lower = h.1 q })
+
+pub lower_row_relation_packed : (ctx : Context) (regions : Regions) (call : ThisCall) (x y v : ℕ) →
+    (lower_row_stated ctx regions).Ensures call (pair (scalar x) (pair (scalar y) nil)) (scalar v) ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 0) v (cond (eqb index 1) x (0)))) (λ index. cond (eqb index 2) (eqb y 1) (false)) lower_row_relation_tree)
+lower_row_relation_packed ctx regions call x y v =
+  lower_row_relation_elaborated ctx regions call (pair (scalar x) (pair (scalar y) nil)) (scalar v)
+
+pub lower_row_effects : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) →
+    ((lower_row_stated ctx regions).IsTotal call args ≡ Trivial) ×
+    ((lower_row_stated ctx regions).Allows call args panic ≡ Never)
+lower_row_effects ctx regions call args = (refl, refl)
+
+
+pub alike_signature : (ctx : Context) →
+    ((function_of (choose ctx item_alike tt)).signature.parameters ≡ [ bool, bool ]) ×
+    ((function_of (choose ctx item_alike tt)).signature.result ≡ bool)
+alike_signature ctx = (refl, refl)
+
+abbrev pub alike_stated : Context → Regions → Stated
+alike_stated ctx regions = (callable_of ctx (function_of (choose ctx item_alike tt)) 0).stated (regions, tt)
+
+pub alike_domain_elaborated : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) →
+    (alike_stated ctx regions).Requires call args ↔
+    So (uAccept (decodeEnv (λ index. 0)) (λ index. cond (eqb index 1) (eqb (number_of (left_of args)) 1) (cond (eqb index 2) (eqb (number_of (left_of (right_of args))) 1) (false))) alike_domain_tree)
+alike_domain_elaborated ctx regions call args =
+  let h = alike_domain_unary (eqb (number_of (left_of args)) 1) (eqb (number_of (left_of (right_of args))) 1) in
+  (λ _. h.0 refl, λ _. tt)
+
+pub alike_domain_packed : (ctx : Context) (regions : Regions) (call : ThisCall) (x y : ℕ) →
+    (alike_stated ctx regions).Requires call (pair (scalar x) (pair (scalar y) nil)) ↔
+    So (uAccept (decodeEnv (λ index. 0)) (λ index. cond (eqb index 1) (eqb x 1) (cond (eqb index 2) (eqb y 1) (false))) alike_domain_tree)
+alike_domain_packed ctx regions call x y =
+  alike_domain_elaborated ctx regions call (pair (scalar x) (pair (scalar y) nil))
+
+pub alike_relation_elaborated : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) (ret : Model) →
+    (alike_stated ctx regions).Ensures call args ret ↔
+    So (uAccept (decodeEnv (λ index. 0)) (λ index. cond (eqb index 0) (eqb (number_of ret) 1) (cond (eqb index 1) (eqb (number_of (left_of args)) 1) (cond (eqb index 2) (eqb (number_of (left_of (right_of args))) 1) (false)))) alike_relation_tree)
+alike_relation_elaborated ctx regions call args ret =
+  let h = alike_relation_unary (eqb (number_of ret) 1) (eqb (number_of (left_of args)) 1) (eqb (number_of (left_of (right_of args))) 1) in
+  (λ p. h.0 p.lower, λ q. record { lower = h.1 q })
+
+pub alike_relation_packed : (ctx : Context) (regions : Regions) (call : ThisCall) (x y v : ℕ) →
+    (alike_stated ctx regions).Ensures call (pair (scalar x) (pair (scalar y) nil)) (scalar v) ↔
+    So (uAccept (decodeEnv (λ index. 0)) (λ index. cond (eqb index 0) (eqb v 1) (cond (eqb index 1) (eqb x 1) (cond (eqb index 2) (eqb y 1) (false)))) alike_relation_tree)
+alike_relation_packed ctx regions call x y v =
+  alike_relation_elaborated ctx regions call (pair (scalar x) (pair (scalar y) nil)) (scalar v)
+
+pub alike_effects : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) →
+    ((alike_stated ctx regions).IsTotal call args ≡ Trivial) ×
+    ((alike_stated ctx regions).Allows call args panic ≡ Never)
+alike_effects ctx regions call args = (refl, refl)
+
+
+pub only_if_signature : (ctx : Context) →
+    ((function_of (choose ctx item_only_if tt)).signature.parameters ≡ [ bool, unsigned u32 ]) ×
+    ((function_of (choose ctx item_only_if tt)).signature.result ≡ unsigned u32)
+only_if_signature ctx = (refl, refl)
+
+abbrev pub only_if_stated : Context → Regions → Stated
+only_if_stated ctx regions = (callable_of ctx (function_of (choose ctx item_only_if tt)) 0).stated (regions, tt)
+
+pub only_if_domain_elaborated : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) →
+    (only_if_stated ctx regions).Requires call args ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 2) (number_of (left_of (right_of args))) (0))) (λ index. cond (eqb index 1) (eqb (number_of (left_of args)) 1) (false)) only_if_domain_tree)
+only_if_domain_elaborated ctx regions call args =
+  let h = only_if_domain_unary (eqb (number_of (left_of args)) 1) (number_of (left_of (right_of args))) in
+  (λ _. h.0 refl, λ _. tt)
+
+pub only_if_domain_packed : (ctx : Context) (regions : Regions) (call : ThisCall) (x y : ℕ) →
+    (only_if_stated ctx regions).Requires call (pair (scalar x) (pair (scalar y) nil)) ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 2) y (0))) (λ index. cond (eqb index 1) (eqb x 1) (false)) only_if_domain_tree)
+only_if_domain_packed ctx regions call x y =
+  only_if_domain_elaborated ctx regions call (pair (scalar x) (pair (scalar y) nil))
+
+pub only_if_relation_elaborated : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) (ret : Model) →
+    (only_if_stated ctx regions).Ensures call args ret ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 0) (number_of ret) (cond (eqb index 2) (number_of (left_of (right_of args))) (0)))) (λ index. cond (eqb index 1) (eqb (number_of (left_of args)) 1) (false)) only_if_relation_tree)
+only_if_relation_elaborated ctx regions call args ret =
+  let h = only_if_relation_unary (number_of ret) (eqb (number_of (left_of args)) 1) (number_of (left_of (right_of args))) in
+  (λ p. h.0 p.lower, λ q. record { lower = h.1 q })
+
+pub only_if_relation_packed : (ctx : Context) (regions : Regions) (call : ThisCall) (x y v : ℕ) →
+    (only_if_stated ctx regions).Ensures call (pair (scalar x) (pair (scalar y) nil)) (scalar v) ↔
+    So (uAccept (decodeEnv (λ index. cond (eqb index 0) v (cond (eqb index 2) y (0)))) (λ index. cond (eqb index 1) (eqb x 1) (false)) only_if_relation_tree)
+only_if_relation_packed ctx regions call x y v =
+  only_if_relation_elaborated ctx regions call (pair (scalar x) (pair (scalar y) nil)) (scalar v)
+
+pub only_if_effects : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) →
+    ((only_if_stated ctx regions).IsTotal call args ≡ Never) ×
+    ((only_if_stated ctx regions).Allows call args panic ≡ Never)
+only_if_effects ctx regions call args = (refl, refl)
+
+
+pub alone_signature : (ctx : Context) →
+    ((function_of (choose ctx item_alone tt)).signature.parameters ≡ [ bool ]) ×
+    ((function_of (choose ctx item_alone tt)).signature.result ≡ bool)
+alone_signature ctx = (refl, refl)
+
+abbrev pub alone_stated : Context → Regions → Stated
+alone_stated ctx regions = (callable_of ctx (function_of (choose ctx item_alone tt)) 0).stated (regions, tt)
+
+pub alone_domain_elaborated : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) →
+    (alone_stated ctx regions).Requires call args ↔
+    So (uAccept (decodeEnv (λ index. 0)) (λ index. cond (eqb index 1) (eqb (number_of (left_of args)) 1) (false)) alone_domain_tree)
+alone_domain_elaborated ctx regions call args =
+  let h = alone_domain_unary (eqb (number_of (left_of args)) 1) in
+  (λ _. h.0 refl, λ _. tt)
+
+pub alone_domain_packed : (ctx : Context) (regions : Regions) (call : ThisCall) (x : ℕ) →
+    (alone_stated ctx regions).Requires call (pair (scalar x) nil) ↔
+    So (uAccept (decodeEnv (λ index. 0)) (λ index. cond (eqb index 1) (eqb x 1) (false)) alone_domain_tree)
+alone_domain_packed ctx regions call x =
+  alone_domain_elaborated ctx regions call (pair (scalar x) nil)
+
+pub alone_relation_elaborated : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) (ret : Model) →
+    (alone_stated ctx regions).Ensures call args ret ↔
+    So (uAccept (decodeEnv (λ index. 0)) (λ index. cond (eqb index 0) (eqb (number_of ret) 1) (cond (eqb index 1) (eqb (number_of (left_of args)) 1) (false))) alone_relation_tree)
+alone_relation_elaborated ctx regions call args ret =
+  let h = alone_relation_unary (eqb (number_of ret) 1) (eqb (number_of (left_of args)) 1) in
+  (λ p. h.0 p.lower, λ q. record { lower = h.1 q })
+
+pub alone_relation_packed : (ctx : Context) (regions : Regions) (call : ThisCall) (x v : ℕ) →
+    (alone_stated ctx regions).Ensures call (pair (scalar x) nil) (scalar v) ↔
+    So (uAccept (decodeEnv (λ index. 0)) (λ index. cond (eqb index 0) (eqb v 1) (cond (eqb index 1) (eqb x 1) (false))) alone_relation_tree)
+alone_relation_packed ctx regions call x v =
+  alone_relation_elaborated ctx regions call (pair (scalar x) nil) (scalar v)
+
+pub alone_effects : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) →
+    ((alone_stated ctx regions).IsTotal call args ≡ Never) ×
+    ((alone_stated ctx regions).Allows call args panic ≡ Trivial)
+alone_effects ctx regions call args = (refl, refl)
+
+
+pub latter_signature : (ctx : Context) →
+    ((function_of (choose ctx item_latter tt)).signature.parameters ≡ [ bool, bool ]) ×
+    ((function_of (choose ctx item_latter tt)).signature.result ≡ bool)
+latter_signature ctx = (refl, refl)
+
+abbrev pub latter_stated : Context → Regions → Stated
+latter_stated ctx regions = (callable_of ctx (function_of (choose ctx item_latter tt)) 0).stated (regions, tt)
+
+pub latter_domain_elaborated : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) →
+    (latter_stated ctx regions).Requires call args ↔
+    So (uAccept (decodeEnv (λ index. 0)) (λ index. cond (eqb index 1) (eqb (number_of (left_of args)) 1) (cond (eqb index 2) (eqb (number_of (left_of (right_of args))) 1) (false))) latter_domain_tree)
+latter_domain_elaborated ctx regions call args =
+  let h = latter_domain_unary (eqb (number_of (left_of args)) 1) (eqb (number_of (left_of (right_of args))) 1) in
+  (λ p. h.0 p.lower, λ q. record { lower = h.1 q })
+
+pub latter_domain_packed : (ctx : Context) (regions : Regions) (call : ThisCall) (x y : ℕ) →
+    (latter_stated ctx regions).Requires call (pair (scalar x) (pair (scalar y) nil)) ↔
+    So (uAccept (decodeEnv (λ index. 0)) (λ index. cond (eqb index 1) (eqb x 1) (cond (eqb index 2) (eqb y 1) (false))) latter_domain_tree)
+latter_domain_packed ctx regions call x y =
+  latter_domain_elaborated ctx regions call (pair (scalar x) (pair (scalar y) nil))
+
+pub latter_relation_elaborated : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) (ret : Model) →
+    (latter_stated ctx regions).Ensures call args ret ↔
+    So (uAccept (decodeEnv (λ index. 0)) (λ index. cond (eqb index 0) (eqb (number_of ret) 1) (cond (eqb index 1) (eqb (number_of (left_of args)) 1) (cond (eqb index 2) (eqb (number_of (left_of (right_of args))) 1) (false)))) latter_relation_tree)
+latter_relation_elaborated ctx regions call args ret =
+  let h = latter_relation_unary (eqb (number_of ret) 1) (eqb (number_of (left_of args)) 1) (eqb (number_of (left_of (right_of args))) 1) in
+  (λ p. h.0 p.lower, λ q. record { lower = h.1 q })
+
+pub latter_relation_packed : (ctx : Context) (regions : Regions) (call : ThisCall) (x y v : ℕ) →
+    (latter_stated ctx regions).Ensures call (pair (scalar x) (pair (scalar y) nil)) (scalar v) ↔
+    So (uAccept (decodeEnv (λ index. 0)) (λ index. cond (eqb index 0) (eqb v 1) (cond (eqb index 1) (eqb x 1) (cond (eqb index 2) (eqb y 1) (false)))) latter_relation_tree)
+latter_relation_packed ctx regions call x y v =
+  latter_relation_elaborated ctx regions call (pair (scalar x) (pair (scalar y) nil)) (scalar v)
+
+pub latter_effects : (ctx : Context) (regions : Regions) (call : ThisCall) (args : Model) →
+    ((latter_stated ctx regions).IsTotal call args ≡ Trivial) ×
+    ((latter_stated ctx regions).Allows call args panic ≡ Never)
+latter_effects ctx regions call args = (refl, refl)

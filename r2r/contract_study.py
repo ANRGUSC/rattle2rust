@@ -3,11 +3,11 @@
 import hashlib, json, os, re, subprocess, time, tempfile, argparse
 from pathlib import Path
 from frontends.rattle.suite import ROOT, PIN, REPO, suite, digest, prelude
-from frontends.rattle import extraction
+from frontends.rattle import extraction, compiler, projections
 from frontends.rattle.contracts import require
 from contracts.lean import LANGUAGE
 from contracts.antt import render
-from contracts.core.equations import common_equations
+from contracts.core.equations import common_equations, unary_equations, recurrence_laws
 from r2r.build import code
 from backends.rv2lean.contracts import attach
 from r2r.proof import audit, RV
@@ -50,9 +50,16 @@ def chunks(items):
 
 
 def lean_text(group, overrides=None):
-    starts = ["import RV2Lean.Rules", LANGUAGE.read_text()]
+    starts = [
+        "import RV2Lean.Rules",
+        LANGUAGE.read_text(),
+        LANGUAGE.with_name("Primitives.lean").read_text(),
+    ]
     goals = [
         "Portable.reflects",
+        "Portable.Recurrences.scalar",
+        "Portable.Recurrences.canonical",
+        "Portable.Recurrences.agrees",
         "Portable.ScalarModel.standard",
         "Portable.ScalarModel.transport",
         "Portable.normalOutcome",
@@ -78,6 +85,9 @@ def lean_text(group, overrides=None):
                 "modelDomain",
                 "modelRelation",
                 "modelCorrect",
+                "unaryDomain",
+                "unaryRelation",
+                "unaryCorrect",
                 "observedMode",
                 "domainEquivalent",
                 "relationEquivalent",
@@ -98,6 +108,8 @@ def emit(out, items):
     antt = render([b for b, m in items])
     (src / "Lib.antt").write_text(antt)
     (out / "Extraction.antt").write_text(extraction.render(items))
+    (out / "headers.tsv").write_text(compiler.rows(items))
+    (out / "Elaborated.antt").write_text(projections.elaborate(items))
     manifest = []
     for b, m in items:
         manifest.append(
@@ -116,6 +128,10 @@ def emit(out, items):
             rattle=PIN,
             prelude=prelude(),
             equations=common_equations(antt, LANGUAGE.read_text()),
+            unary_equations=unary_equations(antt, LANGUAGE.read_text()),
+            recurrence_laws=recurrence_laws(
+                antt, LANGUAGE.with_name("Primitives.lean").read_text()
+            ),
             contracts=manifest,
         ),
     )
@@ -206,6 +222,19 @@ def antt(out, items):
     names = ["ContractStudy.reflects"] + [
         "ContractStudy." + b.name + "_" + side
         for b, m in items
+        for side in ("domain", "relation")
+    ]
+    names += [
+        "ContractStudy." + key
+        for key in (
+            "plus_ok minus_ok times_ok divide_ok rem_ok eq_ok lt_ok le_ok faithful neg_ok "
+            "same_ok both_ok chooseN_ok chooseB_ok addition subtraction multiplication zero_divisor "
+            "euclidean comparisons number_transport flag_transport native_transport native_complete"
+        ).split()
+    ]
+    names += [
+        "ContractStudy." + b.name + "_" + side + "_unary"
+        for b, _ in items
         for side in ("domain", "relation")
     ]
     cfg = dict(
@@ -372,7 +401,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path, default=ROOT / "build/contract-study")
     parser.add_argument(
-        "--stage", choices=["emit", "lean", "antt", "all"], default="all"
+        "--stage", choices=["emit", "lean", "antt", "elaborate", "all"], default="all"
     )
     args = parser.parse_args(argv)
     items = suite()
@@ -381,5 +410,11 @@ def main(argv=None):
         lean(args.out, jobs)
     if args.stage in ("antt", "all"):
         antt(args.out, items)
+    if args.stage in ("elaborate", "all"):
+        require(
+            not subprocess.check_output(["git", "status", "--porcelain"], cwd=REPO),
+            "Rattle source drift",
+        )
+        write_json(args.out / "elaboration.json", compiler.replay(args.out, items))
     if args.stage == "all":
         controls(args.out, items)

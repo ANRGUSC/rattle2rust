@@ -13,3 +13,5 @@ packages=["r2r", "contracts", "contracts.core", "contracts.lean", "contracts.ant
 [tool.setuptools.package-data]
 "contracts.lean" = ["*.lean"]
 "contracts.antt" = ["*.antt"]
+
+"frontends.rattle" = ["*.rs"]

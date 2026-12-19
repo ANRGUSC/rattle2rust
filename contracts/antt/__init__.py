@@ -3,6 +3,7 @@
 from pathlib import Path
 from contracts.core import N
 
+PRIMITIVES = Path(__file__).with_name("Primitives.antt")
 LANGUAGE = Path(__file__).with_name("Language.antt")
 
 
@@ -45,9 +46,24 @@ def theorems(binding, contract=None):
 pub {name} : {quantifiers}{raw} ↔ So (accept {ns} {bs} {name}_tree)
 {name} {binders} =
   ((reflects {ns} {bs} {name}_tree).1, (reflects {ns} {bs} {name}_tree).0)
+
+pub {name}_unary : {quantifiers}{raw} ↔ So (uAccept (decodeEnv {ns}) {bs} {name}_tree)
+{name}_unary {binders} =
+  let h = {name} {binders} in
+  let e = native_complete {ns} {bs} {name}_tree in
+  (λ p. sym e ∙ h.0 p, λ q. h.1 (e ∙ q))
 """)
     return "\n".join(out)
 
 
 def render(bindings):
-    return LANGUAGE.read_text() + "\n" + "\n".join(theorems(b) for b in bindings)
+    uses, body = PRIMITIVES.read_text().split("\n\n", 1)
+    return (
+        uses
+        + "\n"
+        + LANGUAGE.read_text()
+        + "\n"
+        + body
+        + "\n"
+        + "\n".join(theorems(b) for b in bindings)
+    )

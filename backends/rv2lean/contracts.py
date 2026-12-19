@@ -34,6 +34,8 @@ def attach(b, name, certificate, override=None):
     relation = predicate(c, b.name, "relation")
     alt_domain = conjunction(abi + [predicate(c, b.name, "domain_model m")])
     alt_post = relation.replace("_relation ", "_relation_model m ")
+    rec_domain = alt_domain.replace("_model m ", "_model r.scalar ")
+    rec_post = alt_post.replace("_model m ", "_model r.scalar ")
     bound = "2" if c.result == B else "2^32"
     mode = {"noPanic": "noPanic", "partial": "partialRun", "total": "totalRun"}[c.mode]
     args = " ".join("h" + str(i) for i in range(len(pre)))
@@ -117,6 +119,15 @@ theorem modelCorrect (m : ScalarModel) {intro} (s : State) (input : {alt_domain}
   rw [{b.name}_relation_transport]
   exact rel
 
+theorem unaryDomain (r : Recurrences) {intro} :
+    ({rec_domain}) ↔ ({source_pre}) := modelDomain r.scalar x y z
+
+theorem unaryRelation (r : Recurrences) {intro} (v : Nat) (hv : v < {bound}) :
+    {rec_post} ↔ {post} := modelRelation r.scalar x y z v hv
+
+theorem unaryCorrect (r : Recurrences) {intro} (s : State) (input : {rec_domain}) :
+    ∃ v, {machine} ∧ v < {bound} ∧ {rec_post} := modelCorrect r.scalar x y z s input
+
 theorem observedMode {intro} (s : State) (input : inputDomain x y z) :
     ∃ v, {machine} ∧ outcome .{mode} True False (outputRelation x y z v) := by
   obtain ⟨v, hret, _, hrel⟩ := portableCorrect x y z s input
@@ -124,6 +135,9 @@ theorem observedMode {intro} (s : State) (input : inputDomain x y z) :
 #print axioms modelDomain
 #print axioms modelRelation
 #print axioms modelCorrect
+#print axioms unaryDomain
+#print axioms unaryRelation
+#print axioms unaryCorrect
 #print axioms observedMode
 #print axioms domainEquivalent
 #print axioms relationEquivalent

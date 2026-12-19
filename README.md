@@ -18,6 +18,8 @@ The [ESP32 program benchmark](espbench/) contains 100 manual Rattle ports from o
 
 Our [ESP32-C3 firmware study](c3/) covers 13 of those ports using Arduino-ESP32 bindings. Ten ordinary images met their QEMU checks, including five with liveness evidence only. Lean proves model-level properties for five programs, including preemptible interrupt delivery and persistent restarts. Physical validation remains open.
 
+[Executable Lean and 100 additional sketches](programs/) brings the ESP32 study to **200 programs**. On the original 100 traces, both RV32 targets agreed with Lean on all 128 words after every event. Five earlier models now connect directly to extracted commands. For the new 100, Lean checked the Rattle control projections for arbitrary sequences of branch decisions. Eleven also have application ports compared against upstream C++ with simulated devices. Full source-to-binary equivalence remains open.
+
 ## Embedded study
 
 [100 ESP32-C3 register readers](embedded/README.md) have exact contracts proved for both RV32IM and RV32IMC. These are distinct bit layouts in one algorithm family. They are scalar Rattle ports of externally documented fields, separate from the 18/96 upstream Rattle result. [Five streaming programs](embedded/apps/README.md) exercise framing, pulse filtering, brightness control, queue monitoring and a watchdog in QEMU. The [prebuilt binaries](embedded/applications.zip) run with qemu-riscv32 and use stdin and stdout.

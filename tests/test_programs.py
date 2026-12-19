@@ -64,3 +64,17 @@ class TestPrograms(unittest.TestCase):
             )
             for r in results:
                 self.assertTrue(0 < banks[r["name"]]["transitions"] <= r["events"])
+
+    def test_native(self):
+        native = read(HERE / "native.json")
+        rows = native["cases"]
+        self.assertEqual(
+            [r["path"] for r in rows],
+            [r["path"] for r in read(HERE / "frozen.json")["programs"]],
+        )
+        for r in rows:
+            self.assertEqual(r["linked"], r["status"] in {"empty", "default"})
+            if r["status"] == "large":
+                self.assertTrue(r["large"]["linked"])
+                self.assertLessEqual(r["large"]["bytes"], 3145728)
+        self.assertEqual(sum(r["status"] in {"default", "large"} for r in rows), 69)

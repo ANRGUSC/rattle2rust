@@ -1,0 +1,808 @@
+{
+  "target": "esp32:esp32:esp32c3:FlashMode=dio",
+  "retry": "esp32:esp32:esp32c3:FlashMode=dio,PartitionScheme=huge_app",
+  "core": "3.2.1",
+  "cases": [
+    {
+      "path": "libraries/WebServer/examples/WebServer/WebServer.ino",
+      "linked": true,
+      "bytes": 1080624,
+      "sha256": "856518bf41ab10148099bd569b7667afcbf3f4dcd646b301ba7e153849420acf",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/ESP32/examples/CI/CIBoardsTest/CIBoardsTest.ino",
+      "linked": true,
+      "bytes": 335840,
+      "sha256": "15138d2da8606a31c3b861e88c84b129bb621e1656bdc56e4df6ff589f1669a6",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/ESP32/examples/RMT/RMT_EndOfTransmissionState/RMT_EndOfTransmissionState.ino",
+      "linked": true,
+      "bytes": 305072,
+      "sha256": "e7600528d88477d9bccf7ae6b7b0ad711a1d961d21f1f3aff7b542e9f5a69354",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/Insights/examples/MinimalDiagnostics/MinimalDiagnostics.ino",
+      "linked": true,
+      "bytes": 1073696,
+      "sha256": "8a4ad36a539e5913b2970fe78c738608ce7887b548988ccb83cccac294b2c482",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/BLE/examples/Client/Client.ino",
+      "linked": true,
+      "bytes": 973088,
+      "sha256": "0b40c4230848579926aa5092a4c41c3e5fc6af518a7f696bca6ae51f62b68fb7",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/ESP32/examples/Touch/TouchButtonV2/TouchButtonV2.ino",
+      "linked": false,
+      "split": "dev",
+      "status": "build failed",
+      "diagnostic": "'T1' was not declared in this scope; did you mean 'y1'?"
+    },
+    {
+      "path": "libraries/SPIFFS/examples/SPIFFS_Test/SPIFFS_Test.ino",
+      "linked": true,
+      "bytes": 330640,
+      "sha256": "b710a392d02e38aeea0d6f30ed79c44cbd6fdc13867cf9a219d819cca63df9d3",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/ESP_NOW/examples/ESP_NOW_Network/ESP_NOW_Network.ino",
+      "linked": true,
+      "bytes": 934624,
+      "sha256": "181395044630daaf23a4cc8fbc5b3c728358a07ee1e5c5860290a36356c5e11a",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/ESP32/examples/Template/ExampleTemplate/ExampleTemplate.ino",
+      "linked": true,
+      "bytes": 268096,
+      "sha256": "a98ccdbe5d8250607a309467b0be957d3021610550797ddc988727723f8cccfe",
+      "split": "dev",
+      "status": "empty"
+    },
+    {
+      "path": "libraries/PPP/examples/PPP_WIFI_BRIDGE/PPP_WIFI_BRIDGE.ino",
+      "linked": true,
+      "bytes": 1020976,
+      "sha256": "7615362498adb4b18648ce3268b656264ff0da723e215ccece5b5710c44e606e",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/SD_MMC/examples/SDMMC_time/SDMMC_time.ino",
+      "linked": false,
+      "split": "dev",
+      "status": "build failed",
+      "diagnostic": "'SD_MMC' was not declared in this scope"
+    },
+    {
+      "path": "libraries/Zigbee/examples/Zigbee_Thermostat/Zigbee_Thermostat.ino",
+      "linked": false,
+      "split": "dev",
+      "status": "build failed",
+      "diagnostic": "#error \"Zigbee coordinator mode is not selected in Tools->Zigbee mode\""
+    },
+    {
+      "path": "libraries/USB/examples/ConsumerControl/ConsumerControl.ino",
+      "linked": true,
+      "bytes": 268096,
+      "sha256": "97bdd5511e27cdf8e3c73892226b72a155946967bd326726b426b03735e5a1fe",
+      "split": "dev",
+      "status": "empty"
+    },
+    {
+      "path": "libraries/RainMaker/examples/RMakerSwitch/RMakerSwitch.ino",
+      "linked": false,
+      "split": "dev",
+      "large": {
+        "linked": true,
+        "bytes": 1997968,
+        "sha256": "98d7ee8c25416c07fac9c12dea3c275abf4db7673f921178fd7cf3359416a4b8"
+      },
+      "status": "large"
+    },
+    {
+      "path": "libraries/TFLiteMicro/examples/hello_world/hello_world.ino",
+      "linked": true,
+      "bytes": 312384,
+      "sha256": "a083d45d7443c6d8fa197ed11f19593e6d3e033f2b1a90d239c5c4c8f87ce6fe",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/ESP32/examples/ResetReason/ResetReason/ResetReason.ino",
+      "linked": true,
+      "bytes": 290976,
+      "sha256": "e25da0d4ba89c6449b02a4b0fae73f996e8f4ebc64594a2c11afe00e321311e8",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/BluetoothSerial/examples/bt_remove_paired_devices/bt_remove_paired_devices.ino",
+      "linked": false,
+      "split": "dev",
+      "status": "build failed",
+      "diagnostic": "#error Serial Bluetooth not available or not enabled. It is only available for the ESP32 chip."
+    },
+    {
+      "path": "libraries/ESP32/examples/AnalogOut/LEDCGammaFade/LEDCGammaFade.ino",
+      "linked": false,
+      "split": "dev",
+      "status": "build failed",
+      "diagnostic": "'ledcSetGammaTable' was not declared in this scope"
+    },
+    {
+      "path": "libraries/WiFi/examples/WiFiClient/WiFiClient.ino",
+      "linked": true,
+      "bytes": 937184,
+      "sha256": "9eaa2c10df40e62fa310fc1090da9edbf46ec8e41a345ceac4c0b19da42a9ef1",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/LittleFS/examples/LITTLEFS_time/LITTLEFS_time.ino",
+      "linked": true,
+      "bytes": 990480,
+      "sha256": "afb3adc56474b4bf3fdbf1bb37167364285e2646f0fa9b2bd6ad77a569e1fa98",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/HTTPClient/examples/Authorization/Authorization.ino",
+      "linked": true,
+      "bytes": 1072240,
+      "sha256": "5ef1fd219edfe8f1f8c8c28967f984b17fc8d8300b684514522fe57bda70b3a0",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/Update/examples/AWS_S3_OTA_Update/AWS_S3_OTA_Update.ino",
+      "linked": true,
+      "bytes": 966816,
+      "sha256": "f689c131f5172a43f482d3852fc41d6f8094308ce396ade1b294f074b4e83fd7",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/ESP32/examples/FreeRTOS/Queue/Queue.ino",
+      "linked": true,
+      "bytes": 284496,
+      "sha256": "f17ab378077cddc3fb8fdd2859825f01b2ab52eae3a5ba8ab87f7df05dec9f45",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/ESP32/examples/Utilities/HEXBuilder/HEXBuilder.ino",
+      "linked": true,
+      "bytes": 285792,
+      "sha256": "c8b14c2390e3df109b3a9a5cf3b944bc840ffe19c6545807acd43baab2f1fb3e",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/SD/examples/SD_time/SD_time.ino",
+      "linked": true,
+      "bytes": 1013696,
+      "sha256": "f96a0bb9622b83d11b18d1bdf9ef50df5a935035b88d066ff5cec0fdb0832c32",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/OpenThread/examples/CLI/SimpleNode/SimpleNode.ino",
+      "linked": false,
+      "split": "dev",
+      "status": "build failed",
+      "diagnostic": "'OThread' was not declared in this scope; did you mean 'read'?"
+    },
+    {
+      "path": "libraries/Matter/examples/MatterSmartButon/MatterSmartButon.ino",
+      "linked": false,
+      "split": "dev",
+      "large": {
+        "linked": true,
+        "bytes": 1626752,
+        "sha256": "9f7d217f79aacdb12e64b6d74871fb72b89fecfa0078472c062ed43d1184e89f"
+      },
+      "status": "large"
+    },
+    {
+      "path": "libraries/ESP_SR/examples/Basic/Basic.ino",
+      "linked": false,
+      "split": "dev",
+      "status": "build failed",
+      "diagnostic": "'sr_cmd_t' does not name a type"
+    },
+    {
+      "path": "libraries/ESP32/examples/Camera/CameraWebServer/CameraWebServer.ino",
+      "linked": false,
+      "split": "dev",
+      "status": "build failed",
+      "diagnostic": "esp_camera.h: No such file or directory"
+    },
+    {
+      "path": "libraries/ESP32/examples/Serial/onReceiveExample/onReceiveExample.ino",
+      "linked": true,
+      "bytes": 284880,
+      "sha256": "5478b923ed37784269347ee9f5c38c7a25dec44ce6c31319cde950ed004199d2",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/WebServer/examples/SimpleAuthentification/SimpleAuthentification.ino",
+      "linked": true,
+      "bytes": 970752,
+      "sha256": "f87c518791220c5ca2a415699891b6e931c86e884faa15e1dc33568f4251d34b",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/ESP32/examples/RMT/RMT_LED_Blink/RMT_LED_Blink.ino",
+      "linked": true,
+      "bytes": 307216,
+      "sha256": "1e8eb3b251d00d5221cb12d6922e1fff84553b634582d78f131776e05d4bddca",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/Insights/examples/DiagnosticsSmokeTest/DiagnosticsSmokeTest.ino",
+      "linked": true,
+      "bytes": 1074304,
+      "sha256": "9f5630a5e0675478f5a7e5d86e50f25ce56447632ea8b585a82d130ff7e9e8f8",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/BLE/examples/BLE5_multi_advertising/BLE5_multi_advertising.ino",
+      "linked": true,
+      "bytes": 952928,
+      "sha256": "1f50e9514f8ca487dbb514f46d95ddb7a795ea98dde7e2cdd05bdd586b38009a",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/ESP32/examples/Touch/TouchButton/TouchButton.ino",
+      "linked": false,
+      "split": "dev",
+      "status": "build failed",
+      "diagnostic": "'touchInterruptSetThresholdDirection' was not declared in this scope"
+    },
+    {
+      "path": "libraries/SPIFFS/examples/SPIFFS_time/SPIFFS_time.ino",
+      "linked": true,
+      "bytes": 983584,
+      "sha256": "982120d68002bae18340201c515fbd58c94108c04907a36e19596f38b216f912",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/PPP/examples/PPP_Basic/PPP_Basic.ino",
+      "linked": true,
+      "bytes": 559664,
+      "sha256": "3bbadce3b5659d6017cb638f081f7d571c2ebeb02a6e9f62b06d43281915ead5",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/SD_MMC/examples/SD2USBMSC/SD2USBMSC.ino",
+      "linked": false,
+      "split": "dev",
+      "status": "build failed",
+      "diagnostic": "#error Device does not support USB_OTG or native USB CDC/JTAG is selected"
+    },
+    {
+      "path": "libraries/Zigbee/examples/Zigbee_Color_Dimmable_Light/Zigbee_Color_Dimmable_Light.ino",
+      "linked": false,
+      "split": "dev",
+      "status": "build failed",
+      "diagnostic": "#error \"Zigbee end device mode is not selected in Tools->Zigbee mode\""
+    },
+    {
+      "path": "libraries/USB/examples/USBVendor/USBVendor.ino",
+      "linked": true,
+      "bytes": 268096,
+      "sha256": "f7505737724e105f6cae1707ce4976acdaee46edfdb512bd44525f8d8883c251",
+      "split": "dev",
+      "status": "empty"
+    },
+    {
+      "path": "libraries/RainMaker/examples/RMakerSonoffDualR3/RMakerSonoffDualR3.ino",
+      "linked": false,
+      "split": "dev",
+      "large": {
+        "linked": true,
+        "bytes": 1987120,
+        "sha256": "dfdb41c1ee90f7daaf64db6f53e1121f1de608c18f2a3dabfa07d51c74f78a20"
+      },
+      "status": "large"
+    },
+    {
+      "path": "libraries/BluetoothSerial/examples/SerialToSerialBT_SSP/SerialToSerialBT_SSP.ino",
+      "linked": false,
+      "split": "dev",
+      "status": "build failed",
+      "diagnostic": "#error Serial Port Profile for Bluetooth is not available or not enabled. It is only available for the ESP32 chip."
+    },
+    {
+      "path": "libraries/WiFi/examples/WiFiClientEvents/WiFiClientEvents.ino",
+      "linked": true,
+      "bytes": 922032,
+      "sha256": "7ee3da96b4ad074badb9eab12f18d7770ea1f5b405119e3b6d5f80a94d55ff27",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/LittleFS/examples/LITTLEFS_test/LITTLEFS_test.ino",
+      "linked": true,
+      "bytes": 334400,
+      "sha256": "5d8954695c857552cc7de2877cec21e6f7050092fe16c51b01316dfba67101df",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/HTTPClient/examples/HTTPClientEnterprise/HTTPClientEnterprise.ino",
+      "linked": true,
+      "bytes": 1130656,
+      "sha256": "29babc568aad207bc3130dfde14b7ddd3c6190dc33c97b762b09f279fe962318",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/Update/examples/SD_Update/SD_Update.ino",
+      "linked": true,
+      "bytes": 380592,
+      "sha256": "13b4b77d163f191383c5b8fe79c26fa41106d59e3e878a8e3df1d9332c135ede",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/ESP32/examples/FreeRTOS/BasicMultiThreading/BasicMultiThreading.ino",
+      "linked": true,
+      "bytes": 317552,
+      "sha256": "926681bc7df1e49599cf5941790564a8528d4faa583064d6d0759ecf8d6c7e40",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/ESP32/examples/Utilities/MD5Builder/MD5Builder.ino",
+      "linked": true,
+      "bytes": 286048,
+      "sha256": "0392c0315b30bde7bbf75fc9431dc6e9a690104864b095f52cf80b7ea48fdb3a",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/SD/examples/SD_Test/SD_Test.ino",
+      "linked": true,
+      "bytes": 374800,
+      "sha256": "d44622bf8a6d1bddac2150e74fb086ae5ec3d83e781ec2d9b3cb9747e6a62ab8",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/OpenThread/examples/CLI/SimpleCLI/SimpleCLI.ino",
+      "linked": false,
+      "split": "dev",
+      "status": "build failed",
+      "diagnostic": "'OThread' was not declared in this scope; did you mean 'read'?"
+    },
+    {
+      "path": "libraries/Matter/examples/MatterMinimum/MatterMinimum.ino",
+      "linked": false,
+      "split": "dev",
+      "large": {
+        "linked": true,
+        "bytes": 1648256,
+        "sha256": "0c2b58b1aebe50b618f62f16f918d8264ce9a382c179d0d562c199b5e12e9ddc"
+      },
+      "status": "large"
+    },
+    {
+      "path": "libraries/ESP32/examples/Serial/OnReceiveError_BREAK_Demo/OnReceiveError_BREAK_Demo.ino",
+      "linked": true,
+      "bytes": 287024,
+      "sha256": "0cc6d37b37bdfac986ad88b4f56afeeb0634f9535d42c8b292737844f641f7a1",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/WebServer/examples/HttpBasicAuthSHA1orBearerToken/HttpBasicAuthSHA1orBearerToken.ino",
+      "linked": true,
+      "bytes": 1050208,
+      "sha256": "0e0d5f9d45b2e7229452dc4831b8a2ec4057ca3634e74e8329845e2d2bb682df",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/ESP32/examples/RMT/RMTCallback/RMTCallback.ino",
+      "linked": true,
+      "bytes": 370928,
+      "sha256": "66c0c209b0c9d0512501c1fdb3f94708731e83aa15f476187bf2defa3d1e9063",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/BLE/examples/Beacon_Scanner/Beacon_Scanner.ino",
+      "linked": true,
+      "bytes": 960064,
+      "sha256": "79fdffd866866cf65b5e26402c43598e103fd0d1b9e3613b0ee3ec33dacbd4bc",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/ESP32/examples/Touch/TouchRead/TouchRead.ino",
+      "linked": false,
+      "split": "dev",
+      "status": "build failed",
+      "diagnostic": "'T1' was not declared in this scope; did you mean 'y1'?"
+    },
+    {
+      "path": "libraries/SD_MMC/examples/SDMMC_Test/SDMMC_Test.ino",
+      "linked": false,
+      "split": "dev",
+      "status": "build failed",
+      "diagnostic": "'SD_MMC' was not declared in this scope"
+    },
+    {
+      "path": "libraries/Zigbee/examples/Zigbee_On_Off_Light/Zigbee_On_Off_Light.ino",
+      "linked": false,
+      "split": "dev",
+      "status": "build failed",
+      "diagnostic": "#error \"Zigbee end device mode is not selected in Tools->Zigbee mode\""
+    },
+    {
+      "path": "libraries/USB/examples/CompositeDevice/CompositeDevice.ino",
+      "linked": true,
+      "bytes": 268096,
+      "sha256": "b6eb57f2a4306afe164c43b8a0090a50dc1ac79cce20ac07e599b67591045bd0",
+      "split": "dev",
+      "status": "empty"
+    },
+    {
+      "path": "libraries/RainMaker/examples/RMakerCustomAirCooler/RMakerCustomAirCooler.ino",
+      "linked": false,
+      "split": "dev",
+      "large": {
+        "linked": true,
+        "bytes": 1972064,
+        "sha256": "1c61392297439ae58ae40dabdbaeb2b4d25a0445552ce76f68dceb05b09af7b9"
+      },
+      "status": "large"
+    },
+    {
+      "path": "libraries/BluetoothSerial/examples/SerialToSerialBT/SerialToSerialBT.ino",
+      "linked": false,
+      "split": "dev",
+      "status": "build failed",
+      "diagnostic": "#error Serial Port Profile for Bluetooth is not available or not enabled. It is only available for the ESP32 chip."
+    },
+    {
+      "path": "libraries/Update/examples/OTAWebUpdater/OTAWebUpdater.ino",
+      "linked": true,
+      "bytes": 1037184,
+      "sha256": "368adff007b606e6bf6bb2f27fbc18a40a6a04732add67746da39ad00dd91797",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/ESP32/examples/Utilities/SHA1Builder/SHA1Builder.ino",
+      "linked": true,
+      "bytes": 292336,
+      "sha256": "9cfd1451abeed85061d9d445504d3db1633051f5cc0406631b93a2af76929950",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/OpenThread/examples/CLI/SimpleThreadNetwork/ExtendedRouterNode/ExtendedRouterNode.ino",
+      "linked": false,
+      "split": "dev",
+      "status": "build failed",
+      "diagnostic": "'OThread' was not declared in this scope; did you mean 'read'?"
+    },
+    {
+      "path": "libraries/Matter/examples/MatterDimmableLight/MatterDimmableLight.ino",
+      "linked": false,
+      "split": "dev",
+      "large": {
+        "linked": true,
+        "bytes": 1658720,
+        "sha256": "5fbf4093191d9ec1bf58ae885c948cd8945a088d7f5c49cf026d3f2668a8e58d"
+      },
+      "status": "large"
+    },
+    {
+      "path": "libraries/ESP32/examples/Serial/Serial_STD_Func_OnReceive/Serial_STD_Func_OnReceive.ino",
+      "linked": true,
+      "bytes": 285280,
+      "sha256": "c98d5a31ab3478307925034770e840589588647255650c7c2eaf8a5be75f7192",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/WebServer/examples/AdvancedWebServer/AdvancedWebServer.ino",
+      "linked": true,
+      "bytes": 1021248,
+      "sha256": "922632579f42557854ee64b8f006faa05410dcc2d5d5c65e23419d710842aa08",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/ESP32/examples/RMT/RMTReadXJT/RMTReadXJT.ino",
+      "linked": true,
+      "bytes": 371456,
+      "sha256": "72b57b81e73dad23ce83dd29f6b5b2906fe8afbcf95293fd04766f1b40448f4f",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/ESP32/examples/Touch/TouchInterrupt/TouchInterrupt.ino",
+      "linked": false,
+      "split": "dev",
+      "status": "build failed",
+      "diagnostic": "'T2' was not declared in this scope; did you mean 'TX'?"
+    },
+    {
+      "path": "libraries/Zigbee/examples/Zigbee_Temperature_Sensor/Zigbee_Temperature_Sensor.ino",
+      "linked": false,
+      "split": "dev",
+      "status": "build failed",
+      "diagnostic": "#error \"Zigbee end device mode is not selected in Tools->Zigbee mode\""
+    },
+    {
+      "path": "libraries/USB/examples/HIDVendor/HIDVendor.ino",
+      "linked": true,
+      "bytes": 268096,
+      "sha256": "40da7a6c61a467f4e0fe43b0892085f32353546e5dc26328b97552b1d49bdc54",
+      "split": "dev",
+      "status": "empty"
+    },
+    {
+      "path": "libraries/RainMaker/examples/RMakerCustom/RMakerCustom.ino",
+      "linked": false,
+      "split": "dev",
+      "large": {
+        "linked": true,
+        "bytes": 1984880,
+        "sha256": "8335d0587c8632dc2ba61a33c99d20365de30287173f5734fa0d06b8a947899c"
+      },
+      "status": "large"
+    },
+    {
+      "path": "libraries/BluetoothSerial/examples/SerialToSerialBTM/SerialToSerialBTM.ino",
+      "linked": false,
+      "split": "dev",
+      "status": "build failed",
+      "diagnostic": "#error Serial Port Profile for Bluetooth is not available or not enabled. It is only available for the ESP32 chip."
+    },
+    {
+      "path": "libraries/Update/examples/HTTPS_OTA_Update/HTTPS_OTA_Update.ino",
+      "linked": true,
+      "bytes": 1059440,
+      "sha256": "27720794f28aaa5e3aa1bcd2038fa02cda9cf25a46b5deb2a9b9bfb70c387d03",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/OpenThread/examples/CLI/COAP/coap_switch/coap_switch.ino",
+      "linked": false,
+      "split": "dev",
+      "status": "build failed",
+      "diagnostic": "'ot_device_role_t' has not been declared"
+    },
+    {
+      "path": "libraries/Matter/examples/MatterOnIdentify/MatterOnIdentify.ino",
+      "linked": false,
+      "split": "dev",
+      "large": {
+        "linked": true,
+        "bytes": 1649952,
+        "sha256": "9458e4a85b88d43b36a1b5f4d44a09763b2cdc158b0ec610558aeb50811e4eec"
+      },
+      "status": "large"
+    },
+    {
+      "path": "libraries/ESP32/examples/Serial/OnReceive_Demo/OnReceive_Demo.ino",
+      "linked": true,
+      "bytes": 285536,
+      "sha256": "6dab497e967c86a8750b33a24db629e7e9ea8b988052056a64940baa54c43a93",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/WebServer/examples/HttpBasicAuth/HttpBasicAuth.ino",
+      "linked": true,
+      "bytes": 1040400,
+      "sha256": "0854462a7374989926fc3d6dc803370b5e24699528cb4712f631844d3de30d56",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/ESP32/examples/RMT/RMT_CPUFreq_Test/RMT_CPUFreq_Test.ino",
+      "linked": true,
+      "bytes": 305552,
+      "sha256": "3ae606b2ce5e2c4dd1021316ae5bf99598c98607f1c7f1e5515d8889e6283550",
+      "split": "dev",
+      "status": "default"
+    },
+    {
+      "path": "libraries/Zigbee/examples/Zigbee_Color_Dimmer_Switch/Zigbee_Color_Dimmer_Switch.ino",
+      "linked": false,
+      "split": "dev",
+      "status": "build failed",
+      "diagnostic": "#error \"Zigbee coordinator mode is not selected in Tools->Zigbee mode\""
+    },
+    {
+      "path": "libraries/HTTPUpdate/examples/httpUpdate/httpUpdate.ino",
+      "linked": true,
+      "bytes": 1011808,
+      "sha256": "ec4288874687b0ca1f2c8f7e8f31fd81655267bc8a071fc8edafd140bc476a3c",
+      "split": "held",
+      "status": "default"
+    },
+    {
+      "path": "libraries/HTTPUpdate/examples/httpUpdateSPIFFS/httpUpdateSPIFFS.ino",
+      "linked": true,
+      "bytes": 1011184,
+      "sha256": "66bb0c2f6044cb85f84e546059590abaac6f4df7aa8d403f3b181affda2709ca",
+      "split": "held",
+      "status": "default"
+    },
+    {
+      "path": "libraries/HTTPUpdate/examples/httpUpdateSecure/httpUpdateSecure.ino",
+      "linked": true,
+      "bytes": 1111968,
+      "sha256": "8084053acfb7a65cc021d28b9a65d565fb70a9ab8af7c59eac49627511371110",
+      "split": "held",
+      "status": "default"
+    },
+    {
+      "path": "libraries/ArduinoOTA/examples/BasicOTA/BasicOTA.ino",
+      "linked": true,
+      "bytes": 1006704,
+      "sha256": "d415463571fcef59c89396287742c43a8cbd2522c90037438708f8daeec4b817",
+      "split": "held",
+      "status": "default"
+    },
+    {
+      "path": "libraries/FFat/examples/FFat_Test/FFat_Test.ino",
+      "linked": true,
+      "bytes": 348848,
+      "sha256": "ce214b6af50b1f6f257fbe5ebea858370090ca60b080c2a7a66c17e5918cf10a",
+      "split": "held",
+      "status": "default"
+    },
+    {
+      "path": "libraries/FFat/examples/FFat_time/FFat_time.ino",
+      "linked": true,
+      "bytes": 991232,
+      "sha256": "aafa12387ef4ac09ade957e2d0417a62fb15df32d97b95d17c337260e2453535",
+      "split": "held",
+      "status": "default"
+    },
+    {
+      "path": "libraries/WiFiProv/examples/WiFiProv/WiFiProv.ino",
+      "linked": false,
+      "split": "held",
+      "large": {
+        "linked": true,
+        "bytes": 1629376,
+        "sha256": "b015e7e25622079a5d0fbd5fc4be7c76f067ef1e230fe66f2a9e454f72503b3e"
+      },
+      "status": "large"
+    },
+    {
+      "path": "libraries/NetworkClientSecure/examples/WiFiClientInsecure/WiFiClientInsecure.ino",
+      "linked": true,
+      "bytes": 1032304,
+      "sha256": "4f4bf5646759c87db45bc42ca13147e85983e89e40d210ab50bcf36de09dc686",
+      "split": "held",
+      "status": "default"
+    },
+    {
+      "path": "libraries/NetworkClientSecure/examples/WiFiClientPSK/WiFiClientPSK.ino",
+      "linked": true,
+      "bytes": 1032336,
+      "sha256": "595658a809477fcf52fc68f6d7952dffc6238d7a50abeeba603dbbd41b7cab29",
+      "split": "held",
+      "status": "default"
+    },
+    {
+      "path": "libraries/NetworkClientSecure/examples/WiFiClientSecure/WiFiClientSecure.ino",
+      "linked": true,
+      "bytes": 1034160,
+      "sha256": "a614ed243cd710b92e847b2e83f22babc097f6d5480a6321e915f82877df037d",
+      "split": "held",
+      "status": "default"
+    },
+    {
+      "path": "libraries/NetworkClientSecure/examples/WiFiClientSecureEnterprise/WiFiClientSecureEnterprise.ino",
+      "linked": true,
+      "bytes": 1095184,
+      "sha256": "7909c0a3c213e826067e84cb058122de685a48283375b99301dc31a9c00778f1",
+      "split": "held",
+      "status": "default"
+    },
+    {
+      "path": "libraries/NetworkClientSecure/examples/WiFiClientSecureProtocolUpgrade/WiFiClientSecureProtocolUpgrade.ino",
+      "linked": true,
+      "bytes": 1033312,
+      "sha256": "7d578a9abf7b13d2e8d8bd0a127ea12de8d5fd36696f1817fffdab3e0ec56bd3",
+      "split": "held",
+      "status": "default"
+    },
+    {
+      "path": "libraries/NetworkClientSecure/examples/WiFiClientShowPeerCredentials/WiFiClientShowPeerCredentials.ino",
+      "linked": true,
+      "bytes": 1074336,
+      "sha256": "66e9f1b0a7de65ebe9d029d8bdccbf0a7104f4920e2c1a0ba2b370ddf36f9b2d",
+      "split": "held",
+      "status": "default"
+    },
+    {
+      "path": "libraries/NetworkClientSecure/examples/WiFiClientTrustOnFirstUse/WiFiClientTrustOnFirstUse.ino",
+      "linked": true,
+      "bytes": 1045760,
+      "sha256": "18706d5effe30550286f668eeadc927994173c8a3da47b68a90735492ca2b679",
+      "split": "held",
+      "status": "default"
+    },
+    {
+      "path": "libraries/HTTPUpdateServer/examples/WebUpdater/WebUpdater.ino",
+      "linked": true,
+      "bytes": 1045616,
+      "sha256": "daaf9e39fde01091a1e26b3e40fd9676fcb5f39c21b1661705463750de4b8893",
+      "split": "held",
+      "status": "default"
+    },
+    {
+      "path": "libraries/ESP32/examples/HWCDC_Events/HWCDC_Events.ino",
+      "linked": true,
+      "bytes": 317360,
+      "sha256": "f946563e8a5edd428d2f7b77f312b1ea83ae9499b4ef871cc74152349e944e8c",
+      "split": "held",
+      "status": "default"
+    },
+    {
+      "path": "libraries/ESP32/examples/DeepSleep/ExternalWakeUp/ExternalWakeUp.ino",
+      "linked": false,
+      "split": "held",
+      "status": "build failed",
+      "diagnostic": "'GPIO_NUM_33' was not declared in this scope; did you mean 'GPIO_NUM_3'?"
+    },
+    {
+      "path": "libraries/ESP32/examples/DeepSleep/SmoothBlink_ULP_Code/SmoothBlink_ULP_Code.ino",
+      "linked": false,
+      "split": "held",
+      "status": "build failed",
+      "diagnostic": "esp32/ulp.h: No such file or directory"
+    },
+    {
+      "path": "libraries/ESP32/examples/DeepSleep/TimerWakeUp/TimerWakeUp.ino",
+      "linked": true,
+      "bytes": 290912,
+      "sha256": "9c587b7caebe91ccd494ddefb7340052d06d6afd7fe87055ff4fc20db341778c",
+      "split": "held",
+      "status": "default"
+    },
+    {
+      "path": "libraries/ESP32/examples/DeepSleep/TouchWakeUp/TouchWakeUp.ino",
+      "linked": false,
+      "split": "held",
+      "status": "build failed",
+      "diagnostic": "'esp_sleep_get_touchpad_wakeup_status' was not declared in this scope; did you mean 'esp_sleep_get_gpio_wakeup_status'?"
+    }
+  ]
+}

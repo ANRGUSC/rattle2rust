@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "rattle2rust"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["z3-solver==4.15.4.0","pyelftools==0.33","unicorn==2.1.4"]
+[project.scripts]
+rattle2rust="r2r.cli:entry"
+[tool.setuptools]
+packages=["r2r"]

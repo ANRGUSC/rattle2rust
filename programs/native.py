@@ -7,9 +7,10 @@ HERE = Path(__file__).resolve().parent
 target = "esp32:esp32:esp32c3:FlashMode=dio"
 
 
-def main(sdk, split):
+def main(sdk, split, large=False):
     rows = json.loads((HERE / "frozen.json").read_text())["programs"]
-    out = HERE.parent / "build/expanded" / split
+    base = HERE.parent / "build/expanded" / split
+    out = base / "large" if large else base
     out.mkdir(parents=True, exist_ok=True)
     for i, r in reversed(list(enumerate(rows))):
         if r["split"] != split:
@@ -20,6 +21,10 @@ def main(sdk, split):
             raise ValueError(source)
         name = str(i).zfill(3)
         status = out / (name + ".json")
+        if large:
+            original = base / (name + ".log")
+            if not original.exists() or "Sketch too big" not in original.read_text():
+                continue
         if status.exists():
             continue
         with tempfile.TemporaryDirectory() as tmp:
@@ -36,12 +41,12 @@ def main(sdk, split):
                         "--build-path",
                         str(Path(tmp) / "build"),
                         "-b",
-                        target,
+                        target + (",PartitionScheme=huge_app" if large else ""),
                         "--output-dir",
                         str(m),
                         str(folder),
                     ],
-                    timeout=180,
+                    timeout=360,
                     stdout=subprocess.PIPE,
                     stderr=subprocess.STDOUT,
                 )
@@ -60,4 +65,4 @@ def main(sdk, split):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), sys.argv[2])
+    main(Path(sys.argv[1]), sys.argv[2], "--large" in sys.argv)

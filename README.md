@@ -1,0 +1,86 @@
+# Rattle2Rust
+
+Run a scalar subset of Rattle on **32-bit RISC-V**. Rattle2Rust translates functions into safe, allocation-free `no_std` Rust, links one executable per function and checks the resulting RV32IM or RV32IMC machine code with [RV2Lean](https://github.com/ANRGUSC/rv2lean). It also supports constrained model proposals, offline replay, a C caller and an experimental ESP32-C3 project.
+
+[Anthropic's pinned compiler supports x86-64 Linux only](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/README.md#L25). This project takes a second route from the source to the target. **There is no proof yet that the Rattle frontend, MIR and AnTT specifications agree with our interpretation.** A successful application check covers a Lean expression derived from the source under stated assumptions. It cannot transfer an original Rattle proof automatically.
+
+[Research report](REPORT.md) · [Coverage and refusals](docs/coverage.md) · [Architecture and trust](docs/architecture.md) · [ESP32-C3](esp32c3/README.md) · [Proof index](evidence/index.json)
+
+## Try it
+
+Use an x86-64 Linux development machine with Python 3.11 or newer, venv, Git, GCC, rustup and [elan](https://github.com/leanprover/elan) on PATH. You need network access during setup and space for a sibling RV2Lean checkout and the Rust and Lean toolchains. For the second emulator and C comparison install Clang 19 and qemu-user, including `qemu-riscv32`. Run commands from the root of the Git checkout.
+
+```sh
+scripts/setup.sh && scripts/demo.sh
+```
+
+The demo translates a maximum with a postcondition and runs six checks covering maximum, bounded increment and modular multiply-add on both targets. Look for six lines containing `application`. Add `--qemu` to the demo to run both emulators. No model, credentials, device or Rattle bootstrap is needed. To try translation alone use `python3 -m venv .venv && .venv/bin/pip install -e .` and the launcher below.
+
+```sh
+./rattle2rust translate examples/max.rt
+./rattle2rust ir examples/bounded.rt
+./rattle2rust build examples/window.rt --target rv32imc
+./rattle2rust test examples/median.rt --target rv32imc --qemu
+./rattle2rust verify examples/bounded.rt --target rv32imc --qemu
+./rattle2rust benchmark --limit 32
+```
+
+Activate `.venv` to use the installed `rattle2rust` command. The launcher activates it automatically. Pass `--out DIRECTORY` to isolate runs. Otherwise files are written under `build/<stem>` or `build/<split>`. Use a fresh directory for a new experiment. Select the architecture explicitly when comparing both. RV32IM is the default.
+
+### What a result says
+
+| Result | Interpretation |
+|---|---|
+| build | rustc and rust-lld produced an ELF for the named entry |
+| test | In-domain reference vectors matched the ELF under Unicorn, and QEMU when selected |
+| state | Lean equates lifted and modeled machine execution at every fuel and stop value |
+| scalar | A total return and frame theorem also holds for an extracted function under the modeled calling convention |
+| application | A separate Lean function derived from the source equals the extracted result throughout the represented domain. Explicit postconditions get another theorem |
+| End-to-end | Open for every input |
+
+`verify` exits 0 for application success on every function, 2 for a weaker checked level and nonzero on errors. Read the named `.lean` file, its `.audit` and any `.failure` diagnostic in the output directory. The ABI uses a distinguished return address of zero for the scalar proofs. Callers must satisfy all original preconditions. The Rust output preserves them as comments and does not insert runtime checks.
+
+## Reproduce or extend the experiments
+
+```sh
+source .venv/bin/activate
+python -m unittest discover -s tests -v
+python scripts/check_evidence.py
+python scripts/check_evidence.py --kernel
+scripts/esp32c3.sh --qemu
+./rattle2rust benchmark --split dev --proofs 16 --qemu
+R2R_LEAN_THREADS=3 R2R_LEAN_MEMORY=1850 python scripts/certify.py build/dev 1040
+./rattle2rust benchmark --split challenge --qemu
+python scripts/certify.py build/challenge 96 --state-only
+python scripts/mutations.py
+python scripts/compare.py
+```
+
+The fast evidence check links every archived ELF to its result, digest, literal instructions, address and audited theorem names. The kernel option also rechecks the selected modules with Lean and may take several minutes. For batches, `R2R_LEAN_MEMORY` sets Lean's memory limit in MiB per invocation. The default is 1024. Raise it on larger machines if needed. Benchmark JSON files preserve failures. `--proofs N` attempts application validation on the first N translated functions. `--qemu` in benchmark mode checks the first 16 translated functions. `certify.py` is a separate batch pass for machine theorems. The two comparison and mutation scripts update their files in `results/`. Use a separate checkout to preserve recorded observations.
+
+```sh
+scripts/setup.sh --corpus
+./rattle2rust benchmark --split external --proofs 36 --qemu
+./rattle2rust benchmark --split held --out build/expanded --proofs 10 --qemu
+python scripts/refine.py
+```
+
+Use the frozen commit identified in the [report](REPORT.md) for the original held-out evaluation. Current reruns are follow-ups. The optional `scripts/setup.sh --with-rattle` also attempts to build AnTT for `./rattle2rust grammar examples/max.rt`. This experimental syntax hook has not completed validation here. See [pins.env](pins.env) for upstream revisions. The installer checks existing sibling checkouts and refuses a version mismatch.
+
+## Model-assisted experiment
+
+```sh
+./rattle2rust assist examples/midpoint.rt --arm A --replay results/replay.json
+.venv/bin/python scripts/ablate.py
+```
+
+Replay uses prompt digests. It never contacts a service. A new prompt without a recording fails explicitly. The experiment retains the old missing rule for controlled comparison. Default translation now lowers midpoint deterministically. The CLI handles one parsed function per proposal. It cannot ask a model to circumvent a rejected contract.
+
+For fresh local inference, install a compatible llama-cpp-python build and run `python scripts/ablate.py --gguf /path/to/model.gguf` with a Qwen-compatible chat template. For an OpenAI-compatible structured endpoint set `R2R_ENDPOINT` to the full chat completions URL, `R2R_MODEL` and optionally `R2R_TOKEN`. Use `--api` with the study or omit `--replay` on assist and pass `--record build/responses.json`. Only select a remote endpoint when authorized to send the source and diagnostics to it. The API path has not been exercised against a live service.
+
+## Layout and licensing
+
+- `r2r/` contains the parser, evaluator, SMT checks, model adapter, renderer, compiler, emulators and Lean proof generator.
+- `examples/`, `baselines/`, `esp32c3/` and `scripts/` contain source examples, hand implementations, C integration and experiment drivers.
+- `results/` contains raw observations. `evidence/` contains individual RV32 ELF files, selected Lean modules, audits and a machine-readable index.
+- Original project code uses the [BSD 3-Clause license](LICENSE). Rattle excerpts retain upstream terms and notices under [licenses](licenses/). Generated RV2Lean proofs include work under [RV2Lean's BSD license](licenses/RV2Lean-BSD). Dependencies and model weights remain separately licensed. The model weights are not distributed.

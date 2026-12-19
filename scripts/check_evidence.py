@@ -21,12 +21,19 @@ def check_evidence(kernel=False):
     evidence = ROOT / "evidence"
     manifest = read(evidence / "index.json")
     entry = {}
-    for split in ["development", "challenge", "external", "held"]:
+    for split in ["development", "challenge", "external", "held", "expanded"]:
         for row in read(ROOT / f"results/{split}.json")["rows"]:
             if not row["translated"]:
                 continue
             for target in ["rv32im", "rv32imc"]:
                 key = row["name"] + "_" + target
+                if split == "expanded" and key in entry:
+                    demand(
+                        entry[key][2] == row[target]["elf_sha256"]
+                        and entry[key][3].src == row["source"],
+                        "frozen input drift",
+                    )
+                    continue
                 demand(key not in entry, "duplicate " + key)
                 rec = row[target]
                 demand(rec["passed"] > 0 and rec["linked"], "test status")

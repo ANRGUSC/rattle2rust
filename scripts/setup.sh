@@ -20,7 +20,9 @@ get_source(){
 rvdir=$PWD/../rv2lean
 get_source https://github.com/ANRGUSC/rv2lean.git "$rvdir" "$RV2LEAN"
 (cd "$rvdir" && lake build RV2Lean.Layout)
-if [[ "${1:-}" == --with-rattle ]]; then
+if [[ "${1:-}" == --with-rattle || "${1:-}" == --corpus ]]; then
     get_source https://github.com/anthropics/rattle.git "$PWD/../rattle" "$RATTLE"
-    (cd ../rattle/antt && CARGO_PROFILE_RELEASE_LTO=off CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16 CARGO_PROFILE_RELEASE_OPT_LEVEL=1 cargo build --locked --release -p antt -j1 --config 'profile.release.package.antt-elab.opt-level=0')
+fi
+if [[ "${1:-}" == --with-rattle ]]; then
+    (cd ../rattle/antt && CARGO_PROFILE_RELEASE_LTO=off CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16 CARGO_PROFILE_RELEASE_OPT_LEVEL=1 cargo build --locked --release -p antt -j1 --config 'profile.release.package.antt-elab.opt-level=0' --config 'profile.release.package.antt-elab.codegen-units=128')
 fi

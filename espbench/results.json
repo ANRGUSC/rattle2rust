@@ -120,6 +120,26 @@
     "rv32imc": "pass"
   },
   {
+    "sketch": "CaptivePortal",
+    "blob": "7759aa09a1c660f1eaa9ff2a5b2699ccadb00bd7",
+    "events": 30,
+    "operations": 125,
+    "trace": "40bbdad9e69d8c72c9aa116154469c2910311abc7bd0dee33d1aa3e5cb9735a8",
+    "port": "01d932e599b973b9961a3347c94adcf13bebdf72978f62b367647ac34e8c16b9",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "ES8388_loopback",
+    "blob": "43232be8354b65ec686f5c919aee412d48cb06b3",
+    "events": 30,
+    "operations": 86,
+    "trace": "14a8010ea6787b1df6ef227172027e4c26c8330484ba667eaa737fa013bd9794",
+    "port": "278cd8d648b80a1e5759a58b977b734b04831892218896187e03796e2ac1b6d0",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
     "sketch": "ESP_NBNST",
     "blob": "219901a7e2755f782ba50fa5abb8c48e95276f76",
     "events": 30,
@@ -200,6 +220,16 @@
     "rv32imc": "pass"
   },
   {
+    "sketch": "ETH_WIFI_BRIDGE",
+    "blob": "ba89d5de60723c861d00bca15c875723b8a24fac",
+    "events": 113,
+    "operations": 184,
+    "trace": "5d3e01eb897c0609ea83ce8b50f80c238ee8a2b9e4af7127438f8da5c21f9a79",
+    "port": "78035bf6bc79d5c02d5a035f3ba1a3fd032d35fbf9df24c24779d6a8db135aee",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
     "sketch": "EddystoneTLM_Beacon",
     "blob": "d66ceb53b696f07c1127c9335e74e6b68bf3918e",
     "events": 5,
@@ -266,6 +296,16 @@
     "operations": 140,
     "trace": "bf4fdeb337a26a98aac68ff174d319ab71e8eeea3b0b1ae657729b4e410f61b5",
     "port": "d08d5042ba10eb5765a855c4b918d4511b8db88ec22df47894b27419be1aac8f",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "Record_to_WAV",
+    "blob": "e8f09554cb813a9cc20f1680a4486f809656d6ca",
+    "events": 36,
+    "operations": 84,
+    "trace": "0f3dba1f979ea51bfabc4161ca66bf5114d598ecf671ff37be32696b85a9f608",
+    "port": "2d56bdc9639adf94d9193a902b3f9722d7ec1853d548fdc53fda0b751d217eea",
     "rv32im": "pass",
     "rv32imc": "pass"
   },
@@ -506,6 +546,16 @@
     "operations": 1331,
     "trace": "bac4232b15944be37953fd6ec00e5356269f23de08d9167a73c5d6ff4bd64819",
     "port": "233dfaaaf353c41a4022057b1f679bb7072eac1a788ae62ea425c92eb5ec4879",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "WiFiExtender",
+    "blob": "c7f95c1b416eeaef2a8e7a1aa49d2f9bdc858b63",
+    "events": 113,
+    "operations": 176,
+    "trace": "e000c18a649c00b97f03271740e5079f1b48f7d0444f613c238aea50a6f552be",
+    "port": "3ef91ec617fed23ab722541be9fa06ceeec45f1ef7e1ec6e89e850d4cfb97396",
     "rv32im": "pass",
     "rv32imc": "pass"
   },

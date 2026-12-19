@@ -70,6 +70,12 @@ int main() {
   scenarios = 1;
   rounds = 34;
 #endif
+#ifdef CASE_Record_to_WAV
+  scenarios = 6;
+#endif
+#if defined(CASE_WiFiExtender) || defined(CASE_ETH_WIFI_BRIDGE)
+  rounds = 12;
+#endif
   for (seed = 0; seed < scenarios; seed++) {
     cycleNo = 0;
 #ifdef CASE_BLE5_periodic_sync
@@ -237,6 +243,18 @@ int main() {
 #endif
 #ifdef CASE_TWAItransmit
       ticks += 700;
+#endif
+#if defined(CASE_WiFiExtender) || defined(CASE_ETH_WIFI_BRIDGE)
+      if (seed) {
+        const u order[] = {6, 0, 1, 2, 7, 9, 10, 8, 3, 4, 5, 11};
+        u status = order[cycleNo];
+        emit(0, 2, status);
+        arduino_event_info_t info{};
+        if (status == 9)
+          info.wifi_ap_staipassigned.ip.addr =
+              emit(427, 0, 0, 0xc0a80402 + seed);
+        Network.cb(status, info);
+      }
 #endif
 #ifdef ETHERNET_CASE
       if (!cycleNo)

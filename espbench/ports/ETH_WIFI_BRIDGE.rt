@@ -1,0 +1,29 @@
+pub fn program(s: &mut [u32], event: u32, arg: u32, io: fn(u32,u32,u32) -> u32) {
+    if event == 0 {
+        io(1,115200,0);
+        io(4,1,0);
+        io(408,0,0);
+        io(410,0,0);
+        io(412,3232236545,134743044);
+        io(413,1,69);
+        if io(415,1,1000) == 0 { io(420,11,0); return; }
+        io(2,100,0);
+        io(409,14,12);
+        io(411,15,4);
+    } else if event == 1 {
+        io(2,20000,0);
+    } else if event == 2 {
+        if arg < 6 {
+            io(420,arg+14,0);
+            if arg == 2 { io(417,2,0); io(416,1,0); }
+            if arg == 3 || arg == 4 { io(416,0,0); }
+        } else if arg == 9 {
+            let ip = io(427,0,0);
+            io(419,0,0);
+            io(418,ip,0);
+        } else if arg < 9 {
+            io(420,arg,0);
+            if arg == 6 { io(417,0,0); }
+        } else if arg <= 11 { io(420,arg-1,0); }
+    }
+}

@@ -28,6 +28,11 @@ def prepare(name):
         "BLEEddystoneURL.h",
         "BLEEddystoneTLM.h",
         "esp_sleep.h",
+        "ES8388.h",
+        "FS.h",
+        "SD_MMC.h",
+        "DNSServer.h",
+        "WebServer.h",
         "driver/twai.h",
         "esp_mac.h",
         "SimpleBLE.h",
@@ -59,7 +64,7 @@ def prepare(name):
     ):
         (dest / header).write_text("")
     (dest / "original.cpp").write_text(
-        f'#define CASE_{name} 1\n#include "device.hpp"\n#include "ble.hpp"\n#include "twai.hpp"\n#include "ethernet.hpp"\n#include "http.hpp"\n#include "system.hpp"\n#include "clients.hpp"\n#include "now.hpp"\n#include "server.hpp"\n#include "ipv6.hpp"\n#include "beacons.hpp"\n#include "periodic.hpp"\n#include "{source}"\n#include "schedule.hpp"\n'
+        f'#define CASE_{name} 1\n#include "device.hpp"\n#include "ble.hpp"\n#include "twai.hpp"\n#include "ethernet.hpp"\n#include "http.hpp"\n#include "system.hpp"\n#include "clients.hpp"\n#include "now.hpp"\n#include "server.hpp"\n#include "ipv6.hpp"\n#include "beacons.hpp"\n#include "periodic.hpp"\n#include "audio.hpp"\n#include "access.hpp"\n#include "{source}"\n#include "schedule.hpp"\n'
     )
     command(
         [

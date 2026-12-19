@@ -659,6 +659,7 @@ struct WifiStub {
 } WiFi;
 struct IPAddress {
   u v;
+  explicit IPAddress(u a) : v(a) {}
   IPAddress() : v(0) {}
   IPAddress(u a, u b, u c, u d) : v((a << 24) | (b << 16) | (c << 8) | d) {}
 };

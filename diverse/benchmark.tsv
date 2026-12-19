@@ -1,0 +1,101 @@
+category	id	file	symbol	line	scope
+signal	abs	abs_q7	arm_abs_q7	98	Q7 saturating absolute magnitude
+signal	add	add_q7	arm_add_q7	102	Q7 saturating sum
+signal	sub	sub_q7	arm_sub_q7	100	Q7 saturating difference
+signal	mul	mult_q7	arm_mult_q7	100	Q7 fixed point product
+signal	shift	shift_q7	arm_shift_q7	103	Q7 saturating gain 4
+signal	scale	scale_q7	arm_scale_q7	122	Q7 gain with exponent -1
+signal	dot	dot_prod_q7	arm_dot_prod_q7	106	Two packed Q7 pairs to signed accumulator
+signal	mean	mean_q7	arm_mean_q7	95	Four signed bytes with truncation toward zero
+signal	power	power_q7	arm_power_q7	99	Three signed bytes to energy
+signal	minidx	min_q7	arm_min_q7	183	Three lanes first minimum index
+signal	maxval	max_q7	arm_max_q7	155	Three lanes maximum value
+signal	absmax	absmax_q7	arm_absmax_q7	161	Three lanes largest saturated magnitude
+signal	absmin	absmin_q7	arm_absmin_q7	190	Three lanes first minimum magnitude index
+signal	fir	fir_q7	arm_fir_q7	446	Two taps reversed coefficients one output
+signal	conv	conv_q7	arm_conv_q7	219	Two by two convolution packed three outputs
+signal	corr	correlate_q7	arm_correlate_q7	261	Two by two correlation packed three lags
+signal	mag	cmplx_mag_squared_q15	arm_cmplx_mag_squared_q15	108	One complex Q15 sample squared magnitude
+signal	quant	q15_to_q7	arm_q15_to_q7	96	Q15 pair narrowed to two bytes
+control	pid	pid	arm_pid_q15	368	PID A0=16384 A1=-8192 A2=4096 previous output and three Q15 errors
+control	park	pid	arm_park_q31	483	Direct axis sin and cos both 0.5 fixed transform coefficients
+control	inverse	pid	arm_inv_park_q31	580	Alpha component sin and cos both 0.5
+control	servo_angle	servo	Servo::write	264	Default angle mode to microseconds
+control	servo_ticks	servo	Servo::writeMicroseconds	275	Default clamp trim and ticks at 16 MHz
+control	servo_read	servo	Servo::read	296	Default actual microseconds to degrees
+control	calibrate	wmath	map	52	Map unsigned 10-bit ADC to 8-bit duty
+control	adc_mv	adc	adc_raw_to_millivolts	867	Unity gain 12-bit conversion with variable reference
+control	pwm_us	pwm	pwm_cycles_to_usec	623	Cycles to microseconds at 16 MHz
+control	lerp	fast	lerp8by8	532	LED transition fixed scaling
+control	ease	fast	ease8InOutQuad	657	Portable C easing fixed scaling
+control	triangle	fast	triwave8	823	LED triangular modulation
+control	square	fast	squarewave8	879	Duty-controlled square wave
+control	beat	fast	beat88	1025	Timebase-relative Q8.8 beat phase
+control	dim	scale	dim8_video	731	Video dimming with nonzero floor
+control	bright	scale	brighten8_raw	749	Complementary raw brightening
+network	unicast	ip4	x_is_unicast	71	IPv4 unicast classification
+network	netmask	ip4	netmask	145	CIDR prefix to mask
+network	broadcast	ip4	broadcast	155	IPv4 subnet broadcast or zero for /31 and /32
+network	contains	ip4	contains_addr	177	IPv4 prefix membership
+network	iplen	ip4	check_len	253	IP packet length validation given buffer, IHL and total
+network	fragment	ip4	frag_offset	329	IPv4 fragment byte offset
+network	udplen	udp	check_len	57	UDP declared length validation
+network	segment	tcp	segment_len	312	TCP sequence space including SYN and FIN
+network	seq	tcp	partial_cmp	88	TCP signed modular comparison
+network	checksum	ip	propagate_carries	679	Fold 32-bit Internet checksum
+network	combine	ip	combine	717	Combine three partial checksums
+network	mac	eth	is_unicast	50	MAC group and broadcast exclusion
+network	key	ieee	key_identifier_length	608	802.15.4 key identifier size
+network	security	ieee	security_header_len	581	802.15.4 auxiliary header size
+network	rto	sock	retransmission_timeout	179	TCP timeout in milliseconds
+network	sample	sock	sample	185	RTT and deviation update packed in two halves
+network	window	sock	scaled_window	680	TCP advertised window given available space and scale
+scheduling	delay	task	xTaskDelayUntil	2343	Should block given previous wake, period and now
+scheduling	idle	task	prvGetExpectedIdleTime	3894	Single-core no higher ready task, snapshot current priority, idle ready count, time to unblock
+scheduling	timeout	task	xTaskCheckForTimeOut	5534	Finite wait no abort elapsed and overflow change
+scheduling	state	task	xTaskGetSchedulerState	6540	Return stopped 0 suspended 1 running 2
+scheduling	inherit	task	xTaskPriorityInherit	6580	Effective holder priority after contention
+scheduling	disinherit	task	xTaskPriorityDisinherit	6683	Restored priority after giving one mutex
+scheduling	unblock	task	prvResetNextTaskUnblockTime	6456	Next unblock tick from delayed-list head or infinity
+scheduling	event	task	uxTaskResetEventItemValue	7569	New list key for 32 priorities
+scheduling	yield_ok	sched	k_can_yield	1042	Kernel phase ISR and idle guards
+scheduling	resched	sched	resched	712	Uniprocessor unlocked key and ISR guard
+scheduling	order	fug	const_cmp	67	Rollover ordering including exact tie convention
+scheduling	elapsed	fug	checked_duration_since	109	Elapsed or UINT_MAX on backward time
+scheduling	since	instant	saturating_duration_since	93	Nonnegative elapsed ticks 32-bit inputs
+scheduling	period	duration	from_hz	96	Rounded period at 32768 Hz
+scheduling	ticks	duration	from_millis	51	Round up 32768 Hz ticks from 16-bit milliseconds
+scheduling	extend	half	calculate_now	196	Combine half-period count and sampled 16-bit timer
+scheduling	retry	sock	should_retransmit	287	Retransmit timer decision normal timer with delay 10 or fast
+buffers	next	deque	increment	82	Advance in non-power-of-two deque capacity 17
+buffers	prev	deque	decrement	90	Reverse in same deque
+buffers	depth	deque	len	104	Full-aware wrapped length capacity 17
+buffers	slice	deque	as_slices	144	First contiguous logical span capacity 17
+buffers	occupied	observer	occupied_len	48	Two-lap ring distance capacity 32
+buffers	free	observer	vacant_len	56	Free span with two-lap indices capacity 32
+buffers	full	spsc	is_full	163	Sentinel-slot FIFO capacity 15
+buffers	grant	bb	grant_exact	348	Allocation offset or UINT_MAX capacity 64 no outstanding grants
+buffers	remaining	bb	grant_max_remaining	446	Largest available grant up to request capacity 64
+buffers	contig	ring	contiguous_window	82	Capacity 64 contiguous writable bytes
+buffers	enqueue	ring	enqueue_slice	216	Capacity 64 bytes accepted
+buffers	dequeue	ring	dequeue_many	262	Capacity 64 contiguous bytes removed
+buffers	allocated	ring	get_allocated	352	Capacity 64 offset and requested length first slice from read index zero
+buffers	packet	packets	enqueue	80	Admission with metadata available using free and contiguous window
+buffers	front	assembler	peek_front	152	Contiguous bytes before first hole
+buffers	trim	assembler	shrink_hole_to	85	Replace leading hole preserving end position
+structures	probe	map	probe_distance	66	Robin Hood probe distance table size 256
+structures	position	map	new	90	Nonzero index and hash encoding
+structures	lookup	linear	get	101	Two packed byte key-value entries missing sentinel
+structures	pop	heap	pop	290	Maximum heap three byte keys packed remaining heap
+structures	push	heap	push	323	Add third byte to two node max heap
+structures	swap	vec	swap_remove	464	Remove one of four bytes pack remainder
+structures	insert	vec	insert	584	Insert in three-byte vector capacity four
+structures	erase	vec	remove	641	Ordered removal from four-byte vector
+structures	copy	bits	copy_bit	581	Copy a bit in a 32-bit set
+structures	toggle	bits	toggle_range	684	Toggle half-open range one 32-bit block
+structures	subset	bits	is_subset	1002	Single-block set inclusion
+structures	difference	bits	difference_with	896	Single-block set difference
+structures	ones	bits	count_ones	615	Population of one octet
+structures	inside	rect	contains	136	Point inside rectangle packed byte coordinates and dimensions
+structures	intersection	rect	intersection	214	Width of overlap of origin-aligned-height rectangles
+structures	center	rect	center	118	Center point with integer tie handling

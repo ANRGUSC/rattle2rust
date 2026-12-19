@@ -1,0 +1,5 @@
+# Frozen six-category benchmark
+
+The cohort is fixed before implementing ports or changing the translator. Each row identifies one upstream routine, its source file, a one-based line and a specific computational task. Sources are release URLs with SHA-256 pins. We chose these functions manually for variety, independently of test outcomes. There are no generated variants or peripheral getter families. Keep failed rows in the denominator and report both targets separately.
+
+The unit is a bounded Rattle port of a computation from an embedded library. Vector functions use the stated small lengths. A stateful function can contribute a decision or a projected next state. The sample does not measure compilation of an unmodified C or Rust library, general memory safety or concurrency. Separate source provenance, contract satisfaction by the port, translation, emulator checks, machine correspondence and functional verification. In particular a proof about a port cannot establish the original implementation's equivalence on its own.

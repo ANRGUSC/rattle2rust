@@ -1,4 +1,5 @@
 #include <cstdio>
+#include <string>
 #include <cstdint>
 #include <cstdlib>
 #include <cstring>
@@ -18,6 +19,10 @@ struct Console {
  void printf(const char* format,u a){
     const char* formats[]={"","ADC analog value = %d\n","ADC millivolts value = %d\n","Arduino Stack was set to %d bytes","\nSetup() - Free Stack Space: %d","\nLoop() - Free Stack Space: %d","This chip has %d cores\n","Current counter value: %u\n","I2C device found at address 0x%02X\n","endTransmission: %u\n","requestFrom: %u\n","onReceive[%d]: ","\nADC PIN %d data:","\n   Avg raw value = %d","\n   Avg millivolts value = %d"};
     for(u i=1;i<sizeof formats/sizeof *formats;i++)if(!strcmp(format,formats[i])){emit(3,i,a);return;}
+    if(!strcmp(format,"%2d")){emit(80,a);return;}
+    if(!strcmp(format,"%4ld")){emit(81,a);return;}
+    if(!strcmp(format,"%2ld")){emit(82,a);return;}
+    if(!strcmp(format,"Scan done, elapsed time: %lu ms\n")){emit(83,a);return;}
     abort();
  }
  void printf(const char* f,u a,u b){assert(!strcmp(f,"Error %d at address 0x%02X\n"));emit(5,a,b);}
@@ -27,9 +32,17 @@ struct Console {
  void println(const char* msg){
    const char* names[]={"","Scanning for I2C devices ...","No I2C devices found","onRequest","Restarting in 10 seconds...","Error occurred during reading data. Set Core Debug Level to error or lower for more information.","start...","failed to initialize EEPROM"," bytes read from Flash . Values are:","writing random n. in memory"," bytes written on Flash . Values are:","----------------------------------","Starting SoftAP with FTM Responder support"};
    for(u i=1;i<sizeof names/sizeof *names;i++)if(!strcmp(msg,names[i])){emit(9,i);return;}
+   const char* more[]={"Connecting Wifi...","","WiFi connected","IP address: ","WiFi not connected!","Waiting for SmartConfig.","SmartConfig received.","Waiting for WiFi","WiFi Connected.","............","Setup done","Scan start","Scan done","no networks found"," networks found","Nr | SSID                             | RSSI | CH | Encryption","\nScan done","WiFi Scan has failed. Starting again.","Loop running...","Dual Antenna configuration failed!","Dual Antenna configuration successfully done!","scan start","scan done"," ","*","WiFi Failed","UDP connected"};
+   for(u i=0;i<sizeof more/sizeof *more;i++)if(!strcmp(msg,more[i])){emit(84,i);return;}
    abort();
  }
- void print(const char* msg){if(!strcmp(msg," "))emit(56);else{assert(!strcmp(msg,"Chip ID: "));emit(13);}}
+ void printf(const char* fmt,const char* a){assert(!strcmp(fmt,"%-32.32s"));emit(85,std::stoul(a));}
+ void print(const std::string& s){emit(86,std::stoul(s));}
+ void write(byte* data,u n){for(u j=0;j<n;++j)write(data[j]);}
+ void print(const char* msg){
+ const char* words[]={".","IP Address: ","Connected to ","IP address: "," | ","open","WEP","WPA","WPA2","WPA+WPA2","WPA2-EAP","WPA3","WPA2+WPA3","WAPI","unknown",": "," (",")","UDP Listening on IP: ","UDP Packet Type: ","Broadcast","Multicast","Unicast",", From: ",":",", To: ",", Length: ",", Data: "};
+ for(u i=0;i<sizeof words/sizeof *words;i++)if(!strcmp(msg,words[i])){emit(87,i);return;}
+ if(!strcmp(msg," "))emit(56);else{assert(!strcmp(msg,"Chip ID: "));emit(13);}}
  void print(u n){emit(57,n);}
  void write(u n){emit(14,n);}
 } Serial;
@@ -120,9 +133,64 @@ struct Storage{
  void commit(){emit(54);}
 } EEPROM;
 long random(long n){return emit(55,n,0,(seed*913+cycleNo*571)%n);}
+enum {WIFI_STA=1,WIFI_AP_STA=3,WL_CONNECTED=3,WIFI_SCAN_FAILED=-2,WIFI_RX_ANT_AUTO=0,WIFI_TX_ANT_AUTO=0};
+enum {WIFI_AUTH_OPEN,WIFI_AUTH_WEP,WIFI_AUTH_WPA_PSK,WIFI_AUTH_WPA2_PSK,WIFI_AUTH_WPA_WPA2_PSK,WIFI_AUTH_WPA2_ENTERPRISE,WIFI_AUTH_WPA3_PSK,WIFI_AUTH_WPA2_WPA3_PSK,WIFI_AUTH_WAPI_PSK};
+static u ticks,attempts;
+u millis(){ticks+=67;return emit(59,0,0,ticks);}
+struct WiFiMulti{
+ u ap;
+ void addAP(const char* name,const char* p){assert(name[13]==p[21]);emit(60,name[13]-'0');}
+ u run(){return emit(61,0,0,(seed+cycleNo)%2?3:0);}
+};
+struct NB {void begin(const char* name){assert(!strcmp(name,"ESP"));emit(62);}} NBNS;
 struct WifiStub{
+ void mode(u m){attempts=0;emit(63,m);}
+ void begin(const char*,const char*){emit(64);}
+ u localIP(){return emit(65,0,0,0x0a000001+seed);}
+ void beginSmartConfig(){emit(66);}
+ bool smartConfigDone(){return emit(67,0,0,attempts++>=seed);}
+ int status(){return emit(68,0,0,attempts++>=seed+2?3:0);}
+ void disconnect(){emit(69);}
+ int scanNetworks(bool async=false,bool hidden=false,bool passive=false,u ms=0){
+   assert(!passive);return emit(70,async+2*hidden,ms,(cycleNo+seed)%5);
+ }
+ void scanDelete(){emit(71);}
+ void setScanActiveMinTime(u ms){emit(72,ms);}
+ int scanComplete(){return int(emit(73,0,0,int(cycleNo+seed)-2));}
+ bool setDualAntennaConfig(u a,u b,int c,int d){assert(!c&&!d);return emit(74,a,b,seed%2);}
+ std::string SSID(u n){return std::to_string(emit(75,n,0,seed*10+n));}
+ int RSSI(u n){return int(emit(76,n,0,-35-n));}
+ int channel(u n){return emit(77,n,0,n+1);}
+ u encryptionType(u n){return emit(78,n,0,(n+cycleNo+seed)%10);}
+ int waitForConnectResult(){return emit(79,0,0,3);}
  void softAP(const char* name,const char* pass,u channel,u hidden,u clients,bool ftm){
     assert(strlen(name)>0&&strlen(pass)>0&&!hidden&&ftm);
     emit(58,channel,clients);
  }
 } WiFi;
+struct IPAddress {
+ u v;
+ IPAddress(u a,u b,u c,u d):v((a<<24)|(b<<16)|(c<<8)|d){}
+};
+struct AsyncUDPPacket{
+ byte payload[16];
+ bool isBroadcast(){return emit(88,0,0,cycleNo%3==0);}
+ bool isMulticast(){return emit(89,0,0,cycleNo%3==1);}
+ u remoteIP(){return emit(90,0,0,0xc0a80100+seed);}
+ u remotePort(){return emit(91,0,0,10000+seed);}
+ u localIP(){return emit(92,0,0,0xc0a80200+seed);}
+ u localPort(){return emit(93,0,0,1234);}
+ u length(){return (seed*4+cycleNo)%17;}
+ byte* data(){return payload;}
+ void printf(const char *fmt,u n){assert(!strcmp(fmt,"Got %u bytes of data"));emit(94,n);}
+};
+struct AsyncUDP{
+ void (*cb)(AsyncUDPPacket);
+ bool connect(IPAddress addr,u port){cb=nullptr;return emit(95,addr.v,port,seed!=0);}
+ bool listen(u port){cb=nullptr;return emit(96,port,0,seed!=0);}
+ bool listenMulticast(IPAddress addr,u port){cb=nullptr;return emit(97,addr.v,port,seed!=0);}
+ void onPacket(void(*f)(AsyncUDPPacket)){cb=f;emit(98);}
+ void print(const char* msg){emit(99,!strcmp(msg,"Hello Server!")?1:!strcmp(msg,"Hello!")?2:3);}
+ void broadcastTo(const char* msg,u port){assert(!strcmp(msg,"Anyone here?"));emit(100,port);}
+ void broadcast(const char* msg){assert(!strcmp(msg,"Anyone here?"));emit(101);}
+};

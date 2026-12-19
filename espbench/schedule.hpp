@@ -35,6 +35,13 @@ int main(){
         if(cycleNo){emit(0,2);adc_callback();}
 #endif
         emit(0,1);loop();
+#if defined(CASE_AsyncUDPClient) || defined(CASE_AsyncUDPServer) || defined(CASE_AsyncUDPMulticastServer)
+        if(udp.cb){
+            AsyncUDPPacket packet{};emit(0,2,packet.length());
+            for(u j=0;j<packet.length();j++)packet.payload[j]=emit(102,j,0,(seed*13+j)&255);
+            udp.cb(packet);
+        }
+#endif
 #ifdef CASE_WireSlave
         Wire.left=cycleNo*4;emit(0,2,Wire.left);Wire.receive(Wire.left);
         emit(0,3);Wire.request();

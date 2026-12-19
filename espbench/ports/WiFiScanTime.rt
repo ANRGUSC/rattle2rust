@@ -1,0 +1,44 @@
+pub fn program(s: &mut [u32], event: u32, arg: u32, io: fn(u32,u32,u32) -> u32) {
+    if event == 0 {
+        io(1,115200,0);
+        io(63,1,0);
+        io(69,0,0);
+        io(2,100,0);
+        scan(100,300,io);
+        scan(100,1500,io);
+        scan(0,1500,io);
+    }
+}
+
+fn scan(low: u32, high: u32, io: fn(u32,u32,u32) -> u32) {
+        io(84,11,0);
+        io(72,low,0);
+        let start = io(59,0,0);
+        let n = io(70,2,high);
+        io(83,io(59,0,0).wrapping_sub(start),0);
+        if n == 0 {
+            io(84,13,0);
+        } else {
+            io(57,n,0);
+            io(84,14,0);
+            io(84,15,0);
+            let mut i = 0u32;
+            while i < n {
+                io(80,i+1,0);
+                io(87,4,0);
+                io(85,io(75,i,0),0);
+                io(87,4,0);
+                io(81,io(76,i,0),0);
+                io(87,4,0);
+                io(82,io(77,i,0),0);
+                io(87,4,0);
+                io(87,5+io(78,i,0).min(9),0);
+                io(7,0,0);
+                io(2,10,0);
+                i += 1;
+            }
+        }
+        io(84,1,0);
+        io(71,0,0);
+        io(2,2000,0);
+}

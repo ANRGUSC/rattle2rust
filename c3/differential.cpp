@@ -11,6 +11,7 @@ using Log = std::vector<std::pair<u, u>>;
 static Log sketchOut, portOut;
 static void (*hooks[2])(void *);
 static void *contexts[2];
+static bool inject = false;
 enum { INPUT_PULLUP = 2, FALLING = 2 };
 static void pinMode(u pin, u mode) {
   assert((pin == 16 || pin == 17) && mode == INPUT_PULLUP);
@@ -22,7 +23,13 @@ static void attachInterruptArg(u pin, void (*fn)(void *), void *arg, u edge) {
 }
 struct SerialLog {
   void begin(u n) { assert(n == 115200); }
-  void printf(const char *, u pin, u n) { sketchOut.emplace_back(pin, n); }
+  void printf(const char *, u pin, u n) {
+    sketchOut.emplace_back(pin, n);
+    if (inject) {
+      inject = false;
+      hooks[0](contexts[0]);
+    }
+  }
 } Serial;
 #include "source.ino"
 
@@ -110,6 +117,16 @@ struct Trial {
   }
 };
 int main() {
+  // Interrupt after the first report and before the original flag clear.
+  setup();
+  hooks[0](contexts[0]);
+  inject = true;
+  loop();
+  loop();
+  assert(button1.numberKeyPresses == 2 && !button1.pressed &&
+         sketchOut.size() == 1 && sketchOut[0] == std::make_pair(16u, 1u));
+  sketchOut.clear();
+  puts("Split poll reproduced: two presses, only the first reported.");
   Trial t;
   t.batch(5);
   assert(t.s[0] == 3 && t.s[1] == 2);

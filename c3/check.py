@@ -74,7 +74,7 @@ pub extern "C" fn dispatch(state:&mut [u32;128],event:u32,arg:u32){
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         env = dict(os.environ, LEAN_PATH=tmp)
-        for stem in ["Stateful", "Outputs"]:
+        for stem in ["Stateful", "Outputs","History"]:
             subprocess.run(
                 ["lean", "-o", Path(tmp) / (stem + ".olean"), stem + ".lean"],
                 cwd=HERE,

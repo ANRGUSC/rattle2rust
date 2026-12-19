@@ -15,5 +15,7 @@ jobs:
       - run: scripts/setup.sh
       - run: .venv/bin/python -m unittest discover -s tests
       - run: scripts/demo.sh --qemu
+      - run: scripts/esp32c3.sh --qemu
+      - run: .venv/bin/python scripts/check_evidence.py
       - run: .venv/bin/python scripts/mutations.py
       - run: ./rattle2rust benchmark --limit 32

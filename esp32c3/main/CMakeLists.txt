@@ -1,0 +1,8 @@
+idf_component_register(SRCS "app.c" "checks.c" INCLUDE_DIRS ".")
+if(NOT CONFIG_IDF_TARGET_ESP32C3)
+    message(FATAL_ERROR "Use idf.py set-target esp32c3")
+endif()
+if(NOT EXISTS "${CMAKE_CURRENT_LIST_DIR}/kernels.o")
+    message(FATAL_ERROR "Run scripts/esp32c3.sh from the repository root first")
+endif()
+target_link_libraries(${COMPONENT_LIB} INTERFACE "${CMAKE_CURRENT_LIST_DIR}/kernels.o")

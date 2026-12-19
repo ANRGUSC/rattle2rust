@@ -3,3 +3,5 @@ __pycache__/
 *.egg-info/
 .venv/
 .deps/
+esp32c3/main/kernels.o
+esp32c3/sdkconfig*

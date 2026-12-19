@@ -114,6 +114,17 @@ theorem booleanSelect (x y : WordR) (hx : x.val < 2) :
   · rw [if_neg h, show x.val = 0 by omega]
     change mask (0 &&& y.val) = 0
     rw [Nat.zero_and]; rfl
+theorem rSatDec (x : WordR) :
+    let v := mask (addImm x.val (-1))
+    mask (mask (addImm (mask (if x.val < v then 1 else 0)) (-1)) &&& v) = x.val - 1 := by
+  dsimp only
+  by_cases h : x.val = 0
+  · rw [h]; rfl
+  · have hv : mask (addImm x.val (-1)) = x.val - 1 := by
+      simp only [addImm, signed32, unsigned, sext, mask, modulus, Int.ofNat_eq_natCast, Int.natCast_pow]
+      split <;> omega
+    rw [hv, if_neg (by omega : ¬x.val < x.val - 1)]
+    exact fullMask ⟨x.val - 1, by omega⟩
 theorem rLow (a : Nat) : mask (mask a &&& unsigned 1) = (if a % 2 = 1 then 1 else 0) := by
   change mask (mask a &&& 1) = _
   rw [Nat.and_one_is_mod]
@@ -169,7 +180,13 @@ def source (x y z : WordR) : Nat := {body}
     src += f"""theorem application (x y z : WordR) (s : State) {hypotheses} :
     {correct} image (enter image.entry x.val y.val z.val s) (source x y z) := by
   have h : scalar x.val y.val z.val = source x y z := by
-    simp only [scalar, source, Nat.zero_add, Nat.add_zero, mask_mask, rBound, Nat.mul_comm, Nat.add_comm, Nat.xor_comm, Nat.and_comm, Nat.or_comm]
+    first
+      | (simp only [scalar, source, Nat.zero_add, Nat.add_zero, mask_mask, rBound, Nat.mod_mod] <;> first
+          | exact rFlag _
+          | (apply booleanSelect <;> omega)
+          | (rw [rSatDec] <;> split <;> split <;> omega))
+      | skip
+    all_goals simp only [scalar, source, Nat.zero_add, Nat.add_zero, mask_mask, rBound, Nat.mul_comm, Nat.add_comm, Nat.xor_comm, Nat.and_comm, Nat.or_comm]
     all_goals first
       | rfl
       | (apply booleanSelect <;> omega)

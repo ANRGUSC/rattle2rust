@@ -276,6 +276,7 @@ class Parser:
             self.take(")")
         elif t == "!":
             x = self.expr(env, 99)
+            demand(x.ty in (U, B), "unary operand")
             a = E("!", (x,), x.ty)
         elif t == "[":
             xs = self.seq(lambda: self.expr(env), "]")

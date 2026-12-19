@@ -20,7 +20,7 @@ def emit(e,allow_proposal=False):
         m={'+':'add','-':'sub','*':'mul'}[o];return f'({a}).wrapping_{m}({b})'
     return f'({a} {o} {b})'
 
-def rust(fs,allow_proposal=False):
+def rust(fs,allow_proposal=True):
     out=['#![no_std]','#![allow(unused_parens,unused_variables,non_snake_case)]']
     for f in fs:
         validate(f)

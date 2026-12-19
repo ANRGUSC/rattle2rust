@@ -1,0 +1,50 @@
+[
+ {
+  "case": "max",
+  "target": "rv32im",
+  "change": "if a < b {a} else {b}",
+  "smt": "safety, contract or equivalence check failed: [b = 2, a = 4]",
+  "differential": "RV mismatch (0, 1): 0 expected 1",
+  "proof": "scalar"
+ },
+ {
+  "case": "max",
+  "target": "rv32imc",
+  "change": "if a < b {a} else {b}",
+  "smt": "safety, contract or equivalence check failed: [b = 2, a = 4]",
+  "differential": "RV mismatch (0, 1): 0 expected 1",
+  "proof": "scalar"
+ },
+ {
+  "case": "mac",
+  "target": "rv32im",
+  "change": "x.wrapping_mul(y).wrapping_sub(bias)",
+  "smt": "safety, contract or equivalence check failed: [bias = 1]",
+  "differential": "RV mismatch (0, 1, 2): 4294967294 expected 2",
+  "proof": "scalar"
+ },
+ {
+  "case": "mac",
+  "target": "rv32imc",
+  "change": "x.wrapping_mul(y).wrapping_sub(bias)",
+  "smt": "safety, contract or equivalence check failed: [bias = 1]",
+  "differential": "RV mismatch (0, 1, 2): 4294967294 expected 2",
+  "proof": "scalar"
+ },
+ {
+  "case": "bounded",
+  "target": "rv32im",
+  "change": "x.wrapping_add(2)",
+  "smt": "safety, contract or equivalence check failed: [x = 0]",
+  "differential": "RV mismatch (0,): 2 expected 1",
+  "proof": "scalar"
+ },
+ {
+  "case": "bounded",
+  "target": "rv32imc",
+  "change": "x.wrapping_add(2)",
+  "smt": "safety, contract or equivalence check failed: [x = 0]",
+  "differential": "RV mismatch (0,): 2 expected 1",
+  "proof": "scalar"
+ }
+]

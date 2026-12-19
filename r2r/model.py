@@ -57,7 +57,7 @@ def diagnostic(err):
     return str(err).splitlines()[0][:240]
 def attempt(f,arm,model,folder,target='rv32im',budget=3):
     validate(f)
-    try:base=rust([f])
+    try:base=rust([f],allow_proposal=False)
     except ValueError as e:
         if 'requires rule:' not in str(e):raise
         base=None

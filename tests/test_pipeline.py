@@ -49,3 +49,10 @@ class Pipeline(unittest.TestCase):
                 self.assertEqual(emulate(elf,vectors(f)),64)
                 wrong=build([replace(candidate(f,'if a < b { a } else { b }'),clauses=[])],Path(d),target)[f.name]
                 with self.assertRaises(ValueError):emulate(wrong,vectors(f))
+    def test_promotion(self):
+        f=parse((ROOT/'examples/midpoint.rt').read_text())[0]
+        self.assertIn('.midpoint(',rust([f]))
+        with self.assertRaises(ValueError):rust([f],allow_proposal=False)
+    def test_source_rules(self):
+        from r2r.corpus import programs
+        for _,s in list(programs())[:16]:rust(parse(s))

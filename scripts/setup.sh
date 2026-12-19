@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+source pins.env
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
+rustup toolchain install 1.90.0 --profile minimal
+rustup target add --toolchain 1.90.0 riscv32im-unknown-none-elf riscv32imc-unknown-none-elf
+get_source(){
+    local url=$1 dir=$2 sha=$3
+    if [[ ! -d "$dir" ]]; then
+        git init "$dir"
+        git -C "$dir" remote add origin "$url"
+        git -C "$dir" fetch --depth=1 origin "$sha"
+        git -C "$dir" checkout --detach FETCH_HEAD
+    fi
+    [[ "$(git -C "$dir" rev-parse HEAD)" == "$sha" ]] || { echo "Pin mismatch at $dir" >&2; exit 1; }
+}
+rvdir=$PWD/../rv2lean
+get_source https://github.com/ANRGUSC/rv2lean.git "$rvdir" "$RV2LEAN"
+(cd "$rvdir" && lake build RV2Lean.Layout)
+if [[ "${1:-}" == --with-rattle ]]; then
+    get_source https://github.com/anthropics/rattle.git "$PWD/../rattle" "$RATTLE"
+    (cd ../rattle/antt && CARGO_PROFILE_RELEASE_LTO=off CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16 CARGO_PROFILE_RELEASE_OPT_LEVEL=1 cargo build --locked --release -p antt -j1 --config 'profile.release.package.antt-elab.opt-level=0')
+fi

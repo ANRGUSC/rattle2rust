@@ -49,6 +49,13 @@ int main() {
 #endif
   for (seed = 0; seed < 5; seed++) {
     cycleNo = 0;
+#ifdef CASE_WiFiClientConnect
+    attempts = 0;
+#endif
+#ifdef CASE_WiFiMultiAdvanced
+    if (seed)
+      break;
+#endif
 #if defined(CASE_TWAItransmit) || defined(CASE_TWAIreceive)
     driver_installed = false;
 #endif
@@ -128,6 +135,25 @@ int main() {
 #endif
 #ifdef CASE_TWAItransmit
       ticks += 700;
+#endif
+#ifdef ETHERNET_CASE
+      if (!cycleNo)
+        Network.dispatch(0);
+      Network.dispatch(cycleNo + 1);
+#endif
+#ifdef CASE_WiFiUDPClient
+      ticks += 1000;
+      if (cycleNo == 1 || cycleNo == 4) {
+        emit(0, 2, cycleNo == 4);
+        WiFi.event(cycleNo == 4);
+      }
+#endif
+#ifdef CASE_WiFiClientConnect
+      pins[0] = cycleNo % 2;
+#endif
+#ifdef CASE_WiFiMultiAdvanced
+      emit(0, 2);
+      emit(234, wifiMulti.check());
 #endif
       emit(0, 1);
       loop();

@@ -1,0 +1,32 @@
+pub fn program(s: &mut [u32], event: u32, arg: u32, io: fn(u32,u32,u32) -> u32) {
+    if event == 0 {
+        io(1,115200,0);
+        io(7,0,0);
+        io(7,0,0);
+        io(7,0,0);
+        let mut t = 4u32;
+        while t > 0 {
+            io(219,t,0);
+            io(217,0,0);
+            io(2,1000,0);
+            t -= 1;
+        }
+        io(60,0,0);
+        io(209,1,0);
+    } else if event == 1 {
+        if io(61,0,0) == 3 {
+            io(208,0,0);
+            let code = io(210,0,0);
+            if code > 0 && code < 2147483648 {
+                io(220,code,0);
+                if code == 200 {
+                    io(212,0,0);
+                }
+            } else {
+                io(221,io(214,code,0),0);
+            }
+            io(211,0,0);
+        }
+        io(2,1000,0);
+    }
+}

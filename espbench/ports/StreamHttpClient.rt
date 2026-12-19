@@ -1,0 +1,54 @@
+pub fn program(s: &mut [u32], event: u32, arg: u32, io: fn(u32,u32,u32) -> u32) {
+    if event == 0 {
+        io(1,115200,0);
+        io(7,0,0);
+        io(7,0,0);
+        io(7,0,0);
+        let mut t = 4u32;
+        while t > 0 {
+            io(219,t,0);
+            io(217,0,0);
+            io(2,1000,0);
+            t -= 1;
+        }
+        io(60,0,0);
+    } else if event == 1 {
+        if io(61,0,0) == 3 {
+            io(222,0,0);
+            io(208,0,0);
+            io(222,1,0);
+            let code = io(210,0,0);
+            if code > 0 && code < 2147483648 {
+                io(220,code,0);
+                if code == 200 {
+                    let mut n = io(215,0,0);
+                    while io(216,0,0) != 0 && ((n > 0 && n < 2147483648) || n == 4294967295) {
+                        let size = io(205,0,0);
+                        if size > 0 {
+                            let count = size.min(128);
+                            io(206,count,0);
+                            let mut j = 0u32;
+                            while j < count {
+                                s[j as usize] = io(207,j,0);
+                                j += 1;
+                            }
+                            j = 0;
+                            while j < count {
+                                io(14,s[j as usize],0);
+                                j += 1;
+                            }
+                            if n < 2147483648 { n -= count; }
+                        }
+                        io(2,1,0);
+                    }
+                    io(7,0,0);
+                    io(222,2,0);
+                }
+            } else {
+                io(221,io(214,code,0),0);
+            }
+            io(211,0,0);
+        }
+        io(2,10000,0);
+    }
+}

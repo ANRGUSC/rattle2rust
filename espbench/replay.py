@@ -24,6 +24,9 @@ def prepare(name):
         "BLEServer.h",
         "BLE2902.h",
         "BLE2901.h",
+        "HTTPClient.h",
+        "NetworkUdp.h",
+        "ETH.h",
         "SPI.h",
         "esp_system.h",
         "rom/ets_sys.h",
@@ -41,7 +44,7 @@ def prepare(name):
     ):
         (dest / header).write_text("")
     (dest / "original.cpp").write_text(
-        f'#define CASE_{name} 1\n#include "device.hpp"\n#include "ble.hpp"\n#include "twai.hpp"\n#include "{source}"\n#include "schedule.hpp"\n'
+        f'#define CASE_{name} 1\n#include "device.hpp"\n#include "ble.hpp"\n#include "twai.hpp"\n#include "ethernet.hpp"\n#include "http.hpp"\n#include "{source}"\n#include "schedule.hpp"\n'
     )
     command(
         [

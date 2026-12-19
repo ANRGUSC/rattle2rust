@@ -70,6 +70,16 @@
     "rv32imc": "pass"
   },
   {
+    "sketch": "BasicHttpClient",
+    "blob": "e8f5be624386bd4c99f30694d848a9d35688598b",
+    "events": 30,
+    "operations": 218,
+    "trace": "6d88437da08e08e31adeb8f2a0384040e0777acd6e861e680e5623619aa5ae8f",
+    "port": "8966338e4083dd96d13dea8d9776b1cb65a0bd0dd1ba0ae09bb85d74f54a54db",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
     "sketch": "Blinker",
     "blob": "0afd2828cadfe4c762461eb1cbb5d7ad49d3cf14",
     "events": 205,
@@ -86,6 +96,46 @@
     "operations": 120,
     "trace": "75fd4bb3d062c3d75b43f4e5a7088e8105407c34c59e47b8e24b6e93b267e54f",
     "port": "e856f65bf832f1adda8e8f8d872dc270653d7ce1c486a5866062fda5ecbf7364",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "ETH_LAN8720",
+    "blob": "59a32750bf6a3c0ea74679efbc591b5e56c34580",
+    "events": 60,
+    "operations": 192,
+    "trace": "0b151672c29840cd7b5675c2efe13b6b6c7806f6e64c87c72741c91cf0d64fff",
+    "port": "c2660ea7019b2b7a99468d0051e87431e0366134a3d72346fb188a850c51135a",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "ETH_TLK110",
+    "blob": "242281c3997973277ec2d20dcb3ddfc49e55df75",
+    "events": 60,
+    "operations": 192,
+    "trace": "65c956a2574c4b9fb970de96ac41d03a2f915b5517e5d8edad8660497f536865",
+    "port": "699c5a413f4ee78c5ffccb75188ad4de8da9ebce4d747f56e0748b074a75a68c",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "ETH_W5500_Arduino_SPI",
+    "blob": "d5d57333a55e4512b00ba7a506bf2548c2ac9488",
+    "events": 60,
+    "operations": 197,
+    "trace": "b91055d8e24bab452291ef9fdfe7920ef4112a401566f4fe0b4ab7dc39fd2d45",
+    "port": "8aa6b42c17b26a12af058c826ccb9bf11cc6de1c8b81366924eff178a90e73da",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "ETH_W5500_IDF_SPI",
+    "blob": "dad54a745b71960ca7fdb72ccc205988438312ce",
+    "events": 60,
+    "operations": 192,
+    "trace": "b8484f2f8c09c294f262f9401d78198c8a2cf434a152be98f2dfbeb42c4a8be7",
+    "port": "516f95286a5613588723881e3b373fca9e4f7b143ae021c586f23756771ae1ab",
     "rv32im": "pass",
     "rv32imc": "pass"
   },
@@ -136,6 +186,16 @@
     "operations": 185,
     "trace": "a526fa2802d60f0f343185de507e508e374dbda59a66a4b106065921277bf3b2",
     "port": "53f0ab7f9dce2f6ca49b2bdb991cada2a91e50d5570cb40ad95b6de5d35c31c7",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "ReuseConnection",
+    "blob": "5b3137a0179fb9bdd96b4f7c8ba57253b2b67cc1",
+    "events": 30,
+    "operations": 195,
+    "trace": "4c1c096de6749a32be7afc51ab72cccd7278157e871dc834016230d16df7f68e",
+    "port": "3962990f5a00852a47c90697f3e213d777a3ad8941c9d6c9c2afee98057ef321",
     "rv32im": "pass",
     "rv32imc": "pass"
   },
@@ -210,6 +270,16 @@
     "rv32imc": "pass"
   },
   {
+    "sketch": "StreamHttpClient",
+    "blob": "187526f6300d9fa2af3eb92153d07b511b1a22c1",
+    "events": 30,
+    "operations": 1298,
+    "trace": "604a0c1f555342726b55d39081dd19d0c8a05bccc138fdf00c393d1daaf2ae64",
+    "port": "ccaee41d27aa6ff523f4c89ad77f12dbbe6f3c15eaf25090bded378b537d1a47",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
     "sketch": "TWAIreceive",
     "blob": "a1f906e9ba7c9f5e7b3a77f84c2aaf5b57d2cdf6",
     "events": 30,
@@ -270,12 +340,32 @@
     "rv32imc": "pass"
   },
   {
+    "sketch": "WiFiClientConnect",
+    "blob": "b2fdec604a1cf5dde87e4b2ac70f6fc73b617ed1",
+    "events": 30,
+    "operations": 197,
+    "trace": "f06bfa45c3254e995eca677043a1ad12fa5349de78006afed3aa021e1ea8f519",
+    "port": "ca4af5fa1fe28da3db40110a137ba5f9fdb0e8166496616033c5226aff350c6a",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
     "sketch": "WiFiMulti",
     "blob": "00a24568e13e558eba02878c8806bcacf9d0c600",
     "events": 30,
     "operations": 96,
     "trace": "67d38f694a0da8caccf8920752fc42007b6ce54d330c2fdcaf9bc1893e780161",
     "port": "2ee3b1f66f68b8158e9c0c6dbcb001b9fe71432e1c9d7777981952ba62412997",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "WiFiMultiAdvanced",
+    "blob": "80861611d7849740429a6748f007de4eddb94239",
+    "events": 11,
+    "operations": 46,
+    "trace": "3a751c02a768d179dc6d4e8e1d8ec4b4a784598bb5e6da0a72a3e84dbd939911",
+    "port": "e7b67b7a366bec2e4c459fe5bb740702f6911a93d1e169780a35ab1e71268bdf",
     "rv32im": "pass",
     "rv32imc": "pass"
   },
@@ -326,6 +416,16 @@
     "operations": 110,
     "trace": "6088e01c735adb8559f51051923b3e7bc68897b565829edbaf5bede0d722a339",
     "port": "31ac05fbeeb1748d676e435cddcdefec132d8a07e0b923c524560fd89f520abf",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "WiFiUDPClient",
+    "blob": "f828ca264e71e1ca6a0733b30272f6341f486ebb",
+    "events": 40,
+    "operations": 145,
+    "trace": "4a94a9a6c60936e223a898f8133c36ea768204555ca7580ab59a8165be643fa7",
+    "port": "21542966f6f6c4a1d472e82ddb8212f572b462b71dd0032c6c6cef86116cb1d6",
     "rv32im": "pass",
     "rv32imc": "pass"
   },

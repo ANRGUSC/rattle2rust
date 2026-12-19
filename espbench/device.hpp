@@ -14,6 +14,15 @@ static u emit(u op, u a = 0, u b = 0, u value = 0) {
 }
 #include "tasks.hpp"
 struct Console {
+  void flush() { emit(217); }
+  void println(const std::string &s) {
+    if (s == "Connecting to WiFi network: your-ssid") {
+      emit(232);
+      return;
+    }
+    emit(218, std::stoul(s));
+  }
+
   template <class... Args> void printf_replay(Args... args) { printf(args...); }
 #ifdef CASE_Mutex
   void printf(const char *header) {
@@ -27,6 +36,14 @@ struct Console {
   void begin(u baud) { emit(1, baud); }
   void setDebugOutput(bool flag) { emit(4, flag); }
   void printf(const char *format, u a) {
+    if (!strcmp(format, "[SETUP] WAIT %d...\n")) {
+      emit(219, a);
+      return;
+    }
+    if (!strcmp(format, "[HTTP] GET... code: %d\n")) {
+      emit(220, a);
+      return;
+    }
 #if defined(CASE_TWAItransmit) || defined(CASE_TWAIreceive)
     const char *can[] = {
         "Bus error count: %lu\n", "TX buffered: %lu\t", "TX error: %lu\t",
@@ -103,6 +120,32 @@ struct Console {
   void println() { emit(7); }
   void println(u n) { emit(8, n); }
   void println(const char *msg) {
+    const char *web[] = {"Waiting for WIFI connection...",
+                         "WiFi lost connection",
+                         "your-ssid",
+                         "[WiFi] SSID not found",
+                         "[WiFi] Connection was lost",
+                         "[WiFi] Scan is completed",
+                         "[WiFi] WiFi is disconnected",
+                         "[WiFi] WiFi is connected!",
+                         "[WiFi] Disconnecting from WiFi!",
+                         "[WiFi] Disconnected from WiFi!"};
+    for (u i = 0; i < sizeof web / sizeof *web; i++)
+      if (!strcmp(msg, web[i])) {
+        emit(233, i);
+        return;
+      }
+    const char *lan[] = {"ETH Started",         "ETH Connected",
+                         "ETH Got IP",          "ETH Lost IP",
+                         "ETH Disconnected",    "ETH Stopped",
+                         "ETH status",          "unused",
+                         "google.com",          "connection failed",
+                         "closing connection\n"};
+    for (u j = 0; j < 11; j++)
+      if (!strcmp(msg, lan[j])) {
+        emit(204, j);
+        return;
+      }
 #if defined(CASE_TWAItransmit) || defined(CASE_TWAIreceive)
     const char *can[] = {
         "Driver installed",
@@ -211,6 +254,15 @@ struct Console {
     abort();
   }
   void printf(const char *fmt, const char *a) {
+    if (!strcmp(fmt, "[HTTP] GET... failed, error: %s\n")) {
+      emit(221, std::stoul(a));
+      return;
+    }
+    if (!strcmp(fmt, "ETH Got IP: '%s'\n")) {
+      assert(!strcmp(a, "eth0"));
+      emit(204, 11);
+      return;
+    }
 #ifdef CASE_Mutex
     if (!strcmp(fmt, "%s\n")) {
       u first, second;
@@ -246,6 +298,24 @@ struct Console {
       write(data[j]);
   }
   void print(const char *msg) {
+    const char *web[] = {"[HTTP] begin...\n",
+                         "[HTTP] GET...\n",
+                         "[HTTP] connection closed or file end.\n",
+                         "WiFi connected! IP address: ",
+                         "[WiFi] Connecting to ",
+                         "[WiFi] Failed - WiFi not connected! Reason: ",
+                         "[WiFi] IP address: ",
+                         "[WiFi] WiFi Status: ",
+                         "[WiFi] Failed to connect to WiFi!"};
+    for (u i = 0; i < sizeof web / sizeof *web; i++)
+      if (!strcmp(msg, web[i])) {
+        emit(222, i);
+        return;
+      }
+    if (!strcmp(msg, "\nconnecting to ")) {
+      emit(204, 7);
+      return;
+    }
     if (!strcmp(msg, "New value: ")) {
       emit(154, 0);
       return;
@@ -517,8 +587,19 @@ u millis() {
 struct WiFiMulti {
   u ap;
   void addAP(const char *name, const char *p) {
+    if (!strcmp(name, "SSID")) {
+      emit(60, 0);
+      return;
+    }
     assert(name[13] == p[21]);
     emit(60, name[13] - '0');
+  }
+  void setStrictMode(bool b) { emit(223, b); }
+  void setAllowOpenAP(bool b) { emit(224, b); }
+  bool (*check)() = nullptr;
+  void setConnectionTestCallbackFunc(bool (*f)()) {
+    check = f;
+    emit(225);
   }
   u run() { return emit(61, 0, 0, (seed + cycleNo) % 2 ? 3 : 0); }
 };
@@ -538,6 +619,12 @@ struct WifiStub {
   void beginSmartConfig() { emit(66); }
   bool smartConfigDone() { return emit(67, 0, 0, attempts++ >= seed); }
   int status() { return emit(68, 0, 0, attempts++ >= seed + 2 ? 3 : 0); }
+  void (*event)(u) = nullptr;
+  void onEvent(void (*f)(u)) {
+    event = f;
+    emit(226);
+  }
+  bool disconnect(bool a, bool b = false) { return emit(227, a, b, seed != 0); }
   void disconnect() { emit(69); }
   int scanNetworks(bool async = false, bool hidden = false,
                    bool passive = false, u ms = 0) {

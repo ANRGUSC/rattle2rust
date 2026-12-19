@@ -8,6 +8,12 @@ from concurrent.futures import ProcessPoolExecutor
 
 
 def domain(k, x, y, t):
+    if k == "delay":
+        return y != 0
+    if k == "disinherit":
+        return t != 0
+    if k == "period":
+        return x != 0
     if k == "segment":
         return z.UGE(x & 65535, (y & 15) * 4)
     if k == "servo_angle":

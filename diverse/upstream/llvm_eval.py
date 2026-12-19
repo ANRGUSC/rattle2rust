@@ -147,6 +147,11 @@ def execute(f, inputs):
         pre = []
         for i in blocks[b]:
             op = i.opcode
+            if (
+                op == "fence"
+                and str(i).strip() == 'fence syncscope("singlethread") acquire'
+            ):
+                continue
             args = list(i.operands)
             if op == "getelementptr":
                 table, zero, index = args

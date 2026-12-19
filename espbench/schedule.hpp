@@ -55,8 +55,15 @@ int main() {
   scenarios = 1;
   rounds = 25;
 #endif
+#ifdef CASE_ESP_NOW_Broadcast_Slave
+  scenarios = 1;
+  rounds = 12;
+#endif
   for (seed = 0; seed < scenarios; seed++) {
     cycleNo = 0;
+#ifdef CASE_ESP_NOW_Broadcast_Master
+    msg_count = 0;
+#endif
 #ifdef CASE_WiFiClientConnect
     attempts = 0;
 #endif
@@ -146,6 +153,32 @@ int main() {
       auto status = emit(158, 0, 0, cycleNo % 3);
       scanner.ext->onResult({(cycleNo % 2) * 16, n, status});
 #endif
+#ifdef CASE_ESP_NOW_Serial
+      NowSerial.rx = (seed + cycleNo) % 4;
+      NowSerial.tx = cycleNo % 4;
+      nowConsole.left = seed;
+#endif
+#ifdef CASE_ESP_NOW_Broadcast_Slave
+      ticks += 3000;
+      if (cycleNo < 5) {
+        esp_now_recv_info_t info{};
+        info.src_addr[0] = cycleNo + 1;
+        if (cycleNo)
+          memset(info.des_addr, 255, 6);
+        emit(0, 2, info.src_addr[0]);
+        emit(302, 0, 0, cycleNo != 0);
+        ESP_NOW.cb(&info, nullptr, 0, nullptr);
+      }
+      if (!masters.empty()) {
+        u idx = cycleNo % masters.size();
+        emit(0, 3, idx);
+        auto b = emit(303, 0, 0, cycleNo % 2);
+        auto seq = emit(304, 0, 0, cycleNo + 47);
+        auto payload = "Hello, World! #" + std::to_string(seq);
+        masters[idx]->onReceive((const byte *)payload.c_str(),
+                                payload.size() + 1, b);
+      }
+#endif
 #ifdef CASE_TWAItransmit
       ticks += 700;
 #endif
@@ -195,4 +228,8 @@ int main() {
 #endif
     }
   }
+#ifdef CASE_ESP_NOW_Broadcast_Slave
+  for (auto p : masters)
+    delete p;
+#endif
 }

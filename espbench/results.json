@@ -110,6 +110,36 @@
     "rv32imc": "pass"
   },
   {
+    "sketch": "ESP_NOW_Broadcast_Master",
+    "blob": "7b71c0e432ddbf489b91d66b280519b33a4d0ec5",
+    "events": 30,
+    "operations": 181,
+    "trace": "3184ee29be31d526b99ef5b6455daa8e55dabfc1c4d78c39703b161e5b9b7f08",
+    "port": "147447fe65bbadec2be259294f0df01d969604daf8a1d086f9e21256219b200c",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "ESP_NOW_Broadcast_Slave",
+    "blob": "ca0ece2fff88e606c69c944f122b7f216a137148",
+    "events": 29,
+    "operations": 120,
+    "trace": "050ea57be6ca802830d049d9930701c2a10b956239dff58c5afce03b88188806",
+    "port": "56ff1a791d3648e6b24f7bb7d7ab7eb6372b19143f4291eb540eaf4973471328",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "ESP_NOW_Serial",
+    "blob": "2a5406cd84401398081184abb6a45b99b3ca1f31",
+    "events": 30,
+    "operations": 373,
+    "trace": "7e2c18ebcd00c968c2c92f16e84c66efcc4c4577fbc13c61a1fe023b3e80f575",
+    "port": "0a7d0209e4557c7f6c7599df2447532959ab854c82dd755b3b2ee1bcaaba4bec",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
     "sketch": "ETH_LAN8720",
     "blob": "59a32750bf6a3c0ea74679efbc591b5e56c34580",
     "events": 60,

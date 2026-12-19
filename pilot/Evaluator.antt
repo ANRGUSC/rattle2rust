@@ -1,0 +1,127 @@
+from RattleDescriptions.Calls use ThisCall
+from RattleDescriptions.Callable {0} use Regions
+from RattleGenerated.Source.Types {0} use Context
+from RattleOwnership.Model use number as scalar, pair, nil
+use Results as C
+-- The replay substitutes either generated Lean module for ARCH.
+use ml.ARCH as T
+use ml.Init.Prelude as P
+use ml.Base.NatLaws as L
+use native.Nat as N
+from ml.Base.Nat use Nat-add, Nat-mul, Nat-sub, Nat-ble, Nat-beq
+from ml.Base.Data use Bool-rec
+from Prim.Native.Nat use ℕ, zero, suc, ◌/◌, ◌%◌
+from native.Bool use eqb, leb
+from std.Bool use Bool, true, false, not, cond, beq, ◌&&◌
+from std.Path use refl, sym, ap, ap₂, ◌∙◌, ◌≡◌
+from std.Logic use ◌↔◌
+from Results use
+  Number, nLit, nRef, nPlus, nMinus, nTimes, nDiv, nRem, nPick, number,
+  Flag, bYes, bNo, bRef, bNeg, bSame, bPick, flagValue,
+  Formula, pTop, pEqN, pEqB, pLt, pLe, pBoth, pIff, accept, holds, reflects
+
+pub remainder : (x y : ℕ) → P.Nat-mod x y ≡ x % y
+remainder zero y = sym (N.zero-mod y)
+remainder (suc x) y =
+  sym (L.drop_proof (λ b. P.Bool-Reflectsᵖ b (P.Nat-Leᵖ y (suc x)))
+    (suc x) (suc x % y) (Nat-ble y (suc x)) (P.Nat-dec_le y (suc x)).reflects_decide.out)
+  ∙ go (Nat-ble y (suc x)) refl
+  where
+    go : (b : Bool) → Nat-ble y (suc x) ≡ b →
+      Bool-rec {motive = λ _. ℕ} (suc x) (suc x % y) b ≡ suc x % y
+    go true _ = refl
+    go false h = sym (N.mod-eq_of_lt (L.lt_of_not_ble y (suc x) h))
+
+boolEqual : (a b : Bool) → P.Bool-beq a b ≡ beq a b
+boolEqual true true = refl
+boolEqual true false = refl
+boolEqual false true = refl
+boolEqual false false = refl
+
+natEqual : (x y : ℕ) → Nat-beq x y ≡ eqb x y
+natEqual = L.Nat-beq_native
+
+natLe : (x y : ℕ) → Nat-ble x y ≡ leb x y
+natLe = L.Nat-ble_native
+
+choose : {A : Type 0} (b : Bool) (x y : A) → (elim b as (λ _. A) [ false ↦ y | true ↦ x ]) ≡ cond b x y
+choose true x y = refl
+choose false x y = refl
+
+abbrev pub encodeN : Number → T.Number
+encodeN (nLit k) = T.Number-n_lit-con k
+encodeN (nRef i) = T.Number-n_ref-con i
+encodeN (nPlus a b) = T.Number-n_plus-con (encodeN a) (encodeN b)
+encodeN (nMinus a b) = T.Number-n_minus-con (encodeN a) (encodeN b)
+encodeN (nTimes a b) = T.Number-n_times-con (encodeN a) (encodeN b)
+encodeN (nDiv a b) = T.Number-n_div-con (encodeN a) (encodeN b)
+encodeN (nRem a b) = T.Number-n_rem-con (encodeN a) (encodeN b)
+encodeN (nPick i a b) = T.Number-n_pick-con i (encodeN a) (encodeN b)
+
+pub numbers : (ns : ℕ → ℕ) (bs : ℕ → Bool) (a : Number) → T.number ns bs (encodeN a) ≡ number ns bs a
+numbers ns bs (nLit k) = refl
+numbers ns bs (nRef i) = refl
+numbers ns bs (nPlus a b) =
+  ap₂ Nat-add (numbers ns bs a) (numbers ns bs b) ∙ L.Nat-add_native _ _ ∙ N.add_comm _ _
+numbers ns bs (nMinus a b) =
+  ap₂ Nat-sub (numbers ns bs a) (numbers ns bs b) ∙ L.Nat-sub_native _ _
+numbers ns bs (nTimes a b) =
+  ap₂ Nat-mul (numbers ns bs a) (numbers ns bs b) ∙ L.Nat-mul_native _ _ ∙ N.mul_comm _ _
+numbers ns bs (nDiv a b) = ap₂ (λ x y. x / y) (numbers ns bs a) (numbers ns bs b)
+numbers ns bs (nRem a b) =
+  ap₂ P.Nat-mod (numbers ns bs a) (numbers ns bs b) ∙ remainder _ _
+numbers ns bs (nPick k a b) =
+  choose (bs k) _ _ ∙ ap₂ (cond (bs k)) (numbers ns bs a) (numbers ns bs b)
+
+abbrev pub encodeB : Flag → T.Portable-Flag
+encodeB bYes = T.Flag-b_yes-con
+encodeB bNo = T.Flag-b_no-con
+encodeB (bRef i) = T.Flag-b_ref-con i
+encodeB (bNeg a) = T.Flag-b_neg-con (encodeB a)
+encodeB (bSame a b) = T.Flag-b_same-con (encodeN a) (encodeN b)
+encodeB (bPick t a b) = T.Flag-b_pick-con (encodeB t) (encodeB a) (encodeB b)
+
+neg : (x : Bool) → T.Portable-not x ≡ not x
+neg true = refl
+neg false = refl
+
+pub flags : (ns : ℕ → ℕ) (bs : ℕ → Bool) (a : Flag) → T.flag_value ns bs (encodeB a) ≡ flagValue ns bs a
+flags ns bs bYes = refl
+flags ns bs bNo = refl
+flags ns bs (bRef i) = refl
+flags ns bs (bNeg a) = ap T.Portable-not (flags ns bs a) ∙ neg _
+flags ns bs (bSame a b) = ap₂ Nat-beq (numbers ns bs a) (numbers ns bs b) ∙ natEqual _ _
+flags ns bs (bPick t a b) =
+  choose (T.flag_value ns bs (encodeB t)) _ _
+  ∙ ap (λ v. cond v (T.flag_value ns bs (encodeB a)) (T.flag_value ns bs (encodeB b))) (flags ns bs t)
+  ∙ ap₂ (cond (flagValue ns bs t)) (flags ns bs a) (flags ns bs b)
+
+abbrev pub encode : Formula → T.Formula
+encode pTop = T.Formula-p_top-con
+encode (pEqN a b) = T.Formula-p_eq_n-con (encodeN a) (encodeN b)
+encode (pEqB a b) = T.Formula-p_eq_b-con (encodeB a) (encodeB b)
+encode (pLt a b) = T.Formula-p_lt-con (encodeN a) (encodeN b)
+encode (pLe a b) = T.Formula-p_le-con (encodeN a) (encodeN b)
+encode (pBoth a b) = T.Formula-p_both-con (encode a) (encode b)
+encode (pIff a b) = T.Formula-p_iff-con (encode a) (encode b)
+
+conj : (x y : Bool) → P.Bool-and x y ≡ (x && y)
+conj true y = refl
+conj false y = refl
+
+pub formulas : (ns : ℕ → ℕ) (bs : ℕ → Bool) (p : Formula) → T.accept ns bs (encode p) ≡ accept ns bs p
+formulas ns bs pTop = refl
+formulas ns bs (pEqN a b) = ap₂ Nat-beq (numbers ns bs a) (numbers ns bs b) ∙ natEqual _ _
+formulas ns bs (pEqB a b) = ap₂ P.Bool-beq (flags ns bs a) (flags ns bs b) ∙ boolEqual _ _
+formulas ns bs (pLt a b) = ap₂ (λ x y. Nat-ble (suc x) y) (numbers ns bs a) (numbers ns bs b) ∙ natLe _ _
+formulas ns bs (pLe a b) = ap₂ Nat-ble (numbers ns bs a) (numbers ns bs b) ∙ natLe _ _
+formulas ns bs (pBoth a b) = ap₂ P.Bool-and (formulas ns bs a) (formulas ns bs b) ∙ conj (accept ns bs a) (accept ns bs b)
+formulas ns bs (pIff a b) = ap₂ P.Bool-beq (formulas ns bs a) (formulas ns bs b) ∙ boolEqual _ _
+
+pub semantics : (ns : ℕ → ℕ) (bs : ℕ → Bool) (p : Formula) →
+  T.Holds ns bs (encode p) ↔ holds ns bs p
+semantics ns bs p =
+  let e = formulas ns bs p in
+  let h = T.reflects ns bs (encode p) in
+  let k = reflects ns bs p in
+  (λ a. k.0 (sym e ∙ h.1 a), λ b. h.0 (e ∙ k.1 b))

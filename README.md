@@ -4,7 +4,7 @@ Run a scalar subset of Rattle on **32-bit RISC-V**. Rattle2Rust translates funct
 
 [Anthropic's pinned compiler supports x86-64 Linux only](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/README.md#L25). Rattle2Rust supplies an experimental route to RV32. **All 14 upstream functions with explicit postcondition proofs now have corresponding AnTT and Lean checks** over a shared scalar contract language. Both AnTT kernels checked the native primitive laws and the scalar contracts in headers elaborated with Rattle’s clause builders. Lean proved the shared arithmetic laws determine the operations and verified the domains and result relations for 28 RV32 images. The header replay uses isolated declarations. Whole-crate resolution, MIR simulation and program effects remain open.
 
-[Contract study and trust assumptions](docs/Rattle2Rust-Contracts.md) · [Contract evidence](evidence/contracts/)
+[Contract study and trust assumptions](docs/Rattle2Rust-Contracts.md) · [Contract evidence](evidence/contracts/) · [AnTT → Lean cross-check](docs/antt2lean.md)
 
 [Research report](REPORT.md) · [Coverage and refusals](docs/coverage.md) · [Architecture and trust](docs/architecture.md) · [ESP32-C3](esp32c3/README.md) · [Proof index](evidence/index.json)
 

@@ -53,6 +53,17 @@ set_option linter.unusedVariables false
 set_option linter.unusedSimpArgs false
 set_option maxHeartbeats 1200000
 abbrev WordR := Fin (2^32)
+theorem xor_true : mask (mask 1 ^^^ unsigned 1) = 0 := by decide +kernel
+theorem xor_false : mask (mask 0 ^^^ unsigned 1) = 1 := by decide +kernel
+theorem rOr (a b : Nat) : mask (mask a ||| mask b) = mask (a ||| b) := by
+  unfold mask modulus
+  rw [Nat.or_mod_two_pow, Nat.mod_mod, Nat.mod_mod, Nat.or_mod_two_pow]
+theorem swapped (x : WordR) :
+    mask ((x.val * 2^16) ||| (x.val / 2^16)) = x.val % 65536 * 65536 + x.val / 65536 := by
+  have hb : x.val / 2^16 < 2^16 := by omega
+  rw [Nat.mul_comm, ← Nat.two_pow_add_eq_or_of_lt hb]
+  unfold mask modulus
+  omega
 theorem rBound (x : WordR) : mask x.val = x.val := Nat.mod_eq_of_lt x.isLt
 """
 def bridge(f,name,c):
@@ -81,6 +92,8 @@ def source (x y z : WordR) : Nat := {body}
     simp only [scalar, source, Nat.zero_add, Nat.add_zero, mask_mask, rBound, Nat.mul_comm, Nat.add_comm, Nat.xor_comm, Nat.and_comm, Nat.or_comm]
     all_goals first
       | rfl
+      | ((repeat' first | split) <;> first | rfl | omega)
+      | (simp only [rOr, Nat.or_comm] <;> rfl)
       | (simp only [addImm, signed32, unsigned, sext, mask, modulus, Nat.mod_mod, Int.ofNat_eq_natCast, Int.natCast_pow, Nat.min_def, Nat.max_def] at * <;> (repeat' first | split) <;> omega)
       | ((repeat' first | split) <;> omega)
   rw [← h]
@@ -93,7 +106,7 @@ def source (x y z : WordR) : Nat := {body}
     ∃ v, {correct} image (enter image.entry x.val y.val z.val s) v ∧ ({prop}) := by
   refine ⟨source x y z, application x y z s {' '.join('h'+str(i) for i in range(len(req)))}, ?_⟩
   unfold source
-  first | rfl | ((repeat' first | split) <;> omega) | omega
+  first | rfl | exact swapped x | ((repeat' first | split) <;> omega) | omega
 #print axioms satisfies
 """
     return src+f'end {name}\n'
@@ -114,7 +127,7 @@ def audit(output,goals):
 def check(file,goals):
     text=file.read_text()
     demand(not re.search(r'\b(?:sorry|admit|axiom|native_decide)\b',text),'untrusted proof')
-    out=command(['lake','env','lean','-j1',file.resolve()],RV,180)
+    out=command(['lake','env','lean','-j'+os.getenv('R2R_LEAN_THREADS','1'),file.resolve()],RV,180)
     file.with_suffix('.audit').write_text(out)
     audit(out,goals)
 def produce(lift,f,elf,name):

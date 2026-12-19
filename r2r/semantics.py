@@ -70,7 +70,18 @@ def formula(text,env):
             demand(int(s)<=M,'contract constant');return int(s)
         demand(s in env and type(env[s])!=bool and not z.is_bool(env[s]),'contract term '+s)
         a=env[s];return z.ZeroExt(34,a) if z.is_bv(a) else a
+    if m:=re.fullmatch(r'\( result ≡ true \) ↔ \( (\w+) ≤ (\w+) \)',text):
+        a,b=m.groups()
+        demand('result' in env and z.is_bool(env['result']),'expected boolean')
+        return env['result']==(atom(a)<=atom(b))
+    if m:=re.fullmatch(r'result ≡ eqb \( (\w+) / (\w+) % 2 \) 1',text):
+        a,b=m.groups()
+        demand('result' in env and z.is_bool(env['result']) and a in env and b in env,'expected boolean')
+        return z.And(env[b]!=0,env['result']==((z.UDiv(env[a],env[b])&1)==1))
     def term(s):
+        if m:=re.fullmatch(r'(\w+) % 65536 \* 65536 \+ (\w+) / 65536',s):
+            a,b=map(atom,m.groups());return a%65536*65536+b/65536 if z.is_expr(b) else a%65536*65536+b//65536
+        if m:=re.fullmatch(r'(\w+) \* 3 \+ 8',s):return atom(m[1])*3+8
         if m:=re.fullmatch(r'cond \( ltb (\w+) (\w+) \) (\w+) (\w+)',s):
             a,b,c,d=map(atom,m.groups())
             return z.If(a<b,c,d) if z.is_expr(a<b) else (c if a<b else d)

@@ -19,7 +19,8 @@ def expr(e,d):
     if o=='midpoint':return f'(({a} + {b}) / 2)'
     if o=='abs_diff':return f'(({a} - {b}) + ({b} - {a}))'
     if o in ['min','max']:return f'({o} {a} {b})'
-    if o in ('rotate_left','rotate_right'):raise ValueError('rotate proof')
+    if o=='rotate_left':return f'(mask (({a} * 2^({b} % 32)) ||| ({a} / 2^(32 - {b} % 32))))'
+    if o=='rotate_right':return f'(mask (({a} / 2^({b} % 32)) ||| ({a} * 2^(32 - {b} % 32))))'
     op={'wrapping_add':'+','wrapping_mul':'*','wrapping_sub':'-','wrapping_shl':'<<','wrapping_shr':'>>','==':'=','!=':'≠','&&':'∧','||':'∨','&':'&&&','|':'|||','^':'^^^','<=':'≤','>=':'≥'}.get(o,o)
     if op in ('<<','>>'):
         b=f'(2 ^ ({b} % 32))';op='*' if op=='<<' else '/'
@@ -31,7 +32,14 @@ def expr(e,d):
 
 def clause(t,d):
     def atom(s):return d[s] if s in d else str(int(s))
+    if m:=re.fullmatch(r'\( result ≡ true \) ↔ \( (\w+) ≤ (\w+) \)',t):
+        return f"(({d['result']} = 1) ↔ ({atom(m[1])} ≤ {atom(m[2])}))"
+    if m:=re.fullmatch(r'result ≡ eqb \( (\w+) / (\w+) % 2 \) 1',t):
+        return f"({d['result']} = (if {atom(m[1])} / {atom(m[2])} % 2 = 1 then 1 else 0))"
     def term(s):
+        if m:=re.fullmatch(r'(\w+) % 65536 \* 65536 \+ (\w+) / 65536',s):
+            return f'({atom(m[1])} % 65536 * 65536 + {atom(m[2])} / 65536)'
+        if m:=re.fullmatch(r'(\w+) \* 3 \+ 8',s):return f'({atom(m[1])} * 3 + 8)'
         if m:=re.fullmatch(r'cond \( ltb (\w+) (\w+) \) (\w+) (\w+)',s):
             a,b,c,k=map(atom,m.groups());return f'(if {a} < {b} then {c} else {k})'
         if m:=re.fullmatch(r'(\w+) ([+*]) (\w+)',s):

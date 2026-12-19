@@ -102,6 +102,11 @@ class Parser:
             effects.append(env[n])
         while True:
             if self.eat('let'):
+                if self.eat('('):
+                    names=self.seq(self.ident,')');self.take('=');self.take('(')
+                    xs=self.seq(lambda:self.expr(env),')');self.take(';')
+                    demand(len(names)==len(set(names))==len(xs) and all(n not in env for n in names),'tuple binding')
+                    env.update(zip(names,xs));effects.extend(xs);continue
                 mut=self.eat('mut');n=self.ident();demand(n not in env,'shadowing')
                 if mut:mutable.add(n)
                 ty=self.ty() if self.eat(':') else None
@@ -142,6 +147,12 @@ class Parser:
             demand(xs and all(x.ty==U for x in xs),'array');a=E('array',tuple(xs),'array')
         elif t in ['true','false']:a=E('bool',(t=='true',),B)
         elif t[0].isdigit():a=num(int(t.removesuffix('u32').replace('_',''),0))
+        elif t=='u32' and self.eat(':'):
+            self.take(':');ctor=self.take()
+            demand(ctor in ['from_be_bytes','from_le_bytes','from_ne_bytes'],'byte conversion')
+            self.take('(');a=env.get(self.ident())
+            demand(a is not None and a.ty==U,'byte conversion input')
+            self.take('.');self.take(ctor.replace('from_','to_'));self.take('(');self.take(')');self.take(')')
         elif t in env:a=env[t]
         elif t in self.fs:
             f=self.fs[t];self.take('(');xs=self.seq(lambda:self.expr(env),')')
@@ -151,7 +162,19 @@ class Parser:
         compared=False
         while True:
             if self.eat('.'):
-                m=self.take();demand(m in methods,'method '+m)
+                m=self.take()
+                if m=='cmp':
+                    self.take('(');self.take('&');b=env.get(self.ident());self.take(')')
+                    self.take('.');mode=self.take();self.take('(');self.take(')')
+                    demand(b is not None and a.ty==b.ty==U and mode in ('is_le','is_ge'),'comparison')
+                    a=binary('<=' if mode=='is_le' else '>=',a,b);continue
+                checked={'checked_add':'+','checked_sub':'-','checked_mul':'*','checked_div':'/','checked_rem':'%'}
+                if m in checked or m=='checked_neg':
+                    self.take('(')
+                    if m=='checked_neg':a=binary('-',num(0),a)
+                    else:a=binary(checked[m],a,self.expr(env))
+                    self.take(')');self.take('.');self.take('unwrap');self.take('(');self.take(')');continue
+                demand(m in methods,'method '+m)
                 self.take('(');b=self.expr(env);self.take(')');a=binary(m,a,b)
             elif self.eat('['):
                 i=self.expr(env);self.take(']')

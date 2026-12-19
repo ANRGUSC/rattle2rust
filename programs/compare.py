@@ -1,5 +1,6 @@
 """Replay all original traces with Lean and the RV32 Rust binaries, including state."""
 
+import resource
 import hashlib, json, struct, subprocess, os, sys
 from pathlib import Path
 from lift import ROOT, cases
@@ -13,6 +14,9 @@ HERE = ROOT / "programs"
 
 
 def check():
+    soft, hard = resource.getrlimit(resource.RLIMIT_STACK)
+    if soft != -1 and soft < 536870912:
+        resource.setrlimit(resource.RLIMIT_STACK, (536870912, hard))
     OUT.mkdir(parents=True, exist_ok=True)
     rows = list(cases())
     assert len(rows) == len({r["name"] for r in rows}) == 100
@@ -21,7 +25,7 @@ def check():
         "".join(json.dumps(r, separators=(",", ":")) + "\n" for r in rows)
     )
     env = dict(os.environ, LEAN_PATH=str(OUT))
-    for stem in ["Exec"]:
+    for stem in ["Exec", "Compile", "Concurrent"]:
         subprocess.run(
             ["lean", "-o", OUT / (stem + ".olean"), "programs/" + stem + ".lean"],
             env=env,
@@ -29,7 +33,7 @@ def check():
             check=True,
         )
     result = subprocess.check_output(
-        ["lean", "-s", "131072", "--run", HERE / "Run.lean", inputs],
+        ["lean", "-s", "524288", "--run", HERE / "Run.lean", inputs],
         env=env,
         cwd=ROOT,
         text=True,

@@ -1,4 +1,22 @@
 int main() {
+#if defined(CASE_Mutex) || defined(CASE_Semaphore)
+  emit(0, 0);
+  setup();
+  for (cycleNo = 0; cycleNo < 12; cycleNo++) {
+    emit(0, 1);
+    loop();
+#ifdef CASE_Mutex
+    resume_worker(cycleNo % 2);
+    resume_worker(1 - cycleNo % 2);
+#else
+    for (u j = 0; j < 3; j++)
+      resume_worker(5 + j);
+    for (u j = 0; j < 5; j++)
+      resume_worker((j + cycleNo) % 5);
+#endif
+  }
+  return 0;
+#endif
   u rounds = 5;
 #ifdef CASE_eeprom_write
   rounds = 65;
@@ -31,6 +49,18 @@ int main() {
 #endif
   for (seed = 0; seed < 5; seed++) {
     cycleNo = 0;
+#if defined(CASE_TWAItransmit) || defined(CASE_TWAIreceive)
+    driver_installed = false;
+#endif
+#ifdef CASE_TWAItransmit
+    ticks = 0;
+    previousMillis = 0;
+#endif
+#ifdef CASE_Simple_tone
+    count = 0;
+    sample = 500;
+    rounds = 64;
+#endif
 #ifdef CASE_WireMaster
     i = 0;
 #endif
@@ -95,6 +125,9 @@ int main() {
       auto n = emit(157, 0, 0, seed + cycleNo);
       auto status = emit(158, 0, 0, cycleNo % 3);
       scanner.ext->onResult({(cycleNo % 2) * 16, n, status});
+#endif
+#ifdef CASE_TWAItransmit
+      ticks += 700;
 #endif
       emit(0, 1);
       loop();

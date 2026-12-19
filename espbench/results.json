@@ -110,6 +110,16 @@
     "rv32imc": "pass"
   },
   {
+    "sketch": "Mutex",
+    "blob": "f368e0e864c88db47d7174de81ac28b8a2ce56ca",
+    "events": 37,
+    "operations": 67,
+    "trace": "10f8e4e236f89aea692165b4726938581f903cf7f128916b91ee534794f42e1a",
+    "port": "41c2665029408238e7b8463ae337c3777eeedcef2089775b86ef5bb9ad66d7c2",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
     "sketch": "Notify",
     "blob": "6b552b01d1124c55a87250999f51e4f11724798d",
     "events": 45,
@@ -150,6 +160,16 @@
     "rv32imc": "pass"
   },
   {
+    "sketch": "Semaphore",
+    "blob": "077d20329e3eab78c6f4ec92a4772e24e2650fb9",
+    "events": 109,
+    "operations": 259,
+    "trace": "a4556eba6ca2422ffe811aa0d23fafc7f36b262a732cfb5a6c60ed4ba23f7916",
+    "port": "98beb75b95bfb7f64ffbb7842beaac07a12f0bc4dcb3688107fdaaf41f5ba95d",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
     "sketch": "Server",
     "blob": "e86ed723267da85ce2fe5461b73de99082650cdb",
     "events": 30,
@@ -170,12 +190,42 @@
     "rv32imc": "pass"
   },
   {
+    "sketch": "Simple_tone",
+    "blob": "bba7d4f4d9d9cc2d23f604f1597e3f9db3caf88e",
+    "events": 325,
+    "operations": 1300,
+    "trace": "c0be2cd3cd6751b8085ae39ac03170c8a3dfb91f86bcca37ce44d13b9d62ffbe",
+    "port": "842ff750fb23b0c8088a54355d134c8370c54eead06f0531b2fb265a0741c29e",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
     "sketch": "StartCounter",
     "blob": "3f91a5e3de533a1624ad730bcd3417a2efc60ae2",
     "events": 30,
     "operations": 50,
     "trace": "b3cdad0293178d1377da48aee74f9999ab4d8050e4d6139f4c0048ef7a59689f",
     "port": "4716644aa8d1d0d842efc768093d56c99021f3cb6f28977998268bc1c0cbac57",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "TWAIreceive",
+    "blob": "a1f906e9ba7c9f5e7b3a77f84c2aaf5b57d2cdf6",
+    "events": 30,
+    "operations": 229,
+    "trace": "c00cd389b8c00733a7b00c518d68504e36eee9f5e9c7d5005bcbb0b1b95fb646",
+    "port": "a0a6194f1dfd4f934888d59ebf1825fe5e83a51fb3b7e5ba68a8172c1689b172",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "TWAItransmit",
+    "blob": "1c65bcc2d3e4ce8fec42741e919a94a85145e18c",
+    "events": 30,
+    "operations": 200,
+    "trace": "421ed337022c7b32cfad2c955488bc92059f8fb94ed4f98c3d413cb010f3d3c2",
+    "port": "8489b5c168c2467213cecca1dbf66dfbae9785d1092043a095517e64f4b6bfeb",
     "rv32im": "pass",
     "rv32imc": "pass"
   },

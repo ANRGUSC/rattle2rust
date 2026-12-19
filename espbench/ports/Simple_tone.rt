@@ -1,0 +1,22 @@
+pub fn program(s: &mut [u32], event: u32, arg: u32, io: fn(u32,u32,u32) -> u32) {
+    if event == 0 {
+        s[0] = 500;
+        s[1] = 0;
+        io(1,115200,0);
+        io(172,0,0);
+        io(173,5,25);
+        if io(174,8000,16) == 0 {
+            io(172,1,0);
+            loop {}
+        }
+    } else if event == 1 {
+        if s[1] % 9 == 0 { s[0] = 0u32.wrapping_sub(s[0]); }
+        let mut lane = 0u32;
+        while lane < 2 {
+            io(175,s[0] & 255,0);
+            io(175,(s[0] >> 8) & 255,0);
+            lane += 1;
+        }
+        s[1] = s[1].wrapping_add(1);
+    }
+}

@@ -12,11 +12,40 @@ static u emit(u op, u a = 0, u b = 0, u value = 0) {
   assert(fwrite(fields, 4, 4, stdout) == 4);
   return value;
 }
-void delay(u ms) { emit(2, ms); }
+#include "tasks.hpp"
 struct Console {
+  template <class... Args> void printf_replay(Args... args) { printf(args...); }
+#ifdef CASE_Mutex
+  void printf(const char *header) {
+    assert(!strcmp(header, " Task 0          | Task 1\n"));
+    emit(164);
+  }
+  void printf(const char *format, char *line) {
+    printf(format, (const char *)line);
+  }
+#endif
   void begin(u baud) { emit(1, baud); }
   void setDebugOutput(bool flag) { emit(4, flag); }
   void printf(const char *format, u a) {
+#if defined(CASE_TWAItransmit) || defined(CASE_TWAIreceive)
+    const char *can[] = {
+        "Bus error count: %lu\n", "TX buffered: %lu\t", "TX error: %lu\t",
+        "TX failed: %lu\n",       "ID: %lx\nByte:",     " %d = %02x,",
+        "RX buffered: %lu\t",     "RX missed: %lu\t",   "RX overrun %lu\n"};
+    for (u i = 0; i < sizeof can / sizeof *can; i++)
+      if (!strcmp(format, can[i])) {
+        emit(191, i, a);
+        return;
+      }
+#endif
+    if (!strcmp(format, "Package delivered by truck: %d\n")) {
+      emit(170, a);
+      return;
+    }
+    if (!strcmp(format, "Package received by worker: %d\n")) {
+      emit(171, a);
+      return;
+    }
     const char *formats[] = {"",
                              "ADC analog value = %d\n",
                              "ADC millivolts value = %d\n",
@@ -56,6 +85,10 @@ struct Console {
     abort();
   }
   void printf(const char *f, u a, u b) {
+    if (!strcmp(f, " %d = %02x,")) {
+      emit(192, a, b);
+      return;
+    }
     if (!strcmp(f, "Ext advertise: data_le: %d, data_status: %d \n")) {
       emit(156, a, b);
       return;
@@ -70,6 +103,36 @@ struct Console {
   void println() { emit(7); }
   void println(u n) { emit(8, n); }
   void println(const char *msg) {
+#if defined(CASE_TWAItransmit) || defined(CASE_TWAIreceive)
+    const char *can[] = {
+        "Driver installed",
+        "Failed to install driver",
+        "Driver started",
+        "Failed to start driver",
+        "CAN Alerts reconfigured",
+        "Failed to reconfigure alerts",
+        "Alert: TWAI controller has become error passive.",
+        "Alert: A (Bit, Stuff, CRC, Form, ACK) error has occurred on the bus.",
+        "Alert: The Transmission failed.",
+        "Alert: The Transmission was successful.",
+        "Message is in Extended Format",
+        "Message is in Standard Format",
+        "",
+        "Alert: The RX queue is full causing a received frame to be lost."};
+    for (u i = 0; i < sizeof can / sizeof *can; i++)
+      if (!strcmp(msg, can[i])) {
+        emit(190, i);
+        return;
+      }
+#endif
+    if (!strcmp(msg, "I2S simple tone")) {
+      emit(172, 0);
+      return;
+    }
+    if (!strcmp(msg, "Failed to initialize I2S!")) {
+      emit(172, 1);
+      return;
+    }
     const char *ble[] = {
         "Starting BLE work!",
         "Characteristic defined! Now you can read it in your phone!",
@@ -148,6 +211,28 @@ struct Console {
     abort();
   }
   void printf(const char *fmt, const char *a) {
+#ifdef CASE_Mutex
+    if (!strcmp(fmt, "%s\n")) {
+      u first, second;
+      bool right = strstr(a, "| ") != nullptr;
+      if (strstr(a, "Starting")) {
+        emit(165, right ? 0 : 1);
+        return;
+      }
+      if (strstr(a, "Mismatch!")) {
+        emit(166, right ? 0 : 1);
+        return;
+      }
+      if (sscanf(a, right ? " | R: %u" : " R: %u", &first) == 1) {
+        emit(167, right ? 0 : 1, first);
+        return;
+      }
+      assert(sscanf(a, right ? " | %u <- %u" : " %u <- %u", &first, &second) ==
+             2);
+      emit(168 + (right ? 0 : 1), first, second);
+      return;
+    }
+#endif
     if (!strcmp(fmt, "Advertised Device: %s \n")) {
       emit(155, std::stoul(a));
       return;
@@ -596,4 +681,21 @@ u xSemaphoreTake(bool *s, u wait) {
   *s = false;
   return emit(120, wait, 0, val);
 }
+#endif
+#ifdef CASE_Simple_tone
+enum i2s_data_bit_width_t { I2S_DATA_BIT_WIDTH_16BIT = 16 };
+enum i2s_mode_t { I2S_MODE_STD };
+enum i2s_slot_mode_t { I2S_SLOT_MODE_STEREO };
+struct I2SClass {
+  void setPins(u a, u b, u c) {
+    assert(c == 26);
+    emit(173, a, b);
+  }
+  bool begin(i2s_mode_t m, u rate, i2s_data_bit_width_t bits,
+             i2s_slot_mode_t slot) {
+    assert(m == I2S_MODE_STD && slot == I2S_SLOT_MODE_STEREO);
+    return emit(174, rate, bits, 1);
+  }
+  void write(byte value) { emit(175, value); }
+};
 #endif

@@ -14,7 +14,9 @@ def prepare(name):
     dest = ROOT.parent / "build/espbench" / name
     dest.mkdir(exist_ok=True, parents=True)
     (dest / "rom").mkdir(exist_ok=True)
+    (dest / "driver").mkdir(exist_ok=True)
     for header in (
+        "driver/twai.h",
         "BLEDevice.h",
         "BLEScan.h",
         "BLEAdvertisedDevice.h",
@@ -26,6 +28,7 @@ def prepare(name):
         "esp_system.h",
         "rom/ets_sys.h",
         "Arduino.h",
+        "ESP_I2S.h",
         "Wire.h",
         "Ticker.h",
         "Preferences.h",
@@ -38,12 +41,13 @@ def prepare(name):
     ):
         (dest / header).write_text("")
     (dest / "original.cpp").write_text(
-        f'#define CASE_{name} 1\n#include "device.hpp"\n#include "ble.hpp"\n#include "{source}"\n#include "schedule.hpp"\n'
+        f'#define CASE_{name} 1\n#include "device.hpp"\n#include "ble.hpp"\n#include "twai.hpp"\n#include "{source}"\n#include "schedule.hpp"\n'
     )
     command(
         [
             "g++",
             "-std=gnu++17",
+            *(["-fpermissive"] if name == "Semaphore" else []),
             "-O1",
             "-I",
             ROOT,

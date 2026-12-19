@@ -21,6 +21,7 @@ def main():
         "action",
         choices=[
             "translate",
+            "program",
             "contracts",
             "build",
             "test",
@@ -64,6 +65,10 @@ def main():
     if not a.file:
         p.error("expected a Rattle source file")
     src = a.file.read_text()
+    if a.action == "program":
+        from .program import compile_program
+        print(compile_program(src, out, a.target))
+        return
     if a.action == "grammar":
         print(grammar(src, out / "grammar"))
         return

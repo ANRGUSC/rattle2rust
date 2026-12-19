@@ -1,0 +1,12 @@
+pub fn program(s: &mut [u32], event: u32, arg: u32, io: fn(u32,u32,u32) -> u32) {
+    if event == 0 {
+        io(1,115200,0);
+        io(10,12,0);
+    } else if event == 1 {
+        let value = io(11,2,0);
+        let mv = io(12,2,0);
+        io(3,1,value);
+        io(3,2,mv);
+        io(2,100,0);
+    }
+}

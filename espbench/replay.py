@@ -1,0 +1,81 @@
+"""Compare original C++ device interactions with each RV32 Rattle port."""
+
+import json, struct, sys, subprocess, shutil, hashlib
+from fetch import ROOT, dev, fetch
+from r2r.program import compile_lowered, lower
+from r2r.front import demand
+from r2r.build import command
+
+
+def prepare(name):
+    rows = [r for r in dev if r["path"].endswith("/" + name + ".ino")]
+    demand(len(rows) == 1, "requires a unique development source")
+    source = fetch(rows[0])
+    dest = ROOT.parent / "build/espbench" / name
+    dest.mkdir(exist_ok=True, parents=True)
+    for header in ("Arduino.h", "Wire.h", "Ticker.h", "Preferences.h", "EEPROM.h"):
+        (dest / header).write_text("")
+    (dest / "original.cpp").write_text(
+        f'#define CASE_{name} 1\n#include "device.hpp"\n#include "{source}"\n#include "schedule.hpp"\n'
+    )
+    command(
+        [
+            "g++",
+            "-std=gnu++17",
+            "-O1",
+            "-I",
+            ROOT,
+            "-I",
+            dest,
+            "original.cpp",
+            "-o",
+            "original",
+        ],
+        cwd=dest,
+    )
+    data = subprocess.check_output([dest / "original"], timeout=5, cwd=dest)
+    events = sum(op == 0 for op, *_ in struct.iter_unpack("<IIII", data))
+    demand(0 < events < len(data) // 16, "empty replay")
+    (dest / "events.bin").write_bytes(data)
+    shutil.copy(ROOT / "replay.rs", dest / "replay.rs")
+    return dest, dict(
+        sketch=name,
+        blob=rows[0]["blob"],
+        events=events,
+        operations=len(data) // 16 - events,
+        trace=hashlib.sha256(data).hexdigest(),
+    )
+
+
+def run(name):
+    folder, report = prepare(name)
+    src = (ROOT / "ports" / (name + ".rt")).read_text()
+    report["port"] = hashlib.sha256(src.encode()).hexdigest()
+    lowered = lower(src, folder)
+    for arch in ("rv32im", "rv32imc"):
+        lib = compile_lowered(lowered, folder, arch)
+        args = [
+            "rustc",
+            "+1.90.0",
+            "--edition=2021",
+            "--target=riscv" + arch[2:] + "-unknown-none-elf",
+            "-Copt-level=2",
+            "-Cpanic=abort",
+            "--extern",
+            "program=" + str(lib),
+            "replay.rs",
+            "-o",
+            arch,
+        ]
+        command(args, cwd=folder)
+        subprocess.run(["qemu-riscv32", folder / arch], check=True, timeout=10)
+        report[arch] = "pass"
+    print(report, flush=True)
+    return report
+
+
+if __name__ == "__main__":
+    names = sys.argv[1:] or sorted(p.stem for p in (ROOT / "ports").glob("*.rt"))
+    reports = [run(name) for name in names]
+    if not sys.argv[1:]:
+        (ROOT / "results.json").write_text(json.dumps(reports, indent=2) + "\n")

@@ -1,0 +1,72 @@
+[
+  {
+    "sketch": "AnalogRead",
+    "blob": "f887305bd31d8044f7d4907099a4a35ffa089b93",
+    "events": 30,
+    "operations": 135,
+    "trace": "fac2ac9b0c8681e78cdb65298a3dd60d5446ea1f4f1ecdf36b00b7f16847ad0c",
+    "port": "714345e745a99e5bb788424095cb7f99af4104c441fb79096d82fc6298a1b29c",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "ArduinoStackSize",
+    "blob": "c326f0a224d48b75e7017127fef113ae9ac2c1c8",
+    "events": 30,
+    "operations": 95,
+    "trace": "555547044194e1911c4ae15c5c4b9e65c4d0963b86a5a8e7ab66be0c84d7dacb",
+    "port": "9000674aea3b464cd27de4022f2ff9158bd451eb431f48ab8c48da51f9d9aab0",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "GetChipID",
+    "blob": "89a195b972fe98750f8a076ed759783480bd193d",
+    "events": 30,
+    "operations": 255,
+    "trace": "5c1af9e89e1842fa1a4435b82a4a675a0597f1aa931ac6b2ac3bfe8df222162d",
+    "port": "110341d9e3ac884ac3e9e03e111188e0decb32302fb95430b7ff7f00c9172ea2",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "StartCounter",
+    "blob": "3f91a5e3de533a1624ad730bcd3417a2efc60ae2",
+    "events": 30,
+    "operations": 50,
+    "trace": "b3cdad0293178d1377da48aee74f9999ab4d8050e4d6139f4c0048ef7a59689f",
+    "port": "4716644aa8d1d0d842efc768093d56c99021f3cb6f28977998268bc1c0cbac57",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "WireMaster",
+    "blob": "ea603e3c6496f32be4a11e5df7313e0920c3c1a5",
+    "events": 30,
+    "operations": 554,
+    "trace": "b4cc4e0e1db5c444db5d8fd73312dc3f6a4a4a86adfb45a6ceff21f234a6d3f3",
+    "port": "cde9cb5a0edbae30e86e01be1feb5ac62c01d46c6730dbf83f5159a727ec287e",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "WireScan",
+    "blob": "59f17af60fc85b41e2fb627a9a0dbcf2369e436c",
+    "events": 30,
+    "operations": 6581,
+    "trace": "bc0f4f809501f49aa7adcb520417d58285780d89f2f789bce1d1e65688eeb0cc",
+    "port": "11661f7699d492bb28dac1821c44f3a5b0cc65cd7d1ec49d8c60e82ac9f83b89",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "WireSlave",
+    "blob": "9e8654966c6603098fec33bd4a5a6a3093cd9194",
+    "events": 80,
+    "operations": 775,
+    "trace": "94ffce8dc523da7cba95a21bf1cb44cebca5c68414d85fbb82d793856343be42",
+    "port": "6bc55ab1b5cb34f89d97c60763175215b109d2ea79e1cb760c3fb967bce4bc7f",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  }
+]

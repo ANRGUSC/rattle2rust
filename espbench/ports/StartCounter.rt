@@ -1,0 +1,14 @@
+pub fn program(s: &mut [u32], event: u32, arg: u32, io: fn(u32,u32,u32) -> u32) {
+    if event == 0 {
+        io(1,115200,0);
+        io(7,0,0);
+        io(19,0,0);
+        let n = io(20,0,0).wrapping_add(1);
+        io(3,7,n);
+        io(21,n,0);
+        io(22,0,0);
+        io(9,4,0);
+        io(2,10000,0);
+        io(23,0,0);
+    }
+}

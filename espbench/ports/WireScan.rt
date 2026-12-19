@@ -1,0 +1,23 @@
+pub fn program(s: &mut [u32], event: u32, arg: u32, io: fn(u32,u32,u32) -> u32) {
+    if event == 0 {
+        io(1,115200,0);
+        io(24,0,0);
+    } else if event == 1 {
+        io(2,5000,0);
+        io(9,1,0);
+        let mut address = 1u32;
+        let mut count = 0u32;
+        while address < 127 {
+            io(25,address,0);
+            let error = io(26,1,0);
+            if error == 0 {
+                io(3,8,address);
+                count += 1;
+            } else if error != 2 {
+                io(5,error,address);
+            }
+            address += 1;
+        }
+        if count == 0 { io(9,2,0); }
+    }
+}

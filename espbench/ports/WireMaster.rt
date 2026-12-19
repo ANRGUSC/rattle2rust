@@ -1,0 +1,22 @@
+pub fn program(s: &mut [u32], event: u32, arg: u32, io: fn(u32,u32,u32) -> u32) {
+    if event == 0 {
+        s[0] = 0;
+        io(1,115200,0);
+        io(4,1,0);
+        io(24,0,0);
+    } else if event == 1 {
+        io(2,5000,0);
+        io(25,85,0);
+        io(27,s[0],0);
+        s[0] = s[0].wrapping_add(1);
+        io(3,9,io(26,1,0));
+        let n = io(28,85,16);
+        io(3,10,n);
+        if n > 0 {
+            let mut i = 0u32;
+            while i < n { s[1+i as usize] = io(29,i,0); i += 1; }
+            i = 0;
+            while i < n { io(30,s[1+i as usize],0); i += 1; }
+        }
+    }
+}

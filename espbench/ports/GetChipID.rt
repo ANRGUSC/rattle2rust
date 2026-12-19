@@ -1,0 +1,18 @@
+pub fn program(s: &mut [u32], event: u32, arg: u32, io: fn(u32,u32,u32) -> u32) {
+    if event == 0 {
+        s[0] = 0;
+        io(1,115200,0);
+    } else if event == 1 {
+        let mut i = 0u32;
+        while i < 17 {
+            let mac = io(16,0,0);
+            s[0] = s[0] | (((mac >> (16 - i)) & 255) << i);
+            i += 8;
+        }
+        io(6,3,io(17,0,0));
+        io(3,6,io(18,0,0));
+        io(13,0,0);
+        io(8,s[0],0);
+        io(2,3000,0);
+    }
+}

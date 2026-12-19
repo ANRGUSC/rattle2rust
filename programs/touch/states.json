@@ -1,0 +1,26 @@
+[
+  {
+    "name": "TouchRead",
+    "events": 12,
+    "calls": 36,
+    "state_sha256": "fd9243e1ba57263ed469c3bdbd7ade6ec5254e7ed924a9f5737fa44749933cc0"
+  },
+  {
+    "name": "TouchButton",
+    "events": 84,
+    "calls": 264,
+    "state_sha256": "2d54c1cd4259f93d4820357dd9240b1c7e01a8ca71e67189ffe7433b4fdc61d4"
+  },
+  {
+    "name": "TouchInterrupt",
+    "events": 36,
+    "calls": 64,
+    "state_sha256": "7e58c41aaab0e1c220c908e52789514ff53afb5315c8c6cdd6391e0f5578d282"
+  },
+  {
+    "name": "TouchButtonV2",
+    "events": 72,
+    "calls": 168,
+    "state_sha256": "b36548b4a79c5324ddec28d69202dd10a1891d372885ac524b7357c992aee2d1"
+  }
+]

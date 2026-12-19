@@ -75,7 +75,7 @@ def check(expansion=None):
         else:
             path = folder / "program.rt"
             if any(
-                frame != [pc] + [0] * 127
+                frame != (pc if isinstance(pc, list) else [pc] + [0] * 127)
                 for frame, pc in zip(frames, r["expected"], strict=True)
             ):
                 raise ValueError(name + " C++ graph edge mismatch")

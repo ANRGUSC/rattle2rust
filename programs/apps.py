@@ -38,7 +38,7 @@ def cases(sdk):
                 "-DBUTTON=" + str(int(name == "ConsumerControl")),
                 "-I",
                 d,
-                HERE / "apps/original.cpp",
+                HERE / ("apps/queue.cpp" if name == "Queue" else "apps/original.cpp"),
                 "-o",
                 d / "native",
             ],
@@ -51,6 +51,19 @@ def cases(sdk):
             for v in samples:
                 for index in (m, m ^ 1, m ^ 1, m):
                     events.append((1, index, v))
+        if name == "Queue":
+            events = []
+            for length in (0, 1, 62, 63, 64, 65, 127, 255, 256, 257):
+                events.extend(
+                    [(0, 0, 0), (1, 0, 0), (3, 0, 0), (2, length, 253)]
+                    + [(3, 0, 0), (2, 0, 0)] * 5
+                )
+            events.extend(
+                [(0, 0, 0)]
+                + [(2, 2, i) for i in range(12)]
+                + [(3, 0, 0)] * 11
+                + [(2, 0, 0), (3, 0, 0)]
+            )
         log = subprocess.check_output(
             [d / "native"],
             input="".join("%d %d %d\n" % e for e in events),
@@ -70,4 +83,4 @@ def cases(sdk):
 
 
 if __name__ == "__main__":
-    check((out, list(cases(Path(sys.argv[1]))), 6))
+    check((out, list(cases(Path(sys.argv[1]))), 7))

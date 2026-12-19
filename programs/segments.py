@@ -58,7 +58,7 @@ def main():
                 states=len({s["pre"] for s in unique}),
                 sha256=hashlib.sha256(target.read_bytes()).hexdigest(),
             )
-    if len(stats) != 210:
+    if len(stats) != 211:
         raise ValueError("suite")
     code = (
         "import Segments\nopen Embedded\nset_option maxRecDepth 8192\ndef inputs : List String := [\n"

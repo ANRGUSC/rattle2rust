@@ -641,6 +641,12 @@
     "states": 1,
     "sha256": "0b64719adc5448624da4e9c4fb1d6a88c2d2d250dffa2fc9aca85d057a92cd24"
   },
+  "Queue": {
+    "study": "apps",
+    "transitions": 55,
+    "states": 1,
+    "sha256": "a087e14dca2bd1bd21b927cb3cf850fadb53792002e5a666a813558b0ec9d1ff"
+  },
   "SerialToSerialBT": {
     "study": "apps",
     "transitions": 770,

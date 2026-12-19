@@ -1,0 +1,72 @@
+[
+  {
+    "name": "framer",
+    "arch": "rv32im",
+    "instructions": 19,
+    "counterexample": "unsat",
+    "mutant": "sat"
+  },
+  {
+    "name": "framer",
+    "arch": "rv32imc",
+    "instructions": 19,
+    "counterexample": "unsat",
+    "mutant": "sat"
+  },
+  {
+    "name": "pulses",
+    "arch": "rv32im",
+    "instructions": 18,
+    "counterexample": "unsat",
+    "mutant": "sat"
+  },
+  {
+    "name": "pulses",
+    "arch": "rv32imc",
+    "instructions": 18,
+    "counterexample": "unsat",
+    "mutant": "sat"
+  },
+  {
+    "name": "fader",
+    "arch": "rv32im",
+    "instructions": 19,
+    "counterexample": "unsat",
+    "mutant": "sat"
+  },
+  {
+    "name": "fader",
+    "arch": "rv32imc",
+    "instructions": 19,
+    "counterexample": "unsat",
+    "mutant": "sat"
+  },
+  {
+    "name": "backlog",
+    "arch": "rv32im",
+    "instructions": 22,
+    "counterexample": "unsat",
+    "mutant": "sat"
+  },
+  {
+    "name": "backlog",
+    "arch": "rv32imc",
+    "instructions": 22,
+    "counterexample": "unsat",
+    "mutant": "sat"
+  },
+  {
+    "name": "watchdog",
+    "arch": "rv32im",
+    "instructions": 24,
+    "counterexample": "unsat",
+    "mutant": "sat"
+  },
+  {
+    "name": "watchdog",
+    "arch": "rv32imc",
+    "instructions": 24,
+    "counterexample": "unsat",
+    "mutant": "sat"
+  }
+]

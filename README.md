@@ -8,6 +8,10 @@ Run a scalar subset of Rattle on **32-bit RISC-V**. Rattle2Rust translates funct
 
 [Research report](REPORT.md) · [Coverage and refusals](docs/coverage.md) · [Architecture and trust](docs/architecture.md) · [ESP32-C3](esp32c3/README.md) · [Proof index](evidence/index.json)
 
+## Embedded study
+
+[100 ESP32-C3 register readers](embedded/README.md) have exact contracts proved for both RV32IM and RV32IMC. These are distinct bit layouts in one algorithm family. They are scalar Rattle ports of externally documented fields, separate from the 18/96 upstream Rattle result. [Five streaming programs](embedded/apps/README.md) exercise framing, pulse filtering, brightness control, queue monitoring and a watchdog in QEMU. The [prebuilt binaries](embedded/applications.zip) run with qemu-riscv32 and use stdin and stdout.
+
 ## Try it
 
 Use an x86-64 Linux development machine with Python 3.11 or newer, venv, Git, GCC, rustup and [elan](https://github.com/leanprover/elan) on PATH. You need network access during setup and space for a sibling RV2Lean checkout and the Rust and Lean toolchains. For the second emulator and C comparison install Clang 19 and qemu-user, including `qemu-riscv32`. Run commands from the root of the Git checkout.

@@ -1,0 +1,34 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌*◌
+from ml.Pilot use checks, checks_direct
+from ml.Base.Nat use Nat-add, Nat-mul
+from ml.Base.NatLaws use Nat-add_native, Nat-mul_native
+from native.Nat use add_comm, mul_comm, zero-add
+from std.Path use ap, sym, ◌∙◌, ◌≡◌
+from ContractStudy use checks_relation_unary, checks_relation_tree, uAccept, decodeEnv
+from std.Bool use false, cond, So
+from native.Bool use eqb
+
+plus : (a b : ℕ) → Nat-add a b ≡ a + b
+plus a b = Nat-add_native a b ∙ add_comm b a
+
+rhs : (x : ℕ) → Nat-add (Nat-mul x 3) 8 ≡ x * 3 + 8
+rhs x = plus (Nat-mul x 3) 8 ∙ ap (λ n. n + 8) (Nat-mul_native x 3 ∙ mul_comm 3 x)
+
+lhs : (a x : ℕ) → Nat-add (Nat-add (Nat-add a x) x) 8 ≡ a + x + x + 8
+lhs a x =
+  plus (Nat-add (Nat-add a x) x) 8
+  ∙ ap (λ n. n + 8) (plus (Nat-add a x) x)
+  ∙ ap (λ n. n + x + 8) (plus a x)
+
+pub by_rewrite : (x : ℕ) → x + x + x + 8 ≡ x * 3 + 8
+by_rewrite x = sym (lhs x x) ∙ checks x ∙ rhs x
+
+pub by_reduction : (x : ℕ) → x + x + x + 8 ≡ x * 3 + 8
+by_reduction x =
+  sym (ap (λ n. n + x + x + 8) (plus 0 x ∙ zero-add x))
+  ∙ sym (lhs (Nat-add 0 x) x)
+  ∙ checks_direct x ∙ rhs x
+
+pub contract_checks : (x : ℕ) →
+  So (uAccept (decodeEnv (λ index. cond (eqb index 0) (x + x + x + 8) (cond (eqb index 1) x (0)))) (λ index. false) checks_relation_tree)
+contract_checks x = (checks_relation_unary (x + x + x + 8) x).0 (by_reduction x)

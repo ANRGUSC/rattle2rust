@@ -42,6 +42,12 @@ def candidate(f,s):
     p=Parser(s);body=p.expr({n:E('var',(n,),t) for n,t in f.args.items()})
     demand(p.peek() is None and f.ret==body.ty,'invalid candidate')
     return replace(f,body=body)
+def direct(f,expression):
+    # Only reached after full expression parsing. Preserve the proposed Rust text for arm A.
+    params=', '.join(n+': '+t for n,t in f.args.items())
+    clauses=''.join(f'// {k} {label} {{ {text} }}\n' for k,label,text in f.clauses)
+    return f'#![no_std]\n{clauses}#[no_mangle]\npub extern "C" fn r2r_{f.name}({params}) -> {f.ret} {{ {expression} }}\n'
+
 def diagnostic(err):
     # Use stable diagnostic categories in prompts. Avoid sending build paths or environment data.
     for line in str(err).splitlines():
@@ -59,15 +65,22 @@ def attempt(f,arm,model,folder,target='rv32im',budget=3):
     feedback=''
     for i in range(budget if arm in ('D','E') else 1):
         try:
-            g=f if arm!='A' and base and not i else candidate(f,model.ask(request(f,arm,feedback)))
+            if arm!='A' and base and not i:g=f;program=base
+            else:
+                proposal=model.ask(request(f,arm,feedback))
+                g=candidate(f,proposal)
+                validate(g)
+                program=direct(f,proposal) if arm=='A' else rust([g],allow_proposal=True)
             out=folder/str(i)
-            elf=build([g],out,target)[g.name]
+            elf=build([g],out,target,program)[g.name]
             emulate(elf,vectors(f))
             validate(f,g.body)
             proof=verify(f,elf) if arm=='E' else None
             if arm=='E' and proof!='application':raise ValueError('Lean application theorem not closed: '+proof)
-            return {'iterations':i,'proof':proof,'rust':rust([g])}
+            return {'iterations':i,'proof':proof,'rust':program}
         except (ValueError,subprocess.TimeoutExpired) as e:
             feedback=diagnostic(e)
+            if feedback.startswith('safety, contract'):feedback='Overflow, contract violation or inequivalence. Avoid unchecked arithmetic.'
+            if model.history:feedback+=' Previous response: '+model.history[-1]['response']
             if arm not in ('D','E'):raise
     raise ValueError(feedback)

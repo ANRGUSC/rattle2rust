@@ -4,7 +4,8 @@ from r2r.proof import ROOT
 from pathlib import Path
 import argparse,resource
 class Local(Model):
-    def __init__(self,path):
+    def __init__(self,path,cache):
+        self.memo=cache
         super().__init__()
         import llama_cpp
         self.digest=hashlib.sha256(path.read_bytes()).hexdigest()
@@ -13,16 +14,21 @@ class Local(Model):
 ws ::= [ \t\n]*''',verbose=False)
     def ask(self,prompt):
         key=hashlib.sha256(prompt.encode()).hexdigest()
+        if key in self.memo:
+            self.replay=self.memo
+            return super().ask(prompt)
         message='<|im_start|>system\nYou translate scalar functions to safe Rust. Output one JSON object.<|im_end|>\n<|im_start|>user\n'+prompt+'<|im_end|>\n<|im_start|>assistant\n'
         r=self.ll(message,temperature=0,max_tokens=96,grammar=self.grammar,stop=['<|im_end|>'])
         self.replay={key:{'response':r['choices'][0]['text'],'model':self.digest,'usage':r['usage']}}
+        self.memo.update(self.replay)
         return super().ask(prompt)
 def main():
     p=argparse.ArgumentParser();p.add_argument('--gguf',type=Path);p.add_argument('--api',action='store_true')
+    p.add_argument('--cache',type=Path)
     p.add_argument('--out',type=Path,default=Path('build/ablation'))
     a=p.parse_args();a.out.mkdir(exist_ok=True,parents=True)
     replay=None if a.api or a.gguf else json.loads((ROOT/'results/replay.json').read_text())
-    model=Local(a.gguf) if a.gguf else Model(replay)
+    model=Local(a.gguf,json.loads(a.cache.read_text()) if a.cache else {}) if a.gguf else Model(replay)
     sources=[(ROOT/f'examples/{n}.rt').read_text() for n in ['bounded','max','mac','packet','fir','midpoint']]
     sources+=['pub fn '+n+'(x: u32, y: u32) -> u32 { '+e+' }\n' for n,e in [
         ('smooth','x.midpoint(24)'),('dampen','x.midpoint(y) >> 1'),
@@ -39,6 +45,8 @@ def main():
             history=list(model.history)
             row.update(wall_s=time.monotonic()-t,calls=len(history),retries=max(0,len(history)-1),tokens=sum((x['usage'] or {}).get('total_tokens',0) for x in history),api_usd=None if a.api else 0,history=history)
             for rec in history:records[rec['prompt_hash']]={k:v for k,v in rec.items() if k!='prompt_hash'}
+            if a.gguf:
+                demand(all(rec['model']==model.digest for rec in history),'model drift')
             data.append(row)
             print(arm,f.name,row['accepted'],row['calls'],row.get('failure','')[:70],flush=True)
             (a.out/'ablation.json').write_text(json.dumps(data,indent=1,ensure_ascii=False)+'\n')

@@ -53,6 +53,11 @@ set_option linter.unusedVariables false
 set_option linter.unusedSimpArgs false
 set_option maxHeartbeats 1200000
 abbrev WordR := Fin (2^32)
+theorem rLow (a : Nat) : mask (mask a &&& unsigned 1) = (if a % 2 = 1 then 1 else 0) := by
+  change mask (mask a &&& 1) = _
+  rw [Nat.and_one_is_mod]
+  unfold mask modulus
+  split <;> omega
 theorem xor_true : mask (mask 1 ^^^ unsigned 1) = 0 := by decide +kernel
 theorem xor_false : mask (mask 0 ^^^ unsigned 1) = 1 := by decide +kernel
 theorem rOr (a b : Nat) : mask (mask a ||| mask b) = mask (a ||| b) := by
@@ -93,7 +98,8 @@ def source (x y z : WordR) : Nat := {body}
     all_goals first
       | rfl
       | ((repeat' first | split) <;> first | rfl | omega)
-      | (simp only [rOr, Nat.or_comm] <;> rfl)
+      | (simp only [show y.val ≠ 0 by omega, if_false, rLow])
+      | (rw [rOr] <;> first | rfl | (rw [Nat.or_comm] <;> rfl))
       | (simp only [addImm, signed32, unsigned, sext, mask, modulus, Nat.mod_mod, Int.ofNat_eq_natCast, Int.natCast_pow, Nat.min_def, Nat.max_def] at * <;> (repeat' first | split) <;> omega)
       | ((repeat' first | split) <;> omega)
   rw [← h]

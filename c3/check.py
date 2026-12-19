@@ -25,6 +25,7 @@ def compare(name, expected):
     with tempfile.TemporaryDirectory() as tmp:
         d = Path(tmp)
         (d / "Arduino.h").touch()
+        (d / "Preferences.h").touch()
         (d / "source.ino").write_bytes(original)
         (d / "host.rs").write_text(source(name) + """
 extern "C" { fn io(op:u32,a:u32,b:u32)->u32; }
@@ -55,7 +56,12 @@ pub extern "C" fn dispatch(state:&mut [u32;128],event:u32,arg:u32){
             "-fsanitize=undefined",
             "-fno-sanitize-recover=all",
             "-DDELTA=" + str(int(name == "SigmaDelta")),
-            HERE / ("outputs.cpp" if expected else "differential.cpp"),
+            HERE
+            / (
+                "outputs.cpp"
+                if expected
+                else "counter.cpp" if name == "StartCounter" else "differential.cpp"
+            ),
             d / "libport.a",
             "-ldl",
             "-lpthread",
@@ -74,7 +80,7 @@ pub extern "C" fn dispatch(state:&mut [u32;128],event:u32,arg:u32){
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         env = dict(os.environ, LEAN_PATH=tmp)
-        for stem in ["Stateful", "Outputs","History"]:
+        for stem in ["Stateful", "Outputs", "History", "Persistence"]:
             subprocess.run(
                 ["lean", "-o", Path(tmp) / (stem + ".olean"), stem + ".lean"],
                 cwd=HERE,
@@ -87,6 +93,7 @@ def main():
         if len(table) != 460:
             raise ValueError("wrong orbit lengths")
     compare("FunctionalInterruptStruct", None)
+    compare("StartCounter", None)
     compare("LEDCSingleChannel", table[:102])
     compare("LEDCSoftwareFade", table[102:204])
     compare("SigmaDelta", table[204:])

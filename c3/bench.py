@@ -29,7 +29,27 @@ def validate(text, name, stimulated):
         raise ValueError("firmware exception")
     lines = [s.strip() for s in text.splitlines() if s.startswith("R2R ")]
     boot = "R2R boot " + name
-    if not lines or lines[0] != boot or lines.count(boot) != 1:
+    if name == "StartCounter":
+        # The image reboots inside setup, so it never reaches loop.
+        values = []
+        for line in lines:
+            if len(values) % 3 == 0:
+                expected = boot
+            elif len(values) % 3 == 1:
+                expected = f"R2R value 7 {len(values) // 3 + 1}"
+            else:
+                expected = "R2R message 9 4"
+            if line != expected:
+                raise ValueError("unexpected cold-boot counter trace")
+            values.append(line)
+        if len(values) < 9:
+            raise ValueError("need three persisted boot reports")
+        return values[-(len(values) % 3 + 2)]
+    if (
+        not lines
+        or lines[0] != boot
+        or sum(x.startswith("R2R boot ") for x in lines) != 1
+    ):
         raise ValueError("expected a single matching boot")
     live = [line.split() for line in lines if line.startswith("R2R live ")]
     if len(live) < 2:
@@ -39,7 +59,13 @@ def validate(text, name, stimulated):
         if len(row) != 9 or row[2] != name:
             raise ValueError("heartbeat format")
         polls, delivered, pending, lost, a, b = map(int, row[3:])
-        if polls <= previous or pending > 32:
+        if (
+            polls <= previous
+            or pending > 32
+            or any(
+                v < 0 or v > 0xFFFFFFFF for v in (polls, delivered, pending, lost, a, b)
+            )
+        ):
             raise ValueError("stalled consumer")
         if stimulated and (delivered, pending, lost, a, b) != (37, 0, 8, 19, 18):
             raise ValueError("wrong final counters")
@@ -118,7 +144,16 @@ if __name__ == "__main__":
     else:
         if args.qemu == "loopback":
             arg.error("loopback requires a physical board")
-        data, m = emulate(ROOT / "build/c3" / args.qemu, args.seconds or 6)
+        data, m = emulate(
+            ROOT / "build/c3" / args.qemu,
+            args.seconds
+            or {
+                "StartCounter": 26,
+                "WireScan": 16,
+                "ledcWrite_RGB": 70,
+                "LEDCFade": 12,
+            }.get(args.qemu, 8),
+        )
         name = m["program"]
         test = m["timer"]
     print(data, flush=True)

@@ -201,7 +201,12 @@ def execute(f, inputs):
                 continue
             name = args.pop().name if op == "call" else ""
             if op == "call" and not name.startswith("llvm."):
-                demand("panic" in name or "assert_failed" in name, name)
+                demand(
+                    "panic" in name
+                    or "assert_failed" in name
+                    or "slice_end_index_len_fail" in name,
+                    name,
+                )
                 return bv(0), z.BoolVal(False)
             values, valids = zip(*(val(a) for a in args))
             if name == "llvm.assume":

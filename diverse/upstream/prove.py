@@ -8,6 +8,26 @@ from concurrent.futures import ProcessPoolExecutor
 
 
 def domain(k, x, y, t):
+    if k in ("next", "prev"):
+        return z.ULT(x, 17)
+    if k in ("depth", "slice"):
+        return z.And(z.ULT(x, 17), z.ULT(y, 17), z.Or(t == 0, x == y))
+    if k in ("occupied", "free"):
+        return z.And(z.ULT(x, 64), z.ULT(y, 64), z.ULE((y - x) & 63, 32))
+    if k in ("grant", "remaining"):
+        return z.And(z.ULE(x, 64), z.ULE(y, 64))
+    if k in ("contig", "dequeue"):
+        return z.ULE(y, 64)
+    if k == "enqueue":
+        return z.And(z.ULE(x, 64), z.ULE(y, 64))
+    if k == "allocated":
+        return z.And(z.ULE(x, 64), z.ULE(y, 64))
+    if k == "packet":
+        return z.And(
+            z.ULE(x, 64), z.ULE(y, x), z.Or(x != 64, y == 64), z.Or(x == 0, y != 0)
+        )
+    if k == "trim":
+        return z.ULE(t, x & 65535)
     if k == "delay":
         return y != 0
     if k == "disinherit":

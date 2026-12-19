@@ -6,7 +6,7 @@
 
 Anthropic's [pinned implementation](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/README.md#L25) targets x86-64 Linux. A small scalar subset can be translated through no_std Rust and LLVM and executed on two 32-bit RISC-V instruction sets. RV2Lean checks the bytes independently of rustc. Of 96 screened upstream declarations, 18 now run on both targets and 16 have application proofs on both. Fourteen of those 16 have explicit postconditions checked in Lean.
 
-The experiment supports further work on translation validation. It does **not** establish that a verified Rattle program keeps its original guarantees when moved to RISC-V. No proof joins the upstream elaborator, MIR and AnTT specification to our source interpretation. No whole crate or board firmware has been verified. Source-level errors shared by all three local interpretations could go undetected.
+The [contract study](docs/Rattle2Rust-Contracts.md) adds proofs on both sides of a shared language for all 14. The two AnTT kernels checked the original declaration bytes against the upstream grammar and verified the original scalar clauses in a standalone context. Lean checked the corresponding formulas and both executable variants. Consistent interpretation of native primitives and bindings across proof assistants is still trusted. Full compiler elaboration, MIR simulation and whole-crate effects remain open.
 
 ## Datasets and denominators
 
@@ -39,13 +39,14 @@ The proof index assigns the strongest selected result per ELF. Levels are cumula
 | Scalar or better | 1,824 | 0 | 16 | 17 |
 | Application equality | 32 | 0 | 16 | 16 |
 | Explicit postcondition | 0 | 0 | 14 | 14 |
+| Scalar contract correspondence under shared primitive semantics | 0 | 0 | 14 | 14 |
 | End-to-end Rattle correspondence | 0 | 0 | 0 | 0 |
 
 The three development scalar runs completed 60, 300 and 1,464 ELF checks. The final run stalled during the last group of 256 rotate-based variants, which retain their checked state theorems. Across the entire index, 2,308 ELFs have state correspondence, 1,857 have scalar results or better, and 64 have application theorems. All selected results passed byte and dependency checks. No second full kernel pass was used to derive these counts.
 
 Application validation targeted the 16 basis functions and the 18 successful upstream functions, 64/68 ELFs. The remaining generated combinations were not subjected to a full application-proof campaign. Stress cases have completed state proofs only. An attempted scalar batch for these cases was interrupted under memory pressure. A state proof alone does not establish termination. Among the compiler ELFs, both mixed binaries and compressed digit exceeded the scalar proof memory budget even at 1,800 MiB. Their state proofs succeeded. The other digit binary has a scalar proof. A missing bridge is inconclusive about correctness.
 
-The 28 explicit postcondition results cover all inputs of the **encoded** domains. No restricted subdomain proof is counted as covering the original Rattle domain. There are zero independently validated original-domain or end-to-end results. No measured equivalence to execution by the native Rattle compiler is claimed. All code and contract claims assume our parser and interpretation. In particular, the checks cannot rule out a mismatch in name resolution, typing or the intended interpretation of an AnTT operator. Z3 discharges definedness and non-vacuity checks at translation time. These checks are not exported as Lean proof objects.
+The 28 explicit postcondition results cover all inputs of the encoded domains. The follow-up rechecked these 28 Lean certificates and established both directions of input and candidate-output equivalence. There are three explicit preconditions and eleven unrestricted typed domains. Lean also proves that every decision is preserved in any scalar model satisfying the stated primitive laws. No restricted domain or full Rattle program is counted as verified by this step. The independent negative controls changed a bound, operand order and a negation. Both checkers rejected all three. Z3 still checks source definedness and non-vacuity at translation time, outside the proof kernels.
 
 The scalar ABI uses a return address of zero. The QEMU caller exercises ordinary returns. Proof scripts prohibit placeholders and audit theorem dependencies against propext, Quot.sound and Classical.choice. The evidence checker independently compares addresses, instruction bytes, digests and audited names with the archived ELF. See docs/architecture.md for the trusted base. Immutable upstream pins and generated proof statements are part of the evidence.
 
@@ -101,6 +102,6 @@ Development scalar batches used 34.22, 108.60 and 476.49 seconds to their last c
 
 ## Remaining research risks
 
-The most important next experiment is a certificate from an upstream elaborated Rattle body to the Lean source expression, including equivalent preconditions in both directions. Rattle's bootstrap documents 32 GiB of memory and four to six hours on 12 cores. This environment had 9.7 GiB total RAM. Attempts to build even the optional AnTT parser stalled under memory pressure. The alternative Lean-to-AnTT path was reviewed but has no measured result. Neither a full MIR simulation nor native source execution was achieved.
+The next experiment is to check the compiler's elaborated obligations against these standalone clauses, including contextual bindings, effects and target restrictions. A separate proof must connect typed Rattle bodies and MIR to the Lean source expressions. The upstream bootstrap documents 32 GiB of memory and four to six hours on 12 cores. AnTT and antt-core built successfully in the 9.7 GiB environment with reduced compiler parallelism. Full Rattle bootstrap and native source execution remain outstanding.
 
 The C caller and generated RV32IMC object passed four integration checks under QEMU user mode. ESP-IDF and a physical ESP32-C3 were unavailable. Board bring-up and revalidation after final firmware relocation remain necessary. See docs/coverage.md for the feature inventory and next experiments.

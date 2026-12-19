@@ -2,7 +2,9 @@
 
 Run a scalar subset of Rattle on **32-bit RISC-V**. Rattle2Rust translates functions into safe, allocation-free `no_std` Rust, links one executable per function and checks the resulting RV32IM or RV32IMC machine code with [RV2Lean](https://github.com/ANRGUSC/rv2lean). It also supports constrained model proposals, offline replay, a C caller and an experimental ESP32-C3 project.
 
-[Anthropic's pinned compiler supports x86-64 Linux only](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/README.md#L25). This project takes a second route from the source to the target. **There is no proof yet that the Rattle frontend, MIR and AnTT specifications agree with our interpretation.** A successful application check covers a Lean expression derived from the source under stated assumptions. It cannot transfer an original Rattle proof automatically.
+[Anthropic's pinned compiler supports x86-64 Linux only](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/README.md#L25). Rattle2Rust supplies an experimental route to RV32. **All 14 upstream functions with explicit postcondition proofs now have corresponding AnTT and Lean checks** over a shared scalar contract language. Both AnTT kernels verify the grammar projections and clauses. Lean establishes domain and relation equivalences for all 28 RV32 images. The connection relies on shared primitive meanings and bindings. Full Rattle elaboration, MIR and effects remain open.
+
+[Contract study and trust assumptions](docs/Rattle2Rust-Contracts.md) · [Contract evidence](evidence/contracts/)
 
 [Research report](REPORT.md) · [Coverage and refusals](docs/coverage.md) · [Architecture and trust](docs/architecture.md) · [ESP32-C3](esp32c3/README.md) · [Proof index](evidence/index.json)
 
@@ -36,6 +38,7 @@ Activate `.venv` to use the installed `rattle2rust` command. The launcher activa
 | state | Lean equates lifted and modeled machine execution at every fuel and stop value |
 | scalar | A total return and frame theorem also holds for an extracted function under the modeled calling convention |
 | application | A separate Lean function derived from the source equals the extracted result throughout the represented domain. Explicit postconditions get another theorem |
+| contracts | The frozen 14-function study checks both directions of domain and result equivalence, then composes them with the archived application proofs |
 | End-to-end | Open for every input |
 
 `verify` exits 0 for application success on every function, 2 for a weaker checked level and nonzero on errors. Read the named `.lean` file, its `.audit` and any `.failure` diagnostic in the output directory. The ABI uses a distinguished return address of zero for the scalar proofs. Callers must satisfy all original preconditions. The Rust output preserves them as comments and does not insert runtime checks.
@@ -65,7 +68,16 @@ scripts/setup.sh --corpus
 python scripts/refine.py
 ```
 
-Use the frozen commit identified in the [report](REPORT.md) for the original held-out evaluation. Current reruns are follow-ups. The optional `scripts/setup.sh --with-rattle` also attempts to build AnTT for `./rattle2rust grammar examples/max.rt`. This experimental syntax hook has not completed validation here. See [pins.env](pins.env) for upstream revisions. The installer checks existing sibling checkouts and refuses a version mismatch.
+Use the frozen commit identified in the [report](REPORT.md) for the original held-out evaluation. Current reruns are follow-ups. See [pins.env](pins.env) for upstream revisions. The installer checks existing sibling checkouts and refuses a version mismatch.
+
+## Replay the 14-function study
+
+```sh
+scripts/setup.sh --with-rattle
+./rattle2rust contracts
+```
+
+This builds AnTT and its core checker, uses Rattle's own grammar on the original declarations, runs both proof systems and checks three deliberate mismatches. The contract study reads the frozen source and ELF evidence. It leaves translator coverage unchanged. The separate `./rattle2rust grammar examples/max.rt` command checks syntax only.
 
 ## Model-assisted experiment
 
@@ -80,7 +92,8 @@ For fresh local inference, install a compatible llama-cpp-python build and run `
 
 ## Layout and licensing
 
-- `r2r/` contains the parser, evaluator, SMT checks, model adapter, renderer, compiler, emulators and Lean proof generator.
+- `r2r/` contains the parser, evaluator, SMT checks, model adapter, renderer, compiler, emulators, proof generator and study runner.
+- `contracts/` defines sorted scalar terms and their AnTT and Lean interpretations. `frontends/rattle/` binds original declarations. `backends/rv2lean/` connects the formulas to executable proofs.
 - `examples/`, `baselines/`, `esp32c3/` and `scripts/` contain source examples, hand implementations, C integration and experiment drivers.
 - `results/` contains raw observations. `evidence/` contains individual RV32 ELF files, selected Lean modules, audits and a machine-readable index.
 - Original project code uses the [BSD 3-Clause license](LICENSE). Rattle excerpts retain upstream terms and notices under [licenses](licenses/). Generated RV2Lean proofs include work under [RV2Lean's BSD license](licenses/RV2Lean-BSD). Dependencies and model weights remain separately licensed. The model weights are not distributed.

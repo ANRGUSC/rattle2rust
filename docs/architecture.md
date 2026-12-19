@@ -10,7 +10,7 @@ The renderer generates a prefixed, C-ABI, no_std Rust function. Its callers must
 2. The Z3 encoding uses 32-bit words for execution, explicit short-circuit and branch guards, overflow and shift checks, nonzero division checks and widened arithmetic for a very small natural-number clause grammar. Clause literals are bounded by 2³². The supported arithmetic terms fit in a nonnegative signed 66-bit word. The solver must find a witness and exclude every invalid execution, failed postcondition and model-candidate discrepancy. An unknown answer fails the translation. The solver is outside the Lean kernel.
 3. RV2Lean reads a single RX segment and decodes its bytes. A generated Lean module proves whole-state correspondence and, when available, a total scalar return theorem. The independent source expression generator reads the frontend tree, never the recovered scalar. A bridge proves equality over all representable source inputs satisfying all assumptions. It applies the scalar theorem to prove the return, model frame and absence of RAM or event changes. If present, the postcondition is another theorem. The bridge attempts a concrete inhabitant for restricted domains. No source proof is credited for the state or scalar levels alone.
 
-All three paths share the fragment parser. A parse error that changes all three interpretations could escape detection. The optional AnTT grammar adapter is intended to check syntax including function bodies. Its build could not be validated in the available memory. It does not establish agreement with the Python tree. The upstream source of truth is the elaborated program and its AnTT obligations. This project has no theorem connecting that program to the IR.
+The three translation paths share the fragment parser. For the frozen cohort, the [contract study](Rattle2Rust-Contracts.md) additionally uses the pinned upstream grammar and standalone AnTT elaboration. It checks the declaration projection and the scalar contract. A body parse establishes syntax only. The compiler's elaborated program and MIR remain outside the bridge.
 
 ## Machine boundary
 
@@ -24,7 +24,7 @@ Each proof file carries the ELF digest and literal image. Successful Lean runs a
 
 | Route | Evidence and remaining obligation |
 |---|---|
-| Shared specification | Implemented. Source expressions and small AnTT clauses become separate Lean targets. Mutation tests show why a correct lift alone cannot establish correctness. |
+| Shared specification | Both AnTT kernels and Lean check the same sorted scalar trees for 14 functions. Cross-system agreement depends on a shared interpretation of primitives and slot bindings. |
 | Rattle MIR simulation | Open. A useful next step is to check a correspondence certificate between Rattle's typed bodies, lowered MIR and each IR node. This must address drops, failure, control flow and the original call domain. |
 | Lean to AnTT | Anthropic's translation infrastructure goes in the opposite direction to importing arbitrary AnTT contracts. Checking translated Lean lemmas inside AnTT would still require a theorem there relating the two specifications. No such result is counted. |
 | Reusable lemmas | Implemented for masks, comparisons and word operations. The scalar proof generator uses these alongside simplification and arithmetic tactics. Unsupported proof shapes remain visible. |

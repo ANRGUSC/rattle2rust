@@ -11,6 +11,8 @@ def emit(e):
     if o=='!':return f'(!{a})'
     b=rest[0]
     if o=='if':return f'(if {a} {{ {b} }} else {{ {rest[1]} }})'
+    if o=='midpoint':raise ValueError('requires rule: midpoint')
+    if o=='abs_diff':return f'(if {a} < {b} {{ ({b}).wrapping_sub({a}) }} else {{ ({a}).wrapping_sub({b}) }})'
     if o in methods:return f'({a}).{o}({b})'
     # Z3 checks ordinary arithmetic before we can elide panic paths.
     if o in ('+','-','*'):

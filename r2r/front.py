@@ -31,7 +31,7 @@ def binary(op,a,b):
 comparisons='== != < <= > >='.split()
 levels=['||','&&','== != < <= > >=','|','^','&','<< >>','+ -','* / %']
 prec={s:i+1 for i,l in enumerate(levels) for s in l.split()}
-methods='wrapping_add wrapping_sub wrapping_mul wrapping_shl wrapping_shr saturating_add saturating_sub min max rotate_left rotate_right'.split()
+methods='wrapping_add wrapping_sub wrapping_mul wrapping_shl wrapping_shr saturating_add saturating_sub min max rotate_left rotate_right abs_diff midpoint'.split()
 def subst(e,m):
     if e.op=='var':return m[e.args[0]]
     return E(e.op,tuple(subst(x,m) if isinstance(x,E) else x for x in e.args),e.ty)
@@ -123,7 +123,14 @@ class Parser:
         return E('seq',(*effects,a),a.ty) if effects else a
     def expr(self,env,p=0):
         t=self.take()
-        if t=='if':
+        if t=='match':
+            key=self.expr(env);self.take('{');arms=[]
+            while not self.eat('_'):
+                val=num(int(self.take().replace('_',''),0));self.take('=>')
+                arms.append((val,self.expr(env)));self.take(',')
+            self.take('=>');a=self.expr(env);self.eat(',');self.take('}')
+            for val,branch in reversed(arms):a=select(binary('==',key,val),branch,a)
+        elif t=='if':
             c=self.expr(env);a=self.block(env);self.take('else')
             a=select(c,a,self.expr(env,99) if self.peek()=='if' else self.block(env))
         elif t=='(':

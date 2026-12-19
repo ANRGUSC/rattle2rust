@@ -20,6 +20,8 @@ def run(e,d):
         v={'+':a+b,'-':a-b,'*':a*b}[op];demand(0<=v<M,'overflow');return v
     if op=='/':return a//b
     if op=='%':return a%b
+    if op=='abs_diff':return abs(a-b)
+    if op=='midpoint':return (a+b)//2
     n=b%32
     return {'&&':a and b,'||':a or b,'==':a==b,'!=':a!=b,'>':a>b,'<':a<b,'>=':a>=b,'<=':a<=b,
         '&':a&b,'|':a|b,'^':a^b,'wrapping_add':(a+b)%M,'wrapping_mul':(a*b)%M,'wrapping_sub':(a-b)%M,
@@ -50,6 +52,8 @@ def symbolic(e,d,checks,path=True):
     if op=='*':check(z.BVMulNoOverflow(a,b,False))
     if op in ['<<','>>']:check(z.ULT(b,32))
     if op in ['/','%']:check(b!=0)
+    if op=='abs_diff':return z.If(z.ULT(a,b),b-a,a-b)
+    if op=='midpoint':return z.Extract(32,1,z.ZeroExt(1,a)+z.ZeroExt(1,b))
     return {'<':lambda:z.ULT(a,b),'>':lambda:z.UGT(a,b),'<=':lambda:z.ULE(a,b),'>=':lambda:z.UGE(a,b),
       '+':lambda:a+b,'-':lambda:a-b,'*':lambda:a*b,'/':lambda:z.UDiv(a,b),'%':lambda:z.URem(a,b),
       '<<':lambda:a<<b,'>>':lambda:z.LShR(a,b),'&':lambda:a&b,'|':lambda:a|b,'^':lambda:a^b,

@@ -1,0 +1,7 @@
+pub fn kind(header: u32) -> u32 {
+    match (header >> 8) & 15 {
+        1 => 128,
+        3 => 256,
+        _ => 0,
+    }
+}

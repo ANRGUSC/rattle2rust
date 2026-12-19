@@ -16,6 +16,8 @@ def expr(e,d):
     if o=='!':return f'(¬ {a})' if e.ty==B else f'(4294967295 - {a})'
     b=args[0]
     if o=='if':return f'(if {a} then {b} else {args[1]})'
+    if o=='midpoint':return f'(({a} + {b}) / 2)'
+    if o=='abs_diff':return f'(({a} - {b}) + ({b} - {a}))'
     if o in ['min','max']:return f'({o} {a} {b})'
     if o in ('rotate_left','rotate_right'):raise ValueError('rotate proof')
     op={'wrapping_add':'+','wrapping_mul':'*','wrapping_sub':'-','wrapping_shl':'<<','wrapping_shr':'>>','==':'=','!=':'≠','&&':'∧','||':'∨','&':'&&&','|':'|||','^':'^^^','<=':'≤','>=':'≥'}.get(o,o)

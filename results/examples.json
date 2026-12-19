@@ -1,0 +1,245 @@
+{
+ "commit": "f7ff9c47aaa70e95993edb68c8dee6c39128e5c9",
+ "rows": [
+  {
+   "example": "bounded.rt",
+   "name": "increase",
+   "target": "rv32im",
+   "elf_sha256": "a9b9015d0911d0ef4ade4d2df8dfb2753b9c58e87fa0aaa365612cd540a03d0b",
+   "passed": 64,
+   "qemu": 64,
+   "level": "application",
+   "proof_s": 2.5810644299999694
+  },
+  {
+   "example": "bounded.rt",
+   "name": "increase",
+   "target": "rv32imc",
+   "elf_sha256": "9bd6974722ec2f37e092bb7530daf5998fd56e13507238cc2891ba3a528237c0",
+   "passed": 64,
+   "qemu": 64,
+   "level": "application",
+   "proof_s": 2.461774912997498
+  },
+  {
+   "example": "fir.rt",
+   "name": "filter",
+   "target": "rv32im",
+   "elf_sha256": "2d4663500b507aef6af6d5560009dde33c8714ef2780e5fde30adac95a78adb2",
+   "passed": 64,
+   "qemu": 64,
+   "level": "application",
+   "proof_s": 3.219860327000788
+  },
+  {
+   "example": "fir.rt",
+   "name": "filter",
+   "target": "rv32imc",
+   "elf_sha256": "581e618c9cf230009e156d865d029b1cfac38b8a7cc8970c6b404c68601d1cf6",
+   "passed": 64,
+   "qemu": 64,
+   "level": "application",
+   "proof_s": 2.7238733199992566
+  },
+  {
+   "example": "mac.rt",
+   "name": "accumulate",
+   "target": "rv32im",
+   "elf_sha256": "48c6626d5b96308935012a376e0f025fafbfe5df7de32ecc50269d5306fd2b2c",
+   "passed": 64,
+   "qemu": 64,
+   "level": "application",
+   "proof_s": 2.042879512999207
+  },
+  {
+   "example": "mac.rt",
+   "name": "accumulate",
+   "target": "rv32imc",
+   "elf_sha256": "7e3fe92541a7e2435bea3e7644291a1e439d4add9537b271200d61e63090204f",
+   "passed": 64,
+   "qemu": 64,
+   "level": "application",
+   "proof_s": 2.3756411490030587
+  },
+  {
+   "example": "max.rt",
+   "name": "greater",
+   "target": "rv32im",
+   "elf_sha256": "9cc44bcb47dd37086581759fcc6fa7595b3d7df50c53a00ac5caea57e82ef215",
+   "passed": 64,
+   "qemu": 64,
+   "level": "application",
+   "proof_s": 2.26280725900142
+  },
+  {
+   "example": "max.rt",
+   "name": "greater",
+   "target": "rv32imc",
+   "elf_sha256": "700bca8f029d8e3c30c59e139dfa24a45ac18386aa9f88118e2e350ee51ebe4e",
+   "passed": 64,
+   "qemu": 64,
+   "level": "application",
+   "proof_s": 2.2856138439965434
+  },
+  {
+   "example": "median.rt",
+   "name": "low",
+   "target": "rv32im",
+   "elf_sha256": "a2a9545148290fec02041aa68272a90c1e543ee81c4f9890dfd8914e0e393d51",
+   "passed": 64,
+   "qemu": 64,
+   "level": "application",
+   "proof_s": 2.370559757000592
+  },
+  {
+   "example": "median.rt",
+   "name": "high",
+   "target": "rv32im",
+   "elf_sha256": "cc123963f29805954261c038e623bc96e68427717f818865fe10615689129d52",
+   "passed": 64,
+   "qemu": 64,
+   "level": "application",
+   "proof_s": 2.3818582390013034
+  },
+  {
+   "example": "median.rt",
+   "name": "median",
+   "target": "rv32im",
+   "elf_sha256": "82b450d34983c736c09c0324caa6b8a8fb486e170800ba0a59897e6f4d562f9c",
+   "passed": 64,
+   "qemu": 64,
+   "level": "application",
+   "proof_s": 4.5733877810052945
+  },
+  {
+   "example": "median.rt",
+   "name": "low",
+   "target": "rv32imc",
+   "elf_sha256": "307e54da115117e2d69aa9fd76aed4015e2f5755b54d3bfd59c62cd34eecdf9b",
+   "passed": 64,
+   "qemu": 64,
+   "level": "application",
+   "proof_s": 2.31994289499562
+  },
+  {
+   "example": "median.rt",
+   "name": "high",
+   "target": "rv32imc",
+   "elf_sha256": "f80fb57658acaeaddcabb134baf3b8d9386ede0b5332b835736f8b4a1bbc338c",
+   "passed": 64,
+   "qemu": 64,
+   "level": "application",
+   "proof_s": 2.312055688998953
+  },
+  {
+   "example": "median.rt",
+   "name": "median",
+   "target": "rv32imc",
+   "elf_sha256": "b718a47b26b3fb2540360d626c4dd4ce4ae3168c66699051939502725c0250a6",
+   "passed": 64,
+   "qemu": 64,
+   "level": "application",
+   "proof_s": 4.907786761999887
+  },
+  {
+   "example": "midpoint.rt",
+   "name": "center",
+   "target": "rv32im",
+   "elf_sha256": "5df64b51d4f7328059a43ed2beee5fecc16dea87246eae3edd04cfc2ad45c4a5",
+   "passed": 64,
+   "qemu": 64,
+   "level": "scalar",
+   "proof_s": 3.2645244029990863
+  },
+  {
+   "example": "midpoint.rt",
+   "name": "center",
+   "target": "rv32imc",
+   "elf_sha256": "380294ac8fc0330c4efe34f38b1dcc42a0611adfbbf3898ce4552bc8a2ef39b9",
+   "passed": 64,
+   "qemu": 64,
+   "level": "scalar",
+   "proof_s": 3.1978798159980215
+  },
+  {
+   "example": "packet.rt",
+   "name": "kind",
+   "target": "rv32im",
+   "elf_sha256": "aa9f78910f14c324ce8f646b243b53156c499f4c05527c15f4a10853ba0e8aa5",
+   "passed": 64,
+   "qemu": 64,
+   "level": "state",
+   "proof_s": 9.867848199995933
+  },
+  {
+   "example": "packet.rt",
+   "name": "kind",
+   "target": "rv32imc",
+   "elf_sha256": "cf06f345b800c704a7263c37359de3731abfe3b2e2a8096b4afe06ec4bcfccc5",
+   "passed": 64,
+   "qemu": 64,
+   "level": "state",
+   "proof_s": 10.246246742994117
+  },
+  {
+   "example": "sequence.rt",
+   "name": "newer",
+   "target": "rv32im",
+   "elf_sha256": "ff3d166d7307f7cfbcba2c8abb34cbed561678ac0adb04e914d21111a06b5bed",
+   "passed": 64,
+   "qemu": 64,
+   "level": "scalar",
+   "proof_s": 4.619381819997216
+  },
+  {
+   "example": "sequence.rt",
+   "name": "newer",
+   "target": "rv32imc",
+   "elf_sha256": "66001f94ccab50aaa38cbe0dd334efbb0f40ad8432bbd3888eb8c34f67ad5ddc",
+   "passed": 64,
+   "qemu": 64,
+   "level": "scalar",
+   "proof_s": 4.736165372996766
+  },
+  {
+   "example": "threshold.rt",
+   "name": "limit",
+   "target": "rv32im",
+   "elf_sha256": "e89b9e1111726d59ac6bca1289eca277f9407372df74cef48e78871373bc946e",
+   "passed": 64,
+   "qemu": 64,
+   "level": "application",
+   "proof_s": 37.26487674300006
+  },
+  {
+   "example": "threshold.rt",
+   "name": "limit",
+   "target": "rv32imc",
+   "elf_sha256": "e684b05c2041be96db263ae40cf3e6f23311c780ee20223f439fbf16c7bfcb05",
+   "passed": 64,
+   "qemu": 64,
+   "level": "application",
+   "proof_s": 6.364396887998737
+  },
+  {
+   "example": "window.rt",
+   "name": "sum_window",
+   "target": "rv32im",
+   "elf_sha256": "6d014fa35cc75d0566f1afdca0bea9cf90dcf90bff1f506b067b818769e06841",
+   "passed": 64,
+   "qemu": 64,
+   "level": "application",
+   "proof_s": 2.4429480049948324
+  },
+  {
+   "example": "window.rt",
+   "name": "sum_window",
+   "target": "rv32imc",
+   "elf_sha256": "02e2ca0e24b7ab8f9a731bbbd6e316712f4cab3b90e6de19e5b7584c46ff9995",
+   "passed": 64,
+   "qemu": 64,
+   "level": "application",
+   "proof_s": 3.0133859230045346
+  }
+ ]
+}

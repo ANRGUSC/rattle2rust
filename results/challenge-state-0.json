@@ -1,0 +1,969 @@
+{
+ "commit": "4145347814b5c19e434c3019fdc5ea279ec2708b",
+ "offset": 0,
+ "limit": 96,
+ "elapsed_s": 20.253321544005303,
+ "peak_child_kib": 824548,
+ "rows": [
+  {
+   "elf": "debounce_1_rv32im",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "debounce_1_rv32imc",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "packet_field_1_rv32im",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "packet_field_1_rv32imc",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "clipped_1_rv32im",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "clipped_1_rv32imc",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "fir3_1_rv32im",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "fir3_1_rv32imc",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "lookup_1_rv32im",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "lookup_1_rv32imc",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "halfway_1_rv32im",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "halfway_1_rv32imc",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "debounce_2_rv32im",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "debounce_2_rv32imc",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "packet_field_2_rv32im",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "packet_field_2_rv32imc",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "clipped_2_rv32im",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "clipped_2_rv32imc",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "fir3_2_rv32im",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "fir3_2_rv32imc",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "lookup_2_rv32im",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "lookup_2_rv32imc",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "halfway_2_rv32im",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "halfway_2_rv32imc",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "debounce_3_rv32im",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "debounce_3_rv32imc",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "packet_field_3_rv32im",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "packet_field_3_rv32imc",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "clipped_3_rv32im",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "clipped_3_rv32imc",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "fir3_3_rv32im",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "fir3_3_rv32imc",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "lookup_3_rv32im",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "lookup_3_rv32imc",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "halfway_3_rv32im",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "halfway_3_rv32imc",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "debounce_4_rv32im",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "debounce_4_rv32imc",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "packet_field_4_rv32im",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "packet_field_4_rv32imc",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "clipped_4_rv32im",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "clipped_4_rv32imc",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "fir3_4_rv32im",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "fir3_4_rv32imc",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "lookup_4_rv32im",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "lookup_4_rv32imc",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "halfway_4_rv32im",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "halfway_4_rv32imc",
+   "level": "state",
+   "module": "debounce_1_rv32im_48.lean"
+  },
+  {
+   "elf": "debounce_5_rv32im",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "debounce_5_rv32imc",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "packet_field_5_rv32im",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "packet_field_5_rv32imc",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "clipped_5_rv32im",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "clipped_5_rv32imc",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "fir3_5_rv32im",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "fir3_5_rv32imc",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "lookup_5_rv32im",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "lookup_5_rv32imc",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "halfway_5_rv32im",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "halfway_5_rv32imc",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "debounce_6_rv32im",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "debounce_6_rv32imc",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "packet_field_6_rv32im",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "packet_field_6_rv32imc",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "clipped_6_rv32im",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "clipped_6_rv32imc",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "fir3_6_rv32im",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "fir3_6_rv32imc",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "lookup_6_rv32im",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "lookup_6_rv32imc",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "halfway_6_rv32im",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "halfway_6_rv32imc",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "debounce_7_rv32im",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "debounce_7_rv32imc",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "packet_field_7_rv32im",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "packet_field_7_rv32imc",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "clipped_7_rv32im",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "clipped_7_rv32imc",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "fir3_7_rv32im",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "fir3_7_rv32imc",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "lookup_7_rv32im",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "lookup_7_rv32imc",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "halfway_7_rv32im",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "halfway_7_rv32imc",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "debounce_8_rv32im",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "debounce_8_rv32imc",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "packet_field_8_rv32im",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "packet_field_8_rv32imc",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "clipped_8_rv32im",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "clipped_8_rv32imc",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "fir3_8_rv32im",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "fir3_8_rv32imc",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "lookup_8_rv32im",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "lookup_8_rv32imc",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "halfway_8_rv32im",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "halfway_8_rv32imc",
+   "level": "state",
+   "module": "debounce_5_rv32im_48.lean"
+  },
+  {
+   "elf": "debounce_9_rv32im",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "debounce_9_rv32imc",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "packet_field_9_rv32im",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "packet_field_9_rv32imc",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "clipped_9_rv32im",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "clipped_9_rv32imc",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "fir3_9_rv32im",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "fir3_9_rv32imc",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "lookup_9_rv32im",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "lookup_9_rv32imc",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "halfway_9_rv32im",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "halfway_9_rv32imc",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "debounce_10_rv32im",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "debounce_10_rv32imc",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "packet_field_10_rv32im",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "packet_field_10_rv32imc",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "clipped_10_rv32im",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "clipped_10_rv32imc",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "fir3_10_rv32im",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "fir3_10_rv32imc",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "lookup_10_rv32im",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "lookup_10_rv32imc",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "halfway_10_rv32im",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "halfway_10_rv32imc",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "debounce_11_rv32im",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "debounce_11_rv32imc",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "packet_field_11_rv32im",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "packet_field_11_rv32imc",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "clipped_11_rv32im",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "clipped_11_rv32imc",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "fir3_11_rv32im",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "fir3_11_rv32imc",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "lookup_11_rv32im",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "lookup_11_rv32imc",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "halfway_11_rv32im",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "halfway_11_rv32imc",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "debounce_12_rv32im",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "debounce_12_rv32imc",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "packet_field_12_rv32im",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "packet_field_12_rv32imc",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "clipped_12_rv32im",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "clipped_12_rv32imc",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "fir3_12_rv32im",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "fir3_12_rv32imc",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "lookup_12_rv32im",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "lookup_12_rv32imc",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "halfway_12_rv32im",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "halfway_12_rv32imc",
+   "level": "state",
+   "module": "debounce_9_rv32im_48.lean"
+  },
+  {
+   "elf": "debounce_13_rv32im",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "debounce_13_rv32imc",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "packet_field_13_rv32im",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "packet_field_13_rv32imc",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "clipped_13_rv32im",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "clipped_13_rv32imc",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "fir3_13_rv32im",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "fir3_13_rv32imc",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "lookup_13_rv32im",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "lookup_13_rv32imc",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "halfway_13_rv32im",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "halfway_13_rv32imc",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "debounce_14_rv32im",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "debounce_14_rv32imc",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "packet_field_14_rv32im",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "packet_field_14_rv32imc",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "clipped_14_rv32im",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "clipped_14_rv32imc",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "fir3_14_rv32im",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "fir3_14_rv32imc",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "lookup_14_rv32im",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "lookup_14_rv32imc",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "halfway_14_rv32im",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "halfway_14_rv32imc",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "debounce_15_rv32im",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "debounce_15_rv32imc",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "packet_field_15_rv32im",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "packet_field_15_rv32imc",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "clipped_15_rv32im",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "clipped_15_rv32imc",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "fir3_15_rv32im",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "fir3_15_rv32imc",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "lookup_15_rv32im",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "lookup_15_rv32imc",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "halfway_15_rv32im",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "halfway_15_rv32imc",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "debounce_16_rv32im",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "debounce_16_rv32imc",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "packet_field_16_rv32im",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "packet_field_16_rv32imc",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "clipped_16_rv32im",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "clipped_16_rv32imc",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "fir3_16_rv32im",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "fir3_16_rv32imc",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "lookup_16_rv32im",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "lookup_16_rv32imc",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "halfway_16_rv32im",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  },
+  {
+   "elf": "halfway_16_rv32imc",
+   "level": "state",
+   "module": "debounce_13_rv32im_48.lean"
+  }
+ ]
+}

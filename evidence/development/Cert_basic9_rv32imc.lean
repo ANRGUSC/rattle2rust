@@ -1,0 +1,89 @@
+-- RV32IMC. ELF SHA-256 b5f07a886e83a3a91cc086080effd1e824db69b73ce11110600fc092545208ea  file offset 4096
+import RV2Lean.Rules
+
+open Machine.RiscV RV2Lean
+namespace Cert_basic9_rv32imc
+set_option maxRecDepth 8192
+set_option maxHeartbeats 4000000
+
+def image : C.Image where
+  base := 0x42010000
+  entry := 0x42010000
+  text := [
+    .half 0xd1 0x8d,
+    .half 0x6d 0x8d,
+    .half 0x82 0x80 ]
+
+def blocks : C.Plan := [
+    /- 42010000 or 11, 11, 12 -/ (2, fun s => C.data 2 s (setReg s 11 ((read s 11) ||| (read s 12)))),
+    /- 42010002 and 10, 10, 11 -/ (2, fun s => C.data 2 s (setReg s 10 ((read s 10) &&& (read s 11)))),
+    /- 42010004 jalr 0, 1, 0 -/ (2, fun s => C.jumpTo s 2 0 (addr s 1 0 &&& 0xfffffffe)) ]
+
+theorem checked : C.Valid image blocks := by
+  apply C.validate [(2, .or 11 11 12), (2, .and 10 10 11), (2, .jalr 0 1 0)]
+  · decide +kernel
+  · rfl
+
+def lifted (stop fuel : Nat) (s : State) : Outcome :=
+  drive (C.dispatch image.base blocks) stop fuel s
+
+theorem correspondence (stop fuel : Nat) (s : State) :
+    drive (C.machine image) stop fuel s = lifted stop fuel s := by
+  rw [C.specialize checked]
+  rfl
+
+/- Pure expression recovered by symbolic substitution of register assignments. -/
+set_option linter.unusedVariables false in
+def scalar (x y z : Nat) : Nat :=
+  let a1 := mask ((mask y) ||| (mask z))
+  let a0 := mask ((mask x) &&& a1)
+  a0
+
+/-- Total, with arbitrary initial scratch registers, RAM and prior events.
+    The continuation is address 0. All callee-saved registers are framed. -/
+theorem scalar_correct (x y z : Nat) (s : State) :
+    C.Correct image (enter image.entry x y z s) (scalar x y z) := by
+  have expansion : scalar x y z = (
+    let a1 := mask (mask ((mask y) ||| (mask z)))
+    let a0 := mask (mask ((mask x) &&& a1))
+    a0) := by
+    simp only [scalar, mask_mask]
+  rw [expansion]
+  refine ⟨3, ?_⟩
+  rw [correspondence]
+  unfold lifted
+  let s0 := enter image.entry x y z s
+  let s1 : State := C.fall 2 (write s0 11 ((mask y) ||| (mask z)))
+  rw [C.advance 0x42010000 s1 rfl rfl (by decide) (by rfl) (by decide)]
+  let s2 : State := C.fall 2 (write s1 10 ((mask x) &&& (mask (mask ((mask y) ||| (mask z))))))
+  rw [C.advance 0x42010002 s2 rfl rfl (by decide) (by rfl) (by decide)]
+  let s3 : State := {s2 with pc := 0}
+  rw [C.advance 0x42010004 s3 rfl rfl (by decide) (by exact C.ret_zero s2 2 rfl) (by decide)]
+  rfl
+
+end Cert_basic9_rv32imc
+
+#print axioms Cert_basic9_rv32imc.correspondence
+#print axioms Cert_basic9_rv32imc.scalar_correct
+
+open Machine.RiscV RV2Lean
+set_option linter.unusedVariables false
+set_option linter.unusedSimpArgs false
+set_option maxHeartbeats 1200000
+abbrev WordR := Fin (2^32)
+theorem rBound (x : WordR) : mask x.val = x.val := Nat.mod_eq_of_lt x.isLt
+
+namespace Cert_basic9_rv32imc
+def source (x y z : WordR) : Nat := (mask (x.val &&& (mask (y.val ||| z.val))))
+theorem application (x y z : WordR) (s : State)  :
+    C.Correct image (enter image.entry x.val y.val z.val s) (source x y z) := by
+  have h : scalar x.val y.val z.val = source x y z := by
+    simp only [scalar, source, Nat.zero_add, Nat.add_zero, mask_mask, rBound, Nat.mul_comm, Nat.add_comm, Nat.xor_comm, Nat.and_comm, Nat.or_comm]
+    all_goals first
+      | rfl
+      | (simp only [addImm, signed32, unsigned, sext, mask, modulus, Nat.mod_mod, Int.ofNat_eq_natCast, Int.natCast_pow, Nat.min_def, Nat.max_def] at * <;> (repeat' first | split) <;> omega)
+      | ((repeat' first | split) <;> omega)
+  rw [← h]
+  exact scalar_correct _ _ _ _
+#print axioms application
+end Cert_basic9_rv32imc

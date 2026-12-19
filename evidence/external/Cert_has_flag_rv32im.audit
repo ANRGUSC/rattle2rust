@@ -1,0 +1,9 @@
+'Cert_has_flag_rv32im.correspondence' depends on axioms: [propext, Quot.sound]
+'Cert_has_flag_rv32im.scalar_correct' depends on axioms: [propext, Quot.sound]
+'Cert_has_flag_rv32im.inhabited' does not depend on any axioms
+/workspace/scratch/8656872f88e9/rattle2rust/build/external/Cert_has_flag_rv32im.lean:135:45: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+'Cert_has_flag_rv32im.application' depends on axioms: [propext, Quot.sound]
+'Cert_has_flag_rv32im.satisfies' depends on axioms: [propext, Quot.sound]

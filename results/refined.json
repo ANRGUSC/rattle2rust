@@ -1,0 +1,29 @@
+{
+ "commit": "5ed146d7d46617a7cc8a355852f4190c9c1efbc3",
+ "results": [
+  {
+   "elf": "word_above_rv32im",
+   "level": "application",
+   "elf_sha256": "a9f5bc323b1e66f20eaa71661a5484a90b54a89bacda26a98c1e42b3118ba4a1",
+   "seconds": 4.056876364003983
+  },
+  {
+   "elf": "word_above_rv32imc",
+   "level": "application",
+   "elf_sha256": "d7d214d624e3f52c30c97bb32f1e5adda680f7119298b7a6e6bcaeaa0dcaa609",
+   "seconds": 4.331907370004046
+  },
+  {
+   "elf": "alike_rv32im",
+   "level": "application",
+   "elf_sha256": "08ba1fd41bfc2a345e16fbc2e8b0dbbbb61f63cda64523a91ce216c185128fee",
+   "seconds": 3.159885742003098
+  },
+  {
+   "elf": "alike_rv32imc",
+   "level": "application",
+   "elf_sha256": "af782ef10da0bff34edd4f8d7fb88ef7bbeed6e74c6dbd107cf2c592b3570fd2",
+   "seconds": 2.907676739996532
+  }
+ ]
+}

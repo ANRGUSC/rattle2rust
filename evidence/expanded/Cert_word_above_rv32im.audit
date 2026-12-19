@@ -1,0 +1,24 @@
+'Cert_word_above_rv32im.correspondence' depends on axioms: [propext, Quot.sound]
+'Cert_word_above_rv32im.scalar_correct' depends on axioms: [propext, Quot.sound]
+/workspace/scratch/8656872f88e9/rattle2rust/build/expanded/Cert_word_above_rv32im.lean:98:11: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/workspace/scratch/8656872f88e9/rattle2rust/build/expanded/Cert_word_above_rv32im.lean:99:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/workspace/scratch/8656872f88e9/rattle2rust/build/expanded/Cert_word_above_rv32im.lean:111:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/workspace/scratch/8656872f88e9/rattle2rust/build/expanded/Cert_word_above_rv32im.lean:114:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/workspace/scratch/8656872f88e9/rattle2rust/build/expanded/Cert_word_above_rv32im.lean:125:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'Cert_word_above_rv32im.application' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_word_above_rv32im.satisfies' depends on axioms: [propext, Classical.choice, Quot.sound]

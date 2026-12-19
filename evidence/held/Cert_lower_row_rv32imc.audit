@@ -1,0 +1,17 @@
+'Cert_lower_row_rv32imc.correspondence' depends on axioms: [propext, Quot.sound]
+'Cert_lower_row_rv32imc.scalar_correct' depends on axioms: [propext, Quot.sound]
+/workspace/scratch/8656872f88e9/rattle2rust/build/followup/Cert_lower_row_rv32imc.lean:111:11: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/workspace/scratch/8656872f88e9/rattle2rust/build/followup/Cert_lower_row_rv32imc.lean:112:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/workspace/scratch/8656872f88e9/rattle2rust/build/followup/Cert_lower_row_rv32imc.lean:124:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'Cert_lower_row_rv32imc.inhabited' does not depend on any axioms
+'Cert_lower_row_rv32imc.application' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert_lower_row_rv32imc.satisfies' depends on axioms: [propext, Classical.choice, Quot.sound]

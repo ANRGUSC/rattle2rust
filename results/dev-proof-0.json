@@ -1,0 +1,309 @@
+{
+ "commit": "584a4429029734cbef6a64555c00a5e9ed8d17f6",
+ "offset": 0,
+ "limit": 1040,
+ "elapsed_s": 34.22016775299562,
+ "peak_child_kib": 789604,
+ "rows": [
+  {
+   "elf": "basic0_rv32im",
+   "level": "scalar",
+   "module": "basic0_rv32im_12.lean"
+  },
+  {
+   "elf": "basic0_rv32imc",
+   "level": "scalar",
+   "module": "basic0_rv32im_12.lean"
+  },
+  {
+   "elf": "basic1_rv32im",
+   "level": "scalar",
+   "module": "basic0_rv32im_12.lean"
+  },
+  {
+   "elf": "basic1_rv32imc",
+   "level": "scalar",
+   "module": "basic0_rv32im_12.lean"
+  },
+  {
+   "elf": "basic2_rv32im",
+   "level": "scalar",
+   "module": "basic0_rv32im_12.lean"
+  },
+  {
+   "elf": "basic2_rv32imc",
+   "level": "scalar",
+   "module": "basic0_rv32im_12.lean"
+  },
+  {
+   "elf": "basic3_rv32im",
+   "level": "scalar",
+   "module": "basic0_rv32im_12.lean"
+  },
+  {
+   "elf": "basic3_rv32imc",
+   "level": "scalar",
+   "module": "basic0_rv32im_12.lean"
+  },
+  {
+   "elf": "basic4_rv32im",
+   "level": "scalar",
+   "module": "basic0_rv32im_12.lean"
+  },
+  {
+   "elf": "basic4_rv32imc",
+   "level": "scalar",
+   "module": "basic0_rv32im_12.lean"
+  },
+  {
+   "elf": "basic5_rv32im",
+   "level": "scalar",
+   "module": "basic0_rv32im_12.lean"
+  },
+  {
+   "elf": "basic5_rv32imc",
+   "level": "scalar",
+   "module": "basic0_rv32im_12.lean"
+  },
+  {
+   "elf": "basic6_rv32im",
+   "level": "scalar",
+   "module": "basic6_rv32im_12.lean"
+  },
+  {
+   "elf": "basic6_rv32imc",
+   "level": "scalar",
+   "module": "basic6_rv32im_12.lean"
+  },
+  {
+   "elf": "basic7_rv32im",
+   "level": "scalar",
+   "module": "basic6_rv32im_12.lean"
+  },
+  {
+   "elf": "basic7_rv32imc",
+   "level": "scalar",
+   "module": "basic6_rv32im_12.lean"
+  },
+  {
+   "elf": "basic8_rv32im",
+   "level": "scalar",
+   "module": "basic6_rv32im_12.lean"
+  },
+  {
+   "elf": "basic8_rv32imc",
+   "level": "scalar",
+   "module": "basic6_rv32im_12.lean"
+  },
+  {
+   "elf": "basic9_rv32im",
+   "level": "scalar",
+   "module": "basic6_rv32im_12.lean"
+  },
+  {
+   "elf": "basic9_rv32imc",
+   "level": "scalar",
+   "module": "basic6_rv32im_12.lean"
+  },
+  {
+   "elf": "basic10_rv32im",
+   "level": "scalar",
+   "module": "basic6_rv32im_12.lean"
+  },
+  {
+   "elf": "basic10_rv32imc",
+   "level": "scalar",
+   "module": "basic6_rv32im_12.lean"
+  },
+  {
+   "elf": "basic11_rv32im",
+   "level": "scalar",
+   "module": "basic6_rv32im_12.lean"
+  },
+  {
+   "elf": "basic11_rv32imc",
+   "level": "scalar",
+   "module": "basic6_rv32im_12.lean"
+  },
+  {
+   "elf": "basic12_rv32im",
+   "level": "scalar",
+   "module": "basic12_rv32im_12.lean"
+  },
+  {
+   "elf": "basic12_rv32imc",
+   "level": "scalar",
+   "module": "basic12_rv32im_12.lean"
+  },
+  {
+   "elf": "basic13_rv32im",
+   "level": "scalar",
+   "module": "basic12_rv32im_12.lean"
+  },
+  {
+   "elf": "basic13_rv32imc",
+   "level": "scalar",
+   "module": "basic12_rv32im_12.lean"
+  },
+  {
+   "elf": "basic14_rv32im",
+   "level": "scalar",
+   "module": "basic12_rv32im_12.lean"
+  },
+  {
+   "elf": "basic14_rv32imc",
+   "level": "scalar",
+   "module": "basic12_rv32im_12.lean"
+  },
+  {
+   "elf": "basic15_rv32im",
+   "level": "scalar",
+   "module": "basic12_rv32im_12.lean"
+  },
+  {
+   "elf": "basic15_rv32imc",
+   "level": "scalar",
+   "module": "basic12_rv32im_12.lean"
+  },
+  {
+   "elf": "k0_0_0_rv32im",
+   "level": "scalar",
+   "module": "basic12_rv32im_12.lean"
+  },
+  {
+   "elf": "k0_0_0_rv32imc",
+   "level": "scalar",
+   "module": "basic12_rv32im_12.lean"
+  },
+  {
+   "elf": "k0_0_1_rv32im",
+   "level": "scalar",
+   "module": "basic12_rv32im_12.lean"
+  },
+  {
+   "elf": "k0_0_1_rv32imc",
+   "level": "scalar",
+   "module": "basic12_rv32im_12.lean"
+  },
+  {
+   "elf": "k0_0_2_rv32im",
+   "level": "scalar",
+   "module": "k0_0_2_rv32im_12.lean"
+  },
+  {
+   "elf": "k0_0_2_rv32imc",
+   "level": "scalar",
+   "module": "k0_0_2_rv32im_12.lean"
+  },
+  {
+   "elf": "k0_0_3_rv32im",
+   "level": "scalar",
+   "module": "k0_0_2_rv32im_12.lean"
+  },
+  {
+   "elf": "k0_0_3_rv32imc",
+   "level": "scalar",
+   "module": "k0_0_2_rv32im_12.lean"
+  },
+  {
+   "elf": "k0_0_4_rv32im",
+   "level": "scalar",
+   "module": "k0_0_2_rv32im_12.lean"
+  },
+  {
+   "elf": "k0_0_4_rv32imc",
+   "level": "scalar",
+   "module": "k0_0_2_rv32im_12.lean"
+  },
+  {
+   "elf": "k0_0_5_rv32im",
+   "level": "scalar",
+   "module": "k0_0_2_rv32im_12.lean"
+  },
+  {
+   "elf": "k0_0_5_rv32imc",
+   "level": "scalar",
+   "module": "k0_0_2_rv32im_12.lean"
+  },
+  {
+   "elf": "k0_0_6_rv32im",
+   "level": "scalar",
+   "module": "k0_0_2_rv32im_12.lean"
+  },
+  {
+   "elf": "k0_0_6_rv32imc",
+   "level": "scalar",
+   "module": "k0_0_2_rv32im_12.lean"
+  },
+  {
+   "elf": "k0_0_7_rv32im",
+   "level": "scalar",
+   "module": "k0_0_2_rv32im_12.lean"
+  },
+  {
+   "elf": "k0_0_7_rv32imc",
+   "level": "scalar",
+   "module": "k0_0_2_rv32im_12.lean"
+  },
+  {
+   "elf": "k0_0_8_rv32im",
+   "level": "scalar",
+   "module": "k0_0_8_rv32im_12.lean"
+  },
+  {
+   "elf": "k0_0_8_rv32imc",
+   "level": "scalar",
+   "module": "k0_0_8_rv32im_12.lean"
+  },
+  {
+   "elf": "k0_0_9_rv32im",
+   "level": "scalar",
+   "module": "k0_0_8_rv32im_12.lean"
+  },
+  {
+   "elf": "k0_0_9_rv32imc",
+   "level": "scalar",
+   "module": "k0_0_8_rv32im_12.lean"
+  },
+  {
+   "elf": "k0_0_10_rv32im",
+   "level": "scalar",
+   "module": "k0_0_8_rv32im_12.lean"
+  },
+  {
+   "elf": "k0_0_10_rv32imc",
+   "level": "scalar",
+   "module": "k0_0_8_rv32im_12.lean"
+  },
+  {
+   "elf": "k0_0_11_rv32im",
+   "level": "scalar",
+   "module": "k0_0_8_rv32im_12.lean"
+  },
+  {
+   "elf": "k0_0_11_rv32imc",
+   "level": "scalar",
+   "module": "k0_0_8_rv32im_12.lean"
+  },
+  {
+   "elf": "k0_0_12_rv32im",
+   "level": "scalar",
+   "module": "k0_0_8_rv32im_12.lean"
+  },
+  {
+   "elf": "k0_0_12_rv32imc",
+   "level": "scalar",
+   "module": "k0_0_8_rv32im_12.lean"
+  },
+  {
+   "elf": "k0_0_13_rv32im",
+   "level": "scalar",
+   "module": "k0_0_8_rv32im_12.lean"
+  },
+  {
+   "elf": "k0_0_13_rv32imc",
+   "level": "scalar",
+   "module": "k0_0_8_rv32im_12.lean"
+  }
+ ]
+}

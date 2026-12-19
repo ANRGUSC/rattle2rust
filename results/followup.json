@@ -1,0 +1,207 @@
+{
+ "commit": "c2b8de8e3c85a280142066ff37b424afdbb0a747",
+ "promoted": [
+  {
+   "name": "increase",
+   "target": "rv32im",
+   "passed": 64,
+   "qemu": 64,
+   "calls": 0
+  },
+  {
+   "name": "increase",
+   "target": "rv32imc",
+   "passed": 64,
+   "qemu": 64,
+   "calls": 0
+  },
+  {
+   "name": "greater",
+   "target": "rv32im",
+   "passed": 64,
+   "qemu": 64,
+   "calls": 0
+  },
+  {
+   "name": "greater",
+   "target": "rv32imc",
+   "passed": 64,
+   "qemu": 64,
+   "calls": 0
+  },
+  {
+   "name": "accumulate",
+   "target": "rv32im",
+   "passed": 64,
+   "qemu": 64,
+   "calls": 0
+  },
+  {
+   "name": "accumulate",
+   "target": "rv32imc",
+   "passed": 64,
+   "qemu": 64,
+   "calls": 0
+  },
+  {
+   "name": "kind",
+   "target": "rv32im",
+   "passed": 64,
+   "qemu": 64,
+   "calls": 0
+  },
+  {
+   "name": "kind",
+   "target": "rv32imc",
+   "passed": 64,
+   "qemu": 64,
+   "calls": 0
+  },
+  {
+   "name": "filter",
+   "target": "rv32im",
+   "passed": 64,
+   "qemu": 64,
+   "calls": 0
+  },
+  {
+   "name": "filter",
+   "target": "rv32imc",
+   "passed": 64,
+   "qemu": 64,
+   "calls": 0
+  },
+  {
+   "name": "center",
+   "target": "rv32im",
+   "passed": 64,
+   "qemu": 64,
+   "calls": 0
+  },
+  {
+   "name": "center",
+   "target": "rv32imc",
+   "passed": 64,
+   "qemu": 64,
+   "calls": 0
+  },
+  {
+   "name": "smooth",
+   "target": "rv32im",
+   "passed": 64,
+   "qemu": 64,
+   "calls": 0
+  },
+  {
+   "name": "smooth",
+   "target": "rv32imc",
+   "passed": 64,
+   "qemu": 64,
+   "calls": 0
+  },
+  {
+   "name": "dampen",
+   "target": "rv32im",
+   "passed": 64,
+   "qemu": 64,
+   "calls": 0
+  },
+  {
+   "name": "dampen",
+   "target": "rv32imc",
+   "passed": 64,
+   "qemu": 64,
+   "calls": 0
+  },
+  {
+   "name": "offset",
+   "target": "rv32im",
+   "passed": 64,
+   "qemu": 64,
+   "calls": 0
+  },
+  {
+   "name": "offset",
+   "target": "rv32imc",
+   "passed": 64,
+   "qemu": 64,
+   "calls": 0
+  },
+  {
+   "name": "range",
+   "target": "rv32im",
+   "passed": 64,
+   "qemu": 64,
+   "calls": 0
+  },
+  {
+   "name": "range",
+   "target": "rv32imc",
+   "passed": 64,
+   "qemu": 64,
+   "calls": 0
+  }
+ ],
+ "held": [
+  {
+   "elf": "digit_rv32im",
+   "elf_sha256": "7c10b149154f30379f63e5a503c0215d67340fd334de71337caa3c2413dddefa",
+   "level": "state",
+   "elapsed_s": 1.187651131003804
+  },
+  {
+   "elf": "digit_rv32imc",
+   "elf_sha256": "a763a40e1b87953578b3dd1152785021dc795a157cbd8adb2053fcf846dbe0f9",
+   "level": "state",
+   "elapsed_s": 1.185292494999885
+  },
+  {
+   "elf": "has_rv32im",
+   "elf_sha256": "81cb7a0aff4d133011c47aac8dbd9c693663498c14203a4dfd731aad46ac34a1",
+   "level": "application",
+   "elapsed_s": 1.7496808749929187
+  },
+  {
+   "elf": "has_rv32imc",
+   "elf_sha256": "b618a9f5abc4342edabc0d67ca8a99f29c4410f35355d7c280b18e3bc3837431",
+   "level": "application",
+   "elapsed_s": 1.7529175259987824
+  },
+  {
+   "elf": "lower_row_rv32im",
+   "elf_sha256": "672b479bd0ff7c913a4d513ba8b50eb35389b70c65cb0e03265e0104c30e0c38",
+   "level": "application",
+   "elapsed_s": 2.0188449669949478
+  },
+  {
+   "elf": "lower_row_rv32imc",
+   "elf_sha256": "978e95747f015f2b1133abcc1177d8e7a3e00c34d84c30917c71a167724281b8",
+   "level": "application",
+   "elapsed_s": 1.9321047750054277
+  },
+  {
+   "elf": "mixed_rv32im",
+   "elf_sha256": "cc29ae35575e9981c688701381f022bf859f0f013a0e3a81ecd33a559aa3b18e",
+   "level": "state",
+   "elapsed_s": 1.0483027800000855
+  },
+  {
+   "elf": "mixed_rv32imc",
+   "elf_sha256": "b07eb3de5797c871cdaa313ae932fb6f81a3344305d0d0509d04c6cf960f1966",
+   "level": "state",
+   "elapsed_s": 1.0244662600016454
+  },
+  {
+   "elf": "only_if_rv32im",
+   "elf_sha256": "62a57dba41bc519b94531908617d580561ffd52f8570937a3bea9938b3b2d756",
+   "level": "application",
+   "elapsed_s": 1.8506792589978431
+  },
+  {
+   "elf": "only_if_rv32imc",
+   "elf_sha256": "c375e44ac9294c237c40d86bd8673b6c98fec9a3926c10f072a591b83e28e5ec",
+   "level": "application",
+   "elapsed_s": 1.644170152998413
+  }
+ ]
+}

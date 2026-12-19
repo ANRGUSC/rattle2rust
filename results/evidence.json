@@ -1,0 +1,27 @@
+{
+  "elfs": 2308,
+  "modules": 228,
+  "postconditions": 28,
+  "levels": {
+    "expanded": {
+      "application": 10
+    },
+    "development": {
+      "application": 32,
+      "scalar": 1792,
+      "state": 256
+    },
+    "external": {
+      "application": 16
+    },
+    "challenge": {
+      "state": 192
+    },
+    "held": {
+      "scalar": 1,
+      "state": 3,
+      "application": 6
+    }
+  },
+  "kernel_rechecked": false
+}

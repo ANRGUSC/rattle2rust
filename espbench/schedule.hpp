@@ -76,8 +76,17 @@ int main() {
 #if defined(CASE_WiFiExtender) || defined(CASE_ETH_WIFI_BRIDGE)
   rounds = 12;
 #endif
+#ifdef CASE_WPS
+  rounds = 7;
+#endif
   for (seed = 0; seed < scenarios; seed++) {
     cycleNo = 0;
+#ifdef CASE_WiFiTelnetToSerial
+    serverClients[0] = {};
+#endif
+#ifdef CASE_WiFiClientEnterprise
+    counter = 0;
+#endif
 #if defined(CASE_mDNS_Web_Server) || defined(CASE_mDNS_SD_Extended)
     attempts = 0;
 #endif
@@ -281,6 +290,23 @@ int main() {
         emit(0, 2, status);
         WiFi.event(status);
       }
+#endif
+#ifdef CASE_WPS
+      const u steps[] = {0, 4, 5, 6, 3, 1, 2};
+      auto status = steps[cycleNo];
+      emit(0, 2, status);
+      arduino_event_info_t info{};
+      if (status == 6)
+        for (u i = 0; i < 8; i++)
+          info.wps_er_pin.pin_code[i] = emit(490, i, 0, 'A' + i);
+      WiFi.cb(status, info);
+#endif
+#ifdef CASE_WiFiTelnetToSerial
+      Serial1.left = seed + cycleNo;
+#endif
+#ifdef CASE_WiFiClientEnterprise
+      if (cycleNo == 2)
+        WiFi.wait = 4;
 #endif
 #ifdef CASE_WiFiUDPClient
       ticks += 1000;

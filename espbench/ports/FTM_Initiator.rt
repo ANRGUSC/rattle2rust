@@ -1,0 +1,28 @@
+pub fn program(s: &mut [u32], event: u32, arg: u32, io: fn(u32,u32,u32) -> u32) {
+    if event == 0 {
+        io(1,115200,0);
+        io(466,0,0);
+        io(469,1,0);
+        io(476,0,0);
+        io(64,0,0);
+        while io(68,0,0) != 3 { io(2,500,0); io(474,46,0); }
+        io(476,6,0);
+        io(476,7,0);
+        io(474,73,0);
+        io(475,16,0);
+        io(474,32,0);
+        io(475,200,0);
+        io(476,8,0);
+        loop {
+            if io(470,16,2) == 0 { io(476,5,0); break; }
+            let status = io(471,0,0);
+            if status == 0 {
+                let cm = io(472,0,0);
+                let ns = io(473,0,0);
+                io(477,cm,ns);
+            } else { io(474,70,0); io(476,status,0); }
+            io(467,0,0);
+            if io(468,4294967295,0) != 1 || status != 0 { break; }
+        }
+    } else if event == 1 { io(2,1000,0); }
+}

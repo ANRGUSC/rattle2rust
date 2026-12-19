@@ -250,6 +250,16 @@
     "rv32imc": "pass"
   },
   {
+    "sketch": "FTM_Initiator",
+    "blob": "39322c07cdd9a1fec4c8ce2f06b2788bcf94fccb",
+    "events": 30,
+    "operations": 246,
+    "trace": "6bba1f5d69108c851d7867b8af670a6a90c4352866782b8090bc1af58c6f35a8",
+    "port": "f7d03806177ce63466c5beac3ef0f49c9bcef145f748b8e966eda95eec38b94c",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
     "sketch": "FTM_Responder",
     "blob": "fd6bf2f3529414f3f092dddcfe2239605124d039",
     "events": 30,
@@ -490,6 +500,16 @@
     "rv32imc": "pass"
   },
   {
+    "sketch": "WPS",
+    "blob": "aacdd14ddab2f55cb44a5574131d41ecdc2d9930",
+    "events": 75,
+    "operations": 231,
+    "trace": "eb6ac21e1a56a6a2ef6b0a118dead913a45980868aa7e96ae367df0cb84b4861",
+    "port": "30e3d57772d4af91779bf441131f30af61d7486b371ed405fcbe20e4b3236cb3",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
     "sketch": "WatchdogTimer",
     "blob": "d7c9a38eb7102fb6e5255e4cdc10c674fc8c7b2c",
     "events": 35,
@@ -536,6 +556,16 @@
     "operations": 197,
     "trace": "f06bfa45c3254e995eca677043a1ad12fa5349de78006afed3aa021e1ea8f519",
     "port": "ca4af5fa1fe28da3db40110a137ba5f9fdb0e8166496616033c5226aff350c6a",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "WiFiClientEnterprise",
+    "blob": "198f97e2805ab19a4932ecf912199dcc7502d265",
+    "events": 30,
+    "operations": 510,
+    "trace": "62eda78c039c6f9f160fa57917d05c39449742edf49f8ae7111602b2a7280ab4",
+    "port": "fe123ef56b445f28e027262e97e0d587b3284e0f8be709fff8224e322ed126df",
     "rv32im": "pass",
     "rv32imc": "pass"
   },
@@ -636,6 +666,16 @@
     "operations": 110,
     "trace": "6088e01c735adb8559f51051923b3e7bc68897b565829edbaf5bede0d722a339",
     "port": "31ac05fbeeb1748d676e435cddcdefec132d8a07e0b923c524560fd89f520abf",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "WiFiTelnetToSerial",
+    "blob": "c227da089109d8948fc842d84aea04f3d2cf02b0",
+    "events": 30,
+    "operations": 507,
+    "trace": "e8e2bab7dbc7e91742ef79478f5b96afc063f0fba89a10c0356c882e9f104bf8",
+    "port": "495f6bd4bf6c23f9dc33725ad0280b36e1a414bdd01d1e25ea8f58dd7852449c",
     "rv32im": "pass",
     "rv32imc": "pass"
   },

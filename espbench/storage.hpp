@@ -101,13 +101,13 @@ struct Values {
   void write##Name(u a, T x) { store(a, x); }                                  \
   T read##Name(u a) { return load<T>(a); }
   TYPE_IO(Byte, byte)
-  TYPE_IO(Char, char) TYPE_IO(UChar, byte) TYPE_IO(Short, int16_t)
-      TYPE_IO(UShort, uint16_t) TYPE_IO(Int, int32_t) TYPE_IO(UInt, u)
-          TYPE_IO(Long, int32_t) TYPE_IO(ULong, u) TYPE_IO(Long64, int64_t)
-              TYPE_IO(ULong64, uint64_t) TYPE_IO(Float, float)
-                  TYPE_IO(Double, double) TYPE_IO(Bool, bool)
+  TYPE_IO(Char, char)
+  TYPE_IO(UChar, byte) TYPE_IO(Short, int16_t) TYPE_IO(UShort, uint16_t)
+      TYPE_IO(Int, int32_t) TYPE_IO(UInt, u) TYPE_IO(Long, int32_t)
+          TYPE_IO(ULong, u) TYPE_IO(Long64, int64_t) TYPE_IO(ULong64, uint64_t)
+              TYPE_IO(Float, float) TYPE_IO(Double, double) TYPE_IO(Bool, bool)
 #undef TYPE_IO
-                      void writeString(u a, String s) {
+                  void writeString(u a, String s) {
     a = offset32(a);
     assert(a + s.size() < 1000);
     memcpy(data + a, s.c_str(), s.size() + 1);

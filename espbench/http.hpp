@@ -1,5 +1,6 @@
-#if defined(CASE_BasicHttpClient) || defined(CASE_StreamHttpClient) ||         \
-    defined(CASE_ReuseConnection) || defined(CASE_WiFiMultiAdvanced)
+#if defined(CASE_BasicHttpsClient) || defined(CASE_BasicHttpClient) ||         \
+    defined(CASE_StreamHttpClient) || defined(CASE_ReuseConnection) ||         \
+    defined(CASE_WiFiMultiAdvanced)
 enum { HTTP_CODE_OK = 200, HTTP_CODE_MOVED_PERMANENTLY = 301 };
 struct NetworkClient {
   u left = 0;

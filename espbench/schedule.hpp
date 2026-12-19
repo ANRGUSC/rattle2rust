@@ -47,7 +47,15 @@ int main() {
   }
   return 0;
 #endif
-  for (seed = 0; seed < 5; seed++) {
+  u scenarios = 5;
+#ifdef CASE_ResetReason2
+  scenarios = 12;
+#endif
+#ifdef CASE_SimpleBleDevice
+  scenarios = 1;
+  rounds = 25;
+#endif
+  for (seed = 0; seed < scenarios; seed++) {
     cycleNo = 0;
 #ifdef CASE_WiFiClientConnect
     attempts = 0;
@@ -108,6 +116,11 @@ int main() {
           emit(0, 2);
           hw.callback();
         }
+#endif
+#ifdef CASE_SimpleBleDevice
+      pins[0] = (cycleNo % 4) < 2;
+      names.left = cycleNo % 3;
+      ticks += 600;
 #endif
 #ifdef CASE_WatchdogTimer
       presses = (cycleNo + seed) % 4;

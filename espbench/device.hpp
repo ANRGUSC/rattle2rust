@@ -588,6 +588,7 @@ struct WiFiMulti {
   u ap;
   void addAP(const char *name, const char *p) {
     if (!strcmp(name, "SSID")) {
+      attempts = 0;
       emit(60, 0);
       return;
     }
@@ -601,7 +602,12 @@ struct WiFiMulti {
     check = f;
     emit(225);
   }
-  u run() { return emit(61, 0, 0, (seed + cycleNo) % 2 ? 3 : 0); }
+  u run() {
+#if defined(CASE_WiFiClientBasic) || defined(CASE_BasicHttpsClient)
+    return emit(61, 0, 0, attempts++ >= seed ? 3 : 0);
+#endif
+    return emit(61, 0, 0, (seed + cycleNo) % 2 ? 3 : 0);
+  }
 };
 struct NB {
   void begin(const char *name) {

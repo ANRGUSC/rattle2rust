@@ -16,7 +16,11 @@ def prepare(name):
     (dest / "rom").mkdir(exist_ok=True)
     (dest / "driver").mkdir(exist_ok=True)
     for header in (
+        "NetworkClientSecure.h",
         "driver/twai.h",
+        "esp_mac.h",
+        "SimpleBLE.h",
+        "esp_task_wdt.h",
         "BLEDevice.h",
         "BLEScan.h",
         "BLEAdvertisedDevice.h",
@@ -44,7 +48,7 @@ def prepare(name):
     ):
         (dest / header).write_text("")
     (dest / "original.cpp").write_text(
-        f'#define CASE_{name} 1\n#include "device.hpp"\n#include "ble.hpp"\n#include "twai.hpp"\n#include "ethernet.hpp"\n#include "http.hpp"\n#include "{source}"\n#include "schedule.hpp"\n'
+        f'#define CASE_{name} 1\n#include "device.hpp"\n#include "ble.hpp"\n#include "twai.hpp"\n#include "ethernet.hpp"\n#include "http.hpp"\n#include "system.hpp"\n#include "clients.hpp"\n#include "{source}"\n#include "schedule.hpp"\n'
     )
     command(
         [

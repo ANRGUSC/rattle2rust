@@ -1,0 +1,21 @@
+pub fn program(s: &mut [u32], event: u32, arg: u32, io: fn(u32,u32,u32) -> u32) {
+    if event == 0 {
+        s[0] = 1;
+        io(1,115200,0);
+        io(4,1,0);
+        io(36,0,2);
+        io(246,0,0);
+        io(247,io(248,0,0),0);
+        io(249,0,0);
+        io(250,0,0);
+    } else if event == 1 {
+        let pin = io(38,0,0);
+        if pin == 0 && s[0] != 0 {
+            let secs = io(59,0,0) / 1000;
+            io(251,secs,0);
+            io(252,secs,0);
+        }
+        s[0] = pin;
+        while io(253,0,0) != 0 { io(14,io(254,0,0),0); }
+    }
+}

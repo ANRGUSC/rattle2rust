@@ -1,0 +1,23 @@
+pub fn program(s: &mut [u32], event: u32, arg: u32, io: fn(u32,u32,u32) -> u32) {
+    if event == 0 {
+        io(1,115200,0);
+        io(240,0,0);
+        let mut i = 0;
+        while i < 5 {
+            io(241,i,0);
+            if io(242,i,0) == 0 {
+                let mut j = 0;
+                while j < 6 {
+                    s[j] = io(243,j as u32,0);
+                    j += 1;
+                }
+                j = 0;
+                while j < 6 {
+                    io(244,j as u32,s[j]);
+                    j += 1;
+                }
+            } else { io(245,0,0); }
+            i += 1;
+        }
+    }
+}

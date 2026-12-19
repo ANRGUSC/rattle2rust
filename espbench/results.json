@@ -80,6 +80,16 @@
     "rv32imc": "pass"
   },
   {
+    "sketch": "BasicHttpsClient",
+    "blob": "73e127d1261dc92be695197cdd6708e7c94e47c7",
+    "events": 30,
+    "operations": 403,
+    "trace": "c4a42b0aefa1856bf3356fe3f5306da7bc97b2dead09913facac30bcc3dd03ab",
+    "port": "3e62b151ac07f024fd818575e90c161d0db6c0332c3c5dbb9fa13a8382dff463",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
     "sketch": "Blinker",
     "blob": "0afd2828cadfe4c762461eb1cbb5d7ad49d3cf14",
     "events": 205,
@@ -160,6 +170,16 @@
     "rv32imc": "pass"
   },
   {
+    "sketch": "GetMacAddress",
+    "blob": "effcd0e56422ba1763a26d2a1074bb6878034271",
+    "events": 30,
+    "operations": 305,
+    "trace": "09905d84710ffb463b5074413889738b11077fbdb7773fcf545089eeec87b4a0",
+    "port": "a55a1d36e99407fca3084f1261b4d6e7269637d1dabb1a59a87d58ada1e7d5af",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
     "sketch": "Mutex",
     "blob": "f368e0e864c88db47d7174de81ac28b8a2ce56ca",
     "events": 37,
@@ -186,6 +206,16 @@
     "operations": 185,
     "trace": "a526fa2802d60f0f343185de507e508e374dbda59a66a4b106065921277bf3b2",
     "port": "53f0ab7f9dce2f6ca49b2bdb991cada2a91e50d5570cb40ad95b6de5d35c31c7",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "ResetReason2",
+    "blob": "9b59f6216f69b40821e12768995e5d0b1cfe2287",
+    "events": 72,
+    "operations": 235,
+    "trace": "3a049f1f06a44de635bf52e6a8083b4c541503ccf2410d3e58cfcaaf389e9b32",
+    "port": "585ed8c6d1ee0faf7aa46ba624de5f53db9ce1df7e1ab3d759e7bac8908b5260",
     "rv32im": "pass",
     "rv32imc": "pass"
   },
@@ -246,6 +276,16 @@
     "operations": 135,
     "trace": "c985bf489dfc59e227ea91babdcc4a2048c0e1334cecce6d580fa06449626e67",
     "port": "370bb75dc3f25eafa64086278b1df72d3ebdb8cfc5f0d4d0ca31844896827095",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "SimpleBleDevice",
+    "blob": "a92e576196d30fe5dee9c8f7ce2146c96fde3ccb",
+    "events": 26,
+    "operations": 148,
+    "trace": "418a877f962b80c5ee7db5746d6015db782e615448d518edbdd7d5eb97de78f2",
+    "port": "fdffe56f17433a16f302f9e78144e9b2a4b9e6c31c9214bcb4686a3dd1361486",
     "rv32im": "pass",
     "rv32imc": "pass"
   },
@@ -340,12 +380,32 @@
     "rv32imc": "pass"
   },
   {
+    "sketch": "WiFiClientBasic",
+    "blob": "3cbfb4a652a731b8cb3e54b3c87eff598ebcb056",
+    "events": 30,
+    "operations": 10420,
+    "trace": "795cfeb15bea91842ad72c719a23b5f6f659db8faf156d05841df20926217c81",
+    "port": "fb8f8e54af00ae106ee03e33d0f506d75f5937ce384ec6672d3ca98c8182c8d5",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
     "sketch": "WiFiClientConnect",
     "blob": "b2fdec604a1cf5dde87e4b2ac70f6fc73b617ed1",
     "events": 30,
     "operations": 197,
     "trace": "f06bfa45c3254e995eca677043a1ad12fa5349de78006afed3aa021e1ea8f519",
     "port": "ca4af5fa1fe28da3db40110a137ba5f9fdb0e8166496616033c5226aff350c6a",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "WiFiClientStaticIP",
+    "blob": "4d93d00df1bfd54fed2187f061a96629f8911bc7",
+    "events": 30,
+    "operations": 1331,
+    "trace": "bac4232b15944be37953fd6ec00e5356269f23de08d9167a73c5d6ff4bd64819",
+    "port": "233dfaaaf353c41a4022057b1f679bb7072eac1a788ae62ea425c92eb5ec4879",
     "rv32im": "pass",
     "rv32imc": "pass"
   },

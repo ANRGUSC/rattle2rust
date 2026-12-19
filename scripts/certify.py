@@ -6,10 +6,10 @@ from r2r.build import command
 import json, resource, time, argparse
 
 
-def batch(folder, limit, offset=0):
+def batch(folder, limit, offset=0, state_only=False):
     lift = prepare()
     data = json.loads((folder / "results.json").read_text())
-    out = folder / "certificates"
+    out = folder / ("state" if state_only else "certificates")
     out.mkdir(exist_ok=True)
     t = time.monotonic()
     todo = []
@@ -68,13 +68,24 @@ def batch(folder, limit, offset=0):
                 row["level"] = "scalar" if len(gs) > 1 else "state"
                 row["module"] = file.name
 
-    for i in range(0, len(todo), 12):
+    width = 48 if state_only else 12
+    for i in range(0, len(todo), width):
         items = []
-        for f, elf in todo[i : i + 12]:
+        for f, elf in todo[i : i + width]:
             row = {"elf": elf.stem}
             results.append(row)
             try:
-                m, gs = produce(lift, f, elf, "Cert_" + elf.stem)
+                if state_only:
+                    name = "Cert_" + elf.stem
+                    gs = [name + ".correspondence"]
+                    m = (
+                        lift.generate(elf.read_bytes(), name, state_only=True)
+                        + "\n#print axioms "
+                        + gs[0]
+                        + "\n"
+                    )
+                else:
+                    m, gs = produce(lift, f, elf, "Cert_" + elf.stem)
                 items.append((row, m, gs))
             except Exception as ex:
                 row["error"] = str(ex)[:300]
@@ -87,9 +98,9 @@ def batch(folder, limit, offset=0):
             "peak_child_kib": resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,
             "rows": results,
         }
-        (folder / f"proof-{offset}.json").write_text(
-            json.dumps(report, indent=1) + "\n"
-        )
+        (
+            folder / (("state-" if state_only else "proof-") + str(offset) + ".json")
+        ).write_text(json.dumps(report, indent=1) + "\n")
         print(
             len(results),
             sum("level" in r for r in results),
@@ -103,5 +114,6 @@ if __name__ == "__main__":
     p.add_argument("dir", type=Path)
     p.add_argument("limit", type=int)
     p.add_argument("--offset", type=int, default=0)
+    p.add_argument("--state-only", action="store_true")
     a = p.parse_args()
-    batch(a.dir, a.limit, a.offset)
+    batch(a.dir, a.limit, a.offset, a.state_only)

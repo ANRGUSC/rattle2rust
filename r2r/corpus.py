@@ -80,6 +80,18 @@ def programs():
 
 def upstream(split):
     rt = Path(os.environ.get("RATTLE_DIR", ROOT.parent / "rattle")) / "rattle"
+    from .build import command
+    from .front import demand
+
+    pin = (ROOT / "pins.env").read_text().splitlines()[0].split("=")[1]
+    demand(
+        rt.is_dir() and command(["git", "rev-parse", "HEAD"], rt.parent).strip() == pin,
+        "Expected pinned Rattle checkout in ../rattle",
+    )
+    demand(
+        not command(["git", "status", "--porcelain"], rt.parent).strip(),
+        "Rattle checkout must be clean",
+    )
     dirs = ["compiler"] if split == "held" else ["library", "examples", "tests"]
     # Isolated declarations only. These are fragments, never a claim about the crate.
     for d in dirs:

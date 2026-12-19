@@ -4,7 +4,7 @@ import sys, hashlib, json, csv, contextlib
 from pathlib import Path
 from r2r.front import demand, parse
 from r2r.build import build, code, vectors, qemu, emulate
-from r2r.proof import ROOT, prepare, produce
+from r2r.proof import ROOT, prepare
 from r2r.contract_study import run_lean
 from r2r.grammar import grammar
 

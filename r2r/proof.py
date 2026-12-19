@@ -119,6 +119,11 @@ theorem rLow (a : Nat) : mask (mask a &&& unsigned 1) = (if a % 2 = 1 then 1 els
   rw [Nat.and_one_is_mod]
   unfold mask modulus
   split <;> omega
+theorem rFlag (a : Nat) :
+    mask (mask a &&& unsigned 1) = (if mask (mask a &&& 1) = 1 then 1 else 0) := by
+  change mask (mask a &&& unsigned 1) = (if mask (mask a &&& unsigned 1) = 1 then 1 else 0)
+  rw [rLow]
+  split <;> rfl
 theorem xor_true : mask (mask 1 ^^^ unsigned 1) = 0 := by decide +kernel
 theorem xor_false : mask (mask 0 ^^^ unsigned 1) = 1 := by decide +kernel
 theorem rOr (a b : Nat) : mask (mask a ||| mask b) = mask (a ||| b) := by
@@ -168,9 +173,10 @@ def source (x y z : WordR) : Nat := {body}
     all_goals first
       | rfl
       | (apply booleanSelect <;> omega)
+      | (simp only [Nat.mod_mod] <;> exact rFlag _)
       | (simp only [Nat.mod_mod, rLow] <;> rfl)
       | ((repeat' first | split) <;> first | rfl | omega)
-      | (simp only [show y.val ≠ 0 by omega, if_false, rLow])
+      | (simp only [show y.val ≠ 0 by omega, ite_false, rLow])
       | (rw [rOr] <;> first | rfl | (rw [Nat.or_comm] <;> rfl))
       | (simp only [addImm, signed32, unsigned, sext, mask, modulus, Nat.mod_mod, Int.ofNat_eq_natCast, Int.natCast_pow, Nat.min_def, Nat.max_def] at * <;> (repeat' first | split) <;> omega)
       | ((repeat' first | split) <;> omega)
@@ -275,6 +281,11 @@ def verify(f, elf, lift=None):
                 file,
                 goals
                 + [name + ".application"]
+                + (
+                    [name + ".inhabited"]
+                    if "theorem inhabited" in file.read_text()
+                    else []
+                )
                 + (
                     [name + ".satisfies"]
                     if any(k == "ensures" for k, _, _ in f.clauses)

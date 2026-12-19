@@ -1,0 +1,1602 @@
+[
+  {
+    "name": "read_uart0_at_cmd_char_0",
+    "arch": "rv32im",
+    "elf": "f616b322c96f8995631349cc77d9d064e82e63eb535123c105c73450b07c117a",
+    "text": "1375f50f67800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_uart0_at_cmd_char_0",
+    "arch": "rv32imc",
+    "elf": "13de81921abf2027887e9a59b0e5bb734acccab9afdd8c6e2877e6860ba01223",
+    "text": "1375f50f8280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_i2c0_sclk_active_1",
+    "arch": "rv32im",
+    "elf": "1f558f386aa2a716cc3ad702dde7e747c5e29f4e674b572af3ebb16ea24cdc2a",
+    "text": "1315a5001355f50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_i2c0_sclk_active_1",
+    "arch": "rv32imc",
+    "elf": "a26efa81244607b82c313fd371e6a6a68535160e3782515bb3235cde2b567061",
+    "text": "2a057d818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_apb_saradc_apb_force_2",
+    "arch": "rv32im",
+    "elf": "83d8b738f2dab6a1cdf510bf9ca13171c8dd6925b1a6aa1cd1c55e236efb0a9e",
+    "text": "1315d5011355f50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_apb_saradc_apb_force_2",
+    "arch": "rv32imc",
+    "elf": "00e024e66c5a17c69ce95325c5b8cb4780e9f6ef97e47e74ecae55ddfa450e9d",
+    "text": "76057d818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_ledc_idle_lv_3",
+    "arch": "rv32im",
+    "elf": "b8c709ecff441e77ffa5abdea91b44abd5cc75e67b2d1108468bbbc701ae5672",
+    "text": "1315c5011355f50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_ledc_idle_lv_3",
+    "arch": "rv32imc",
+    "elf": "11d4e35e3a62c2459c6485d2c87923fbce84975c4fbd4f36d152aafbb266206b",
+    "text": "72057d818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_timg0_t0_4",
+    "arch": "rv32im",
+    "elf": "5f0052302dcbd445ce53deed07f3053228bcf2b8b8642a59640cdf7a80e578b8",
+    "text": "1375150067800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_timg0_t0_4",
+    "arch": "rv32imc",
+    "elf": "09dc0c73dc629b9e1333faaacc920b95f5cf7264a6532a0723c5d1f5996a86c4",
+    "text": "05898280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_systimer_clk_en_5",
+    "arch": "rv32im",
+    "elf": "e6f1836419b238669556b9ce2b4ba20a771207259c51e54580fd7ef594883f02",
+    "text": "1355f50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_systimer_clk_en_5",
+    "arch": "rv32imc",
+    "elf": "d6cf68861b4dca96b51ceb44eb5b99d3031f0d5e60bea9c439ab392b7cc98936",
+    "text": "7d818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_gpio_bt_sel_6",
+    "arch": "rv32im",
+    "elf": "61186f5493adfcd55eaa44aaf70c9f6a8d7c7bedf4559834f4ffad72def37a29",
+    "text": "67800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_gpio_bt_sel_6",
+    "arch": "rv32imc",
+    "elf": "1c2d030a64f6010c275298a41a62ac2d1baa9874fe770c762326497ac17f3fd7",
+    "text": "8280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_spi2_mst_clk_active_7",
+    "arch": "rv32im",
+    "elf": "6dfdc7c342ba401e920237866865ee802b68dcd7a0183f1141b1026905add3ba",
+    "text": "1315e5011355f50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_spi2_mst_clk_active_7",
+    "arch": "rv32imc",
+    "elf": "fb6ba0ae8b62fbbf37578a09e26baa5de78061369d0dc9e820ea03e2250af25b",
+    "text": "7a057d818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_rmt_carrier_high_thres_8",
+    "arch": "rv32im",
+    "elf": "3f00d23919c3c2a88ca51881f1878bed5f85495863d7cadc1844a54f603d4d20",
+    "text": "1355050167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_rmt_carrier_high_thres_8",
+    "arch": "rv32imc",
+    "elf": "3bb54e525c77981a08e199833777fedd001c2e5faa2ca55361b7dc3e6ffedb75",
+    "text": "41818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_dma_ahb_testaddr_9",
+    "arch": "rv32im",
+    "elf": "ab81b0e201461b7229ab66abcaf5bf7996e4667b444d51612cce15dbf0de9f40",
+    "text": "1315a5011355e50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_dma_ahb_testaddr_9",
+    "arch": "rv32imc",
+    "elf": "a5043c996997b9fedce3c83635de71a3da444fa8e1ca7bcbe9ef864ec33407f1",
+    "text": "6a0579818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_i2s0_date_10",
+    "arch": "rv32im",
+    "elf": "e4bbc4964e421adf26627f2a704edacbb6fb54ffc5e777b134e1e59ad41813cf",
+    "text": "131545001355450067800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_i2s0_date_10",
+    "arch": "rv32imc",
+    "elf": "9b47f08e43bd35d55e7c6d53c50fd41082f01b861bbbd16b45aba259bdfe6197",
+    "text": "120511818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_twai0_arb_lost_cap_11",
+    "arch": "rv32im",
+    "elf": "68896e9f2d3ea4d6e918e88d2384a49fbc0206bb99b3e74b8c03b099ea8a6bec",
+    "text": "1375f50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_twai0_arb_lost_cap_11",
+    "arch": "rv32imc",
+    "elf": "53c40b0a1d356f268b40a23f44c5152891965db14a30c892bc1a2428f98ef195",
+    "text": "7d898280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_usb_device_dm_pulldown_12",
+    "arch": "rv32im",
+    "elf": "f15d37859d46c746e7bb789a94a3e7bef69ade3685e4e1e76993cf038a5760df",
+    "text": "131535011355f50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_usb_device_dm_pulldown_12",
+    "arch": "rv32imc",
+    "elf": "386b5985e8c768412c211d71018274e6d71d3eb7481d0b9ea82fac70fb3a00f4",
+    "text": "4e057d818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_io_mux_filter_en_13",
+    "arch": "rv32im",
+    "elf": "8b1fa20f2427cf1b500fddc580592ee3222aee172af5c2e9fd3279d9d9080b17",
+    "text": "131505011355f50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_io_mux_filter_en_13",
+    "arch": "rv32imc",
+    "elf": "180e906c54b156a11b02fb3831ff282ea02392bc7e6753ff20b3898afcd1908b",
+    "text": "42057d818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_rtc_cntl_bbpll_cal_slp_start_14",
+    "arch": "rv32im",
+    "elf": "37965b7996771435a2e46f281d52fed791fbd01bf4a320591ab8f27ca0495f83",
+    "text": "131565001355f50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_rtc_cntl_bbpll_cal_slp_start_14",
+    "arch": "rv32imc",
+    "elf": "8ea88be35376fe1b1d49bd3b84dfd897bea6902fb9c773ced4ff2de3714e271d",
+    "text": "1a057d818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_uhci0_ack_num_15",
+    "arch": "rv32im",
+    "elf": "83b3b060e8cb8d03cd31e10867cd1fcbf9757615d36bc4b22578dfad3b6d88ce",
+    "text": "1375750067800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_uhci0_ack_num_15",
+    "arch": "rv32imc",
+    "elf": "23557ce2ff6712a503c1f460302fa819de420a9217397831b6ebd03cccd8f29a",
+    "text": "1d898280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_system_bt_lpck_div_a_16",
+    "arch": "rv32im",
+    "elf": "cfcd06ae3cb9ce8913e1f17479025dbb8f85dfe1a90918eb2ee17c1c9951ffa8",
+    "text": "131585001355450167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_system_bt_lpck_div_a_16",
+    "arch": "rv32imc",
+    "elf": "476baf30e857a1aff289960442c8cb3569aef241972181eb29873b5990fd53c3",
+    "text": "220551818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_gpio_sd_prescale_17",
+    "arch": "rv32im",
+    "elf": "850f4599c34cfc0be36d9b4cd81058672a663a4a3d78f79db4b7c92b79627e7c",
+    "text": "131505011355850167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_gpio_sd_prescale_17",
+    "arch": "rv32imc",
+    "elf": "75a42532ec9b11ec98c7e493bb326e62ada485893f28fb436574d1023e9c6b4a",
+    "text": "420561818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_uart0_rx_gap_tout_18",
+    "arch": "rv32im",
+    "elf": "28235e9cd63f2657cecc6794e65e04c02b57f9721881d34d5fcba6a0f1d4b310",
+    "text": "131505011355050167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_uart0_rx_gap_tout_18",
+    "arch": "rv32imc",
+    "elf": "3c4d76f3d52c1267466ba3ee169eaebde088086dc4133d5acad08af1456502a6",
+    "text": "420541818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_i2c0_sclk_div_a_19",
+    "arch": "rv32im",
+    "elf": "c7dffaa5f70202d3320939c47040581067111643c2e19952c0157301da8d2a16",
+    "text": "131525011355a50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_i2c0_sclk_div_a_19",
+    "arch": "rv32imc",
+    "elf": "a60e78c16c4f38ecb2b22d5847ed45c5cffe469d1c7d120dd3bcc71e08983c67",
+    "text": "4a0569818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_apb_saradc_apb_priority_20",
+    "arch": "rv32im",
+    "elf": "4c82390111e3ffa615b73652eae4be0924d958487faff95cc0a91c4ab9bd7bdf",
+    "text": "131585011355e50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_apb_saradc_apb_priority_20",
+    "arch": "rv32imc",
+    "elf": "d59670c4b69dfd8be68db310f44740825804a11cd7402605bbfb8c200bc423aa",
+    "text": "620579818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_ledc_ovf_num_21",
+    "arch": "rv32im",
+    "elf": "cf6ed28c37d86c47559185310d43491fae11787b4bc854de757023710467dc3a",
+    "text": "131515011355650167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_ledc_ovf_num_21",
+    "arch": "rv32imc",
+    "elf": "420548afd1746943873b9e30508e8a15de0dc2482346dac0eabe2505d7435eee",
+    "text": "460559818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_timg0_timer_clk_is_active_22",
+    "arch": "rv32im",
+    "elf": "e00768c5ed43de06d3e464288c30839550112b39e0955f2ca47481d5a2dfd10e",
+    "text": "131515001355f50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_timg0_timer_clk_is_active_22",
+    "arch": "rv32imc",
+    "elf": "a496664d4c8d5781c13e86b6bb28ad15b4aaa7b1064b5276b61cff8ce10ac82f",
+    "text": "06057d818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_systimer_target0_work_en_23",
+    "arch": "rv32im",
+    "elf": "822e6e271a5b8dae819a7f0536512881f1caf34ed77cb8bdc2a4c222e2b54e10",
+    "text": "131575001355f50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_systimer_target0_work_en_23",
+    "arch": "rv32imc",
+    "elf": "96742d22ae983885072326163dc5ca101b4325fee09ea311d4c49213bdd9943e",
+    "text": "1e057d818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_gpio_sdio_int_24",
+    "arch": "rv32im",
+    "elf": "305f37456a9ef40f5a89a2c5fd11d082b27c7f7632b154c5486ace2f35d5dba6",
+    "text": "131565001355650067800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_gpio_sdio_int_24",
+    "arch": "rv32imc",
+    "elf": "435977f69338e67ba2047ee8771e3668722fc559f266db023a76fbabb2d1583b",
+    "text": "1a0519818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_spi2_clkcnt_h_25",
+    "arch": "rv32im",
+    "elf": "aac5ac4c57d895d3f6c543534dd4633ba7fe4bbe5cb402baac37660e0cad8ed3",
+    "text": "131545011355a50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_spi2_clkcnt_h_25",
+    "arch": "rv32imc",
+    "elf": "bd932403522105cc7a46d85046fb81429cf38471f729ae20aa40766a2fb85f6a",
+    "text": "520569818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_rmt_carrier_en_26",
+    "arch": "rv32im",
+    "elf": "d3d8af9b7180e01fd848dfba45a065711e482de7a2018cc86e7c9376833c6b31",
+    "text": "131535001355f50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_rmt_carrier_en_26",
+    "arch": "rv32imc",
+    "elf": "187ee5d1824c59e1a5cbbf658cc8b16cd775a9c11ea9873f4032ba1a1793a997",
+    "text": "0e057d818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_dma_mem_trans_en_27",
+    "arch": "rv32im",
+    "elf": "478346210794020962016c8d14ac48df38809f6a2df81a9e88a8181925e6f7aa",
+    "text": "1315b5011355f50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_dma_mem_trans_en_27",
+    "arch": "rv32imc",
+    "elf": "1fe568ecf8518c996fda1a7f081523d6d3e7789f6a479ddfc4472029c80a8947",
+    "text": "6e057d818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_i2s0_lc_fifo_timeout_ena_28",
+    "arch": "rv32im",
+    "elf": "ca93e92f7ad9413ba1cb16340e9a96dc41643b7ed8437b0d3a134c63c84a7b2d",
+    "text": "131545011355f50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_i2s0_lc_fifo_timeout_ena_28",
+    "arch": "rv32imc",
+    "elf": "829191e6638a2a83a0b53c3686113f86844ad9d350a57a7aca40dc7d6064f954",
+    "text": "52057d818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_twai0_baud_presc_29",
+    "arch": "rv32im",
+    "elf": "d4094b0dc2990df8afacd980df4040a27aa0bda5195208ef8228a6810e5ac736",
+    "text": "131525011355250167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_twai0_baud_presc_29",
+    "arch": "rv32imc",
+    "elf": "8d6218b630988d6c62d1955cdde5429e68b209af540acd5072e8eec686f69e46",
+    "text": "4a0549818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_usb_device_dp_pulldown_30",
+    "arch": "rv32im",
+    "elf": "312b013e336f42e678a46b527fdbba431c177893c9606a8a004f8c64d43ec26c",
+    "text": "131555011355f50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_usb_device_dp_pulldown_30",
+    "arch": "rv32imc",
+    "elf": "2db1d582af00c32c5620d6e66775d004150d3c60a573c4535be3c1ae1eb3b257",
+    "text": "56057d818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_io_mux_fun_drv_31",
+    "arch": "rv32im",
+    "elf": "4154d7399b971ed14468b1506a7868e64612a6bf00d31b3679f0b4d34d5f9cf8",
+    "text": "131545011355e50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_io_mux_fun_drv_31",
+    "arch": "rv32imc",
+    "elf": "7c34ddbe720b1dd13fe4134cc6b23079f2fb9b858b6919cf1b09835fca8b7347",
+    "text": "520579818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_rtc_cntl_glitch_rst_en_32",
+    "arch": "rv32im",
+    "elf": "9e1c3c080b96c9bfdc83479aa9c3007815619583fc283c64502bbc015de36eff",
+    "text": "1315b5001355f50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_rtc_cntl_glitch_rst_en_32",
+    "arch": "rv32imc",
+    "elf": "2cf6960a6c287519e6b963695dcf28f0425845a018cc4f9ceb7e12801a3fc149",
+    "text": "2e057d818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_uhci0_crc_rec_en_33",
+    "arch": "rv32im",
+    "elf": "ae3839bc5d0e9d4a323759584294fa6f1a1e28802c8b202d5466ca83d2f5c532",
+    "text": "131585011355f50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_uhci0_crc_rec_en_33",
+    "arch": "rv32imc",
+    "elf": "dea58eb60d2981f912afb7872e03a1f67b2fd7a63d7f31f1cb68b76d45dc628f",
+    "text": "62057d818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_system_bt_lpck_div_b_34",
+    "arch": "rv32im",
+    "elf": "4064cf1ff9e9a5fdb242a59d51bf60fa44dbb9b6cd315ee34d6feca615539e1c",
+    "text": "131545011355450167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_system_bt_lpck_div_b_34",
+    "arch": "rv32imc",
+    "elf": "6989c9d739f0cd44e5fb797c76de0f886f9ffb7115c20f0d01d26a5a4f068f4e",
+    "text": "520551818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_uart0_rst_core_35",
+    "arch": "rv32im",
+    "elf": "4309b213bc8c9ab934336f01b7bf88e4099dec97165ebad51c4a72ece029ef77",
+    "text": "131585001355f50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_uart0_rst_core_35",
+    "arch": "rv32imc",
+    "elf": "3a056bd96962e018a3fbb3231cd12cb1ddfcd663ea16565837ae7f06f4878a33",
+    "text": "22057d818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_i2c0_sclk_div_b_36",
+    "arch": "rv32im",
+    "elf": "45c554ab9b3c504e114b4b6b2224177f8cb8996d6672f847e2e17c64e69b2c4f",
+    "text": "1315c5001355a50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_i2c0_sclk_div_b_36",
+    "arch": "rv32imc",
+    "elf": "351902ea3e5b1abc1f480615cf92cea4bb58bbad4d7d9335ced2e7f4d959476a",
+    "text": "320569818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_apb_saradc_grant_force_37",
+    "arch": "rv32im",
+    "elf": "73fb0ca8736eafed2a2461ce7cebcd0aeb578731aaff19b0d38f46ec8cc66b7a",
+    "text": "1315a5011355f50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_apb_saradc_grant_force_37",
+    "arch": "rv32imc",
+    "elf": "037cf07c37a342cd9a070d9ff1ab5d82b209332692f0e142356764ebf6b212a3",
+    "text": "6a057d818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_ledc_timer_sel_38",
+    "arch": "rv32im",
+    "elf": "74d706ff5fac132ecbdc6bd10f002a214fe71ee149eebf1c1202a79689e1f1cc",
+    "text": "1375350067800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_ledc_timer_sel_38",
+    "arch": "rv32imc",
+    "elf": "a3decf95f20ead8bf0c12888b967e5a00d782540f95f3c76f2c9f6dbada9ac18",
+    "text": "0d898280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_timg0_wdt_clk_is_active_39",
+    "arch": "rv32im",
+    "elf": "6befb619ac76ff32f53b7159a4fa17d7372ae8a6a13beed923ed2a69ce49ecc6",
+    "text": "131525001355f50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_timg0_wdt_clk_is_active_39",
+    "arch": "rv32imc",
+    "elf": "7f1fc311569332200668794b6597b39a34b9222163df20a540dbcfd12af97bda",
+    "text": "0a057d818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_systimer_target2_work_en_40",
+    "arch": "rv32im",
+    "elf": "fc020c9daee833dccf2ce9273c05e25069f68e5fb8c16f5a79c40cfe309af07a",
+    "text": "131595001355f50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_systimer_target2_work_en_40",
+    "arch": "rv32imc",
+    "elf": "d38a3ca13964308b0b67386281fb89689e2ee66d637b24274422942419d80bf5",
+    "text": "26057d818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_gpio_sel_41",
+    "arch": "rv32im",
+    "elf": "38011a2a5bf24fa138c4ab7ea772a2798d0cf9a3be536ff8bb940f04d696df00",
+    "text": "131595011355f50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_gpio_sel_41",
+    "arch": "rv32imc",
+    "elf": "a3b06d59ee559399233cb467cdce97b58b14564185a89a9039b481975d542b8a",
+    "text": "66057d818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_spi2_clkcnt_l_42",
+    "arch": "rv32im",
+    "elf": "abd5ed2197da20c64bc324257dbe29f35646f47b50abc14e9318b1b429eb5da8",
+    "text": "1375f50367800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_spi2_clkcnt_l_42",
+    "arch": "rv32imc",
+    "elf": "4ff3c5b610e5679ad9bbf12ca4bb87f3beaf44f53f1eefe87eda6b401fde77c4",
+    "text": "1375f5038280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_rmt_idle_thres_43",
+    "arch": "rv32im",
+    "elf": "83914bfe18e0b5470aefb97ad5e25b863f78ff0e21c3dc2c2241ab57f1c67e56",
+    "text": "131595001355150167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_rmt_idle_thres_43",
+    "arch": "rv32imc",
+    "elf": "7e83eb1dc4a1ccf78320cef680f806d5b12ca17d0cf8d52076711be8b579e392",
+    "text": "260545818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_dma_inlink_addr_44",
+    "arch": "rv32im",
+    "elf": "2c67eb0619fa8f03e20b121a576b374db30ef158dabb837edad0a88beb9988a5",
+    "text": "1315c5001355c50067800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_dma_inlink_addr_44",
+    "arch": "rv32imc",
+    "elf": "719dbad7bc71a4fbc43e8a563351197796c027716489f375000e946945ce091b",
+    "text": "320531818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_i2s0_lc_fifo_timeout_shift_45",
+    "arch": "rv32im",
+    "elf": "38a900d29d8b98f893a1319930276a2e733fc961797d2d3ddf3ccf96f3bce012",
+    "text": "131555011355d50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_i2s0_lc_fifo_timeout_shift_45",
+    "arch": "rv32imc",
+    "elf": "9cef8de3c7cd821f699290bbe7f324d45ffce1d503947e59212f849456609b04",
+    "text": "560575818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_twai0_sync_jump_width_46",
+    "arch": "rv32im",
+    "elf": "1eddf4caa686463cb07a3abc4bc12f4e1c52cbbf36ef3d4a2d227c71b0c6503b",
+    "text": "131505011355e50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_twai0_sync_jump_width_46",
+    "arch": "rv32imc",
+    "elf": "98c58f9fdaeddeecabc7f4c49449f66e9d82092dc0327a18b429af7345a0b2ef",
+    "text": "420579818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_usb_device_dp_pullup_47",
+    "arch": "rv32im",
+    "elf": "016c40fc87881875902af1be1a369acb29a448e95efe322c07124805247fbaa6",
+    "text": "131565011355f50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_usb_device_dp_pullup_47",
+    "arch": "rv32imc",
+    "elf": "2f139d1f2f0c9b7609d8de0eeb15cd0d7b4eb1af5d87c9daea088c31e4f5cddd",
+    "text": "5a057d818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_io_mux_fun_wpu_48",
+    "arch": "rv32im",
+    "elf": "52f29689d7269268f4aaca8c94789fad43194b4ef66ec382393b473759e274c2",
+    "text": "131575011355f50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_io_mux_fun_wpu_48",
+    "arch": "rv32imc",
+    "elf": "9b6caea95ea9af033d4f5ec4a06d9e7920d75a9b2a0f13fdd225a1af4f618963",
+    "text": "5e057d818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_rtc_cntl_pvtmon_pu_49",
+    "arch": "rv32im",
+    "elf": "750c8c6095ee0a762727056a3f445409601f10372dba33e64e45e7e54e7c7faf",
+    "text": "131555001355f50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_rtc_cntl_pvtmon_pu_49",
+    "arch": "rv32imc",
+    "elf": "0bee0019b8e9a41c28aa4416a053b54c2d6f1d8e69b8d54876d923454bf4725e",
+    "text": "16057d818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_uhci0_seper_esc_char1_50",
+    "arch": "rv32im",
+    "elf": "e5db4fd798bd895306e3c13e2b8698bfc9a9d9a9c6148686d024cb5e716429ff",
+    "text": "131585001355850167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_uhci0_seper_esc_char1_50",
+    "arch": "rv32imc",
+    "elf": "344eb4fa53bd611f1652caea7f88889eb47f6a21f912be618aeed8fe946dc42b",
+    "text": "220561818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_system_lpclk_sel_xtal32k_51",
+    "arch": "rv32im",
+    "elf": "c307f42c211d2bcee62ca192459eb09529430c7a5b023d7909d8e0f5abb7b5ba",
+    "text": "131545001355f50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_system_lpclk_sel_xtal32k_51",
+    "arch": "rv32imc",
+    "elf": "f9e9522232b2fc573329635633d4eb8683e1a3d23301883aa0e2aa7da31f1ba8",
+    "text": "12057d818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_uart0_sclk_div_num_52",
+    "arch": "rv32im",
+    "elf": "e9e2e16864f8caeb808617d96105e7cc762a59b9df22fddf164ed8d749f4305c",
+    "text": "1315c5001355850167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_uart0_sclk_div_num_52",
+    "arch": "rv32imc",
+    "elf": "ae67b7a0508394566083496cb00ff5c93548e346405acdc7c61b713a13e6540c",
+    "text": "320561818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_i2c0_opcode_53",
+    "arch": "rv32im",
+    "elf": "9a6d453a7ff3c928c814eb0bbde8c46e2807694b06d5c5a603484e9d1fc5e12b",
+    "text": "131525011355d50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_i2c0_opcode_53",
+    "arch": "rv32imc",
+    "elf": "5afb8242f86f1331d9367bad940c77057281a5747ad460fa78f4650a47a1b44c",
+    "text": "4a0575818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_apb_saradc_rtc_priority_54",
+    "arch": "rv32im",
+    "elf": "7bcc8a72b6bbc5d7706f14f5566ebf6610a7d0604288b92387e6836686fdcab9",
+    "text": "131565011355e50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_apb_saradc_rtc_priority_54",
+    "arch": "rv32imc",
+    "elf": "01bca6a7054a37c0ee3cab7b1615e6bc28e8253e4e572c7f38ad82e50a875382",
+    "text": "5a0579818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_ledc_duty_cycle_55",
+    "arch": "rv32im",
+    "elf": "6667ee4a60c8a3213d5bd0ebb6237780ee8875242d05953d9f90c3fa1ad2f8ce",
+    "text": "1315c5001355650167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_ledc_duty_cycle_55",
+    "arch": "rv32imc",
+    "elf": "f7603fc200c61184848ec417b3b14ec033281e2a30676c571434d0fb2e8ab4af",
+    "text": "320559818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_timg0_rtc_cali_clk_sel_56",
+    "arch": "rv32im",
+    "elf": "de81f59af82828c3809bff7173aa39cbe5ad106006fda774a6c875baff62b080",
+    "text": "131515011355e50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_timg0_rtc_cali_clk_sel_56",
+    "arch": "rv32imc",
+    "elf": "c0fa484d28a252ab7fa8964c47206cf5c77c9dd7a51d350d227f209c99a7cbb3",
+    "text": "460579818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_gpio_config_57",
+    "arch": "rv32im",
+    "elf": "67451096ed8fca0142b5bb310b46538cefcb3b22d66678d81de0a7a875dd7fdb",
+    "text": "131535011355e50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_gpio_config_57",
+    "arch": "rv32imc",
+    "elf": "1fcb2517acc713fac34552abc57f962003a0982efe34531267612cc01d05bd4c",
+    "text": "4e0579818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_spi2_clkcnt_n_58",
+    "arch": "rv32im",
+    "elf": "9aeed6ebbcc56e8a0d0707fd77ccbf09c404d1f229a1e9698544a2ac4e3c20e2",
+    "text": "1315e5001355a50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_spi2_clkcnt_n_58",
+    "arch": "rv32imc",
+    "elf": "ff24f31eacd54edcc6c8ebd2e5e8c8339e4c08e3164dc7fb0a2451c4be781f20",
+    "text": "3a0569818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_rmt_mem_size_59",
+    "arch": "rv32im",
+    "elf": "8091e5ab22a0a894f883a6f7c7f14605bdf2546cd496140042cfdfb6ae669b87",
+    "text": "131565001355d50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_rmt_mem_size_59",
+    "arch": "rv32imc",
+    "elf": "4b811d33dfb3c229ac2111428a92e0e80536587450b8ac16bba8ec9c06250514",
+    "text": "1a0575818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_dma_rx_pri_60",
+    "arch": "rv32im",
+    "elf": "3a5f1ba969e925c81391902f0849bba33af5654e05731e064267df51d1dd0196",
+    "text": "1375f50067800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_dma_rx_pri_60",
+    "arch": "rv32imc",
+    "elf": "852151175ed0c9bb87f4f5c79c0ca8397de2e929deb12acd15cf1a0f929bfea0",
+    "text": "3d898280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_i2s0_rx_clk_sel_61",
+    "arch": "rv32im",
+    "elf": "becdd26313f6f9fd0ad8ce6808f388e6bf112f18b738a0cd76b07505de893c15",
+    "text": "131535001355e50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_i2s0_rx_clk_sel_61",
+    "arch": "rv32imc",
+    "elf": "0503d4035e52f190afba6f6c527bb2825db81c5988957cdd784acefc8d1b60ba",
+    "text": "0e0579818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_twai0_time_seg2_62",
+    "arch": "rv32im",
+    "elf": "c5ec39c9368046aa7e88a88aea3383d6cdd60ec4b61f25ebf1e266e71dffd117",
+    "text": "131595011355d50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_twai0_time_seg2_62",
+    "arch": "rv32imc",
+    "elf": "54bb91cd9e258640bb73f24ae4974b807147344bee960534ff45294a81a3490f",
+    "text": "660575818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_usb_device_pullup_value_63",
+    "arch": "rv32im",
+    "elf": "77668be2fdd66ef14c7b8abc0ce492bac5bcae26bf5bf4fce97327600324a3c9",
+    "text": "131525011355f50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_usb_device_pullup_value_63",
+    "arch": "rv32imc",
+    "elf": "044de54028a7c436b144ec2d20e35671087c79b70e05bfe502290501aabe9649",
+    "text": "4a057d818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_io_mux_mcu_sel_64",
+    "arch": "rv32im",
+    "elf": "389b49b6dd979ede3348e4aa0294145b11827ddcecfffda9a8607b073b9e69c7",
+    "text": "131515011355d50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_io_mux_mcu_sel_64",
+    "arch": "rv32imc",
+    "elf": "8dd9c9a7aba5186fc1508c5dbe8d0254535eb0a52aa5b7ac4e5059526d955728",
+    "text": "460575818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_rtc_cntl_reset_por_force_pd_65",
+    "arch": "rv32im",
+    "elf": "84bda0f7d81673da5fa4f323e156402241698df2727378f4278916ec04a06227",
+    "text": "1315d5001355f50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_rtc_cntl_reset_por_force_pd_65",
+    "arch": "rv32imc",
+    "elf": "63f147485e15d1d8a2cf1c713b4f6da0d0eb8ca3f7b7fa403b66205f8679f0bd",
+    "text": "36057d818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_uhci0_rxfifo_timeout_shift_66",
+    "arch": "rv32im",
+    "elf": "0674e22d5b2123209591043a161701e33ecbdb5c7b622d9bedc71c5f60de5036",
+    "text": "131595001355d50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_uhci0_rxfifo_timeout_shift_66",
+    "arch": "rv32imc",
+    "elf": "0a84105b83dd131843c461ab2ba02ae74c788675fcbd2e0f4fb7e985cb9ea9ac",
+    "text": "260575818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_system_cpu_waiti_delay_num_67",
+    "arch": "rv32im",
+    "elf": "79e0f7c00ff128729497bbae5c1accd592856ca5ffa2341b86e7837e1b2001c2",
+    "text": "131585011355c50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_system_cpu_waiti_delay_num_67",
+    "arch": "rv32imc",
+    "elf": "f345556183a8e26f2462e0466aa195950c7f28639397a1bd5b086741fc3db4f8",
+    "text": "620571818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_uart0_sclk_sel_68",
+    "arch": "rv32im",
+    "elf": "bd00b68cc5018157a8f5463ee254c1aed9456398c46ef74fbf040efc082fbc03",
+    "text": "1315a5001355e50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_uart0_sclk_sel_68",
+    "arch": "rv32imc",
+    "elf": "6a6930066c44bb97722097b87d43742859a5c8528c0fc901d058737646ea8a48",
+    "text": "2a0579818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_i2c0_addr_broadcasting_en_69",
+    "arch": "rv32im",
+    "elf": "443d9b4dfdd8de83acc1c237e9b12873c2a130721d875e35974cbb76e502391a",
+    "text": "131515011355f50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_i2c0_addr_broadcasting_en_69",
+    "arch": "rv32imc",
+    "elf": "54378ab08136bf13a56ba40ef060819d0f0d7cb7642506cbccaaaf06fc3789a5",
+    "text": "46057d818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_apb_saradc_cfg_70",
+    "arch": "rv32im",
+    "elf": "2bdd04c2990396dd0e88405b3a10e9bfc0ff698642662308bdea7edda911752b",
+    "text": "1315f5001355f50067800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_apb_saradc_cfg_70",
+    "arch": "rv32imc",
+    "elf": "79cc930d8eb00807d458c671189707d94425fdcb0a226d0ac6650cfced8ab93d",
+    "text": "3e053d818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_ledc_duty_num_71",
+    "arch": "rv32im",
+    "elf": "9651bf46f8edfabcdac662da32d4bec26338141376220c93517a4f40852ff81b",
+    "text": "131525001355650167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_ledc_duty_num_71",
+    "arch": "rv32imc",
+    "elf": "e1d98db1b8a888a3c1f14b4dcbe081c6b37fe8c0bcb29875dcaba6c4717645e0",
+    "text": "0a0559818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_timg0_rtc_cali_max_72",
+    "arch": "rv32im",
+    "elf": "40d140a65ee0ab8f0ba441d7b1e0dfb791f8a9e9b7da1e74b38aaa58c9d76a06",
+    "text": "131515001355150167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_timg0_rtc_cali_max_72",
+    "arch": "rv32imc",
+    "elf": "5ae205957bf3100fb29dc8e91e1fca049bee569c3e652932d22d5131261e0e8c",
+    "text": "060545818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_gpio_int_ena_73",
+    "arch": "rv32im",
+    "elf": "05f4d4df72176f4587b382cc47dcbc3f6de4801e1e1f4d58d1406ab29123b2a8",
+    "text": "1315e5001355b50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_gpio_int_ena_73",
+    "arch": "rv32imc",
+    "elf": "22fe1be5df0f34892c90b54878a7422ab9e2839b3025960c82df946261a2d69e",
+    "text": "3a056d818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_spi2_clkdiv_pre_74",
+    "arch": "rv32im",
+    "elf": "0fa1bdd94c38f21d6ea13a971eb0a31487e6c4e701b65c9085d56f53906a5cdc",
+    "text": "1315a5001355c50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_spi2_clkdiv_pre_74",
+    "arch": "rv32imc",
+    "elf": "3d05238ca775fffff830ff73ffd500a531c28d94a30bbb3ce3ed597d9a081279",
+    "text": "2a0571818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_rmt_rx_filter_thres_75",
+    "arch": "rv32im",
+    "elf": "ef99264b2c4d7f15b2159471802fa2d98dca9ed1194d29792bf496808de21b6a",
+    "text": "131535011355850167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_rmt_rx_filter_thres_75",
+    "arch": "rv32imc",
+    "elf": "f8bd6408530cf85fc9d30e06ad22a30a54272735e6c6f734326f0c546647443d",
+    "text": "4e0561818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_dma_in_dscr_state_76",
+    "arch": "rv32im",
+    "elf": "cba3574e53cf2d09d84014dc72338bb058adb8d9f6f4eb7000b731804886d4b8",
+    "text": "1315c5001355e50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_dma_in_dscr_state_76",
+    "arch": "rv32imc",
+    "elf": "ded539c5b114c8a8ffc4a98b3066315d8eaeb6a704e9aca01280dea2b6ce2c59",
+    "text": "320579818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_i2s0_rx_clkm_div_x_77",
+    "arch": "rv32im",
+    "elf": "2af2d196eca629b4578a3b4c2a1f1b5a9f8545080d674e681046e8a00369eb9d",
+    "text": "131555001355750167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_i2s0_rx_clkm_div_x_77",
+    "arch": "rv32imc",
+    "elf": "f73e4913ac1405097963fb0efacfad6a0476a7604089b1b4e7b66d161a4a6937",
+    "text": "16055d818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_twai0_rx_message_counter_78",
+    "arch": "rv32im",
+    "elf": "994813830675ceac166508a1f83632d5a7af1e73bbcc8be4962a622dfbe5f02e",
+    "text": "1375f50767800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_twai0_rx_message_counter_78",
+    "arch": "rv32imc",
+    "elf": "30d703d29d54fb9135172c5c41d2731ac11f50f1240941fa12ba8e92c33235d5",
+    "text": "1375f5078280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_usb_device_vrefh_79",
+    "arch": "rv32im",
+    "elf": "72c857169eaf6057f9979ec00f4f62732990cf9862a9dc8b197114d7b9f36b1c",
+    "text": "1315b5011355e50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_usb_device_vrefh_79",
+    "arch": "rv32imc",
+    "elf": "eec21f2fe75cc67a0d343a0c25a7b1b3cd59a90549224872a680845e1b738926",
+    "text": "6e0579818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_io_mux_clk_out3_80",
+    "arch": "rv32im",
+    "elf": "b003c1a0915c1bc333543a21e0c8d90352f11fd7e891f3c19a25a7e32661b59c",
+    "text": "131545011355c50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_io_mux_clk_out3_80",
+    "arch": "rv32imc",
+    "elf": "b418dbe9ff1ce82d5ba6a568c19bf3913db34b74187123367f4333eb1a6c6071",
+    "text": "520571818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_rtc_cntl_reset_por_force_pu_81",
+    "arch": "rv32im",
+    "elf": "7ec461df06fa2af16b5ca9fa066c75474e1f3fa87f52a31a93361d4e291dd6a3",
+    "text": "1315c5001355f50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_rtc_cntl_reset_por_force_pu_81",
+    "arch": "rv32imc",
+    "elf": "73bb3c4b8ef9def9d573351ab563fc4c27bf85e5f7e406b1ca5cfe30d2cf762c",
+    "text": "32057d818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_uhci0_pkt_thrs_82",
+    "arch": "rv32im",
+    "elf": "da1d0de3d42ae2c6b7ba8d2663205fca48630979a0dc38bfbbe6686ff085c45a",
+    "text": "131535011355350167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_uhci0_pkt_thrs_82",
+    "arch": "rv32imc",
+    "elf": "ca4a5a2772515895dd3b84398108c25c731a9bcc36d1a8fbf7928d15dc014711",
+    "text": "4e054d818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_system_mem_timing_err_cnt_83",
+    "arch": "rv32im",
+    "elf": "76e279ada09b6af9be6f67ce4a2cb91e1b3a0e25401aae69d7a8e662841a12f0",
+    "text": "1315a5001355050167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_system_mem_timing_err_cnt_83",
+    "arch": "rv32imc",
+    "elf": "edf453eb5fee9e5115f2802424321d52eceaa51805044b46846f58b77e65b880",
+    "text": "2a0541818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_uart0_frag_84",
+    "arch": "rv32im",
+    "elf": "21ddff79e712a9c9da6364f504e78bac3b13443294e8732ed30c73f74641e065",
+    "text": "131585001355c50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_uart0_frag_84",
+    "arch": "rv32imc",
+    "elf": "6b26e0ec43852ae4b7fb876c70e26f1f1a3a6a25682d786b6edfa2284bcded05",
+    "text": "220571818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_i2c0_txfifo_wm_thrhd_85",
+    "arch": "rv32im",
+    "elf": "ed7fa88f79c9a977538ea62992d2f935196b8311f28c29ff85ce760a1b0fbde8",
+    "text": "131565011355b50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_i2c0_txfifo_wm_thrhd_85",
+    "arch": "rv32imc",
+    "elf": "1a2350f4d3fcaf240df8fa9e872bb3c17adac4d1d0bd713aca8b4968aea093c2",
+    "text": "5a056d818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_apb_saradc_clk_sel_86",
+    "arch": "rv32im",
+    "elf": "7a12af1cc900e0e2b35c01def53455d19709192cc8875191b91be46f13da1d4d",
+    "text": "131595001355e50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_apb_saradc_clk_sel_86",
+    "arch": "rv32imc",
+    "elf": "4591f532f91c298cc0868755332a94f9f7912a68bd964886930753bfb0d0e71d",
+    "text": "260579818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_ledc_duty_scale_87",
+    "arch": "rv32im",
+    "elf": "b1423cc1df4c8aa369bcb23d95d84a422baf3fdbf9e6509b83389202d619502a",
+    "text": "1375f53f67800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_ledc_duty_scale_87",
+    "arch": "rv32imc",
+    "elf": "a1764243ef090c8e056e46efeabc8dfba5e1445d9370ecc438dfa8d51a5200ed",
+    "text": "1375f53f8280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_timg0_rtc_cali_value_88",
+    "arch": "rv32im",
+    "elf": "566af16bd64dd1e50fffd4dfb5b0d0c4bf11fe78d83b43e1d4feae1179005c53",
+    "text": "1355750067800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_timg0_rtc_cali_value_88",
+    "arch": "rv32imc",
+    "elf": "c04e47579846f2163500b8b677df2dad8f6c8c35ecac6f2ef8414fe63f26d3dc",
+    "text": "1d818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_gpio_int_type_89",
+    "arch": "rv32im",
+    "elf": "3e31083b02019c7c0c96245143c73722700969cfd33cb1e970215f2c67022e87",
+    "text": "131565011355d50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_gpio_int_type_89",
+    "arch": "rv32imc",
+    "elf": "f4f4061dbb480c99e40149969e9463c7f3b1d4e106bb8ce2dfa2143d70e16a99",
+    "text": "5a0575818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_spi2_conf_bitlen_90",
+    "arch": "rv32im",
+    "elf": "f9f02cafb1962f55ee5263cc86b1ed87f24199cc2012bec5aef4d02a67f0181c",
+    "text": "1315e5001355e50067800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_spi2_conf_bitlen_90",
+    "arch": "rv32imc",
+    "elf": "209afc65e011773e4eb9df85413adbb761132e6605a41d8098e629671628ddf7",
+    "text": "3a0539818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_rmt_rx_lim_91",
+    "arch": "rv32im",
+    "elf": "6657ba0c67e9471a8ac56a538b31fba6994ef39cd3f36e3bd92e7a5c819a36e6",
+    "text": "1375f51f67800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_rmt_rx_lim_91",
+    "arch": "rv32imc",
+    "elf": "0898ba4aedcb8e6b77b6bb6b37814549ad41eb93bd21071c7d8251f895c39b2c",
+    "text": "1375f51f8280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_dma_infifo_cnt_92",
+    "arch": "rv32im",
+    "elf": "fd1a50f85baf26fa9f8dd6906d481904f37abc3e0e744a0bb0cb97b7a04aefa5",
+    "text": "131585011355a50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_dma_infifo_cnt_92",
+    "arch": "rv32imc",
+    "elf": "928dff8e58f9f882376adb9d90c1eaa2aa826b2546983273caa47ff669ab8e82",
+    "text": "620569818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_i2s0_rx_clkm_div_y_93",
+    "arch": "rv32im",
+    "elf": "5d29be901d2dc94fe8c37c439ece53a91300ebdd23b685bb750c1d7364ae3877",
+    "text": "1315e5001355750167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_i2s0_rx_clkm_div_y_93",
+    "arch": "rv32imc",
+    "elf": "d9e7c3231ed9271b1457017f491d318573e8dd74b7e6ccae7e066437ee10ec8b",
+    "text": "3a055d818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_usb_device_vrefl_94",
+    "arch": "rv32im",
+    "elf": "81c2cde7db1793b0441248d7ee6161909b2920e18806236ffcf2a9854411ee35",
+    "text": "131595011355e50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_usb_device_vrefl_94",
+    "arch": "rv32imc",
+    "elf": "d713680d8db57780e11f67376a62b604d11584121e2188b322db493c8080f29b",
+    "text": "660579818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_rtc_cntl_bias_sleep_deep_slp_95",
+    "arch": "rv32im",
+    "elf": "1a4050e6c5ef57d1ddb9bccd2914b332f9a3c872357eae40d3c362296b505a10",
+    "text": "1315f5001355f50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_rtc_cntl_bias_sleep_deep_slp_95",
+    "arch": "rv32imc",
+    "elf": "15852e46778087f2ef2c55986445b405abce239a2532e7834e44ba35d4655ddf",
+    "text": "3e057d818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_uhci0_decode_state_96",
+    "arch": "rv32im",
+    "elf": "e70ddd25fc6ace26a20e4c75a89e9cb5f8a2c3dc9ce1655429dab3fb6b1ebf45",
+    "text": "1315a5011355d50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_uhci0_decode_state_96",
+    "arch": "rv32imc",
+    "elf": "fae8c59e26ae246b2dfe931f9e2f38c069d5f4e17364df21415bc7d9de9731ae",
+    "text": "6a0575818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_system_mem_vt_sel_97",
+    "arch": "rv32im",
+    "elf": "db382692139a92b2d831443b2c601429694f8b332b51bcd163f2420c615c8c13",
+    "text": "131585001355e50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_system_mem_vt_sel_97",
+    "arch": "rv32imc",
+    "elf": "97369b4f8359b50eb50a470833cc71dd4c0dff7f5814d139df3eaccd524ec25d",
+    "text": "220579818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_uart0_bit_num_98",
+    "arch": "rv32im",
+    "elf": "dc523bfb680335bb4f8a9d4368cefcb47a9a781a8a795b77138532119e5a31ac",
+    "text": "1315c5011355e50167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_uart0_bit_num_98",
+    "arch": "rv32imc",
+    "elf": "cd46556931b5a478279fcae6ead5bec0a5033fb3d6683d383002758643dec67f",
+    "text": "720579818280",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_i2c0_slave_rw_point_99",
+    "arch": "rv32im",
+    "elf": "e5c1c9a08458ec340f6dad9f8be45339bd7ac8c07b33fe0c736171c6705b7b0a",
+    "text": "131525001355850167800000",
+    "unicorn": 128,
+    "qemu": 128
+  },
+  {
+    "name": "read_i2c0_slave_rw_point_99",
+    "arch": "rv32imc",
+    "elf": "b2d0365bf8f72270bf2b18cb057f396051b3e8df7afa73bfe25d6c386f190c2c",
+    "text": "0a0561818280",
+    "unicorn": 128,
+    "qemu": 128
+  }
+]

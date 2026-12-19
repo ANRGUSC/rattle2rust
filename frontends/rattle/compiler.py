@@ -184,7 +184,7 @@ def host_controls(work, table):
     return evidence
 
 
-def replay(out, items):
+def replay(out, items, *, controls_for=host_controls):
     import tempfile, time
 
     t = time.monotonic()
@@ -205,7 +205,7 @@ def replay(out, items):
             timeout=900,
         )
         require(
-            result.returncode == 0 and "Accepted 14 headers" in result.stdout,
+            result.returncode == 0 and f"Accepted {len(items)} headers" in result.stdout,
             result.stderr[:1200],
         )
         print(result.stdout.strip(), flush=True)
@@ -254,7 +254,7 @@ def replay(out, items):
             "elaborated contract projections",
             flush=True,
         )
-        controls = host_controls(work, table)
+        controls = controls_for(work, table)
         print("Elaboration rejected", len(controls), "changed headers", flush=True)
     return dict(
         functions=len(items),

@@ -202,6 +202,11 @@ def formula(text, env):
         return z.BitVecVal(n, 66) if type(n) == int else n
 
     def term(s):
+        if m := re.fullmatch(r"\( (\w+) / (\d+) \) % (\d+)", s):
+            x = atom(m[1])
+            d, k = int(m[2]), int(m[3])
+            demand(0 < d <= M and 0 < k <= M, "invalid field divisor")
+            return z.URem(z.UDiv(x, d), k) if z.is_bv(x) else (x // d) % k
         if m := re.fullmatch(r"(\w+) - (\w+)", s):
             a, b = map(atom, m.groups())
             return z.If(a >= b, a - b, 0) if z.is_expr(a >= b) else max(a - b, 0)

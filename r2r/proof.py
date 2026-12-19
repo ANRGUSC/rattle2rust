@@ -108,6 +108,8 @@ def clause(t, d, bool_result=False):
         )
 
     def term(s):
+        if m := re.fullmatch(r"\( (\w+) / (\d+) \) % (\d+)", s):
+            return f"(({atom(m[1])} / {int(m[2])}) % {int(m[3])})"
         if m := re.fullmatch(r"(\w+) - (\w+)", s):
             return f"({atom(m[1])} - {atom(m[2])})"
         if m := re.fullmatch(r"cond (\w+) (\w+) (\w+)", s):

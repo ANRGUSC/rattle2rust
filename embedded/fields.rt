@@ -1,0 +1,599 @@
+pub fn read_uart0_at_cmd_char_0(word: u32) -> u32
+    ensures { result ≡ (word / 1) % 256 }
+{
+    (word >> 0) & 255
+}
+
+pub fn read_i2c0_sclk_active_1(word: u32) -> u32
+    ensures { result ≡ (word / 2097152) % 2 }
+{
+    (word >> 21) & 1
+}
+
+pub fn read_apb_saradc_apb_force_2(word: u32) -> u32
+    ensures { result ≡ (word / 4) % 2 }
+{
+    (word >> 2) & 1
+}
+
+pub fn read_ledc_idle_lv_3(word: u32) -> u32
+    ensures { result ≡ (word / 8) % 2 }
+{
+    (word >> 3) & 1
+}
+
+pub fn read_timg0_t0_4(word: u32) -> u32
+    ensures { result ≡ (word / 1) % 2 }
+{
+    (word >> 0) & 1
+}
+
+pub fn read_systimer_clk_en_5(word: u32) -> u32
+    ensures { result ≡ (word / 2147483648) % 2 }
+{
+    (word >> 31) & 1
+}
+
+pub fn read_gpio_bt_sel_6(word: u32) -> u32
+    ensures { result ≡ (word / 1) % 4294967296 }
+{
+    (word >> 0) & 4294967295
+}
+
+pub fn read_spi2_mst_clk_active_7(word: u32) -> u32
+    ensures { result ≡ (word / 2) % 2 }
+{
+    (word >> 1) & 1
+}
+
+pub fn read_rmt_carrier_high_thres_8(word: u32) -> u32
+    ensures { result ≡ (word / 65536) % 65536 }
+{
+    (word >> 16) & 65535
+}
+
+pub fn read_dma_ahb_testaddr_9(word: u32) -> u32
+    ensures { result ≡ (word / 16) % 4 }
+{
+    (word >> 4) & 3
+}
+
+pub fn read_i2s0_date_10(word: u32) -> u32
+    ensures { result ≡ (word / 1) % 268435456 }
+{
+    (word >> 0) & 268435455
+}
+
+pub fn read_twai0_arb_lost_cap_11(word: u32) -> u32
+    ensures { result ≡ (word / 1) % 32 }
+{
+    (word >> 0) & 31
+}
+
+pub fn read_usb_device_dm_pulldown_12(word: u32) -> u32
+    ensures { result ≡ (word / 4096) % 2 }
+{
+    (word >> 12) & 1
+}
+
+pub fn read_io_mux_filter_en_13(word: u32) -> u32
+    ensures { result ≡ (word / 32768) % 2 }
+{
+    (word >> 15) & 1
+}
+
+pub fn read_rtc_cntl_bbpll_cal_slp_start_14(word: u32) -> u32
+    ensures { result ≡ (word / 33554432) % 2 }
+{
+    (word >> 25) & 1
+}
+
+pub fn read_uhci0_ack_num_15(word: u32) -> u32
+    ensures { result ≡ (word / 1) % 8 }
+{
+    (word >> 0) & 7
+}
+
+pub fn read_system_bt_lpck_div_a_16(word: u32) -> u32
+    ensures { result ≡ (word / 4096) % 4096 }
+{
+    (word >> 12) & 4095
+}
+
+pub fn read_gpio_sd_prescale_17(word: u32) -> u32
+    ensures { result ≡ (word / 256) % 256 }
+{
+    (word >> 8) & 255
+}
+
+pub fn read_uart0_rx_gap_tout_18(word: u32) -> u32
+    ensures { result ≡ (word / 1) % 65536 }
+{
+    (word >> 0) & 65535
+}
+
+pub fn read_i2c0_sclk_div_a_19(word: u32) -> u32
+    ensures { result ≡ (word / 256) % 64 }
+{
+    (word >> 8) & 63
+}
+
+pub fn read_apb_saradc_apb_priority_20(word: u32) -> u32
+    ensures { result ≡ (word / 64) % 4 }
+{
+    (word >> 6) & 3
+}
+
+pub fn read_ledc_ovf_num_21(word: u32) -> u32
+    ensures { result ≡ (word / 32) % 1024 }
+{
+    (word >> 5) & 1023
+}
+
+pub fn read_timg0_timer_clk_is_active_22(word: u32) -> u32
+    ensures { result ≡ (word / 1073741824) % 2 }
+{
+    (word >> 30) & 1
+}
+
+pub fn read_systimer_target0_work_en_23(word: u32) -> u32
+    ensures { result ≡ (word / 16777216) % 2 }
+{
+    (word >> 24) & 1
+}
+
+pub fn read_gpio_sdio_int_24(word: u32) -> u32
+    ensures { result ≡ (word / 1) % 67108864 }
+{
+    (word >> 0) & 67108863
+}
+
+pub fn read_spi2_clkcnt_h_25(word: u32) -> u32
+    ensures { result ≡ (word / 64) % 64 }
+{
+    (word >> 6) & 63
+}
+
+pub fn read_rmt_carrier_en_26(word: u32) -> u32
+    ensures { result ≡ (word / 268435456) % 2 }
+{
+    (word >> 28) & 1
+}
+
+pub fn read_dma_mem_trans_en_27(word: u32) -> u32
+    ensures { result ≡ (word / 16) % 2 }
+{
+    (word >> 4) & 1
+}
+
+pub fn read_i2s0_lc_fifo_timeout_ena_28(word: u32) -> u32
+    ensures { result ≡ (word / 2048) % 2 }
+{
+    (word >> 11) & 1
+}
+
+pub fn read_twai0_baud_presc_29(word: u32) -> u32
+    ensures { result ≡ (word / 1) % 16384 }
+{
+    (word >> 0) & 16383
+}
+
+pub fn read_usb_device_dp_pulldown_30(word: u32) -> u32
+    ensures { result ≡ (word / 1024) % 2 }
+{
+    (word >> 10) & 1
+}
+
+pub fn read_io_mux_fun_drv_31(word: u32) -> u32
+    ensures { result ≡ (word / 1024) % 4 }
+{
+    (word >> 10) & 3
+}
+
+pub fn read_rtc_cntl_glitch_rst_en_32(word: u32) -> u32
+    ensures { result ≡ (word / 1048576) % 2 }
+{
+    (word >> 20) & 1
+}
+
+pub fn read_uhci0_crc_rec_en_33(word: u32) -> u32
+    ensures { result ≡ (word / 128) % 2 }
+{
+    (word >> 7) & 1
+}
+
+pub fn read_system_bt_lpck_div_b_34(word: u32) -> u32
+    ensures { result ≡ (word / 1) % 4096 }
+{
+    (word >> 0) & 4095
+}
+
+pub fn read_uart0_rst_core_35(word: u32) -> u32
+    ensures { result ≡ (word / 8388608) % 2 }
+{
+    (word >> 23) & 1
+}
+
+pub fn read_i2c0_sclk_div_b_36(word: u32) -> u32
+    ensures { result ≡ (word / 16384) % 64 }
+{
+    (word >> 14) & 63
+}
+
+pub fn read_apb_saradc_grant_force_37(word: u32) -> u32
+    ensures { result ≡ (word / 32) % 2 }
+{
+    (word >> 5) & 1
+}
+
+pub fn read_ledc_timer_sel_38(word: u32) -> u32
+    ensures { result ≡ (word / 1) % 4 }
+{
+    (word >> 0) & 3
+}
+
+pub fn read_timg0_wdt_clk_is_active_39(word: u32) -> u32
+    ensures { result ≡ (word / 536870912) % 2 }
+{
+    (word >> 29) & 1
+}
+
+pub fn read_systimer_target2_work_en_40(word: u32) -> u32
+    ensures { result ≡ (word / 4194304) % 2 }
+{
+    (word >> 22) & 1
+}
+
+pub fn read_gpio_sel_41(word: u32) -> u32
+    ensures { result ≡ (word / 64) % 2 }
+{
+    (word >> 6) & 1
+}
+
+pub fn read_spi2_clkcnt_l_42(word: u32) -> u32
+    ensures { result ≡ (word / 1) % 64 }
+{
+    (word >> 0) & 63
+}
+
+pub fn read_rmt_idle_thres_43(word: u32) -> u32
+    ensures { result ≡ (word / 256) % 32768 }
+{
+    (word >> 8) & 32767
+}
+
+pub fn read_dma_inlink_addr_44(word: u32) -> u32
+    ensures { result ≡ (word / 1) % 1048576 }
+{
+    (word >> 0) & 1048575
+}
+
+pub fn read_i2s0_lc_fifo_timeout_shift_45(word: u32) -> u32
+    ensures { result ≡ (word / 256) % 8 }
+{
+    (word >> 8) & 7
+}
+
+pub fn read_twai0_sync_jump_width_46(word: u32) -> u32
+    ensures { result ≡ (word / 16384) % 4 }
+{
+    (word >> 14) & 3
+}
+
+pub fn read_usb_device_dp_pullup_47(word: u32) -> u32
+    ensures { result ≡ (word / 512) % 2 }
+{
+    (word >> 9) & 1
+}
+
+pub fn read_io_mux_fun_wpu_48(word: u32) -> u32
+    ensures { result ≡ (word / 256) % 2 }
+{
+    (word >> 8) & 1
+}
+
+pub fn read_rtc_cntl_pvtmon_pu_49(word: u32) -> u32
+    ensures { result ≡ (word / 67108864) % 2 }
+{
+    (word >> 26) & 1
+}
+
+pub fn read_uhci0_seper_esc_char1_50(word: u32) -> u32
+    ensures { result ≡ (word / 65536) % 256 }
+{
+    (word >> 16) & 255
+}
+
+pub fn read_system_lpclk_sel_xtal32k_51(word: u32) -> u32
+    ensures { result ≡ (word / 134217728) % 2 }
+{
+    (word >> 27) & 1
+}
+
+pub fn read_uart0_sclk_div_num_52(word: u32) -> u32
+    ensures { result ≡ (word / 4096) % 256 }
+{
+    (word >> 12) & 255
+}
+
+pub fn read_i2c0_opcode_53(word: u32) -> u32
+    ensures { result ≡ (word / 2048) % 8 }
+{
+    (word >> 11) & 7
+}
+
+pub fn read_apb_saradc_rtc_priority_54(word: u32) -> u32
+    ensures { result ≡ (word / 256) % 4 }
+{
+    (word >> 8) & 3
+}
+
+pub fn read_ledc_duty_cycle_55(word: u32) -> u32
+    ensures { result ≡ (word / 1024) % 1024 }
+{
+    (word >> 10) & 1023
+}
+
+pub fn read_timg0_rtc_cali_clk_sel_56(word: u32) -> u32
+    ensures { result ≡ (word / 8192) % 4 }
+{
+    (word >> 13) & 3
+}
+
+pub fn read_gpio_config_57(word: u32) -> u32
+    ensures { result ≡ (word / 2048) % 4 }
+{
+    (word >> 11) & 3
+}
+
+pub fn read_spi2_clkcnt_n_58(word: u32) -> u32
+    ensures { result ≡ (word / 4096) % 64 }
+{
+    (word >> 12) & 63
+}
+
+pub fn read_rmt_mem_size_59(word: u32) -> u32
+    ensures { result ≡ (word / 8388608) % 8 }
+{
+    (word >> 23) & 7
+}
+
+pub fn read_dma_rx_pri_60(word: u32) -> u32
+    ensures { result ≡ (word / 1) % 16 }
+{
+    (word >> 0) & 15
+}
+
+pub fn read_i2s0_rx_clk_sel_61(word: u32) -> u32
+    ensures { result ≡ (word / 134217728) % 4 }
+{
+    (word >> 27) & 3
+}
+
+pub fn read_twai0_time_seg2_62(word: u32) -> u32
+    ensures { result ≡ (word / 16) % 8 }
+{
+    (word >> 4) & 7
+}
+
+pub fn read_usb_device_pullup_value_63(word: u32) -> u32
+    ensures { result ≡ (word / 8192) % 2 }
+{
+    (word >> 13) & 1
+}
+
+pub fn read_io_mux_mcu_sel_64(word: u32) -> u32
+    ensures { result ≡ (word / 4096) % 8 }
+{
+    (word >> 12) & 7
+}
+
+pub fn read_rtc_cntl_reset_por_force_pd_65(word: u32) -> u32
+    ensures { result ≡ (word / 262144) % 2 }
+{
+    (word >> 18) & 1
+}
+
+pub fn read_uhci0_rxfifo_timeout_shift_66(word: u32) -> u32
+    ensures { result ≡ (word / 1048576) % 8 }
+{
+    (word >> 20) & 7
+}
+
+pub fn read_system_cpu_waiti_delay_num_67(word: u32) -> u32
+    ensures { result ≡ (word / 16) % 16 }
+{
+    (word >> 4) & 15
+}
+
+pub fn read_uart0_sclk_sel_68(word: u32) -> u32
+    ensures { result ≡ (word / 1048576) % 4 }
+{
+    (word >> 20) & 3
+}
+
+pub fn read_i2c0_addr_broadcasting_en_69(word: u32) -> u32
+    ensures { result ≡ (word / 16384) % 2 }
+{
+    (word >> 14) & 1
+}
+
+pub fn read_apb_saradc_cfg_70(word: u32) -> u32
+    ensures { result ≡ (word / 1) % 131072 }
+{
+    (word >> 0) & 131071
+}
+
+pub fn read_ledc_duty_num_71(word: u32) -> u32
+    ensures { result ≡ (word / 1048576) % 1024 }
+{
+    (word >> 20) & 1023
+}
+
+pub fn read_timg0_rtc_cali_max_72(word: u32) -> u32
+    ensures { result ≡ (word / 65536) % 32768 }
+{
+    (word >> 16) & 32767
+}
+
+pub fn read_gpio_int_ena_73(word: u32) -> u32
+    ensures { result ≡ (word / 8192) % 32 }
+{
+    (word >> 13) & 31
+}
+
+pub fn read_spi2_clkdiv_pre_74(word: u32) -> u32
+    ensures { result ≡ (word / 262144) % 16 }
+{
+    (word >> 18) & 15
+}
+
+pub fn read_rmt_rx_filter_thres_75(word: u32) -> u32
+    ensures { result ≡ (word / 32) % 256 }
+{
+    (word >> 5) & 255
+}
+
+pub fn read_dma_in_dscr_state_76(word: u32) -> u32
+    ensures { result ≡ (word / 262144) % 4 }
+{
+    (word >> 18) & 3
+}
+
+pub fn read_i2s0_rx_clkm_div_x_77(word: u32) -> u32
+    ensures { result ≡ (word / 262144) % 512 }
+{
+    (word >> 18) & 511
+}
+
+pub fn read_twai0_rx_message_counter_78(word: u32) -> u32
+    ensures { result ≡ (word / 1) % 128 }
+{
+    (word >> 0) & 127
+}
+
+pub fn read_usb_device_vrefh_79(word: u32) -> u32
+    ensures { result ≡ (word / 8) % 4 }
+{
+    (word >> 3) & 3
+}
+
+pub fn read_io_mux_clk_out3_80(word: u32) -> u32
+    ensures { result ≡ (word / 256) % 16 }
+{
+    (word >> 8) & 15
+}
+
+pub fn read_rtc_cntl_reset_por_force_pu_81(word: u32) -> u32
+    ensures { result ≡ (word / 524288) % 2 }
+{
+    (word >> 19) & 1
+}
+
+pub fn read_uhci0_pkt_thrs_82(word: u32) -> u32
+    ensures { result ≡ (word / 1) % 8192 }
+{
+    (word >> 0) & 8191
+}
+
+pub fn read_system_mem_timing_err_cnt_83(word: u32) -> u32
+    ensures { result ≡ (word / 64) % 65536 }
+{
+    (word >> 6) & 65535
+}
+
+pub fn read_uart0_frag_84(word: u32) -> u32
+    ensures { result ≡ (word / 1048576) % 16 }
+{
+    (word >> 20) & 15
+}
+
+pub fn read_i2c0_txfifo_wm_thrhd_85(word: u32) -> u32
+    ensures { result ≡ (word / 32) % 32 }
+{
+    (word >> 5) & 31
+}
+
+pub fn read_apb_saradc_clk_sel_86(word: u32) -> u32
+    ensures { result ≡ (word / 2097152) % 4 }
+{
+    (word >> 21) & 3
+}
+
+pub fn read_ledc_duty_scale_87(word: u32) -> u32
+    ensures { result ≡ (word / 1) % 1024 }
+{
+    (word >> 0) & 1023
+}
+
+pub fn read_timg0_rtc_cali_value_88(word: u32) -> u32
+    ensures { result ≡ (word / 128) % 33554432 }
+{
+    (word >> 7) & 33554431
+}
+
+pub fn read_gpio_int_type_89(word: u32) -> u32
+    ensures { result ≡ (word / 128) % 8 }
+{
+    (word >> 7) & 7
+}
+
+pub fn read_spi2_conf_bitlen_90(word: u32) -> u32
+    ensures { result ≡ (word / 1) % 262144 }
+{
+    (word >> 0) & 262143
+}
+
+pub fn read_rmt_rx_lim_91(word: u32) -> u32
+    ensures { result ≡ (word / 1) % 512 }
+{
+    (word >> 0) & 511
+}
+
+pub fn read_dma_infifo_cnt_92(word: u32) -> u32
+    ensures { result ≡ (word / 4) % 64 }
+{
+    (word >> 2) & 63
+}
+
+pub fn read_i2s0_rx_clkm_div_y_93(word: u32) -> u32
+    ensures { result ≡ (word / 512) % 512 }
+{
+    (word >> 9) & 511
+}
+
+pub fn read_usb_device_vrefl_94(word: u32) -> u32
+    ensures { result ≡ (word / 32) % 4 }
+{
+    (word >> 5) & 3
+}
+
+pub fn read_rtc_cntl_bias_sleep_deep_slp_95(word: u32) -> u32
+    ensures { result ≡ (word / 65536) % 2 }
+{
+    (word >> 16) & 1
+}
+
+pub fn read_uhci0_decode_state_96(word: u32) -> u32
+    ensures { result ≡ (word / 8) % 8 }
+{
+    (word >> 3) & 7
+}
+
+pub fn read_system_mem_vt_sel_97(word: u32) -> u32
+    ensures { result ≡ (word / 4194304) % 4 }
+{
+    (word >> 22) & 3
+}
+
+pub fn read_uart0_bit_num_98(word: u32) -> u32
+    ensures { result ≡ (word / 4) % 4 }
+{
+    (word >> 2) & 3
+}
+
+pub fn read_i2c0_slave_rw_point_99(word: u32) -> u32
+    ensures { result ≡ (word / 4194304) % 256 }
+{
+    (word >> 22) & 255
+}

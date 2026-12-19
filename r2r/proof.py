@@ -146,6 +146,20 @@ theorem booleanSelect (x y : WordR) (hx : x.val < 2) :
   · rw [if_neg h, show x.val = 0 by omega]
     change mask (0 &&& y.val) = 0
     rw [Nat.zero_and]; rfl
+theorem rSatSub (x : WordR) (k : Nat) (hk : k < 2^32) :
+    let v := mask (addImm x.val (-(k:Int)))
+    mask (mask (addImm (mask (if x.val < v then 1 else 0)) (-1)) &&& v) = x.val - k := by
+  dsimp only
+  have hv : mask (addImm x.val (-(k:Int))) = if x.val < k then (2^32 + x.val - k) else x.val - k := by
+    simp only [addImm, signed32, unsigned, sext, mask, modulus, Int.ofNat_eq_natCast, Int.natCast_pow]
+    split <;> split <;> omega
+  rw [hv]
+  split
+  · rw [if_pos (by omega : x.val < 2^32 + x.val - k)]
+    change mask (0 &&& _) = _
+    rw [Nat.zero_and, show x.val - k = 0 by omega]; rfl
+  · rw [if_neg (by omega : ¬x.val < x.val - k)]
+    exact fullMask ⟨x.val - k, by omega⟩
 theorem rSatDec (x : WordR) :
     let v := mask (addImm x.val (-1))
     mask (mask (addImm (mask (if x.val < v then 1 else 0)) (-1)) &&& v) = x.val - 1 := by
@@ -220,6 +234,10 @@ def source (x y z : WordR) : Nat := {body}
       | (simp only [scalar, source, Nat.zero_add, Nat.add_zero, mask_mask, rBound, Nat.mod_mod] <;> first
           | exact rFlag _
           | (apply booleanSelect <;> omega)
+          | (have hx : x.val = 0 ∨ x.val = 1 := by omega
+             have hy : y.val = 0 ∨ y.val = 1 := by omega
+             rcases hx with hx|hx <;> rcases hy with hy|hy <;> rw [hx, hy] <;> decide +kernel)
+          | (apply rSatSub <;> decide)
           | (rw [rSatDec] <;> split <;> split <;> omega))
       | skip
     all_goals simp only [scalar, source, Nat.zero_add, Nat.add_zero, mask_mask, rBound, Nat.mul_comm, Nat.add_comm, Nat.xor_comm, Nat.and_comm, Nat.or_comm]

@@ -44,7 +44,12 @@ def main():
     p.add_argument("--arm", choices=list("ABCDE"), default="D")
     p.add_argument("--replay", type=Path)
     p.add_argument("--record", type=Path)
+    p.add_argument(
+        "--c-abi", action="store_true", help="link a program as a static C library"
+    )
     a = p.parse_args()
+    if a.c_abi and a.action != "program":
+        p.error("--c-abi needs program")
     out = a.out or Path("build") / (a.file.stem if a.file else a.split)
     if a.action == "benchmark":
         data = benchmark(out, a.split, a.limit, a.proofs, 16 if a.qemu else 0)
@@ -66,8 +71,10 @@ def main():
         p.error("expected a Rattle source file")
     src = a.file.read_text()
     if a.action == "program":
-        from .program import compile_program
-        print(compile_program(src, out, a.target))
+        from .program import compile_program, export_c
+
+        lib = compile_program(src, out, a.target)
+        print(export_c(lib, out, a.target) if a.c_abi else lib)
         return
     if a.action == "grammar":
         print(grammar(src, out / "grammar"))

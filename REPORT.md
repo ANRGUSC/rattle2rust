@@ -8,11 +8,13 @@ Anthropic's [pinned implementation](https://github.com/anthropics/rattle/blob/32
 
 The [contract study](docs/Rattle2Rust-Contracts.md) adds proofs on both sides of a shared language for all 14. Both AnTT kernels checked 179 statements covering grammar, native semantics, standalone clauses and scalar headers elaborated through Rattle’s AnTT interface. Lean derived the scalar operations from the shared laws and verified both RV32 variants for all 14 contracts. The optimized Rust arithmetic implementation and the identification of data across proof assistants remain trusted. The restricted host supplies the signatures and modes. Whole-crate resolution and MIR simulation remain open.
 
-## Six-category benchmark and translator pilot
+## Source comparisons, AnTT and ESP32 programs
 
-All [100 bounded embedded ports](diverse/README.md) passed on both targets. Lean checked machine correspondence for 200 images. Separate Z3 checks verified scalar contracts and return values. The original C and Rust functions supplied the computations. Equivalence between those implementations and the hand-written ports remains open.
+[100 bounded embedded ports](diverse/) passed on both targets. [Source comparisons](diverse/upstream/) compile the pinned C-family and Rust bodies in adapters and check optimized LLVM return values against Rattle. All 100 pass under the documented domains and environment models. This leaves source-level undefined behavior, omitted effects and compiler correctness outside the proof.
 
-In a [separate Lean-to-AnTT pilot](pilot/README.md), both kernels accepted 28 reflection proofs for the 14 original RV32IM contracts. All 28 depend on excluded middle. One arithmetic proof reached the native `checks` evaluator with no axiom dependencies.
+[Both AnTT kernels](pilot/) checked 56 equivalences between elaborated Rattle contract clauses and translated Lean predicates across the original 14 functions on both targets. They also checked all 200 Lean machine-correspondence theorems for the diverse ports. These results use excluded middle. Z3 checks the functional results for those ports.
+
+The [ESP32 program benchmark](espbench/) holds out 20 of 100 sketches by family. [Development results](espbench/results.json) track the stateful ports replayed on both targets. The [C interface](espbench/board/) exposes a program as a static firmware library.
 
 ## Subsequent embedded study
 

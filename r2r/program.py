@@ -58,3 +58,44 @@ def compile_lowered(text, folder, target):
         ]
     )
     return lib
+
+
+def export_c(lib, folder, target):
+    """Build the firmware library independently of the replay driver."""
+    bridge = folder / "device.rs"
+    bridge.write_text("""#![no_std]
+extern crate program;
+extern "C" {
+    fn r2r_device(op:u32,a:u32,b:u32)->u32;
+    fn abort()->!;
+}
+fn device(op:u32,a:u32,b:u32)->u32 {
+    // The linked device provider implements this synchronous C callback.
+    unsafe {r2r_device(op,a,b)}
+}
+#[panic_handler]
+fn panic(_: &core::panic::PanicInfo)->! {unsafe {abort()}}
+#[no_mangle]
+pub extern "C" fn r2r_event(state:&mut [u32;128],event:u32,arg:u32){
+    program::program(state,event,arg,device);
+}
+""")
+    archive = folder / ("libprogram_" + target + ".a")
+    command(
+        [
+            "rustc",
+            "+1.90.0",
+            "--edition=2021",
+            "--crate-type=staticlib",
+            "-Copt-level=s",
+            "-Cpanic=abort",
+            "-Clto=fat",
+            "--target=riscv" + target[2:] + "-unknown-none-elf",
+            "--extern",
+            "program=" + str(lib),
+            bridge,
+            "-o",
+            archive,
+        ]
+    )
+    return archive

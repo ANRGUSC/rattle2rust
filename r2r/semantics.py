@@ -62,9 +62,10 @@ def symbolic(e,d,checks,path=True):
 # Contracts use unbounded naturals. Only a deliberately small grammar is accepted.
 def formula(text,env):
     def atom(s):
-        if re.fullmatch('[0-9]+',s):return int(s)
+        if re.fullmatch('[0-9]+',s):
+            demand(int(s)<=M,'contract constant');return int(s)
         demand(s in env and type(env[s])!=bool and not z.is_bool(env[s]),'contract term '+s)
-        a=env[s];return z.BV2Int(a) if z.is_bv(a) else a
+        a=env[s];return z.ZeroExt(34,a) if z.is_bv(a) else a
     def term(s):
         if m:=re.fullmatch(r'cond \( ltb (\w+) (\w+) \) (\w+) (\w+)',s):
             a,b,c,d=map(atom,m.groups())

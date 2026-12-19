@@ -60,6 +60,9 @@ struct BLEService {
   void start() { emit(124); }
 } service;
 struct BLEAdvertising {
+  void stop() { emit(363); }
+  template <class T> void setAdvertisementData(T) { emit(364); }
+  template <class T> void setScanResponseData(T) { emit(365); }
   void addServiceUUID(const char *id) {
     assert(strlen(id) == 36);
     emit(125);
@@ -88,6 +91,9 @@ struct BLEAdvertisedDevice {
 };
 struct esp_ble_gap_ext_adv_report_t {
   u event_type, adv_data_len, data_status;
+  byte adv_data[32];
+  u sid;
+  byte addr[6];
 };
 struct BLEAdvertisedDeviceCallbacks {
   virtual void onResult(BLEAdvertisedDevice) = 0;
@@ -99,7 +105,24 @@ struct BLEScanResults {
   u count;
   u getCount() { return emit(140, 0, 0, count); }
 };
+struct esp_ble_periodic_adv_sync_estab_param_t {
+  u status, sync_handle, sid, period_adv_interval, adv_phy;
+};
+struct esp_ble_gap_periodic_adv_report_t {
+  u sync_handle, data_status, data_length, rssi;
+};
+struct BLEPeriodicScanCallbacks {
+  virtual void onStop(u) = 0;
+  virtual void onLostSync(uint16_t) = 0;
+  virtual void onSync(esp_ble_periodic_adv_sync_estab_param_t) = 0;
+  virtual void onReport(esp_ble_gap_periodic_adv_report_t) = 0;
+};
 struct BLEScan {
+  BLEPeriodicScanCallbacks *periodic;
+  void setPeriodicScanCallback(BLEPeriodicScanCallbacks *f) {
+    periodic = f;
+    emit(384);
+  }
   BLEAdvertisedDeviceCallbacks *cb;
   BLEExtAdvertisingCallbacks *ext;
   BLEScanResults results;
@@ -125,10 +148,12 @@ struct BLEScan {
   void clearResults() { emit(150); }
 } scanner;
 struct BLEDevice {
+  static void setPower(u v) { emit(366, v); }
   static void init(const char *name) {
-    const char *names[] = {"", "Long name works now", "ESP32", "MyESP32",
-                           "UART Service"};
-    for (u n = 0; n < 5; n++)
+    const char *names[] = {"",         "Long name works now", "ESP32",
+                           "MyESP32",  "UART Service",        "URLBeacon",
+                           "TLMBeacon"};
+    for (u n = 0; n < 7; n++)
       if (!strcmp(name, names[n])) {
         emit(121, n);
         return;

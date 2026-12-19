@@ -70,6 +70,26 @@
     "rv32imc": "pass"
   },
   {
+    "sketch": "BLE5_periodic_advertising",
+    "blob": "0b9d4f87630348b0c46bbee9172596ae4b0339fb",
+    "events": 30,
+    "operations": 365,
+    "trace": "b317cc5e5a44d8e2c5f85e10888b918592774de603c3b5f0dcb3e8192b5ae41a",
+    "port": "30903387e8b5ae10147ee2e00762130b55be54305ef94016d5c69971e5edc7ff",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "BLE5_periodic_sync",
+    "blob": "9e976e6ca6af83621f0cc2319bf916b48bd73259",
+    "events": 75,
+    "operations": 220,
+    "trace": "1d3a6b2f3eae3e039dfdd5d10bd4d416d7c702dcabb19d6b7a564b4908d31a05",
+    "port": "2c21ca92a4090715ec99bc6ccc642a0b74eb892c323d1e2dea1b315f8645c5ff",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
     "sketch": "BasicHttpClient",
     "blob": "e8f5be624386bd4c99f30694d848a9d35688598b",
     "events": 30,
@@ -176,6 +196,26 @@
     "operations": 192,
     "trace": "b8484f2f8c09c294f262f9401d78198c8a2cf434a152be98f2dfbeb42c4a8be7",
     "port": "516f95286a5613588723881e3b373fca9e4f7b143ae021c586f23756771ae1ab",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "EddystoneTLM_Beacon",
+    "blob": "d66ceb53b696f07c1127c9335e74e6b68bf3918e",
+    "events": 5,
+    "operations": 120,
+    "trace": "f4982b875d85e0067ef65f523517765432bcc2abdfeaa99e2989a7a6683c3119",
+    "port": "b8829baeb6ddade362e25e918563e39336b0d5deda911b42c260386f5073d2c0",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "EddystoneURL_Beacon",
+    "blob": "d520c844b30c3129dd29d19094be60b8fdf2fd6b",
+    "events": 5,
+    "operations": 87,
+    "trace": "27386ff293fb3c038937985228162b2cde46ff545e2ee3c0a4de0005e9f1487b",
+    "port": "f2db961fbd5d3e0c0bda99925e7b9e1afb8e495dc3eb1583d4d78ca98b4892ae",
     "rv32im": "pass",
     "rv32imc": "pass"
   },
@@ -606,6 +646,16 @@
     "operations": 3607,
     "trace": "f4245d7b4c453bb06b25213e182a8981f27324c0923a37cde8ae39a11015695f",
     "port": "126f87f69325735dba87db004b1fe3e028b167db10c4a863c76a0773b7aacd13",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "iBeacon",
+    "blob": "d5db613dcb0c848f3adb108e22a84880b896c64d",
+    "events": 70,
+    "operations": 530,
+    "trace": "3b6bd32a142a4f00e80c62631f746a523a08ea64b6ab648917a785f3955bd9c0",
+    "port": "22451bf587ca0495ac1552c04bc5780458d55754b47707e0692a051ebf28c00c",
     "rv32im": "pass",
     "rv32imc": "pass"
   }

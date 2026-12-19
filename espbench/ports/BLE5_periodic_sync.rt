@@ -1,0 +1,44 @@
+pub fn program(s: &mut [u32], event: u32, arg: u32, io: fn(u32,u32,u32) -> u32) {
+    if event == 0 {
+        io(1,115200,0);
+        io(383,80,0);
+        io(121,0,0);
+        io(152,0,0);
+        io(142,0,0);
+        io(143,0,0);
+        io(384,0,0);
+        io(2,100,0);
+        io(144,0,0);
+    } else if event == 1 {
+        io(2,2000,0);
+    } else if event == 2 {
+        let addr = io(385,0,0);
+        let name = io(375,0,0);
+        if name == 1 && s[0] == 0 {
+            s[0] = 1;
+            io(379,0,0);
+            io(376,arg,addr);
+        }
+    } else if event == 3 {
+        let status = io(386,0,0);
+        let handle = io(387,0,0);
+        let period = io(388,0,0);
+        let phy = io(389,0,0);
+        io(380,status,0);
+        io(381,handle,arg);
+        io(382,period,phy);
+    } else if event == 4 {
+        let status = io(390,0,0);
+        let size = io(391,0,0);
+        let rssi = io(392,0,0);
+        io(381,arg,status);
+        io(382,size,rssi);
+    } else if event == 5 {
+        io(378,80,0);
+        io(377,0,0);
+    } else if event == 6 {
+        io(378,69,0);
+        s[0] = 0;
+        io(144,0,0);
+    }
+}

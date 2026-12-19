@@ -1,0 +1,31 @@
+pub fn program(s: &mut [u32], event: u32, arg: u32, io: fn(u32,u32,u32) -> u32) {
+    // Event 2 wakes the same instance with retained RTC state.
+    if event == 0 || event == 2 {
+        io(1,115200,0);
+        let now = io(354,0,0);
+        io(358,s[0],0);
+        s[0] = s[0].wrapping_add(1);
+        io(360,now,now.wrapping_sub(s[1]));
+        s[1] = now;
+        s[2] = now.wrapping_mul(10);
+        io(121,6,0);
+        io(366,1,0);
+        let mv = io(353,2800,3700);
+        io(350,mv,0);
+        let temp = io(353,4294964296,3000);
+        io(351,temp,0);
+        io(361,mv,mv);
+        io(359,temp,0);
+        io(358,io(352,0,0),0);
+        io(347,65194,mv);
+        io(346,0,0);
+        io(364,0,0);
+        io(365,0,0);
+        io(128,0,0);
+        io(356,8,0);
+        io(2,10000,0);
+        io(363,0,0);
+        io(357,0,0);
+        io(355,10000000,0);
+    }
+}

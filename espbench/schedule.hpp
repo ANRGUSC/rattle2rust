@@ -1,4 +1,11 @@
 int main() {
+#if defined(CASE_EddystoneTLM_Beacon) || defined(CASE_EddystoneURL_Beacon)
+  for (cycleNo = 0; cycleNo < 5; cycleNo++) {
+    emit(0, cycleNo ? 2 : 0);
+    setup();
+  }
+  return 0;
+#endif
 #if defined(CASE_Mutex) || defined(CASE_Semaphore)
   emit(0, 0);
   setup();
@@ -65,6 +72,13 @@ int main() {
 #endif
   for (seed = 0; seed < scenarios; seed++) {
     cycleNo = 0;
+#ifdef CASE_BLE5_periodic_sync
+    periodic_sync = false;
+#endif
+#ifdef CASE_iBeacon
+    deviceConnected = false;
+    value = 0;
+#endif
 #ifdef CASE_WiFiIPv6
     wifi_connected = false;
 #endif
@@ -105,9 +119,11 @@ int main() {
 #ifdef CASE_RepeatTimer
     isrCounter = lastIsrAt = 0;
 #endif
-#if defined(CASE_Server_multiconnect) || defined(CASE_Notify) ||               \
-    defined(CASE_UART)
+#if defined(CASE_iBeacon) || defined(CASE_Server_multiconnect) ||              \
+    defined(CASE_Notify) || defined(CASE_UART)
+#ifndef CASE_iBeacon
     deviceConnected = oldDeviceConnected = false;
+#endif
 #ifdef CASE_UART
     txValue = 0;
 #else
@@ -139,8 +155,8 @@ int main() {
 #ifdef CASE_WatchdogTimer
       presses = (cycleNo + seed) % 4;
 #endif
-#if defined(CASE_Server_multiconnect) || defined(CASE_Notify) ||               \
-    defined(CASE_UART)
+#if defined(CASE_iBeacon) || defined(CASE_Server_multiconnect) ||              \
+    defined(CASE_Notify) || defined(CASE_UART)
       if (cycleNo == 1 || cycleNo == 4) {
         emit(0, 2);
         server.cb->onConnect(&server);
@@ -150,9 +166,42 @@ int main() {
         server.cb->onDisconnect(&server);
       }
 #endif
-#if defined(CASE_Write) || defined(CASE_UART)
+#if defined(CASE_iBeacon) || defined(CASE_Write) || defined(CASE_UART)
       emit(0, 4);
       writable.cb->onWrite(&writable);
+#endif
+#ifdef CASE_BLE5_periodic_sync
+      {
+        esp_ble_gap_ext_adv_report_t r{};
+        strcpy((char *)r.adv_data,
+               cycleNo == 0 ? (seed ? "other" : "") : "ESP_MULTI_ADV_2M");
+        r.sid = seed + 1;
+        r.addr[0] = seed + 33;
+        emit(0, 2, r.sid);
+        emit(385, 0, 0, r.addr[0]);
+        scanner.ext->onResult(r);
+        if (cycleNo == 1) {
+          emit(0, 3, r.sid);
+          auto status = emit(386, 0, 0, 0);
+          auto handle = emit(387, 0, 0, 42 + seed);
+          auto period = emit(388, 0, 0, 800 + seed);
+          auto phy = emit(389, 0, 0, 2);
+          scanner.periodic->onSync({status, handle, r.sid, period, phy});
+        }
+        if (cycleNo == 2) {
+          emit(0, 4, 42 + seed);
+          auto status = emit(390, 0, 0, seed % 3);
+          auto size = emit(391, 0, 0, seed + 12);
+          auto rssi = emit(392, 0, 0, 0u - 55 - seed);
+          scanner.periodic->onReport({42 + seed, status, size, rssi});
+        }
+        if (cycleNo == 3) {
+          emit(0, 5);
+          scanner.periodic->onLostSync(42 + seed);
+          emit(0, 6);
+          scanner.periodic->onStop(0);
+        }
+      }
 #endif
 #ifdef CASE_BLE5_extended_scan
       emit(0, 2, cycleNo % 2);

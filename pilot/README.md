@@ -107,3 +107,44 @@ Each run prints its private `build/lean-antt.*` directory. Under each target
 look for `translation.log`, `tree/src/<target>.antt`,
 `correspondence/Bridge.antt`, `correspondence/kernel.log`, the rejected
 controls and the statement hashes. The arithmetic audit uses [audit.py](audit.py).
+
+## Separate experiment on all 100 frozen ports
+
+Both kernels accepted **200 RV2Lean machine correspondence theorems**,
+one per image on RV32IM and RV32IMC. Each says that, for any stop address,
+fuel and initial state, executing the reference machine on the certified
+image agrees with the lifted instruction plan. These results cover the
+machine-to-plan step. The port's application contract still uses the
+benchmark's Z3 checks. The original 14 scalar predicate equivalences and
+the 200 machine theorems measure different properties.
+
+| Group | Images accepted | Declarations checked | Items per kernel |
+| --- | ---: | ---: | ---: |
+| Original archived proofs | 194 | 3,252 | 8,344 |
+| Packet-by-packet decoder proofs | 6 | 1,926 | 6,635 |
+
+The first attempt to check every proof in one module received SIGKILL.
+The six largest decoder proofs belonged to `pid`, `checksum` and `sample`
+on both architectures. [split_decoder.py](split_decoder.py) replaces the
+single `decide +kernel` over each entire instruction list with 116 individual
+packet lemmas in total. It proves upper-immediate instructions by reduction
+and uses kernel decision procedures for the other instructions. List
+composition proves the original validation condition. The archived image
+bytes, plans, `checked` statements and `correspondence` declarations are
+preserved. The source archive remains unchanged.
+
+Run this optional gate with the directory printed by `pilot/run.sh`.
+
+```sh
+bash pilot/images.sh build/lean-antt.XXXXXXXX
+```
+
+The runner reads [certificates.zip](../diverse/certificates.zip) and checks
+the exact target set against [benchmark.tsv](../diverse/benchmark.tsv).
+Each group uses a separate module search path. [image_audit.py](image_audit.py)
+requires a unique translated theorem for each target, both kernel verdicts,
+the expected axiom dependencies and a pinned digest of the per-target statement
+hashes. Each checked theorem uses excluded middle in AnTT. Lean reports
+`propext` and `Quot.sound`. The output includes the full original Lean input
+and the six recomposed proofs under `packets/App.lean`, along with the
+two `image-statements.json` manifests and kernel summaries.

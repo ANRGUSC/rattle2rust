@@ -1,0 +1,9 @@
+pub fn program(s: &mut [u32], event: u32, arg: u32, io: fn(u32,u32,u32) -> u32) {
+    if event == 0 {
+        io(1,115200,0);
+        io(847,0,0);
+        io(848,0,0);
+        io(837,5,0);
+        io(852,0,0);
+    }
+}

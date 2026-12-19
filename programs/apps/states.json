@@ -1,0 +1,38 @@
+[
+  {
+    "name": "CIBoardsTest",
+    "events": 8200,
+    "calls": 143384,
+    "state_sha256": "06955cde7f98b9503653b906e9634732d59a17a6dc2cb1a0e453fbdd4adaab86"
+  },
+  {
+    "name": "ConsumerControl",
+    "events": 40,
+    "calls": 80,
+    "state_sha256": "a9e907e27a1e3b523b204bd43bfc959ee3ecb353ebc224bed24dae67ca516126"
+  },
+  {
+    "name": "MinimalDiagnostics",
+    "events": 40,
+    "calls": 140,
+    "state_sha256": "cc61635da46b2c9974335ea37e0b5fd660a5c8a42a89b271fa7ec2ac4b8b26f6"
+  },
+  {
+    "name": "SerialToSerialBT",
+    "events": 8200,
+    "calls": 40984,
+    "state_sha256": "06955cde7f98b9503653b906e9634732d59a17a6dc2cb1a0e453fbdd4adaab86"
+  },
+  {
+    "name": "SimpleCLI",
+    "events": 40,
+    "calls": 40,
+    "state_sha256": "cc61635da46b2c9974335ea37e0b5fd660a5c8a42a89b271fa7ec2ac4b8b26f6"
+  },
+  {
+    "name": "SimpleNode",
+    "events": 40,
+    "calls": 160,
+    "state_sha256": "cc61635da46b2c9974335ea37e0b5fd660a5c8a42a89b271fa7ec2ac4b8b26f6"
+  }
+]

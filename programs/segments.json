@@ -623,6 +623,42 @@
     "states": 4,
     "sha256": "b0dbcc1ad3401831d0c2c8a83b53c804301d6bc75b891067aad118cc1e952287"
   },
+  "CIBoardsTest": {
+    "study": "apps",
+    "transitions": 1025,
+    "states": 1,
+    "sha256": "50ecd22bc5333648847ae3676fe79d30cbb28b96b3ec0dc32cd61ea069c75c98"
+  },
+  "ConsumerControl": {
+    "study": "apps",
+    "transitions": 6,
+    "states": 2,
+    "sha256": "b2d27191df1c02fd5a8fee557b0685d2df933ba85889c65f9ddcbb4b5c68a2d1"
+  },
+  "MinimalDiagnostics": {
+    "study": "apps",
+    "transitions": 9,
+    "states": 1,
+    "sha256": "0b64719adc5448624da4e9c4fb1d6a88c2d2d250dffa2fc9aca85d057a92cd24"
+  },
+  "SerialToSerialBT": {
+    "study": "apps",
+    "transitions": 770,
+    "states": 1,
+    "sha256": "5e04becd74f9c7be322563ce81a098e41888997403e77b0bd7d3dcb038dc40d1"
+  },
+  "SimpleCLI": {
+    "study": "apps",
+    "transitions": 2,
+    "states": 1,
+    "sha256": "00d4e300b9de1fa17012dc7492ccbcf0db1fa2b71b0f761c9566c2eb2271703f"
+  },
+  "SimpleNode": {
+    "study": "apps",
+    "transitions": 6,
+    "states": 1,
+    "sha256": "0862afc7a9487069ad06e3b5be01357fcce61d29cabcde2a7377fb8f47b91d54"
+  },
   "case000": {
     "study": "control/dev",
     "transitions": 551,

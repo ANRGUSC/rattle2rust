@@ -16,7 +16,7 @@ def main():
     )
     terms = []
     stats = {}
-    for study in ["sem", "touch", "control/dev", "control/held"]:
+    for study in ["sem", "touch", "apps", "control/dev", "control/held"]:
         folder = ROOT / "build" / study
         rows = json.loads((folder / "states.json").read_text())
         for line, row in zip(
@@ -58,7 +58,7 @@ def main():
                 states=len({s["pre"] for s in unique}),
                 sha256=hashlib.sha256(target.read_bytes()).hexdigest(),
             )
-    if len(stats) != 204:
+    if len(stats) != 210:
         raise ValueError("suite")
     code = (
         "import Segments\nopen Embedded\nset_option maxRecDepth 8192\ndef inputs : List String := [\n"

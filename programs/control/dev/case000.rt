@@ -1,0 +1,154 @@
+pub fn program(s: &mut [u32], event: u32, arg: u32, io: fn(u32,u32,u32) -> u32) {
+    if event == 0 {
+        s[0] = arg;
+    } else if event == 1 && s[0] != 0 {
+        let pc = s[0];
+        let mut edges = 0u32;
+        if pc == 1 { edges = 0; }
+        if pc == 2 { edges = 65537; }
+        if pc == 3 { edges = 131074; }
+        if pc == 4 { edges = 196610; }
+        if pc == 5 { edges = 262148; }
+        if pc == 6 { edges = 327685; }
+        if pc == 7 { edges = 0; }
+        if pc == 8 { edges = 458759; }
+        if pc == 9 { edges = 524296; }
+        if pc == 10 { edges = 1179657; }
+        if pc == 11 { edges = 655370; }
+        if pc == 12 { edges = 720907; }
+        if pc == 13 { edges = 786444; }
+        if pc == 14 { edges = 851981; }
+        if pc == 15 { edges = 917518; }
+        if pc == 16 { edges = 983055; }
+        if pc == 17 { edges = 1048592; }
+        if pc == 18 { edges = 1114128; }
+        if pc == 19 { edges = 655370; }
+        if pc == 20 { edges = 1245203; }
+        if pc == 21 { edges = 1310740; }
+        if pc == 22 { edges = 0; }
+        if pc == 23 { edges = 1441814; }
+        if pc == 24 { edges = 1507351; }
+        if pc == 25 { edges = 1572888; }
+        if pc == 26 { edges = 1638425; }
+        if pc == 27 { edges = 1572888; }
+        if pc == 28 { edges = 1769499; }
+        if pc == 29 { edges = 1703964; }
+        if pc == 30 { edges = 1900573; }
+        if pc == 31 { edges = 1966110; }
+        if pc == 32 { edges = 2031647; }
+        if pc == 33 { edges = 2097184; }
+        if pc == 34 { edges = 2162721; }
+        if pc == 35 { edges = 2228258; }
+        if pc == 36 { edges = 2293795; }
+        if pc == 37 { edges = 0; }
+        if pc == 38 { edges = 0; }
+        if pc == 39 { edges = 0; }
+        if pc == 40 { edges = 0; }
+        if pc == 41 { edges = 2621480; }
+        if pc == 42 { edges = 2687017; }
+        if pc == 43 { edges = 2752554; }
+        if pc == 44 { edges = 2818089; }
+        if pc == 45 { edges = 2883625; }
+        if pc == 46 { edges = 2687021; }
+        if pc == 47 { edges = 3014702; }
+        if pc == 48 { edges = 3080238; }
+        if pc == 49 { edges = 3145776; }
+        if pc == 50 { edges = 0; }
+        if pc == 51 { edges = 3276850; }
+        if pc == 52 { edges = 3342387; }
+        if pc == 53 { edges = 3407923; }
+        if pc == 54 { edges = 3473461; }
+        if pc == 55 { edges = 3538998; }
+        if pc == 56 { edges = 3604534; }
+        if pc == 57 { edges = 3670072; }
+        if pc == 58 { edges = 0; }
+        if pc == 59 { edges = 3801146; }
+        if pc == 60 { edges = 3866683; }
+        if pc == 61 { edges = 3932219; }
+        if pc == 62 { edges = 3997757; }
+        if pc == 63 { edges = 4063294; }
+        if pc == 64 { edges = 4128831; }
+        if pc == 65 { edges = 4194362; }
+        if pc == 66 { edges = 4259905; }
+        if pc == 67 { edges = 4325376; }
+        if pc == 68 { edges = 0; }
+        if pc == 69 { edges = 4456516; }
+        if pc == 70 { edges = 4521984; }
+        if pc == 71 { edges = 4587590; }
+        if pc == 72 { edges = 4653056; }
+        if pc == 73 { edges = 4390984; }
+        if pc == 74 { edges = 3735625; }
+        if pc == 75 { edges = 4849738; }
+        if pc == 76 { edges = 0; }
+        if pc == 77 { edges = 4980812; }
+        if pc == 78 { edges = 5046349; }
+        if pc == 79 { edges = 5111886; }
+        if pc == 80 { edges = 5177423; }
+        if pc == 81 { edges = 5242960; }
+        if pc == 82 { edges = 5308497; }
+        if pc == 83 { edges = 5374034; }
+        if pc == 84 { edges = 5439571; }
+        if pc == 85 { edges = 5505108; }
+        if pc == 86 { edges = 5570645; }
+        if pc == 87 { edges = 5636182; }
+        if pc == 88 { edges = 5701719; }
+        if pc == 89 { edges = 5767256; }
+        if pc == 90 { edges = 5832793; }
+        if pc == 91 { edges = 5898330; }
+        if pc == 92 { edges = 5963867; }
+        if pc == 93 { edges = 6029404; }
+        if pc == 94 { edges = 6291549; }
+        if pc == 95 { edges = 6160478; }
+        if pc == 96 { edges = 6226015; }
+        if pc == 97 { edges = 6160478; }
+        if pc == 98 { edges = 6357089; }
+        if pc == 99 { edges = 6357089; }
+        if pc == 100 { edges = 6422627; }
+        if pc == 101 { edges = 6553700; }
+        if pc == 102 { edges = 6619237; }
+        if pc == 103 { edges = 6684774; }
+        if pc == 104 { edges = 6750311; }
+        if pc == 105 { edges = 6684774; }
+        if pc == 106 { edges = 6881385; }
+        if pc == 107 { edges = 6946922; }
+        if pc == 108 { edges = 7012459; }
+        if pc == 109 { edges = 7077996; }
+        if pc == 110 { edges = 7143533; }
+        if pc == 111 { edges = 7209070; }
+        if pc == 112 { edges = 7274607; }
+        if pc == 113 { edges = 6684774; }
+        if pc == 114 { edges = 7405681; }
+        if pc == 115 { edges = 7471218; }
+        if pc == 116 { edges = 7536755; }
+        if pc == 117 { edges = 7602292; }
+        if pc == 118 { edges = 7667829; }
+        if pc == 119 { edges = 7733366; }
+        if pc == 120 { edges = 7798903; }
+        if pc == 121 { edges = 7864422; }
+        if pc == 122 { edges = 7340153; }
+        if pc == 123 { edges = 6815866; }
+        if pc == 124 { edges = 8061051; }
+        if pc == 125 { edges = 8126588; }
+        if pc == 126 { edges = 8192125; }
+        if pc == 127 { edges = 8257662; }
+        if pc == 128 { edges = 8192125; }
+        if pc == 129 { edges = 8388736; }
+        if pc == 130 { edges = 8192125; }
+        if pc == 131 { edges = 8454274; }
+        if pc == 132 { edges = 8585347; }
+        if pc == 133 { edges = 8323204; }
+        if pc == 134 { edges = 8716421; }
+        if pc == 135 { edges = 8781958; }
+        if pc == 136 { edges = 8847495; }
+        if pc == 137 { edges = 8913032; }
+        if pc == 138 { edges = 8978569; }
+        if pc == 139 { edges = 9044106; }
+        if pc == 140 { edges = 0; }
+        let decision = io(801,pc,0);
+        if decision == 0 {
+            s[0] = edges & 65535;
+        } else {
+            s[0] = edges >> 16;
+        }
+    }
+}

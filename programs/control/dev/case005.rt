@@ -1,0 +1,32 @@
+pub fn program(s: &mut [u32], event: u32, arg: u32, io: fn(u32,u32,u32) -> u32) {
+    if event == 0 {
+        s[0] = arg;
+    } else if event == 1 && s[0] != 0 {
+        let pc = s[0];
+        let mut edges = 0u32;
+        if pc == 1 { edges = 0; }
+        if pc == 2 { edges = 0; }
+        if pc == 3 { edges = 0; }
+        if pc == 4 { edges = 196611; }
+        if pc == 5 { edges = 262148; }
+        if pc == 6 { edges = 327685; }
+        if pc == 7 { edges = 393222; }
+        if pc == 8 { edges = 0; }
+        if pc == 9 { edges = 524296; }
+        if pc == 10 { edges = 524296; }
+        if pc == 11 { edges = 589834; }
+        if pc == 12 { edges = 720907; }
+        if pc == 13 { edges = 786440; }
+        if pc == 14 { edges = 851981; }
+        if pc == 15 { edges = 851981; }
+        if pc == 16 { edges = 917519; }
+        if pc == 17 { edges = 1048592; }
+        if pc == 18 { edges = 1114125; }
+        let decision = io(801,pc,0);
+        if decision == 0 {
+            s[0] = edges & 65535;
+        } else {
+            s[0] = edges >> 16;
+        }
+    }
+}

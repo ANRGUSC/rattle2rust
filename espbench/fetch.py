@@ -10,7 +10,8 @@ dev = [r for r in manifest["programs"] if r["split"] == "dev"]
 
 
 def fetch(row):
-    assert row in dev
+    if row not in dev:
+        raise ValueError("outside development partition")
     target = OUT / row["path"]
     target.parent.mkdir(exist_ok=True, parents=True)
     for i in range(4):

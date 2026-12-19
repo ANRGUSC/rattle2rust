@@ -1,0 +1,26 @@
+pub fn program(s: &mut [u32], event: u32, arg: u32, io: fn(u32,u32,u32) -> u32) {
+    if event == 0 {
+        io(1,115200,0);
+        io(7,0,0);
+        io(84,27,0);
+        io(36,0,2);
+        io(108,1000000,0);
+        io(109,0,0);
+        io(110,3000000,0);
+    } else if event == 2 {
+        io(113,0,0);
+        io(23,0,0);
+    } else if event == 1 {
+        io(84,28,0);
+        io(112,0,0);
+        let start = io(59,0,0);
+        while io(38,0,0) == 0 {
+            io(84,29,0);
+            io(2,500,0);
+        }
+        io(2,1000,0);
+        let elapsed = io(59,0,0).wrapping_sub(start);
+        io(87,28,0);
+        io(8,elapsed,0);
+    }
+}

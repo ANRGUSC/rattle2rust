@@ -100,6 +100,26 @@
     "rv32imc": "pass"
   },
   {
+    "sketch": "RepeatTimer",
+    "blob": "e4ef7bc865bddfc3b3e5e1924281d41f38f6b283",
+    "events": 41,
+    "operations": 185,
+    "trace": "a526fa2802d60f0f343185de507e508e374dbda59a66a4b106065921277bf3b2",
+    "port": "53f0ab7f9dce2f6ca49b2bdb991cada2a91e50d5570cb40ad95b6de5d35c31c7",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "SPI_Multiple_Buses",
+    "blob": "06765c64fd28575e3f35651414590f55c38d2784",
+    "events": 30,
+    "operations": 405,
+    "trace": "7bfb85adbeab541921799ca1088e02a15f540c82fbf23f031556a013d7a3f1ca",
+    "port": "faa9bed512df78abf6dfcce7f8bf9f87c267c15e6439185da0645817fb0d6caa",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
     "sketch": "StartCounter",
     "blob": "3f91a5e3de533a1624ad730bcd3417a2efc60ae2",
     "events": 30,
@@ -126,6 +146,16 @@
     "operations": 379,
     "trace": "b0fa3442cd6e357e58068cb1370a52f4b1e0cc37b33d051e4591589686d29b45",
     "port": "fba3cd90e9a6df7634e67ffec30d26f6a5adade498783093224701d0c1510ac6",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "WatchdogTimer",
+    "blob": "d7c9a38eb7102fb6e5255e4cdc10c674fc8c7b2c",
+    "events": 35,
+    "operations": 353,
+    "trace": "d6af239fc8502c8d26501bcad484a6e4c7375af2752d9bbd82518e0ff55fbe9f",
+    "port": "3ac1b510428cd8c069d95815a932ff3cfe211ae74ba516ef67ee23cb492d2c09",
     "rv32im": "pass",
     "rv32imc": "pass"
   },

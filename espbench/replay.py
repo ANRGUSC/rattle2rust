@@ -13,7 +13,11 @@ def prepare(name):
     source = fetch(rows[0])
     dest = ROOT.parent / "build/espbench" / name
     dest.mkdir(exist_ok=True, parents=True)
+    (dest / "rom").mkdir(exist_ok=True)
     for header in (
+        "SPI.h",
+        "esp_system.h",
+        "rom/ets_sys.h",
         "Arduino.h",
         "Wire.h",
         "Ticker.h",

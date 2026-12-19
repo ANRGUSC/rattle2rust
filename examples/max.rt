@@ -1,0 +1,6 @@
+#[total]
+pub fn greater(a: u32, b: u32) -> u32
+    ensures { result ≡ cond (ltb a b) b a }
+{
+    if a < b { b } else { a }
+}

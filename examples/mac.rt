@@ -1,0 +1,4 @@
+#[total]
+pub fn accumulate(x: u32, y: u32, bias: u32) -> u32 {
+    x.wrapping_mul(y).wrapping_add(bias)
+}

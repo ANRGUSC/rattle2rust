@@ -1,0 +1,7 @@
+#[total]
+pub fn increase(x: u32) -> u32
+    requires { x < 4096 }
+    ensures { result ≡ x + 1 }
+{
+    x + 1
+}

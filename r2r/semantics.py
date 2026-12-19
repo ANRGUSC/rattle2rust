@@ -1,0 +1,98 @@
+"""Executable reference semantics and separate path-sensitive symbolic checks."""
+import z3 as z
+from .front import *
+
+def run(e,d):
+    op=e.op
+    if op=='var':return d[e.args[0]]
+    if op in ('num','bool'):return e.args[0]
+    a=run(e.args[0],d)
+    if op=='if':return run(e.args[1 if a else 2],d)
+    if op in ('seq','array'):
+        for child in e.args[1:]:a=run(child,d)
+        return a
+    if op=='!':return not a if e.ty==B else M-1-a
+    if op=='&&' and not a:return False
+    if op=='||' and a:return True
+    b=run(e.args[1],d)
+    if op in ['<<','>>']:demand(b<32,'shift')
+    if op in ['+','-','*']:
+        v={'+':a+b,'-':a-b,'*':a*b}[op];demand(0<=v<M,'overflow');return v
+    if op=='/':return a//b
+    if op=='%':return a%b
+    n=b%32
+    return {'&&':a and b,'||':a or b,'==':a==b,'!=':a!=b,'>':a>b,'<':a<b,'>=':a>=b,'<=':a<=b,
+        '&':a&b,'|':a|b,'^':a^b,'wrapping_add':(a+b)%M,'wrapping_mul':(a*b)%M,'wrapping_sub':(a-b)%M,
+        'saturating_add':min(M-1,a+b),'saturating_sub':max(0,a-b),'min':min(a,b),'max':max(a,b),
+        '<<':(a<<n)%M,'>>':a>>n,'wrapping_shl':(a<<n)%M,'wrapping_shr':a>>n,
+        'rotate_left':((a<<n)|(a>>(32-n)))%M,'rotate_right':((a>>n)|(a<<(32-n)))%M}[op]
+
+def symbolic(e,d,checks,path=True):
+    op=e.op
+    if op=='var':return d[e.args[0]]
+    if op=='num':return z.BitVecVal(e.args[0],32)
+    if op=='bool':return z.BoolVal(e.args[0])
+    def walk(i,p=path):return symbolic(e.args[i],d,checks,p)
+    a=walk(0)
+    if op in ('seq','array'):
+        for i in range(1,len(e.args)):a=walk(i)
+        return a
+    if op=='if':return z.If(a,walk(1,z.And(path,a)),walk(2,z.And(path,z.Not(a))))
+    if op=='!':return z.Not(a) if e.ty==B else ~a
+    if op=='&&':return z.And(a,walk(1,z.And(path,a)))
+    if op=='||':return z.Or(a,walk(1,z.And(path,z.Not(a))))
+    b=walk(1)
+    if op=='==':return a==b
+    if op=='!=':return a!=b
+    def check(c):checks.append(z.Implies(path,c))
+    if op=='+':check(z.BVAddNoOverflow(a,b,False))
+    if op=='-':check(z.UGE(a,b))
+    if op=='*':check(z.BVMulNoOverflow(a,b,False))
+    if op in ['<<','>>']:check(z.ULT(b,32))
+    if op in ['/','%']:check(b!=0)
+    return {'<':lambda:z.ULT(a,b),'>':lambda:z.UGT(a,b),'<=':lambda:z.ULE(a,b),'>=':lambda:z.UGE(a,b),
+      '+':lambda:a+b,'-':lambda:a-b,'*':lambda:a*b,'/':lambda:z.UDiv(a,b),'%':lambda:z.URem(a,b),
+      '<<':lambda:a<<b,'>>':lambda:z.LShR(a,b),'&':lambda:a&b,'|':lambda:a|b,'^':lambda:a^b,
+      'wrapping_add':lambda:a+b,'wrapping_mul':lambda:a*b,'wrapping_sub':lambda:a-b,
+      'wrapping_shl':lambda:a<<(b&31),'wrapping_shr':lambda:z.LShR(a,b&31),
+      'saturating_add':lambda:z.If(z.ULT(a+b,a),-1,a+b),'saturating_sub':lambda:z.If(z.ULT(a,b),0,a-b),
+      'min':lambda:z.If(z.ULT(a,b),a,b),'max':lambda:z.If(z.ULT(a,b),b,a),
+      'rotate_left':lambda:z.RotateLeft(a,b),'rotate_right':lambda:z.RotateRight(a,b)}[op]()
+
+# Contracts use unbounded naturals. Only a deliberately small grammar is accepted.
+def formula(text,env):
+    def atom(s):
+        if re.fullmatch('[0-9]+',s):return int(s)
+        demand(s in env and type(env[s])!=bool and not z.is_bool(env[s]),'contract term '+s)
+        a=env[s];return z.BV2Int(a) if z.is_bv(a) else a
+    def term(s):
+        if m:=re.fullmatch(r'cond \( ltb (\w+) (\w+) \) (\w+) (\w+)',s):
+            a,b,c,d=map(atom,m.groups())
+            return z.If(a<b,c,d) if z.is_expr(a<b) else (c if a<b else d)
+        if m:=re.fullmatch(r'(\w+) ([+*]) (\w+)',s):
+            a,op,b=m.groups();return atom(a)+atom(b) if op=='+' else atom(a)*atom(b)
+        return atom(s)
+    m=re.fullmatch(r'(.+) (≡|≤|<|>|≥|≢) (.+)',text)
+    demand(m,'unknown contract '+text)
+    l,op,r=m.groups();a=term(l);b=term(r)
+    return {'≡':a==b,'≤':a<=b,'<':a<b,'>':a>b,'≥':a>=b,'≢':a!=b}[op]
+
+def allowed(f,d):
+    return all(formula(t,d) for k,_,t in f.clauses if k=='requires')
+def validate(f,candidate=None):
+    env={n:z.BitVec(n,32) if t==U else z.Bool(n) for n,t in f.args.items()}
+    s=z.Solver();s.set(timeout=5000)
+    for k,_,t in f.clauses:
+        if k=='requires':s.add(formula(t,env))
+    demand(s.check()==z.sat,'empty or undecided domain')
+    model=s.model()
+    witness={n:(model.eval(v,model_completion=True).as_long() if z.is_bv(v) else z.is_true(model.eval(v,model_completion=True))) for n,v in env.items()}
+    checks=[]
+    v=symbolic(f.body,env,checks)
+    for k,_,t in f.clauses:
+        if k=='ensures':checks.append(formula(t,dict(env,result=v)))
+    if candidate is not None:checks.append(v==symbolic(candidate,env,checks))
+    if checks:
+        s.add(z.Not(z.And(*checks)));res=s.check()
+        if res!=z.unsat:raise ValueError('safety, contract or equivalence check failed: '+str(s.model() if res==z.sat else res))
+    return witness

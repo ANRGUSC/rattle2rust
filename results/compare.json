@@ -1,0 +1,347 @@
+[
+ {
+  "name": "greater",
+  "implementation": "generated",
+  "target": "host",
+  "inputs": 64,
+  "median_ns_with_loop": 1.742075
+ },
+ {
+  "name": "accumulate",
+  "implementation": "generated",
+  "target": "host",
+  "inputs": 64,
+  "median_ns_with_loop": 1.9107671875
+ },
+ {
+  "name": "increase",
+  "implementation": "generated",
+  "target": "host",
+  "inputs": 64,
+  "median_ns_with_loop": 1.7861734375
+ },
+ {
+  "name": "kind",
+  "implementation": "generated",
+  "target": "host",
+  "inputs": 64,
+  "median_ns_with_loop": 2.0393203125
+ },
+ {
+  "name": "filter",
+  "implementation": "generated",
+  "target": "host",
+  "inputs": 64,
+  "median_ns_with_loop": 1.6780265625
+ },
+ {
+  "name": "greater",
+  "implementation": "handRust",
+  "target": "host",
+  "inputs": 64,
+  "median_ns_with_loop": 1.694690625
+ },
+ {
+  "name": "accumulate",
+  "implementation": "handRust",
+  "target": "host",
+  "inputs": 64,
+  "median_ns_with_loop": 1.8821296875
+ },
+ {
+  "name": "increase",
+  "implementation": "handRust",
+  "target": "host",
+  "inputs": 64,
+  "median_ns_with_loop": 1.704925
+ },
+ {
+  "name": "kind",
+  "implementation": "handRust",
+  "target": "host",
+  "inputs": 64,
+  "median_ns_with_loop": 2.1356671875
+ },
+ {
+  "name": "filter",
+  "implementation": "handRust",
+  "target": "host",
+  "inputs": 64,
+  "median_ns_with_loop": 1.6860375
+ },
+ {
+  "name": "greater",
+  "implementation": "C",
+  "target": "host",
+  "inputs": 64,
+  "median_ns_with_loop": 1.9904796875
+ },
+ {
+  "name": "accumulate",
+  "implementation": "C",
+  "target": "host",
+  "inputs": 64,
+  "median_ns_with_loop": 1.7323578125
+ },
+ {
+  "name": "increase",
+  "implementation": "C",
+  "target": "host",
+  "inputs": 64,
+  "median_ns_with_loop": 1.703
+ },
+ {
+  "name": "kind",
+  "implementation": "C",
+  "target": "host",
+  "inputs": 64,
+  "median_ns_with_loop": 1.96433125
+ },
+ {
+  "name": "filter",
+  "implementation": "C",
+  "target": "host",
+  "inputs": 64,
+  "median_ns_with_loop": 1.6932828125
+ },
+ {
+  "name": "greater",
+  "implementation": "generated",
+  "target": "rv32im",
+  "inputs": 64,
+  "text_bytes": 12,
+  "mean_instructions": 2.6875
+ },
+ {
+  "name": "accumulate",
+  "implementation": "generated",
+  "target": "rv32im",
+  "inputs": 64,
+  "text_bytes": 12,
+  "mean_instructions": 3.0
+ },
+ {
+  "name": "increase",
+  "implementation": "generated",
+  "target": "rv32im",
+  "inputs": 64,
+  "text_bytes": 8,
+  "mean_instructions": 2.0
+ },
+ {
+  "name": "kind",
+  "implementation": "generated",
+  "target": "rv32im",
+  "inputs": 64,
+  "text_bytes": 40,
+  "mean_instructions": 7.9375
+ },
+ {
+  "name": "filter",
+  "implementation": "generated",
+  "target": "rv32im",
+  "inputs": 64,
+  "text_bytes": 28,
+  "mean_instructions": 7.0
+ },
+ {
+  "name": "greater",
+  "implementation": "handRust",
+  "target": "rv32im",
+  "inputs": 64,
+  "text_bytes": 16,
+  "mean_instructions": 3.328125
+ },
+ {
+  "name": "accumulate",
+  "implementation": "handRust",
+  "target": "rv32im",
+  "inputs": 64,
+  "text_bytes": 12,
+  "mean_instructions": 3.0
+ },
+ {
+  "name": "increase",
+  "implementation": "handRust",
+  "target": "rv32im",
+  "inputs": 64,
+  "text_bytes": 8,
+  "mean_instructions": 2.0
+ },
+ {
+  "name": "kind",
+  "implementation": "handRust",
+  "target": "rv32im",
+  "inputs": 64,
+  "text_bytes": 40,
+  "mean_instructions": 7.9375
+ },
+ {
+  "name": "filter",
+  "implementation": "handRust",
+  "target": "rv32im",
+  "inputs": 64,
+  "text_bytes": 28,
+  "mean_instructions": 7.0
+ },
+ {
+  "name": "greater",
+  "implementation": "C",
+  "target": "rv32im",
+  "inputs": 64,
+  "text_bytes": 12,
+  "mean_instructions": 2.6875
+ },
+ {
+  "name": "accumulate",
+  "implementation": "C",
+  "target": "rv32im",
+  "inputs": 64,
+  "text_bytes": 12,
+  "mean_instructions": 3.0
+ },
+ {
+  "name": "increase",
+  "implementation": "C",
+  "target": "rv32im",
+  "inputs": 64,
+  "text_bytes": 8,
+  "mean_instructions": 2.0
+ },
+ {
+  "name": "kind",
+  "implementation": "C",
+  "target": "rv32im",
+  "inputs": 64,
+  "text_bytes": 40,
+  "mean_instructions": 7.9375
+ },
+ {
+  "name": "filter",
+  "implementation": "C",
+  "target": "rv32im",
+  "inputs": 64,
+  "text_bytes": 28,
+  "mean_instructions": 7.0
+ },
+ {
+  "name": "greater",
+  "implementation": "generated",
+  "target": "rv32imc",
+  "inputs": 64,
+  "text_bytes": 8,
+  "mean_instructions": 2.6875
+ },
+ {
+  "name": "accumulate",
+  "implementation": "generated",
+  "target": "rv32imc",
+  "inputs": 64,
+  "text_bytes": 8,
+  "mean_instructions": 3.0
+ },
+ {
+  "name": "increase",
+  "implementation": "generated",
+  "target": "rv32imc",
+  "inputs": 64,
+  "text_bytes": 4,
+  "mean_instructions": 2.0
+ },
+ {
+  "name": "kind",
+  "implementation": "generated",
+  "target": "rv32imc",
+  "inputs": 64,
+  "text_bytes": 26,
+  "mean_instructions": 7.9375
+ },
+ {
+  "name": "filter",
+  "implementation": "generated",
+  "target": "rv32imc",
+  "inputs": 64,
+  "text_bytes": 18,
+  "mean_instructions": 7.0
+ },
+ {
+  "name": "greater",
+  "implementation": "handRust",
+  "target": "rv32imc",
+  "inputs": 64,
+  "text_bytes": 10,
+  "mean_instructions": 3.328125
+ },
+ {
+  "name": "accumulate",
+  "implementation": "handRust",
+  "target": "rv32imc",
+  "inputs": 64,
+  "text_bytes": 8,
+  "mean_instructions": 3.0
+ },
+ {
+  "name": "increase",
+  "implementation": "handRust",
+  "target": "rv32imc",
+  "inputs": 64,
+  "text_bytes": 4,
+  "mean_instructions": 2.0
+ },
+ {
+  "name": "kind",
+  "implementation": "handRust",
+  "target": "rv32imc",
+  "inputs": 64,
+  "text_bytes": 26,
+  "mean_instructions": 7.9375
+ },
+ {
+  "name": "filter",
+  "implementation": "handRust",
+  "target": "rv32imc",
+  "inputs": 64,
+  "text_bytes": 18,
+  "mean_instructions": 7.0
+ },
+ {
+  "name": "greater",
+  "implementation": "C",
+  "target": "rv32imc",
+  "inputs": 64,
+  "text_bytes": 8,
+  "mean_instructions": 2.6875
+ },
+ {
+  "name": "accumulate",
+  "implementation": "C",
+  "target": "rv32imc",
+  "inputs": 64,
+  "text_bytes": 8,
+  "mean_instructions": 3.0
+ },
+ {
+  "name": "increase",
+  "implementation": "C",
+  "target": "rv32imc",
+  "inputs": 64,
+  "text_bytes": 4,
+  "mean_instructions": 2.0
+ },
+ {
+  "name": "kind",
+  "implementation": "C",
+  "target": "rv32imc",
+  "inputs": 64,
+  "text_bytes": 26,
+  "mean_instructions": 7.9375
+ },
+ {
+  "name": "filter",
+  "implementation": "C",
+  "target": "rv32imc",
+  "inputs": 64,
+  "text_bytes": 18,
+  "mean_instructions": 7.0
+ }
+]

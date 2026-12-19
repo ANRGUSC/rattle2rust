@@ -8,6 +8,12 @@ Anthropic's [pinned implementation](https://github.com/anthropics/rattle/blob/32
 
 The [contract study](docs/Rattle2Rust-Contracts.md) adds proofs on both sides of a shared language for all 14. Both AnTT kernels checked 179 statements covering grammar, native semantics, standalone clauses and scalar headers elaborated through Rattle’s AnTT interface. Lean derived the scalar operations from the shared laws and verified both RV32 variants for all 14 contracts. The optimized Rust arithmetic implementation and the identification of data across proof assistants remain trusted. The restricted host supplies the signatures and modes. Whole-crate resolution and MIR simulation remain open.
 
+## Six-category benchmark and translator pilot
+
+All [100 bounded embedded ports](diverse/README.md) passed on both targets. Lean checked machine correspondence for 200 images. Separate Z3 checks verified scalar contracts and return values. The original C and Rust functions supplied the computations. Equivalence between those implementations and the hand-written ports remains open.
+
+In a [separate Lean-to-AnTT pilot](pilot/README.md), both kernels accepted 28 reflection proofs for the 14 original RV32IM contracts. All 28 depend on excluded middle. One arithmetic proof reached the native `checks` evaluator with no axiom dependencies.
+
 ## Subsequent embedded study
 
 The [embedded experiment](embedded/README.md) is separate from the historical datasets below. We froze the selection of 100 ESP32-C3 register layouts at commit `552999b`, before the translation changes. All 100 scalar ports passed on both targets, with 200 exact Lean contracts and 600 AnTT header statements. Both emulators executed 25,600 field vectors each across both architectures. The selector sampled distinct fields from one family. These numbers do not estimate general Rattle coverage.

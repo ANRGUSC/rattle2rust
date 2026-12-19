@@ -8,6 +8,12 @@ Run a scalar subset of Rattle on **32-bit RISC-V**. Rattle2Rust translates funct
 
 [Research report](REPORT.md) · [Coverage and refusals](docs/coverage.md) · [Architecture and trust](docs/architecture.md) · [ESP32-C3](esp32c3/README.md) · [Proof index](evidence/index.json)
 
+## Six-category benchmark and translator pilot
+
+All [100 bounded embedded ports](diverse/README.md) passed on both targets. Lean checked machine correspondence for 200 images. Separate Z3 checks verified scalar contracts and return values. The original C and Rust functions supplied the computations. Equivalence between those implementations and the hand-written ports remains open.
+
+In a [separate Lean-to-AnTT pilot](pilot/README.md), both kernels accepted 28 reflection proofs for the 14 original RV32IM contracts. All 28 depend on excluded middle. One arithmetic proof reached the native `checks` evaluator with no axiom dependencies.
+
 ## Embedded study
 
 [100 ESP32-C3 register readers](embedded/README.md) have exact contracts proved for both RV32IM and RV32IMC. These are distinct bit layouts in one algorithm family. They are scalar Rattle ports of externally documented fields, separate from the 18/96 upstream Rattle result. [Five streaming programs](embedded/apps/README.md) exercise framing, pulse filtering, brightness control, queue monitoring and a watchdog in QEMU. The [prebuilt binaries](embedded/applications.zip) run with qemu-riscv32 and use stdin and stdout.

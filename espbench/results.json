@@ -60,6 +60,16 @@
     "rv32imc": "pass"
   },
   {
+    "sketch": "BLE5_extended_scan",
+    "blob": "42daff868358ebd21bc20e9937d0190ed7bab2be",
+    "events": 55,
+    "operations": 140,
+    "trace": "1bbfc4b61ac74a5f4111ddf5fc84e0dc672a181a8d36e51bb3be5c2bd7f16e8b",
+    "port": "f5162a66bdfa2eb5b3c7e4c62eccf63d98b0627e147806852caf0a08ef5c9ef6",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
     "sketch": "Blinker",
     "blob": "0afd2828cadfe4c762461eb1cbb5d7ad49d3cf14",
     "events": 205,
@@ -100,6 +110,16 @@
     "rv32imc": "pass"
   },
   {
+    "sketch": "Notify",
+    "blob": "6b552b01d1124c55a87250999f51e4f11724798d",
+    "events": 45,
+    "operations": 140,
+    "trace": "bf4fdeb337a26a98aac68ff174d319ab71e8eeea3b0b1ae657729b4e410f61b5",
+    "port": "d08d5042ba10eb5765a855c4b918d4511b8db88ec22df47894b27419be1aac8f",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
     "sketch": "RepeatTimer",
     "blob": "e4ef7bc865bddfc3b3e5e1924281d41f38f6b283",
     "events": 41,
@@ -116,6 +136,36 @@
     "operations": 405,
     "trace": "7bfb85adbeab541921799ca1088e02a15f540c82fbf23f031556a013d7a3f1ca",
     "port": "faa9bed512df78abf6dfcce7f8bf9f87c267c15e6439185da0645817fb0d6caa",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "Scan",
+    "blob": "6b8a1fa6f48107cf21be341462d8b786caf20a2d",
+    "events": 30,
+    "operations": 315,
+    "trace": "45b508127ee207307e472548d0f8d6b6ae5c99fccd735e0bb587a0da9492e55c",
+    "port": "c263ad00825e9e9c842fdcc3adad6d531391d010a5f79cbe339746f7cf5dbdb9",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "Server",
+    "blob": "e86ed723267da85ce2fe5461b73de99082650cdb",
+    "events": 30,
+    "operations": 95,
+    "trace": "d47b8ae447c909054dec39a8bb31614d1c37aec4cc1913b65e4f531f9ebbcf2a",
+    "port": "625fb61bccfb4ebc74237e87448d3399883e63c005ea2585247545b72e5951f7",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "Server_multiconnect",
+    "blob": "afd15e9ae4f83a0767c9c75c4f777108f497696f",
+    "events": 45,
+    "operations": 135,
+    "trace": "c985bf489dfc59e227ea91babdcc4a2048c0e1334cecce6d580fa06449626e67",
+    "port": "370bb75dc3f25eafa64086278b1df72d3ebdb8cfc5f0d4d0ca31844896827095",
     "rv32im": "pass",
     "rv32imc": "pass"
   },
@@ -146,6 +196,16 @@
     "operations": 379,
     "trace": "b0fa3442cd6e357e58068cb1370a52f4b1e0cc37b33d051e4591589686d29b45",
     "port": "fba3cd90e9a6df7634e67ffec30d26f6a5adade498783093224701d0c1510ac6",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "UART",
+    "blob": "71cc850db6651f5a6b26a5acf945d7598723f2d4",
+    "events": 70,
+    "operations": 425,
+    "trace": "7a33da71b49398e2fa67316e71f19070db30c78a9b8ceecbce2832131d32b548",
+    "port": "58f89a3ebef6f5e582e45e58715a3ca57d906a5b9a2ebbbe533fe1f39c73f0ed",
     "rv32im": "pass",
     "rv32imc": "pass"
   },
@@ -246,6 +306,16 @@
     "operations": 775,
     "trace": "94ffce8dc523da7cba95a21bf1cb44cebca5c68414d85fbb82d793856343be42",
     "port": "6bc55ab1b5cb34f89d97c60763175215b109d2ea79e1cb760c3fb967bce4bc7f",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "Write",
+    "blob": "3cc693618ab93210e30ba5b381c5c492d9db3dfe",
+    "events": 55,
+    "operations": 400,
+    "trace": "b8236d7c6dfb0cccb1d222f7b489893ed75526ce830cbf6ceed1144a514b1788",
+    "port": "783ffc0983340052fec5f3add81e26e7d2ab8e0319a38b532bf705b8c7445122",
     "rv32im": "pass",
     "rv32imc": "pass"
   },

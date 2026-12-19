@@ -15,6 +15,13 @@ def prepare(name):
     dest.mkdir(exist_ok=True, parents=True)
     (dest / "rom").mkdir(exist_ok=True)
     for header in (
+        "BLEDevice.h",
+        "BLEScan.h",
+        "BLEAdvertisedDevice.h",
+        "BLEUtils.h",
+        "BLEServer.h",
+        "BLE2902.h",
+        "BLE2901.h",
         "SPI.h",
         "esp_system.h",
         "rom/ets_sys.h",
@@ -31,7 +38,7 @@ def prepare(name):
     ):
         (dest / header).write_text("")
     (dest / "original.cpp").write_text(
-        f'#define CASE_{name} 1\n#include "device.hpp"\n#include "{source}"\n#include "schedule.hpp"\n'
+        f'#define CASE_{name} 1\n#include "device.hpp"\n#include "ble.hpp"\n#include "{source}"\n#include "schedule.hpp"\n'
     )
     command(
         [

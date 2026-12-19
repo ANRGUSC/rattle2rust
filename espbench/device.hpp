@@ -56,6 +56,10 @@ struct Console {
     abort();
   }
   void printf(const char *f, u a, u b) {
+    if (!strcmp(f, "Ext advertise: data_le: %d, data_status: %d \n")) {
+      emit(156, a, b);
+      return;
+    }
     assert(!strcmp(f, "Error %d at address 0x%02X\n"));
     emit(5, a, b);
   }
@@ -66,6 +70,25 @@ struct Console {
   void println() { emit(7); }
   void println(u n) { emit(8, n); }
   void println(const char *msg) {
+    const char *ble[] = {
+        "Starting BLE work!",
+        "Characteristic defined! Now you can read it in your phone!",
+        "Waiting a client connection to notify...",
+        "start advertising",
+        "*********",
+        "1- Download and install an BLE scanner app in your phone",
+        "2- Scan for BLE devices in the app",
+        "3- Connect to MyESP32",
+        "4- Go to CUSTOM CHARACTERISTIC in CUSTOM SERVICE and write something",
+        "5- See the magic =)",
+        "Scanning...",
+        "Scan done!",
+        "BLE4.2"};
+    for (u i = 0; i < sizeof ble / sizeof *ble; i++)
+      if (!strcmp(msg, ble[i])) {
+        emit(153, i);
+        return;
+      }
     const char *names[] = {"",
                            "Scanning for I2C devices ...",
                            "No I2C devices found",
@@ -125,6 +148,10 @@ struct Console {
     abort();
   }
   void printf(const char *fmt, const char *a) {
+    if (!strcmp(fmt, "Advertised Device: %s \n")) {
+      emit(155, std::stoul(a));
+      return;
+    }
     assert(!strcmp(fmt, "%-32.32s"));
     emit(85, std::stoul(a));
   }
@@ -134,6 +161,18 @@ struct Console {
       write(data[j]);
   }
   void print(const char *msg) {
+    if (!strcmp(msg, "New value: ")) {
+      emit(154, 0);
+      return;
+    }
+    if (!strcmp(msg, "Received Value: ")) {
+      emit(154, 1);
+      return;
+    }
+    if (!strcmp(msg, "Devices found: ")) {
+      emit(154, 2);
+      return;
+    }
     const char *words[] = {".",
                            "IP Address: ",
                            "Connected to ",

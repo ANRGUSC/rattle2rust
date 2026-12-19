@@ -46,6 +46,15 @@ int main() {
 #ifdef CASE_RepeatTimer
     isrCounter = lastIsrAt = 0;
 #endif
+#if defined(CASE_Server_multiconnect) || defined(CASE_Notify) ||               \
+    defined(CASE_UART)
+    deviceConnected = oldDeviceConnected = false;
+#ifdef CASE_UART
+    txValue = 0;
+#else
+    value = 0;
+#endif
+#endif
     emit(0, 0);
     setup();
     for (cycleNo = 0; cycleNo < rounds; cycleNo++) {
@@ -65,6 +74,27 @@ int main() {
 #endif
 #ifdef CASE_WatchdogTimer
       presses = (cycleNo + seed) % 4;
+#endif
+#if defined(CASE_Server_multiconnect) || defined(CASE_Notify) ||               \
+    defined(CASE_UART)
+      if (cycleNo == 1 || cycleNo == 4) {
+        emit(0, 2);
+        server.cb->onConnect(&server);
+      }
+      if (cycleNo == 3) {
+        emit(0, 3);
+        server.cb->onDisconnect(&server);
+      }
+#endif
+#if defined(CASE_Write) || defined(CASE_UART)
+      emit(0, 4);
+      writable.cb->onWrite(&writable);
+#endif
+#ifdef CASE_BLE5_extended_scan
+      emit(0, 2, cycleNo % 2);
+      auto n = emit(157, 0, 0, seed + cycleNo);
+      auto status = emit(158, 0, 0, cycleNo % 3);
+      scanner.ext->onResult({(cycleNo % 2) * 16, n, status});
 #endif
       emit(0, 1);
       loop();

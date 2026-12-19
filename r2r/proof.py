@@ -1,0 +1,131 @@
+"""Generate a source-side specification without inspecting the compiled implementation."""
+import sys,re,os,hashlib,subprocess
+from pathlib import Path
+from .front import *
+from .semantics import validate
+from .build import command,code
+ROOT=Path(__file__).resolve().parents[1]
+RV=Path(os.getenv('RV2LEAN_DIR',ROOT.parent/'rv2lean')).resolve()
+def expr(e,d):
+    o=e.op
+    if o=='var':return d[e.args[0]]
+    if o=='num':return str(e.args[0])
+    if o=='bool':return str(e.args[0])
+    if o=='seq':return expr(e.args[-1],d)
+    a,*args=[expr(x,d) for x in e.args]
+    if o=='!':return f'(¬ {a})' if e.ty==B else f'(4294967295 - {a})'
+    b=args[0]
+    if o=='if':return f'(if {a} then {b} else {args[1]})'
+    if o in ['min','max']:return f'({o} {a} {b})'
+    if o in ('rotate_left','rotate_right'):raise ValueError('rotate proof')
+    op={'wrapping_add':'+','wrapping_mul':'*','wrapping_sub':'-','wrapping_shl':'<<','wrapping_shr':'>>','==':'=','!=':'≠','&&':'∧','||':'∨','&':'&&&','|':'|||','^':'^^^','<=':'≤','>=':'≥'}.get(o,o)
+    if op in ('<<','>>'):
+        b=f'(2 ^ ({b} % 32))';op='*' if op=='<<' else '/'
+    if op=='-' and o=='wrapping_sub':return f'(mask ({a} + modulus - {b}))'
+    if o=='saturating_add':return f'(min 4294967295 ({a} + {b}))'
+    if o=='saturating_sub':return f'({a} - {b})'
+    r=f'({a} {op} {b})'
+    return '(mask '+r+')' if o.startswith('wrapping') or o in ['&','|','^','<<','>>'] else r
+
+def clause(t,d):
+    def atom(s):return d[s] if s in d else str(int(s))
+    def term(s):
+        if m:=re.fullmatch(r'cond \( ltb (\w+) (\w+) \) (\w+) (\w+)',s):
+            a,b,c,k=map(atom,m.groups());return f'(if {a} < {b} then {c} else {k})'
+        if m:=re.fullmatch(r'(\w+) ([+*]) (\w+)',s):
+            a,op,b=m.groups();return f'({atom(a)} {op} {atom(b)})'
+        return atom(s)
+    l,op,r=re.fullmatch(r'(.+) (≡|≤|<|>|≥|≢) (.+)',t).groups()
+    return f"({term(l)} {op.replace('≡','=').replace('≢','≠')} {term(r)})"
+PRELUDE="""
+open Machine.RiscV RV2Lean
+set_option linter.unusedVariables false
+set_option linter.unusedSimpArgs false
+set_option maxHeartbeats 1200000
+abbrev WordR := Fin (2^32)
+theorem rBound (x : WordR) : mask x.val = x.val := Nat.mod_eq_of_lt x.isLt
+"""
+def bridge(f,name,c):
+    witness=validate(f)
+    demand(all(t==U for t in f.args.values()),'boolean ABI proof')
+    d=dict(zip(f.args,['x.val','y.val','z.val']))
+    body=expr(f.body,d)
+    if f.ret==B:body=f'(if {body} then 1 else 0)'
+    req=[clause(t,d) for k,_,t in f.clauses if k=='requires']
+    post=[clause(t,dict(d,result='v')) for k,_,t in f.clauses if k=='ensures']
+    hypotheses=' '.join(f'(h{i} : {h})' for i,h in enumerate(req))
+    correct='C.Correct' if c else 'Correct'
+    src=f"""
+namespace {name}
+def source (x y z : WordR) : Nat := {body}
+"""
+    if req:
+        vals=' '.join(f'⟨{v}, by decide⟩' for v in [*witness.values(),0,0,0][:3])
+        src+=f"""theorem inhabited : ∃ x y z : WordR, {' ∧ '.join(req)} := by
+  exact ⟨{vals.replace('⟩ ⟨','⟩, ⟨')}, by decide +kernel⟩
+#print axioms inhabited
+"""
+    src+=f"""theorem application (x y z : WordR) (s : State) {hypotheses} :
+    {correct} image (enter image.entry x.val y.val z.val s) (source x y z) := by
+  have h : scalar x.val y.val z.val = source x y z := by
+    simp only [scalar, source, Nat.zero_add, Nat.add_zero, mask_mask, rBound, Nat.mul_comm, Nat.add_comm, Nat.xor_comm, Nat.and_comm, Nat.or_comm]
+    all_goals first
+      | rfl
+      | (simp only [addImm, signed32, unsigned, sext, mask, modulus, Nat.mod_mod, Int.ofNat_eq_natCast, Int.natCast_pow, Nat.min_def, Nat.max_def] at * <;> (repeat' first | split) <;> omega)
+      | ((repeat' first | split) <;> omega)
+  rw [← h]
+  exact scalar_correct _ _ _ _
+#print axioms application
+"""
+    if post:
+        prop=' ∧ '.join(post)
+        src+=f"""theorem satisfies (x y z : WordR) (s : State) {hypotheses} :
+    ∃ v, {correct} image (enter image.entry x.val y.val z.val s) v ∧ ({prop}) := by
+  refine ⟨source x y z, application x y z s {' '.join('h'+str(i) for i in range(len(req)))}, ?_⟩
+  unfold source
+  first | rfl | ((repeat' first | split) <;> omega) | omega
+#print axioms satisfies
+"""
+    return src+f'end {name}\n'
+
+def prepare():
+    pin=(ROOT/'pins.env').read_text().split('RV2LEAN=')[1].strip()
+    demand(command(['git','rev-parse','HEAD'],RV).strip()==pin,'RV2Lean pin mismatch')
+    demand(not command(['git','status','--porcelain','--untracked-files=no'],RV).strip(),'modified RV2Lean checkout')
+    command(['lake','build','RV2Lean.Layout'],RV,600)
+    sys.path.insert(0,str(RV/'tools'))
+    import lift
+    return lift
+def audit(output,goals):
+    for goal in goals:
+        m=re.search(r"'"+re.escape(goal)+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",output)
+        demand(m,'no dependency audit '+goal+' '+output[-600:])
+        if m[1]:demand(set(re.split(r',\s*',m[1]))<={'propext','Quot.sound','Classical.choice'},'unexpected dependency '+m[1])
+def check(file,goals):
+    text=file.read_text()
+    demand(not re.search(r'\b(?:sorry|admit|axiom|native_decide)\b',text),'untrusted proof')
+    out=command(['lake','env','lean','-j1',file.resolve()],RV,180)
+    file.with_suffix('.audit').write_text(out)
+    audit(out,goals)
+def produce(lift,f,elf,name):
+    raw=elf.read_bytes()
+    try:machine=lift.generate(raw,name,require_scalar=True)
+    except ValueError:machine=lift.generate(raw,name,state_only=True)
+    demand(hashlib.sha256(raw).hexdigest() in machine,'missing digest')
+    goals=[name+'.correspondence']
+    if 'theorem scalar_correct' in machine:goals.append(name+'.scalar_correct')
+    machine+='\n'+'\n'.join('#print axioms '+g for g in goals)+'\n'
+    return machine,goals
+def verify(f,elf,lift=None):
+    lift=lift or prepare()
+    name='Cert_'+elf.stem
+    file=elf.with_name(name+'.lean')
+    machine,goals=produce(lift,f,elf,name)
+    if len(goals)>1:
+        try:
+            file.write_text(machine+PRELUDE+bridge(f,name,'C.Image' in machine))
+            check(file,goals+[name+'.application']+([name+'.satisfies'] if any(k=='ensures' for k,_,_ in f.clauses) else []))
+            return 'application'
+        except ValueError as err:file.with_suffix('.failure').write_text(str(err))
+    file.write_text(machine);check(file,goals)
+    return 'scalar' if len(goals)>1 else 'state'

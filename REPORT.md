@@ -14,7 +14,7 @@ The [contract study](docs/Rattle2Rust-Contracts.md) adds proofs on both sides of
 
 [Both AnTT kernels](pilot/) checked 56 equivalences between elaborated Rattle contract clauses and translated Lean predicates across the original 14 functions on both targets. They also checked all 200 Lean machine-correspondence theorems for the diverse ports. These results use excluded middle. Z3 checks the functional results for those ports.
 
-The [ESP32 program benchmark](espbench/) holds out 20 of 100 sketches by family. [Development results](espbench/results.json) track the stateful ports replayed on both targets. The [C interface](espbench/board/) exposes a program as a static firmware library.
+The [ESP32 program benchmark](espbench/) contains 100 manual Rattle ports from one Espressif release. [79 of 80 development sketches](espbench/results.json) and [20 of 20 held-out sketches](espbench/held/results.json) matched the original sketches’ simulated device traces in QEMU on both targets. The remaining [Preferences example](espbench/partial/) has separate error-path and repaired-reference checks. The [C interface](espbench/board/) exposes a program as a static firmware library. These stateful tests provide finite replay evidence. The scalar proofs above do not extend to complete sketches.
 
 ## Subsequent embedded study
 

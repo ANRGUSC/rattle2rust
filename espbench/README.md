@@ -40,3 +40,38 @@ All 80 development sketches have Rattle ports. [79 ports](results.json) matched 
 [Prefs2Struct](partial/Prefs2Struct.rt) remains outside the full pass count. The upstream example explicitly appends a third record to a two-record array and later prints from the first buffer. The unchanged sketch is exercised only with an invalid record length that returns before the append. A second test allocates three records, copies the initial data and prints from the second buffer. Run `python espbench/preferences.py` for [both results](partial/results.json).
 
 The sketch ports are manual. The WAV model passes an opaque buffer with a length, and the BLE models project names and payload fields to identifiers. EEPROM offsets model 32-bit long values. The mDNS web fixture bounds request lines to 128 bytes. FTM reports run synchronously. WPS and enterprise authentication use synthetic events without any device or network access. See the [held-family protocol](HOLDOUT.md) for scoring.
+
+## Held-family evaluation
+
+**20/20 passed on both targets on the first attempt.** The five families were absent from the development partition. The [selection](programs.json) was committed in e519fda, the [evaluation protocol](HOLDOUT.md) and [shared code hashes](frozen.json) in a04d35b, and the [final port and fixture hashes](held/inputs.json) in 45f1768 before scoring. Every [scored reference trace](held/results.json) had the same digest as its C++ preflight. All 20 programs passed the pinned Rattle grammar, compiled as no_std Rust and matched the QEMU replay.
+
+| Held family | Passed on both | Events per target | Calls per target |
+| --- | ---: | ---: | ---: |
+| Analog output | 6/6 | 705 | 4,637 |
+| GPIO | 4/4 | 93 | 112 |
+| Serial | 3/3 | 35 | 253 |
+| Time | 1/1 | 8 | 42 |
+| WebServer | 6/6 | 58 | 618 |
+| Total | 20/20 | 899 | 5,662 |
+
+This is evidence that the frozen backend handled all five additional families with manual porting. The same agent authored the Rattle ports and device fixtures, so they may share modeling errors. The sample favors smaller sketches from a single repository. Most calls come from analog output. The held set has now been evaluated and should be treated as a regression suite in future work.
+
+The [fixtures](held/) use PWM limits from a simulated clock, scheduled button edges, serial queues, a clock notification and in-memory HTTP requests. Web routes, selected text and header values use identifiers. The simulator supplies parsed requests and models upload chunks by size. It never performs a firmware update. The comparison omits network stack behavior, actual authentication, device timing and unspecified event schedules. No board execution was scored.
+
+To reproduce the score, use the setup above and a clean checkout. The evaluator refuses to overwrite archived results. The following commands use a temporary Git worktree and compare the regenerated report byte for byte. Run from the repository root with the environment activated.
+
+```sh
+export RATTLE_DIR="$(cd ../rattle && pwd)"
+tmp=$(mktemp -d)
+git worktree add --detach "$tmp/check" HEAD
+(
+  set -e
+  cd "$tmp/check"
+  export PYTHONPATH="$PWD"
+  mv espbench/held/results.json "$tmp/expected.json"
+  python espbench/evaluate.py fetch
+  python espbench/evaluate.py score
+  cmp "$tmp/expected.json" espbench/held/results.json
+)
+git worktree remove "$tmp/check"
+```

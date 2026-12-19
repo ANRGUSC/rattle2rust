@@ -1,6 +1,7 @@
 """Check state refinement and run the real source and Rust port together."""
 
 from build import ROOT, HERE, source
+from bench import EXPECTED
 from pathlib import Path
 import os, hashlib, json, subprocess, sys, tempfile, urllib.request
 
@@ -80,13 +81,18 @@ pub extern "C" fn dispatch(state:&mut [u32;128],event:u32,arg:u32){
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         env = dict(os.environ, LEAN_PATH=tmp)
-        for stem in ["Stateful", "Outputs", "History", "Persistence"]:
+        for stem in ["Stateful", "Outputs", "History", "Preemption", "Persistence"]:
             subprocess.run(
                 ["lean", "-o", Path(tmp) / (stem + ".olean"), stem + ".lean"],
                 cwd=HERE,
                 env=env,
                 check=True,
             )
+        transcript = subprocess.check_output(
+            ["lean", "--run", "Stimulus.lean"], env=env, cwd=HERE, text=True
+        ).splitlines()
+        if transcript != EXPECTED:
+            raise ValueError("UART oracle differs from Lean reference")
         table = subprocess.check_output(
             ["lean", "--run", "Table.lean"], env=env, cwd=HERE, text=True
         ).splitlines()

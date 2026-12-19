@@ -1,0 +1,59 @@
+pub fn program(s: &mut [u32], event: u32, arg: u32, io: fn(u32,u32,u32) -> u32) {
+    if event == 0 {
+        io(1,115200,0);
+        io(64,0,0);
+        io(454,0,0);
+        while io(68,0,0) != 3 {
+            io(2,500,0);
+            io(457,0,0);
+        }
+        io(454,0,0);
+        io(457,1,0);
+        io(454,2,0);
+        io(457,2,0);
+        io(8,io(65,0,0),0);
+        io(447,1,0);
+        io(454,6,0);
+        io(316,80,0);
+        io(454,7,0);
+        io(448,0,80);
+    } else if event == 1 && io(317,0,0) != 0 {
+        io(454,0,0);
+        io(454,8,0);
+        while io(460,0,0) != 0 && io(461,0,0) == 0 { io(2,1,0); }
+        let n = io(462,0,0);
+        if n > 128 { return; }
+        let mut i = 0;
+        let mut start = n;
+        let mut end = n;
+        while i < n {
+            let c = io(463,i,0);
+            s[i as usize] = c;
+            if c == 32 {
+                if start == n { start = i; }
+                else if end == n { end = i; }
+            }
+            i += 1;
+        }
+        let invalid = end == n;
+        if invalid { io(457,8,0); start = 0; }
+        else { io(457,9,0); start += 1; }
+        io(455,end-start,0);
+        i = start;
+        while i < end {
+            io(456,i-start,s[i as usize]);
+            i += 1;
+        }
+        if invalid { return; }
+        if end == start + 1 && s[start as usize] == 47 {
+            let ip = io(65,0,0);
+            io(454,9,0);
+            io(464,200,ip);
+        } else {
+            io(454,10,0);
+            io(464,404,0);
+        }
+        io(465,0,0);
+        io(454,11,0);
+    }
+}

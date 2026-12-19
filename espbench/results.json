@@ -690,6 +690,26 @@
     "rv32imc": "pass"
   },
   {
+    "sketch": "eeprom_class",
+    "blob": "386360ac6b3a37d84b2fb8a8f26320c8aae00bfa",
+    "events": 30,
+    "operations": 190,
+    "trace": "ee899dc51ab89cc0a0e573c653fca322faa2c485accb7648d88642d0713bfb92",
+    "port": "0a56f36030e8cd4e5ef8ff6c407e863dd71f2a123b60f14a000178332c182072",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "eeprom_extra",
+    "blob": "78e8b269f962535cda70f2ec534896872e14c0cc",
+    "events": 30,
+    "operations": 470,
+    "trace": "27cfb5f48cfd6cecbef1d6894f3267ab79e22bf1fa48af8fdca92eccea1a3e0a",
+    "port": "6a7af4ddd5f7bbeb831108f0b27f6f6f3b7149735f35082c9c657a09aeaf5f5f",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
     "sketch": "eeprom_write",
     "blob": "b93146793b0d0af6f98d55c567d5ee397f9d7766",
     "events": 330,
@@ -706,6 +726,26 @@
     "operations": 530,
     "trace": "3b6bd32a142a4f00e80c62631f746a523a08ea64b6ab648917a785f3955bd9c0",
     "port": "22451bf587ca0495ac1552c04bc5780458d55754b47707e0692a051ebf28c00c",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "mDNS-SD_Extended",
+    "blob": "e630d668cea9fed2d5bd668c196934088456ee3a",
+    "events": 30,
+    "operations": 4259,
+    "trace": "4392202a547589cbbabcf9a37c73ce9737ab12e35ed1e97efd1f45202442c73d",
+    "port": "0bd05b548105a0d0fde0877d577ed2209fd1b25cb61a4a89332edb6b87bea227",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "mDNS_Web_Server",
+    "blob": "759a62d569377bed1f65463fec0375c9e13eaa7d",
+    "events": 30,
+    "operations": 735,
+    "trace": "2b5f565fe4617e969b2a82bbd9799a8c126ce00b9f1a70206b8a79a39bf2d99e",
+    "port": "220ad5032746d9df1c11f42621ff0d6541d29bd66f97a155f500bcac4d4eb18e",
     "rv32im": "pass",
     "rv32imc": "pass"
   }

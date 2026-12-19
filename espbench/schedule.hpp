@@ -78,6 +78,9 @@ int main() {
 #endif
   for (seed = 0; seed < scenarios; seed++) {
     cycleNo = 0;
+#if defined(CASE_mDNS_Web_Server) || defined(CASE_mDNS_SD_Extended)
+    attempts = 0;
+#endif
 #ifdef CASE_BLE5_periodic_sync
     periodic_sync = false;
 #endif

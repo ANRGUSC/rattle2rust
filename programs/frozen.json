@@ -1,0 +1,706 @@
+{
+  "repo": "espressif/arduino-esp32",
+  "revision": "ac961f671abd5ae1da0a15fd4bee71ed807c2cf3",
+  "programs": [
+    {
+      "path": "libraries/WebServer/examples/WebServer/WebServer.ino",
+      "blob": "809a95ce1f3b5c254fd9c95ffeeb789ef57133e5",
+      "family": "WebServer",
+      "bytes": 12022,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/CI/CIBoardsTest/CIBoardsTest.ino",
+      "blob": "748deaa4e995223cefaf9e02e884257b11f617a1",
+      "family": "ESP32/CI",
+      "bytes": 1052,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/RMT/RMT_EndOfTransmissionState/RMT_EndOfTransmissionState.ino",
+      "blob": "9497e07d08fcf1b31a0595e97c6a09c761e0c77f",
+      "family": "ESP32/RMT",
+      "bytes": 2614,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/Insights/examples/MinimalDiagnostics/MinimalDiagnostics.ino",
+      "blob": "0e13e930be8a39330c466b090e238213e9ed231e",
+      "family": "Insights",
+      "bytes": 733,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/BLE/examples/Client/Client.ino",
+      "blob": "ce2eb2ff7d149a7859527a0d72d80d1b86e682d8",
+      "family": "BLE",
+      "bytes": 5688,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/Touch/TouchButtonV2/TouchButtonV2.ino",
+      "blob": "df9b3f4114955b323fb6f9add05f5148dbaa3022",
+      "family": "ESP32/Touch",
+      "bytes": 1122,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/SPIFFS/examples/SPIFFS_Test/SPIFFS_Test.ino",
+      "blob": "638171e359eb49e520a404e6c0539f5e586292b2",
+      "family": "SPIFFS",
+      "bytes": 4400,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP_NOW/examples/ESP_NOW_Network/ESP_NOW_Network.ino",
+      "blob": "d30d6cd40cf3edff1ef099a8325c147075100211",
+      "family": "ESP_NOW",
+      "bytes": 13974,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/Template/ExampleTemplate/ExampleTemplate.ino",
+      "blob": "6d87de556b0e84e0f09bf8129ecf1829850ec6a2",
+      "family": "ESP32/Template",
+      "bytes": 337,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/PPP/examples/PPP_WIFI_BRIDGE/PPP_WIFI_BRIDGE.ino",
+      "blob": "1e3f9f9bb98c79f2d315972e1c1e4e8b9840a1b2",
+      "family": "PPP",
+      "bytes": 4702,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/SD_MMC/examples/SDMMC_time/SDMMC_time.ino",
+      "blob": "d1e933e4f4b98ff9d42213b01663b239912df5d3",
+      "family": "SD_MMC",
+      "bytes": 9759,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/Zigbee/examples/Zigbee_Thermostat/Zigbee_Thermostat.ino",
+      "blob": "6f5934f791df5a59b9a90e2f5cce11eac1eecd28",
+      "family": "Zigbee",
+      "bytes": 6644,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/USB/examples/ConsumerControl/ConsumerControl.ino",
+      "blob": "11b4d2c6af26ac28f0e501d8048b3e639113ef4b",
+      "family": "USB",
+      "bytes": 740,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/RainMaker/examples/RMakerSwitch/RMakerSwitch.ino",
+      "blob": "21fe9cb064b1672ec00b1024e94fc92abf5277bf",
+      "family": "RainMaker",
+      "bytes": 4850,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/TFLiteMicro/examples/hello_world/hello_world.ino",
+      "blob": "90dc91b9383b1d7580816cc4669b057d9205e106",
+      "family": "TFLiteMicro",
+      "bytes": 4114,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/ResetReason/ResetReason/ResetReason.ino",
+      "blob": "0104c6422f2600c15c4653d9c14f1ce0b907cdcf",
+      "family": "ESP32/ResetReason",
+      "bytes": 6109,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/BluetoothSerial/examples/bt_remove_paired_devices/bt_remove_paired_devices.ino",
+      "blob": "6f301bd28ba6f556fb4fd13c52a6d0af996f4f2b",
+      "family": "BluetoothSerial",
+      "bytes": 3190,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/AnalogOut/LEDCGammaFade/LEDCGammaFade.ino",
+      "blob": "4ca6c136ddf6f00fe908ecc729662befd64af3a0",
+      "family": "ESP32/AnalogOut",
+      "bytes": 5150,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/WiFi/examples/WiFiClient/WiFiClient.ino",
+      "blob": "b4c88244c261375b76e298bec5c86df686303d30",
+      "family": "WiFi",
+      "bytes": 4179,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/LittleFS/examples/LITTLEFS_time/LITTLEFS_time.ino",
+      "blob": "f169ac24954190f265f327a5d4eddfb249876bdf",
+      "family": "LittleFS",
+      "bytes": 5773,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/HTTPClient/examples/Authorization/Authorization.ino",
+      "blob": "02bf9ae93c765c935179f184095fc05ee18cc735",
+      "family": "HTTPClient",
+      "bytes": 1661,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/Update/examples/AWS_S3_OTA_Update/AWS_S3_OTA_Update.ino",
+      "blob": "08c0a5a9ff07c74a8f1e4afc29cef3e719fd251b",
+      "family": "Update",
+      "bytes": 9473,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/FreeRTOS/Queue/Queue.ino",
+      "blob": "1ddecea30dc1f58d0110302b1d2506b3623b001f",
+      "family": "ESP32/FreeRTOS",
+      "bytes": 5388,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/Utilities/HEXBuilder/HEXBuilder.ino",
+      "blob": "f580a763b5483a2814830790bbab69bf3a77e4d6",
+      "family": "ESP32/Utilities",
+      "bytes": 2261,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/SD/examples/SD_time/SD_time.ino",
+      "blob": "cc65d21ae20f37ceba326c4df4d866c4f9a715cf",
+      "family": "SD",
+      "bytes": 8023,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/OpenThread/examples/CLI/SimpleNode/SimpleNode.ino",
+      "blob": "d17b692cc740cb85b9e88180fac653d4e3cc3255",
+      "family": "OpenThread",
+      "bytes": 1597,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/Matter/examples/MatterSmartButon/MatterSmartButon.ino",
+      "blob": "f8da970595da76009aed6d32e257bcc935591321",
+      "family": "Matter",
+      "bytes": 4700,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP_SR/examples/Basic/Basic.ino",
+      "blob": "30aab69d79b6eea12e9902588744308c0363f550",
+      "family": "ESP_SR",
+      "bytes": 2569,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/Camera/CameraWebServer/CameraWebServer.ino",
+      "blob": "83733d4b5cffb65282a5fadec3e5ec451d74a562",
+      "family": "ESP32/Camera",
+      "bytes": 3638,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/Serial/onReceiveExample/onReceiveExample.ino",
+      "blob": "17d800b3b39b686824f04131fc1bdd66d0ca3f9c",
+      "family": "ESP32/Serial",
+      "bytes": 5662,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/WebServer/examples/SimpleAuthentification/SimpleAuthentification.ino",
+      "blob": "210429225a13c5213ebc2b10d0443645e9ae5865",
+      "family": "WebServer",
+      "bytes": 4224,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/RMT/RMT_LED_Blink/RMT_LED_Blink.ino",
+      "blob": "1cdd2224ea53b44e8025b373fb3102c7129130dc",
+      "family": "ESP32/RMT",
+      "bytes": 8919,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/Insights/examples/DiagnosticsSmokeTest/DiagnosticsSmokeTest.ino",
+      "blob": "7102dfb19af6c8d656772641e12d8d0bae8db3df",
+      "family": "Insights",
+      "bytes": 2421,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/BLE/examples/BLE5_multi_advertising/BLE5_multi_advertising.ino",
+      "blob": "c4d614786b0431b0d0ac8fd393f42b107964e76f",
+      "family": "BLE",
+      "bytes": 5254,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/Touch/TouchButton/TouchButton.ino",
+      "blob": "43f3bc3659274976818f40b4ba7082fb9d1023b9",
+      "family": "ESP32/Touch",
+      "bytes": 1276,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/SPIFFS/examples/SPIFFS_time/SPIFFS_time.ino",
+      "blob": "78a66a94e75d94c1e36bde345f7a7bddb29be018",
+      "family": "SPIFFS",
+      "bytes": 4681,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/PPP/examples/PPP_Basic/PPP_Basic.ino",
+      "blob": "1b5776d18ed46bd5d16c79dca06ddc311cde1e55",
+      "family": "PPP",
+      "bytes": 3871,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/SD_MMC/examples/SD2USBMSC/SD2USBMSC.ino",
+      "blob": "d379e409960ec0b8242e9e28ef691957f42c5113",
+      "family": "SD_MMC",
+      "bytes": 3145,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/Zigbee/examples/Zigbee_Color_Dimmable_Light/Zigbee_Color_Dimmable_Light.ino",
+      "blob": "e84720d4863a65ebc702927ca01bba1b57810509",
+      "family": "Zigbee",
+      "bytes": 3988,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/USB/examples/USBVendor/USBVendor.ino",
+      "blob": "43a6a66ea37b5b9f08210af7a82803a8ef3e154f",
+      "family": "USB",
+      "bytes": 7312,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/RainMaker/examples/RMakerSonoffDualR3/RMakerSonoffDualR3.ino",
+      "blob": "014da25c8f6a5eed992b872fe0b82423eb17c2bd",
+      "family": "RainMaker",
+      "bytes": 7143,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/BluetoothSerial/examples/SerialToSerialBT_SSP/SerialToSerialBT_SSP.ino",
+      "blob": "e5d05eed14ed1aa581a897c6d1073e7cd3b06f64",
+      "family": "BluetoothSerial",
+      "bytes": 5791,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/WiFi/examples/WiFiClientEvents/WiFiClientEvents.ino",
+      "blob": "41b2fd0177b53a5a62342802daf0d4032104d9ea",
+      "family": "WiFi",
+      "bytes": 6586,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/LittleFS/examples/LITTLEFS_test/LITTLEFS_test.ino",
+      "blob": "f3d0ec60501d6e4111337790b50bca9bc597ebf3",
+      "family": "LittleFS",
+      "bytes": 7208,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/HTTPClient/examples/HTTPClientEnterprise/HTTPClientEnterprise.ino",
+      "blob": "d8b66ac19d9bf30b7d2dad52905d9249d019e48f",
+      "family": "HTTPClient",
+      "bytes": 5670,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/Update/examples/SD_Update/SD_Update.ino",
+      "blob": "8b2451ae88ca109dce438383acfa3441b9743f30",
+      "family": "Update",
+      "bytes": 2772,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/FreeRTOS/BasicMultiThreading/BasicMultiThreading.ino",
+      "blob": "8704568dbeb2326ed10fcaebd182768b0b2dc0ee",
+      "family": "ESP32/FreeRTOS",
+      "bytes": 4598,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/Utilities/MD5Builder/MD5Builder.ino",
+      "blob": "cb1b350d834ad178407ef7f9895df0900ba0ebbd",
+      "family": "ESP32/Utilities",
+      "bytes": 2554,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/SD/examples/SD_Test/SD_Test.ino",
+      "blob": "c22e6c3a933f75e42a0b59a8d82a82cb640a8422",
+      "family": "SD",
+      "bytes": 7755,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/OpenThread/examples/CLI/SimpleCLI/SimpleCLI.ino",
+      "blob": "dec3aaeb2185bd4e53aa34927844f4f6ee194617",
+      "family": "OpenThread",
+      "bytes": 1226,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/Matter/examples/MatterMinimum/MatterMinimum.ino",
+      "blob": "db591ee2226dc27fca6c0294149bd172ac3b6135",
+      "family": "Matter",
+      "bytes": 4326,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/Serial/OnReceiveError_BREAK_Demo/OnReceiveError_BREAK_Demo.ino",
+      "blob": "209cf8922be614d45b9e2cf18ec042b7c0222bd9",
+      "family": "ESP32/Serial",
+      "bytes": 7491,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/WebServer/examples/HttpBasicAuthSHA1orBearerToken/HttpBasicAuthSHA1orBearerToken.ino",
+      "blob": "89933a4ddb2db73a6fe2e13940c5a6d377f7bd3e",
+      "family": "WebServer",
+      "bytes": 3474,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/RMT/RMTCallback/RMTCallback.ino",
+      "blob": "5e65a5eabcd06c30743e71115264da215d5dcd89",
+      "family": "ESP32/RMT",
+      "bytes": 2884,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/BLE/examples/Beacon_Scanner/Beacon_Scanner.ino",
+      "blob": "fbbf89ad274ea71468031feee028d0072b2c63d0",
+      "family": "BLE",
+      "bytes": 4433,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/Touch/TouchRead/TouchRead.ino",
+      "blob": "8e93ba44691005797cce215d214fd90f65bbfe7e",
+      "family": "ESP32/Touch",
+      "bytes": 305,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/SD_MMC/examples/SDMMC_Test/SDMMC_Test.ino",
+      "blob": "e03f5ceb25ea33d11f2290d6e7ffdebe85b07622",
+      "family": "SD_MMC",
+      "bytes": 8068,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/Zigbee/examples/Zigbee_On_Off_Light/Zigbee_On_Off_Light.ino",
+      "blob": "6db8bd7b02269cbf91383d194ee65bc0cb33da8c",
+      "family": "Zigbee",
+      "bytes": 3222,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/USB/examples/CompositeDevice/CompositeDevice.ino",
+      "blob": "5032f5c8136df3fa3daad4792058cbdaf1f7356f",
+      "family": "USB",
+      "bytes": 7174,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/RainMaker/examples/RMakerCustomAirCooler/RMakerCustomAirCooler.ino",
+      "blob": "559d73e771c431522e6bf5c6aa4124a6e69a3432",
+      "family": "RainMaker",
+      "bytes": 7487,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/BluetoothSerial/examples/SerialToSerialBT/SerialToSerialBT.ino",
+      "blob": "53579c73334724b8be47d27e809cea57d212c439",
+      "family": "BluetoothSerial",
+      "bytes": 1313,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/Update/examples/OTAWebUpdater/OTAWebUpdater.ino",
+      "blob": "39d6cbce4af2018ce7e5bf0b0cb47312843d319c",
+      "family": "Update",
+      "bytes": 3984,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/Utilities/SHA1Builder/SHA1Builder.ino",
+      "blob": "251307c401652fa83eb3a5ef487f120f1a14360c",
+      "family": "ESP32/Utilities",
+      "bytes": 2721,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/OpenThread/examples/CLI/SimpleThreadNetwork/ExtendedRouterNode/ExtendedRouterNode.ino",
+      "blob": "40f046aeab53401a425b2fb3c015118476cb29c2",
+      "family": "OpenThread",
+      "bytes": 2671,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/Matter/examples/MatterDimmableLight/MatterDimmableLight.ino",
+      "blob": "79751905c2040ccd5ec65fdbd4c8c6b961206610",
+      "family": "Matter",
+      "bytes": 7011,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/Serial/Serial_STD_Func_OnReceive/Serial_STD_Func_OnReceive.ino",
+      "blob": "3c5ff0ba6fc62bf1dc98420df509bdad678c0c27",
+      "family": "ESP32/Serial",
+      "bytes": 4735,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/WebServer/examples/AdvancedWebServer/AdvancedWebServer.ino",
+      "blob": "eb805d273346e59b86f042b2331c1b7c37549ae9",
+      "family": "WebServer",
+      "bytes": 4421,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/RMT/RMTReadXJT/RMTReadXJT.ino",
+      "blob": "762225bcdf5c3ee6f1445fe4ab771533e212850c",
+      "family": "ESP32/RMT",
+      "bytes": 6454,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/Touch/TouchInterrupt/TouchInterrupt.ino",
+      "blob": "3b4e5f0b9e958ca5b952feacc03fdfbee01def29",
+      "family": "ESP32/Touch",
+      "bytes": 860,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/Zigbee/examples/Zigbee_Temperature_Sensor/Zigbee_Temperature_Sensor.ino",
+      "blob": "ad007abbbaa1c913e3101b3c2aee176cc608500b",
+      "family": "Zigbee",
+      "bytes": 4885,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/USB/examples/HIDVendor/HIDVendor.ino",
+      "blob": "f55abeb158962093e3189d0535b5b74c32a1083d",
+      "family": "USB",
+      "bytes": 1731,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/RainMaker/examples/RMakerCustom/RMakerCustom.ino",
+      "blob": "a652f55ac34767ec656f66d6944ebb6fc7784502",
+      "family": "RainMaker",
+      "bytes": 5049,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/BluetoothSerial/examples/SerialToSerialBTM/SerialToSerialBTM.ino",
+      "blob": "64774d4170842f713815def99b541c9240e667e9",
+      "family": "BluetoothSerial",
+      "bytes": 3631,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/Update/examples/HTTPS_OTA_Update/HTTPS_OTA_Update.ino",
+      "blob": "af30bf73e870f001d31011e2488a5e96042fc866",
+      "family": "Update",
+      "bytes": 4970,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/OpenThread/examples/CLI/COAP/coap_switch/coap_switch.ino",
+      "blob": "bacac47ddeb50b8963f25f4d702eb92d8b5ce538",
+      "family": "OpenThread",
+      "bytes": 6304,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/Matter/examples/MatterOnIdentify/MatterOnIdentify.ino",
+      "blob": "b2e77900e95d6f85dd1a3a7f82b21284f6f4f44a",
+      "family": "Matter",
+      "bytes": 6512,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/Serial/OnReceive_Demo/OnReceive_Demo.ino",
+      "blob": "cac59a50cd61dc46083d3cecaca0c42ae65921f7",
+      "family": "ESP32/Serial",
+      "bytes": 6446,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/WebServer/examples/HttpBasicAuth/HttpBasicAuth.ino",
+      "blob": "f4d71f14a248ca1c01c2a0c789e369bb3614236c",
+      "family": "WebServer",
+      "bytes": 965,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/ESP32/examples/RMT/RMT_CPUFreq_Test/RMT_CPUFreq_Test.ino",
+      "blob": "900f0f064f3660f915cd422c76cee3cde391ae12",
+      "family": "ESP32/RMT",
+      "bytes": 3327,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/Zigbee/examples/Zigbee_Color_Dimmer_Switch/Zigbee_Color_Dimmer_Switch.ino",
+      "blob": "a313f3c05940f5faa45b6cc6fd365ede47fcebce",
+      "family": "Zigbee",
+      "bytes": 4744,
+      "split": "dev"
+    },
+    {
+      "path": "libraries/HTTPUpdate/examples/httpUpdate/httpUpdate.ino",
+      "blob": "0cead8c86d4032228ee32c7c19632de245acb833",
+      "family": "HTTPUpdate",
+      "bytes": 2304,
+      "split": "held"
+    },
+    {
+      "path": "libraries/HTTPUpdate/examples/httpUpdateSPIFFS/httpUpdateSPIFFS.ino",
+      "blob": "9706e576757724bd24179057150ab52a1a7f883e",
+      "family": "HTTPUpdate",
+      "bytes": 1844,
+      "split": "held"
+    },
+    {
+      "path": "libraries/HTTPUpdate/examples/httpUpdateSecure/httpUpdateSecure.ino",
+      "blob": "d349c6983c1646df901d353fb3d77c805d5d82cb",
+      "family": "HTTPUpdate",
+      "bytes": 5263,
+      "split": "held"
+    },
+    {
+      "path": "libraries/ArduinoOTA/examples/BasicOTA/BasicOTA.ino",
+      "blob": "b3b01be61cdee1851a0955e5cc12ed2173e73d37",
+      "family": "ArduinoOTA",
+      "bytes": 2643,
+      "split": "held"
+    },
+    {
+      "path": "libraries/FFat/examples/FFat_Test/FFat_Test.ino",
+      "blob": "e12ba459d287c96ef37522d48bd59c8b8460ff01",
+      "family": "FFat",
+      "bytes": 4672,
+      "split": "held"
+    },
+    {
+      "path": "libraries/FFat/examples/FFat_time/FFat_time.ino",
+      "blob": "392647c99230ad150c582ff400bcbe32d242a9ed",
+      "family": "FFat",
+      "bytes": 4667,
+      "split": "held"
+    },
+    {
+      "path": "libraries/WiFiProv/examples/WiFiProv/WiFiProv.ino",
+      "blob": "76025d7577055a6699a74c4aa58efa4ef57d108c",
+      "family": "WiFiProv",
+      "bytes": 4020,
+      "split": "held"
+    },
+    {
+      "path": "libraries/NetworkClientSecure/examples/WiFiClientInsecure/WiFiClientInsecure.ino",
+      "blob": "95009c819ef71a7d099fb65fd1366ed5dadca377",
+      "family": "NetworkClientSecure",
+      "bytes": 1925,
+      "split": "held"
+    },
+    {
+      "path": "libraries/NetworkClientSecure/examples/WiFiClientPSK/WiFiClientPSK.ino",
+      "blob": "42bc8865b9834232d54237aa5db0999515ac34ec",
+      "family": "NetworkClientSecure",
+      "bytes": 2560,
+      "split": "held"
+    },
+    {
+      "path": "libraries/NetworkClientSecure/examples/WiFiClientSecure/WiFiClientSecure.ino",
+      "blob": "0f95826decbded45d32611930ba40af8b4636f43",
+      "family": "NetworkClientSecure",
+      "bytes": 9058,
+      "split": "held"
+    },
+    {
+      "path": "libraries/NetworkClientSecure/examples/WiFiClientSecureEnterprise/WiFiClientSecureEnterprise.ino",
+      "blob": "b9e01d15682bf7f82225450bb35795d44eaaf0c7",
+      "family": "NetworkClientSecure",
+      "bytes": 7376,
+      "split": "held"
+    },
+    {
+      "path": "libraries/NetworkClientSecure/examples/WiFiClientSecureProtocolUpgrade/WiFiClientSecureProtocolUpgrade.ino",
+      "blob": "a6f76cb8aa967dd9b29cb042059aad9a1475ae27",
+      "family": "NetworkClientSecure",
+      "bytes": 4920,
+      "split": "held"
+    },
+    {
+      "path": "libraries/NetworkClientSecure/examples/WiFiClientShowPeerCredentials/WiFiClientShowPeerCredentials.ino",
+      "blob": "be120501d169ac3591376d1ae17e2025028a0c2d",
+      "family": "NetworkClientSecure",
+      "bytes": 2454,
+      "split": "held"
+    },
+    {
+      "path": "libraries/NetworkClientSecure/examples/WiFiClientTrustOnFirstUse/WiFiClientTrustOnFirstUse.ino",
+      "blob": "afc588af76cdc7b7c20a3e65f69d76de65db5194",
+      "family": "NetworkClientSecure",
+      "bytes": 8845,
+      "split": "held"
+    },
+    {
+      "path": "libraries/HTTPUpdateServer/examples/WebUpdater/WebUpdater.ino",
+      "blob": "08747fa3e0c7128c3057272051224124eee79ed4",
+      "family": "HTTPUpdateServer",
+      "bytes": 1086,
+      "split": "held"
+    },
+    {
+      "path": "libraries/ESP32/examples/HWCDC_Events/HWCDC_Events.ino",
+      "blob": "77028897bc491bfebb9d63449296efb4d402c187",
+      "family": "ESP32/HWCDC_Events",
+      "bytes": 2631,
+      "split": "held"
+    },
+    {
+      "path": "libraries/ESP32/examples/DeepSleep/ExternalWakeUp/ExternalWakeUp.ino",
+      "blob": "aed57c49047b45ae8d7dbdb55c1653c252272477",
+      "family": "ESP32/DeepSleep",
+      "bytes": 3861,
+      "split": "held"
+    },
+    {
+      "path": "libraries/ESP32/examples/DeepSleep/SmoothBlink_ULP_Code/SmoothBlink_ULP_Code.ino",
+      "blob": "789d9fa3dc9046de8bb553156242beeae8110754",
+      "family": "ESP32/DeepSleep",
+      "bytes": 7675,
+      "split": "held"
+    },
+    {
+      "path": "libraries/ESP32/examples/DeepSleep/TimerWakeUp/TimerWakeUp.ino",
+      "blob": "a6e88557b46ff5b2b2544d72fb994b2e939c75fa",
+      "family": "ESP32/DeepSleep",
+      "bytes": 3322,
+      "split": "held"
+    },
+    {
+      "path": "libraries/ESP32/examples/DeepSleep/TouchWakeUp/TouchWakeUp.ino",
+      "blob": "9d2b248ba44def2fe7b45af99f4ac1bc5c34c45c",
+      "family": "ESP32/DeepSleep",
+      "bytes": 3628,
+      "split": "held"
+    }
+  ]
+}

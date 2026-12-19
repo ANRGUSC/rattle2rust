@@ -1,0 +1,26 @@
+[
+  {
+    "sketch": "Prefs2Struct",
+    "blob": "3b51924936258c7265799b2bd5b268330489318b",
+    "events": 2,
+    "operations": 20,
+    "trace": "9f5498c9322cf41cff0fe6dfa343f057b4867407f447c5180c3970490a0ffe75",
+    "reference": "original_size_error_only",
+    "reference_sha256": "94d1908958c641f64790773e9d8390f8ab603b630ce684c8d16b36c2bb1da22a",
+    "port": "1195b648529cfedfafb6eb1b7d85e9d46aaac90c751040fb567d1a09ff46fc97",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "Prefs2Struct",
+    "blob": "3b51924936258c7265799b2bd5b268330489318b",
+    "events": 2,
+    "operations": 61,
+    "trace": "30da4824d06eca436e4c6ef92901bb6cb576480c9df518fcf411d4434a9a7ac9",
+    "reference": "repaired_three_records",
+    "reference_sha256": "62d8f66557aa5f2a77b023d52a2237c25f2881b94a2abbe04a0f5489a556e4d4",
+    "port": "1195b648529cfedfafb6eb1b7d85e9d46aaac90c751040fb567d1a09ff46fc97",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  }
+]

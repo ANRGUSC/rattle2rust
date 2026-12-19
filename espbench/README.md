@@ -32,3 +32,11 @@ The host records each event followed by its ordered device calls. The RV32 progr
 * The Ethernet and HTTP adapters supply scripted connection, polling and response outcomes. HTTPS uses a successful allocation and an abstract clock and certificate configuration. Neither TLS nor the network stack is tested. MAC display compares the six decoded bytes, abstracting text casing.
 * Mutex and semaphore runs use cooperative host contexts with specific schedules. They provide no guarantees for arbitrary interleavings. BLE, TWAI and audio use simulated peripherals. In particular TWAI transmit compares the identifier and payload, without modeling physical bus arbitration.
 * Negative controls cover a changed ADC sampling period, a dropped ESP-NOW receiver delay, a changed frame length and corruption of a forwarded byte. Each mutant must compile and then fail replay for the expected reason.
+
+## Development results
+
+All 80 development sketches have Rattle ports. [79 ports](results.json) matched traces of the pinned sketches on RV32IM and RV32IMC. Each target processed 4,658 events and 54,871 device calls. Only the three examples in board have an Arduino device shim. The others require device bindings for hardware use.
+
+[Prefs2Struct](partial/Prefs2Struct.rt) remains outside the full pass count. The upstream example explicitly appends a third record to a two-record array and later prints from the first buffer. The unchanged sketch is exercised only with an invalid record length that returns before the append. A second test allocates three records, copies the initial data and prints from the second buffer. Run `python espbench/preferences.py` for [both results](partial/results.json).
+
+The sketch ports are manual. The WAV model passes an opaque buffer with a length, and the BLE models project names and payload fields to identifiers. EEPROM offsets model 32-bit long values. The mDNS web fixture bounds request lines to 128 bytes. FTM reports run synchronously. WPS and enterprise authentication use synthetic events without any device or network access. See the [held-family protocol](HOLDOUT.md) for scoring.

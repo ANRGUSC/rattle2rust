@@ -46,3 +46,23 @@ class Programs(unittest.TestCase):
             with self.assertRaises(ValueError):
                 lower("pub fn program() {" + forbidden + "}", ROOT)
         grammar.assert_not_called()
+
+    def test_partial_reference_is_separate(self):
+        records = json.loads((ROOT / "partial/results.json").read_text())
+        self.assertEqual(
+            [r["reference"] for r in records],
+            ["original_size_error_only", "repaired_three_records"],
+        )
+        expected = hashlib.sha256(
+            (ROOT / "partial/Prefs2Struct.rt").read_bytes()
+        ).hexdigest()
+        self.assertTrue(
+            all(
+                r["port"] == expected and r["rv32im"] == r["rv32imc"] == "pass"
+                for r in records
+            )
+        )
+        self.assertEqual(
+            {p.stem for p in (ROOT / "ports").glob("*.rt")} | {"Prefs2Struct"},
+            {Path(r["path"]).stem for r in dev},
+        )

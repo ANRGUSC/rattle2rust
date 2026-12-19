@@ -69,6 +69,10 @@ def prepare(name):
     (dest / "original.cpp").write_text(
         f'#define CASE_{case} 1\n#include "device.hpp"\n#include "ble.hpp"\n#include "twai.hpp"\n#include "ethernet.hpp"\n#include "http.hpp"\n#include "system.hpp"\n#include "clients.hpp"\n#include "now.hpp"\n#include "server.hpp"\n#include "ipv6.hpp"\n#include "beacons.hpp"\n#include "periodic.hpp"\n#include "audio.hpp"\n#include "access.hpp"\n#include "storage.hpp"\n#include "local.hpp"\n#include "session.hpp"\n#include "stream.hpp"\n#include "{source}"\n#include "schedule.hpp"\n'
     )
+    return record(dest, name, rows[0]["blob"])
+
+
+def record(dest, name, blob):
     command(
         [
             "g++",
@@ -93,7 +97,7 @@ def prepare(name):
     shutil.copy(ROOT / "replay.rs", dest / "replay.rs")
     return dest, dict(
         sketch=name,
-        blob=rows[0]["blob"],
+        blob=blob,
         events=events,
         operations=len(data) // 16 - events,
         trace=hashlib.sha256(data).hexdigest(),
@@ -103,6 +107,10 @@ def prepare(name):
 def run(name):
     folder, report = prepare(name)
     src = (ROOT / "ports" / (name + ".rt")).read_text()
+    return compare(folder, report, src)
+
+
+def compare(folder, report, src):
     report["port"] = hashlib.sha256(src.encode()).hexdigest()
     lowered = lower(src, folder)
     for arch in ("rv32im", "rv32imc"):

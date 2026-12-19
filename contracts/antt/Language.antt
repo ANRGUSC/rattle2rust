@@ -1,0 +1,93 @@
+-- A closed denotation for the portable scalar fragment.
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌-◌, ◌*◌, ◌/◌, ◌%◌, ◌<◌, ◌≤◌
+from native.Bool use eqb, leb, ltb, eqb-eq-true_iff, leb-eq-true_iff, ltb-eq-true_iff
+from std.Bool use Bool, true, false, not, cond, beq, So, and-eq-true_iff, ◌&&◌, false≢true
+from std.Logic use ◌↔◌
+from std.Path use refl, sym, ◌≡◌
+
+pub data Number : Type 0 where
+  nLit nRef : ℕ → Number
+  nPlus nMinus nTimes nDiv nRem : Number → Number → Number
+  nPick : ℕ → Number → Number → Number
+
+pub data Flag : Type 0 where
+  bYes bNo : Flag
+  bRef : ℕ → Flag
+  bNeg : Flag → Flag
+  bSame : Number → Number → Flag
+  bPick : Flag → Flag → Flag → Flag
+
+pub data Formula : Type 0 where
+  pTop : Formula
+  pEqN pLt pLe : Number → Number → Formula
+  pEqB : Flag → Flag → Formula
+  pBoth pIff : Formula → Formula → Formula
+
+abbrev pub number : (ℕ → ℕ) → (ℕ → Bool) → Number → ℕ
+number ns bs (nLit k) = k
+number ns bs (nRef i) = ns i
+number ns bs (nPlus a b) = number ns bs a + number ns bs b
+number ns bs (nMinus a b) = number ns bs a - number ns bs b
+number ns bs (nTimes a b) = number ns bs a * number ns bs b
+number ns bs (nDiv a b) = number ns bs a / number ns bs b
+number ns bs (nRem a b) = number ns bs a % number ns bs b
+number ns bs (nPick i a b) = cond (bs i) (number ns bs a) (number ns bs b)
+
+abbrev pub flagValue : (ℕ → ℕ) → (ℕ → Bool) → Flag → Bool
+flagValue ns bs bYes = true
+flagValue ns bs bNo = false
+flagValue ns bs (bRef i) = bs i
+flagValue ns bs (bNeg a) = not (flagValue ns bs a)
+flagValue ns bs (bSame a b) = eqb (number ns bs a) (number ns bs b)
+flagValue ns bs (bPick t a b) = cond (flagValue ns bs t) (flagValue ns bs a) (flagValue ns bs b)
+
+abbrev pub holds : (ℕ → ℕ) → (ℕ → Bool) → Formula → Type 0
+holds ns bs pTop = zero ≡ zero
+holds ns bs (pEqN a b) = number ns bs a ≡ number ns bs b
+holds ns bs (pEqB a b) = flagValue ns bs a ≡ flagValue ns bs b
+holds ns bs (pLt a b) = number ns bs a < number ns bs b
+holds ns bs (pLe a b) = number ns bs a ≤ number ns bs b
+holds ns bs (pBoth a b) = (holds ns bs a) × (holds ns bs b)
+holds ns bs (pIff a b) = (holds ns bs a) ↔ (holds ns bs b)
+
+abbrev pub accept : (ℕ → ℕ) → (ℕ → Bool) → Formula → Bool
+accept ns bs pTop = true
+accept ns bs (pEqN a b) = eqb (number ns bs a) (number ns bs b)
+accept ns bs (pEqB a b) = beq (flagValue ns bs a) (flagValue ns bs b)
+accept ns bs (pLt a b) = ltb (number ns bs a) (number ns bs b)
+accept ns bs (pLe a b) = leb (number ns bs a) (number ns bs b)
+accept ns bs (pBoth a b) = accept ns bs a && accept ns bs b
+accept ns bs (pIff a b) = beq (accept ns bs a) (accept ns bs b)
+
+sameFlag : (a b : Bool) → So (beq a b) ↔ (a ≡ b)
+sameFlag true true = (λ _. refl, λ _. refl)
+sameFlag true false = (sym, sym)
+sameFlag false true = (λ e. e, λ e. e)
+sameFlag false false = (λ _. refl, λ _. refl)
+
+sameTruth : (a b : Bool) → So (beq a b) ↔ (So a ↔ So b)
+sameTruth true true = (λ _. (λ e. e, λ e. e), λ _. refl)
+sameTruth false false = (λ _. (λ e. e, λ e. e), λ _. refl)
+sameTruth true false = (λ e. (λ _. e, λ _. refl), λ h. h.0 refl)
+sameTruth false true = (λ e. (λ _. refl, λ _. e), λ h. h.1 refl)
+
+bothRule : (a b : Bool) (p q : Type 0) → (So a ↔ p) → (So b ↔ q) → So (a && b) ↔ (p × q)
+bothRule a b p q h k =
+  (λ e. (h.0 ((and-eq-true_iff a b).0 e).0, k.0 ((and-eq-true_iff a b).0 e).1),
+   λ e. (and-eq-true_iff a b).1 (h.1 e.0, k.1 e.1))
+
+iffRule : (a b : Bool) (p q : Type 0) → (So a ↔ p) → (So b ↔ q) → So (beq a b) ↔ (p ↔ q)
+iffRule a b p q h k =
+  (λ e. (λ u. k.0 (((sameTruth a b).0 e).0 (h.1 u)), λ v. h.0 (((sameTruth a b).0 e).1 (k.1 v))),
+   λ e. (sameTruth a b).1 (λ u. k.1 (e.0 (h.0 u)), λ v. h.1 (e.1 (k.0 v))))
+
+pub reflects : (ns : ℕ → ℕ) (bs : ℕ → Bool) (p : Formula) → So (accept ns bs p) ↔ holds ns bs p
+reflects ns bs pTop = (λ _. refl, λ _. refl)
+reflects ns bs (pEqN a b) = eqb-eq-true_iff (number ns bs a) (number ns bs b)
+reflects ns bs (pEqB a b) = sameFlag (flagValue ns bs a) (flagValue ns bs b)
+reflects ns bs (pLt a b) = ltb-eq-true_iff (number ns bs a) (number ns bs b)
+reflects ns bs (pLe a b) = leb-eq-true_iff (number ns bs a) (number ns bs b)
+reflects ns bs (pBoth a b) =
+  bothRule (accept ns bs a) (accept ns bs b) (holds ns bs a) (holds ns bs b) (reflects ns bs a) (reflects ns bs b)
+reflects ns bs (pIff a b) =
+  iffRule (accept ns bs a) (accept ns bs b) (holds ns bs a) (holds ns bs b) (reflects ns bs a) (reflects ns bs b)

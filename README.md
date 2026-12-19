@@ -16,6 +16,8 @@ Run a scalar subset of Rattle on **32-bit RISC-V**. Rattle2Rust translates funct
 
 The [ESP32 program benchmark](espbench/) contains 100 manual Rattle ports from one Espressif release. [79 of 80 development sketches](espbench/results.json) and [20 of 20 held-out sketches](espbench/held/results.json) matched the original sketches’ simulated device traces in QEMU on both targets. The remaining [Preferences example](espbench/partial/) has separate error-path and repaired-reference checks. The [C interface](espbench/board/) exposes a program as a static firmware library. These stateful tests provide finite replay evidence. The scalar proofs above do not extend to complete sketches.
 
+Our [ESP32-C3 firmware study](c3/) covers 13 of those ports using Arduino-ESP32 bindings. Ten ordinary images met their QEMU checks, including five with liveness evidence only. Lean proves model-level properties for five programs, including preemptible interrupt delivery and persistent restarts. Physical validation remains open.
+
 ## Embedded study
 
 [100 ESP32-C3 register readers](embedded/README.md) have exact contracts proved for both RV32IM and RV32IMC. These are distinct bit layouts in one algorithm family. They are scalar Rattle ports of externally documented fields, separate from the 18/96 upstream Rattle result. [Five streaming programs](embedded/apps/README.md) exercise framing, pulse filtering, brightness control, queue monitoring and a watchdog in QEMU. The [prebuilt binaries](embedded/applications.zip) run with qemu-riscv32 and use stdin and stdout.

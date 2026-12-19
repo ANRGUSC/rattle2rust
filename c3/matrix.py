@@ -26,6 +26,13 @@ def record(folder, name, log, manifest):
             != manifest[key]
         ):
             raise ValueError("stale firmware")
+    manifest = dict(
+        manifest,
+        rust_sha256=hashlib.sha256((folder / "program.rs").read_bytes()).hexdigest(),
+        library_sha256=hashlib.sha256(
+            (folder / "libprogram_rv32imc.a").read_bytes()
+        ).hexdigest(),
+    )
     if name == "loopback":
         return dict(manifest, status="board required")
     result = dict(manifest, seconds=SECONDS.get(name, 3))

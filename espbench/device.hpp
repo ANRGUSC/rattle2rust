@@ -25,11 +25,12 @@ struct Console {
  void println(){emit(7);}
  void println(u n){emit(8,n);}
  void println(const char* msg){
-   const char* names[]={"","Scanning for I2C devices ...","No I2C devices found","onRequest","Restarting in 10 seconds...","Error occurred during reading data. Set Core Debug Level to error or lower for more information."};
+   const char* names[]={"","Scanning for I2C devices ...","No I2C devices found","onRequest","Restarting in 10 seconds...","Error occurred during reading data. Set Core Debug Level to error or lower for more information.","start...","failed to initialize EEPROM"," bytes read from Flash . Values are:","writing random n. in memory"," bytes written on Flash . Values are:","----------------------------------","Starting SoftAP with FTM Responder support"};
    for(u i=1;i<sizeof names/sizeof *names;i++)if(!strcmp(msg,names[i])){emit(9,i);return;}
    abort();
  }
- void print(const char* msg){assert(!strcmp(msg,"Chip ID: "));emit(13);}
+ void print(const char* msg){if(!strcmp(msg," "))emit(56);else{assert(!strcmp(msg,"Chip ID: "));emit(13);}}
+ void print(u n){emit(57,n);}
  void write(u n){emit(14,n);}
 } Serial;
 void analogReadResolution(u n){emit(10,n);}
@@ -68,3 +69,60 @@ struct Bus{
  void print(const char* msg){assert(!strcmp(msg," Packets."));emit(35);}
 } Wire;
 void log_print_buf(byte* p,u n){for(u j=0;j<n;j++)emit(30,p[j]);}
+#define OUTPUT 1
+#define LOW 0
+#define INPUT_PULLUP 2
+static u pins[32];
+void pinMode(u p,u mode){emit(36,p,mode);}
+void digitalWrite(u p,u v){pins[p]=v;emit(37,p,v);}
+u digitalRead(u p){return emit(38,p,0,pins[p]);}
+struct Ticker{
+ static inline u next;
+ u id=next++;
+ void (*cb)()=nullptr;
+ void (*cbchar)(char)=nullptr;
+ char param=0;
+ void attach_ms(u ms,void(*fn)()){cb=fn;emit(39,id,ms);}
+ void attach_ms(u ms,void(*fn)(char),char v){cbchar=fn;param=v;emit(40,id,(ms<<8)|byte(v));}
+ void attach(float seconds,void(*fn)()){attach_ms(u(seconds*1000+0.5f),fn);}
+ void once(float seconds,void(*fn)()){cb=fn;emit(41,id,u(seconds*1000+0.5f));}
+ void detach(){cb=nullptr;emit(42,id);}
+ void fire(){emit(0,id+2);if(cb)cb();else if(cbchar)cbchar(param);else abort();}
+};
+#define ARDUINO_ISR_ATTR
+#define ADC_11db 11
+struct adc_continuous_data_t {u pin,avg_read_raw,avg_read_mvolts;};
+static adc_continuous_data_t adcdata[4];
+static void (*adc_callback)();
+void analogContinuousSetWidth(u w){emit(43,w);}
+void analogContinuousSetAtten(u a){emit(44,a);}
+void analogContinuous(byte* pins,u count,u samples,u rate,void(*callback)()){
+ assert(count==4);
+ adc_callback=callback;
+ for(u j=0;j<count;j++){assert(pins[j]==j+1);adcdata[j].pin=pins[j];}
+ emit(45,samples,rate);
+}
+void analogContinuousStart(){emit(46);}
+void analogContinuousStop(){emit(47);}
+bool analogContinuousRead(adc_continuous_data_t** out,u wait){
+ if(!emit(48,wait,0,(seed+cycleNo)%2))return false;
+ for(u j=0;j<4;j++){
+    adcdata[j].avg_read_raw=emit(49,j,0,(seed*713+cycleNo*49+j*103)&4095);
+    adcdata[j].avg_read_mvolts=emit(50,j,0,(seed*333+cycleNo*74+j*211)%3301);
+ }
+ *out=adcdata;return true;
+}
+struct Storage{
+ byte data[64];
+ bool begin(u n){return emit(51,n,0,seed!=0);}
+ byte read(u i){return emit(52,i,0,data[i]);}
+ void write(u i,u b){data[i]=b;emit(53,i,b);}
+ void commit(){emit(54);}
+} EEPROM;
+long random(long n){return emit(55,n,0,(seed*913+cycleNo*571)%n);}
+struct WifiStub{
+ void softAP(const char* name,const char* pass,u channel,u hidden,u clients,bool ftm){
+    assert(strlen(name)>0&&strlen(pass)>0&&!hidden&&ftm);
+    emit(58,channel,clients);
+ }
+} WiFi;

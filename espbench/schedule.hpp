@@ -1,4 +1,20 @@
 int main(){
+    u rounds=5;
+#ifdef CASE_eeprom_write
+    rounds=65;
+#endif
+#if defined(CASE_TickerBasic) || defined(CASE_TickerParameter) || defined(CASE_Blinker)
+ seed=0;emit(0,0);setup();
+ for(cycleNo=0;cycleNo<125;cycleNo++){emit(0,1);loop();
+#ifdef CASE_TickerBasic
+ if(flipper.cb)flipper.fire();
+#elif defined(CASE_TickerParameter)
+ tickerSetLow.fire(); tickerSetHigh.fire();tickerSetChar.fire();
+#else
+ if(cycleNo==60)changer.fire();if(cycleNo%10==0)toggler.fire();if(blinker.cb)blinker.fire();
+#endif
+ }return 0;
+#endif
  for(seed=0;seed<5;seed++){
     cycleNo=0;
 #ifdef CASE_WireMaster
@@ -10,8 +26,14 @@ int main(){
 #ifdef CASE_GetChipID
     chipId=0;
 #endif
+#ifdef CASE_eeprom_write
+    addr=0;
+#endif
     emit(0,0);setup();
-    for(cycleNo=0;cycleNo<5;cycleNo++){
+    for(cycleNo=0;cycleNo<rounds;cycleNo++){
+#ifdef CASE_AnalogReadContinuous
+        if(cycleNo){emit(0,2);adc_callback();}
+#endif
         emit(0,1);loop();
 #ifdef CASE_WireSlave
         Wire.left=cycleNo*4;emit(0,2,Wire.left);Wire.receive(Wire.left);

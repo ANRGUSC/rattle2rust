@@ -13,7 +13,7 @@ def prepare(name):
     source = fetch(rows[0])
     dest = ROOT.parent / "build/espbench" / name
     dest.mkdir(exist_ok=True, parents=True)
-    for header in ("Arduino.h", "Wire.h", "Ticker.h", "Preferences.h", "EEPROM.h"):
+    for header in ("Arduino.h", "Wire.h", "Ticker.h", "Preferences.h", "EEPROM.h", "WiFi.h"):
         (dest / header).write_text("")
     (dest / "original.cpp").write_text(
         f'#define CASE_{name} 1\n#include "device.hpp"\n#include "{source}"\n#include "schedule.hpp"\n'

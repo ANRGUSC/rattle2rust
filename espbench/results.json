@@ -10,12 +10,42 @@
     "rv32imc": "pass"
   },
   {
+    "sketch": "AnalogReadContinuous",
+    "blob": "5011bebe798d7e4e2335eb038546a29cf25af8e4",
+    "events": 50,
+    "operations": 285,
+    "trace": "8e06527d1c0e49d91f59273ae364394011e15026cc92f6ccc8d162fe4c3149e6",
+    "port": "7a694ebfb99f37ff734e0d263e70e0c46dc0c6e1ffebc23477bfb90fd7a8bfd1",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
     "sketch": "ArduinoStackSize",
     "blob": "c326f0a224d48b75e7017127fef113ae9ac2c1c8",
     "events": 30,
     "operations": 95,
     "trace": "555547044194e1911c4ae15c5c4b9e65c4d0963b86a5a8e7ab66be0c84d7dacb",
     "port": "9000674aea3b464cd27de4022f2ff9158bd451eb431f48ab8c48da51f9d9aab0",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "Blinker",
+    "blob": "0afd2828cadfe4c762461eb1cbb5d7ad49d3cf14",
+    "events": 205,
+    "operations": 159,
+    "trace": "05136e0fabb0786ae97dde7f7e91e7506074ec360303f45a39909ebcb78c7c03",
+    "port": "6107edaf20fedb7d5045dec41d4484d986bccbfd34f7a28d227aa49502a317f9",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "FTM_Responder",
+    "blob": "fd6bf2f3529414f3f092dddcfe2239605124d039",
+    "events": 30,
+    "operations": 40,
+    "trace": "5365501aa7bc68e77f73a02255c04b572eba72fa916459668870a63c201fe924",
+    "port": "92fd170691cf7a386d14f0f777ca8f5fd691dec320c8b00237cbc125f3968b84",
     "rv32im": "pass",
     "rv32imc": "pass"
   },
@@ -36,6 +66,26 @@
     "operations": 50,
     "trace": "b3cdad0293178d1377da48aee74f9999ab4d8050e4d6139f4c0048ef7a59689f",
     "port": "4716644aa8d1d0d842efc768093d56c99021f3cb6f28977998268bc1c0cbac57",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "TickerBasic",
+    "blob": "eb25922613b748266e967e4fd0b8385f1573751f",
+    "events": 246,
+    "operations": 245,
+    "trace": "7d305f6d3bfdc924c8d36c60425235411e971010952f3869d03c9a1ef13ac80c",
+    "port": "11b3f9d07899427e8783cb4cb37ba64bcaaeb52b72e0ddcbcb73c64c8dc84dc1",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "TickerParameter",
+    "blob": "439d0ab8932c499f00339d01b2c95a940d5c06f7",
+    "events": 501,
+    "operations": 379,
+    "trace": "b0fa3442cd6e357e58068cb1370a52f4b1e0cc37b33d051e4591589686d29b45",
+    "port": "fba3cd90e9a6df7634e67ffec30d26f6a5adade498783093224701d0c1510ac6",
     "rv32im": "pass",
     "rv32imc": "pass"
   },
@@ -66,6 +116,16 @@
     "operations": 775,
     "trace": "94ffce8dc523da7cba95a21bf1cb44cebca5c68414d85fbb82d793856343be42",
     "port": "6bc55ab1b5cb34f89d97c60763175215b109d2ea79e1cb760c3fb967bce4bc7f",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "eeprom_write",
+    "blob": "b93146793b0d0af6f98d55c567d5ee397f9d7766",
+    "events": 330,
+    "operations": 3607,
+    "trace": "f4245d7b4c453bb06b25213e182a8981f27324c0923a37cde8ae39a11015695f",
+    "port": "126f87f69325735dba87db004b1fe3e028b167db10c4a863c76a0773b7aacd13",
     "rv32im": "pass",
     "rv32imc": "pass"
   }

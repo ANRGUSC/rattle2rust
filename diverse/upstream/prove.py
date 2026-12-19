@@ -8,6 +8,18 @@ from concurrent.futures import ProcessPoolExecutor
 
 
 def domain(k, x, y, t):
+    if k == "position":
+        return z.Or((x & 65535) != 65535, (y & 65535) != 65535)
+    if k == "lookup":
+        return (x & 255) != (z.LShR(x, 16) & 255)
+    if k == "push":
+        return z.UGE(x & 255, z.LShR(x, 8) & 255)
+    if k == "pop":
+        return z.And(
+            z.UGE(x & 255, z.LShR(x, 8) & 255), z.UGE(x & 255, z.LShR(x, 16) & 255)
+        )
+    if k == "toggle":
+        return z.And(z.ULE(y, t), z.ULE(t, 32))
     if k in ("next", "prev"):
         return z.ULT(x, 17)
     if k in ("depth", "slice"):

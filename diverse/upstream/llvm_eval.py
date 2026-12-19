@@ -17,9 +17,13 @@ def intrinsic(name, x, y):
     op = name.split(".")[1]
     if op == "bswap":
         return z.Concat(*[z.Extract(i + 7, i, x) for i in range(0, x.size(), 8)])
-    if op == "scmp":
+    if op in ("scmp", "ucmp"):
         n = int(name.split(".")[2][1:])
-        return z.If(x < y, bv(-1, n), z.If(x == y, bv(0, n), bv(1, n)))
+        return z.If(
+            z.ULT(x, y) if op == "ucmp" else x < y,
+            bv(-1, n),
+            z.If(x == y, bv(0, n), bv(1, n)),
+        )
     if op in ("umin", "umax", "smin", "smax"):
         return z.If(
             dict(umin=z.ULT(x, y), umax=z.UGT(x, y), smin=x < y, smax=x > y)[op], x, y
@@ -131,8 +135,12 @@ def execute(f, inputs):
         p: (v, z.BoolVal(True)) for p, v in zip(f.arguments, inputs, strict=True)
     }
 
+    slots = {}
+
     def walk(b, env, previous=None, seen=()):
-        demand(b not in seen, "loop")
+        if seen.count(b) >= 3:
+            return bv(0), z.BoolVal(False)
+        entry = env
         env = env.copy()
 
         def val(a):
@@ -144,6 +152,36 @@ def execute(f, inputs):
         def go(dest):
             return walk(dest, env, b, seen + (b,))
 
+        def address(p, n):
+            a, good = val(p)
+            choices = []
+            for start, size in slots.items():
+                for off in range(size - n + 1):
+                    if start + off in env:
+                        choices.append((start + off, a == start + off))
+            pre.append(z.And(good, z.Or(*[hit for _, hit in choices])))
+            return choices
+
+        def read(p, n):
+            v, ok = bv(0, 8 * n), z.BoolVal(False)
+            for a, hit in address(p, n):
+                data, valid = zip(*(env[a + j] for j in range(n)))
+                r = z.Concat(*reversed(data)) if n > 1 else data[0]
+                v = z.If(hit, r, v)
+                ok = z.If(hit, z.And(*valid), ok)
+            return v, ok
+
+        def write(p, v, ok):
+            n = v.size() // 8
+            demand(n * 8 == v.size(), "partial byte")
+            for a, hit in address(p, n):
+                for j in range(n):
+                    old, good = env[a + j]
+                    env[a + j] = (
+                        z.If(hit, z.Extract(j * 8 + 7, j * 8, v), old),
+                        z.If(hit, ok, good),
+                    )
+
         pre = []
         for i in blocks[b]:
             op = i.opcode
@@ -153,6 +191,56 @@ def execute(f, inputs):
             ):
                 continue
             args = list(i.operands)
+            if op == "alloca":
+                demand(
+                    b not in seen and args[0].get_constant_value() == 1,
+                    "dynamic allocation",
+                )
+                ty = str(i).split("alloca ")[1].split(",")[0]
+                size = {"i8": 1, "i32": 4, "[8 x i8]": 8}[ty]
+                start = 256 * (len(slots) + 1)
+                slots[start] = size
+                env[i] = bv(start), z.BoolVal(True)
+                for a in range(start, start + size):
+                    env[a] = (bv(0, 8), z.BoolVal(False))
+                continue
+            if op == "store":
+                write(args[1], *val(args[0]))
+                continue
+            if op == "load" and not isinstance(val(args[0])[0], list):
+                env[i] = read(args[0], i.type.type_width // 8)
+                pre.append(env[i][1])
+                continue
+            if op == "getelementptr" and len(args) == 2:
+                p, pok = val(args[0])
+                idx, good = val(args[1])
+                scale = {"i8": 1, "i32": 4}[str(i).split(", ptr")[0].split()[-1]]
+                off = z.simplify(idx * scale)
+                demand(z.is_bv_value(off) and off.as_long() < 128, "dynamic GEP")
+                v = p + off
+                env[i] = v, z.And(pok, good, z.LShR(v, 8) == z.LShR(p, 8))
+                continue
+            if op == "call":
+                callee = args[-1].name
+                if (
+                    callee.startswith("llvm.lifetime.")
+                    or callee == "llvm.experimental.noalias.scope.decl"
+                ):
+                    continue
+                if callee == "llvm.memmove.p0.p0.i32":
+                    demand(args[3].get_constant_value() == 0, "volatile")
+                    write(args[0], *read(args[1], args[2].get_constant_value()))
+                    continue
+            if op == "switch":
+                expr, good = val(args[0])
+                v, ok = go(args[1])
+                for key, block in zip(args[2::2], args[3::2]):
+                    match = z.simplify(expr == val(key)[0])
+                    if z.is_false(match):
+                        continue
+                    value, valid = go(block)
+                    v, ok = z.If(match, value, v), z.If(match, valid, ok)
+                return v, z.And(*pre, good, ok)
             if op == "getelementptr":
                 table, zero, index = args
                 demand(
@@ -180,7 +268,8 @@ def execute(f, inputs):
                 env[i] = v, good
                 continue
             if op == "phi":
-                env[i] = val(args[list(i.incoming_blocks).index(previous)])
+                incoming = args[list(i.incoming_blocks).index(previous)]
+                env[i] = entry[incoming] if incoming in entry else val(incoming)
                 continue
             if op == "unreachable":
                 return bv(0), z.BoolVal(False)

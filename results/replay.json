@@ -1,0 +1,209 @@
+{
+ "36bd9068fcbbef3001d96fb41dbebc236c909b60ee894014c74b251cc7507453": {
+  "response": "{\n    \"expression\": \"x + 1\"\n}",
+  "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+  "usage": {
+   "prompt_tokens": 124,
+   "completion_tokens": 12,
+   "total_tokens": 136
+  }
+ },
+ "7d24bae1fcdf7c7b7216fe042df37d899217836b810a5cb2f3e116bb8cb272e5": {
+  "response": "{\n    \"expression\": \"if a < b { b } else { a }\"\n}",
+  "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+  "usage": {
+   "prompt_tokens": 130,
+   "completion_tokens": 19,
+   "total_tokens": 149
+  }
+ },
+ "eecb65de2423ecda94a52dd82239f96d1efa676ba4221c0102bfe76e6643ff61": {
+  "response": "{\n    \"expression\": \"x.wrapping_mul(y).wrapping_add(bias)\"\n}",
+  "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+  "usage": {
+   "prompt_tokens": 119,
+   "completion_tokens": 19,
+   "total_tokens": 138
+  }
+ },
+ "2b99590b3b13b1f94c18aff6a44012b5c7559fcd8de9051657bfe9117cdc152e": {
+  "response": "{\n    \"expression\": \"match (header >> 8) & 15 { 1 => 128, 3 => 256, _ => 0 }\"\n}",
+  "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+  "usage": {
+   "prompt_tokens": 128,
+   "completion_tokens": 41,
+   "total_tokens": 169
+  }
+ },
+ "18ca4c1bbba8dbc882379da0938099ae24cfa1bc7c36dcea4363432e66cb3d0b": {
+  "response": "{\n    \"expression\": \"let samples = vec!{a, b, c}.iter().map(|&x| x as u32).collect() + 0\"\n}",
+  "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+  "usage": {
+   "prompt_tokens": 153,
+   "completion_tokens": 38,
+   "total_tokens": 191
+  }
+ },
+ "0188cfc762c738b11f6b402fc4e818d7545c9e6a590505529f71bc500021c674": {
+  "response": "{\n    \"expression\": \"x.midpoint(y)\"\n}",
+  "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+  "usage": {
+   "prompt_tokens": 106,
+   "completion_tokens": 12,
+   "total_tokens": 118
+  }
+ },
+ "b36005546b24bdd68ecabdc1c0680acb44c6d91f93bb637e11fd23d3987dedf1": {
+  "response": "{\n    \"expression\": \"x.midpoint(24)\"\n}",
+  "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+  "usage": {
+   "prompt_tokens": 101,
+   "completion_tokens": 14,
+   "total_tokens": 115
+  }
+ },
+ "a55e1bc886bc8f1f0515e735f65c92ac440b1033b2352d398d8fd4dacc5cf3d4": {
+  "response": "{\n    \"expression\": \"x.midpoint(y) >> 1\"\n}",
+  "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+  "usage": {
+   "prompt_tokens": 103,
+   "completion_tokens": 16,
+   "total_tokens": 119
+  }
+ },
+ "080ed388c46c7105df4d10032a2f8ff15b45f5c50f217aedbfe27d925effaeb7": {
+  "response": "{\n    \"expression\": \"x.midpoint(y).wrapping_add(1)\"\n}",
+  "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+  "usage": {
+   "prompt_tokens": 105,
+   "completion_tokens": 18,
+   "total_tokens": 123
+  }
+ },
+ "466047795d31290add7b0fde91eec4208693dda387f38067b6c4f8fe53daf282": {
+  "response": "{\n    \"expression\": \"x.abs_diff(y)\"\n}",
+  "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+  "usage": {
+   "prompt_tokens": 99,
+   "completion_tokens": 12,
+   "total_tokens": 111
+  }
+ },
+ "063ff05e5ac8850383a585478811a5ac5cb48f939b9e017d086dca106284d2d2": {
+  "response": "{\n    \"expression\": \"x + (y - x) / 2\"\n}",
+  "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+  "usage": {
+   "prompt_tokens": 116,
+   "completion_tokens": 18,
+   "total_tokens": 134
+  }
+ },
+ "256504fbb090d320c067510409ba69ee85aa75c3341d2691555e50fef97e021f": {
+  "response": "{\n    \"expression\": \"x * (x + 1) / 2\"\n}",
+  "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+  "usage": {
+   "prompt_tokens": 111,
+   "completion_tokens": 19,
+   "total_tokens": 130
+  }
+ },
+ "16d294f96b191e9487599328db3167449fdac50f92f87b1e7d71dc4093b52fb5": {
+  "response": "{\n    \"expression\": \"x.midpoint(y) >> 1\"\n}",
+  "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+  "usage": {
+   "prompt_tokens": 113,
+   "completion_tokens": 16,
+   "total_tokens": 129
+  }
+ },
+ "ff3ac6c2adc7d7beb281a9f9d148357404dc0afe77126ebc9455fb717fb04dec": {
+  "response": "{\n    \"expression\": \"x.midpoint(y).wrapping_add(1)\"\n}",
+  "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+  "usage": {
+   "prompt_tokens": 115,
+   "completion_tokens": 18,
+   "total_tokens": 133
+  }
+ },
+ "4c0c10e6c42c00badc2b4d84e36e151be417f15da98571d319697ef7bd7b6a8b": {
+  "response": "{\n    \"expression\": \"x + y\"\n}",
+  "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+  "usage": {
+   "prompt_tokens": 151,
+   "completion_tokens": 11,
+   "total_tokens": 162
+  }
+ },
+ "6ea7d536e0c863c62e4354c26cf00b362e65afe27baa8122584ad1353d03fe4f": {
+  "response": "{\n    \"expression\": \"x * 2\"\n}",
+  "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+  "usage": {
+   "prompt_tokens": 144,
+   "completion_tokens": 12,
+   "total_tokens": 156
+  }
+ },
+ "9ca8cf35a82a0575eb5e8f7237e69d815cf4325df2b96cce26fadd96fc4d9155": {
+  "response": "{\n    \"expression\": \"x * (x + 1) / 2\"\n}",
+  "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+  "usage": {
+   "prompt_tokens": 147,
+   "completion_tokens": 19,
+   "total_tokens": 166
+  }
+ },
+ "9157250b4233fed89e0ff65bc9b68bba8d68173d3fa3405ce09faa8f32238c40": {
+  "response": "{\n    \"expression\": \"((header >> 8) & 15) == 1\"\n}",
+  "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+  "usage": {
+   "prompt_tokens": 143,
+   "completion_tokens": 22,
+   "total_tokens": 165
+  }
+ },
+ "fa4cfa42d5e44776c139c014cd00dff5e9aace0135e0f88137ff0ba0f0ee941a": {
+  "response": "{\n    \"expression\": \"(header >> 8) & 15\"\n}",
+  "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+  "usage": {
+   "prompt_tokens": 166,
+   "completion_tokens": 17,
+   "total_tokens": 183
+  }
+ },
+ "74db1af889aaa1b81e81a24483c29d5ee578dfa309f895840359079a88d9abb6": {
+  "response": "{\n    \"expression\": \"x + y\"\n}",
+  "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+  "usage": {
+   "prompt_tokens": 140,
+   "completion_tokens": 11,
+   "total_tokens": 151
+  }
+ },
+ "7dcd0b97a2fd3e10fc67482a97b1b5c0b838eebc423fc1e9f10cfc403f9e5449": {
+  "response": "{\n    \"expression\": \"x * (y - 1)\"\n}",
+  "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+  "usage": {
+   "prompt_tokens": 141,
+   "completion_tokens": 15,
+   "total_tokens": 156
+  }
+ },
+ "4d8d95c5bd6570d33bc2137f81e7c56526bb614b5816bd3005887d493a030eb8": {
+  "response": "{\n    \"expression\": \"x + (y - 1) % 2\"\n}",
+  "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+  "usage": {
+   "prompt_tokens": 145,
+   "completion_tokens": 19,
+   "total_tokens": 164
+  }
+ },
+ "68c5b060864571e63f9a544f1baa2904da34ec44013510e93a199797207f55f6": {
+  "response": "{\n    \"expression\": \"x + (y - 1) % 2\"\n}",
+  "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+  "usage": {
+   "prompt_tokens": 151,
+   "completion_tokens": 19,
+   "total_tokens": 170
+  }
+ }
+}

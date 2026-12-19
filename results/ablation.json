@@ -1,0 +1,1105 @@
+[
+ {
+  "arm": "A",
+  "name": "increase",
+  "source": "#[total]\npub fn increase(x: u32) -> u32\n    requires { x < 4096 }\n    ensures { result ≡ x + 1 }\n{\n    x + 1\n}\n",
+  "accepted": false,
+  "failure": "rust-lld: error: undefined symbol: core::panicking::panic_const::panic_const_add_overflow::h553166c2c0649b68",
+  "wall_s": 0.11206888100423384,
+  "calls": 1,
+  "retries": 0,
+  "tokens": 136,
+  "api_usd": 0,
+  "history": [
+   {
+    "prompt_hash": "36bd9068fcbbef3001d96fb41dbebc236c909b60ee894014c74b251cc7507453",
+    "response": "{\n    \"expression\": \"x + 1\"\n}",
+    "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "usage": {
+     "prompt_tokens": 124,
+     "completion_tokens": 12,
+     "total_tokens": 136
+    }
+   }
+  ]
+ },
+ {
+  "arm": "A",
+  "name": "greater",
+  "source": "#[total]\npub fn greater(a: u32, b: u32) -> u32\n    ensures { result ≡ cond (ltb a b) b a }\n{\n    if a < b { b } else { a }\n}\n",
+  "accepted": true,
+  "iterations": 0,
+  "proof": null,
+  "rust": "#![no_std]\n// ensures  { result ≡ cond ( ltb a b ) b a }\n#[no_mangle]\npub extern \"C\" fn r2r_greater(a: u32, b: u32) -> u32 { if a < b { b } else { a } }\n",
+  "wall_s": 0.11105421800311888,
+  "calls": 1,
+  "retries": 0,
+  "tokens": 149,
+  "api_usd": 0,
+  "history": [
+   {
+    "prompt_hash": "7d24bae1fcdf7c7b7216fe042df37d899217836b810a5cb2f3e116bb8cb272e5",
+    "response": "{\n    \"expression\": \"if a < b { b } else { a }\"\n}",
+    "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "usage": {
+     "prompt_tokens": 130,
+     "completion_tokens": 19,
+     "total_tokens": 149
+    }
+   }
+  ]
+ },
+ {
+  "arm": "A",
+  "name": "accumulate",
+  "source": "#[total]\npub fn accumulate(x: u32, y: u32, bias: u32) -> u32 {\n    x.wrapping_mul(y).wrapping_add(bias)\n}\n",
+  "accepted": true,
+  "iterations": 0,
+  "proof": null,
+  "rust": "#![no_std]\n#[no_mangle]\npub extern \"C\" fn r2r_accumulate(x: u32, y: u32, bias: u32) -> u32 { x.wrapping_mul(y).wrapping_add(bias) }\n",
+  "wall_s": 0.05096824800421018,
+  "calls": 1,
+  "retries": 0,
+  "tokens": 138,
+  "api_usd": 0,
+  "history": [
+   {
+    "prompt_hash": "eecb65de2423ecda94a52dd82239f96d1efa676ba4221c0102bfe76e6643ff61",
+    "response": "{\n    \"expression\": \"x.wrapping_mul(y).wrapping_add(bias)\"\n}",
+    "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "usage": {
+     "prompt_tokens": 119,
+     "completion_tokens": 19,
+     "total_tokens": 138
+    }
+   }
+  ]
+ },
+ {
+  "arm": "A",
+  "name": "kind",
+  "source": "pub fn kind(header: u32) -> u32 {\n    match (header >> 8) & 15 {\n        1 => 128,\n        3 => 256,\n        _ => 0,\n    }\n}\n",
+  "accepted": true,
+  "iterations": 0,
+  "proof": null,
+  "rust": "#![no_std]\n#[no_mangle]\npub extern \"C\" fn r2r_kind(header: u32) -> u32 { match (header >> 8) & 15 { 1 => 128, 3 => 256, _ => 0 } }\n",
+  "wall_s": 0.3721963779971702,
+  "calls": 1,
+  "retries": 0,
+  "tokens": 169,
+  "api_usd": 0,
+  "history": [
+   {
+    "prompt_hash": "2b99590b3b13b1f94c18aff6a44012b5c7559fcd8de9051657bfe9117cdc152e",
+    "response": "{\n    \"expression\": \"match (header >> 8) & 15 { 1 => 128, 3 => 256, _ => 0 }\"\n}",
+    "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "usage": {
+     "prompt_tokens": 128,
+     "completion_tokens": 41,
+     "total_tokens": 169
+    }
+   }
+  ]
+ },
+ {
+  "arm": "A",
+  "name": "filter",
+  "source": "pub fn filter(a: u32, b: u32, c: u32) -> u32 {\n    let samples = [a, b, c];\n    let mut total = 0;\n    for i in 0..3 {\n        total = total.wrapping_mul(3).wrapping_add(samples[i]);\n    }\n    total\n}\n",
+  "accepted": false,
+  "failure": "unsupported name let",
+  "wall_s": 0.0020328800019342452,
+  "calls": 1,
+  "retries": 0,
+  "tokens": 191,
+  "api_usd": 0,
+  "history": [
+   {
+    "prompt_hash": "18ca4c1bbba8dbc882379da0938099ae24cfa1bc7c36dcea4363432e66cb3d0b",
+    "response": "{\n    \"expression\": \"let samples = vec!{a, b, c}.iter().map(|&x| x as u32).collect() + 0\"\n}",
+    "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "usage": {
+     "prompt_tokens": 153,
+     "completion_tokens": 38,
+     "total_tokens": 191
+    }
+   }
+  ]
+ },
+ {
+  "arm": "A",
+  "name": "center",
+  "source": "#[total]\npub fn center(x: u32, y: u32) -> u32 {\n    x.midpoint(y)\n}\n",
+  "accepted": true,
+  "iterations": 0,
+  "proof": null,
+  "rust": "#![no_std]\n#[no_mangle]\npub extern \"C\" fn r2r_center(x: u32, y: u32) -> u32 { x.midpoint(y) }\n",
+  "wall_s": 0.07180471099854913,
+  "calls": 1,
+  "retries": 0,
+  "tokens": 118,
+  "api_usd": 0,
+  "history": [
+   {
+    "prompt_hash": "0188cfc762c738b11f6b402fc4e818d7545c9e6a590505529f71bc500021c674",
+    "response": "{\n    \"expression\": \"x.midpoint(y)\"\n}",
+    "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "usage": {
+     "prompt_tokens": 106,
+     "completion_tokens": 12,
+     "total_tokens": 118
+    }
+   }
+  ]
+ },
+ {
+  "arm": "A",
+  "name": "smooth",
+  "source": "pub fn smooth(x: u32, y: u32) -> u32 { x.midpoint(24) }\n",
+  "accepted": true,
+  "iterations": 0,
+  "proof": null,
+  "rust": "#![no_std]\n#[no_mangle]\npub extern \"C\" fn r2r_smooth(x: u32, y: u32) -> u32 { x.midpoint(24) }\n",
+  "wall_s": 0.05794656999933068,
+  "calls": 1,
+  "retries": 0,
+  "tokens": 115,
+  "api_usd": 0,
+  "history": [
+   {
+    "prompt_hash": "b36005546b24bdd68ecabdc1c0680acb44c6d91f93bb637e11fd23d3987dedf1",
+    "response": "{\n    \"expression\": \"x.midpoint(24)\"\n}",
+    "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "usage": {
+     "prompt_tokens": 101,
+     "completion_tokens": 14,
+     "total_tokens": 115
+    }
+   }
+  ]
+ },
+ {
+  "arm": "A",
+  "name": "dampen",
+  "source": "pub fn dampen(x: u32, y: u32) -> u32 { x.midpoint(y) >> 1 }\n",
+  "accepted": true,
+  "iterations": 0,
+  "proof": null,
+  "rust": "#![no_std]\n#[no_mangle]\npub extern \"C\" fn r2r_dampen(x: u32, y: u32) -> u32 { x.midpoint(y) >> 1 }\n",
+  "wall_s": 0.049944152000534814,
+  "calls": 1,
+  "retries": 0,
+  "tokens": 119,
+  "api_usd": 0,
+  "history": [
+   {
+    "prompt_hash": "a55e1bc886bc8f1f0515e735f65c92ac440b1033b2352d398d8fd4dacc5cf3d4",
+    "response": "{\n    \"expression\": \"x.midpoint(y) >> 1\"\n}",
+    "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "usage": {
+     "prompt_tokens": 103,
+     "completion_tokens": 16,
+     "total_tokens": 119
+    }
+   }
+  ]
+ },
+ {
+  "arm": "A",
+  "name": "offset",
+  "source": "pub fn offset(x: u32, y: u32) -> u32 { x.midpoint(y).wrapping_add(1) }\n",
+  "accepted": true,
+  "iterations": 0,
+  "proof": null,
+  "rust": "#![no_std]\n#[no_mangle]\npub extern \"C\" fn r2r_offset(x: u32, y: u32) -> u32 { x.midpoint(y).wrapping_add(1) }\n",
+  "wall_s": 0.049515266000526026,
+  "calls": 1,
+  "retries": 0,
+  "tokens": 123,
+  "api_usd": 0,
+  "history": [
+   {
+    "prompt_hash": "080ed388c46c7105df4d10032a2f8ff15b45f5c50f217aedbfe27d925effaeb7",
+    "response": "{\n    \"expression\": \"x.midpoint(y).wrapping_add(1)\"\n}",
+    "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "usage": {
+     "prompt_tokens": 105,
+     "completion_tokens": 18,
+     "total_tokens": 123
+    }
+   }
+  ]
+ },
+ {
+  "arm": "A",
+  "name": "range",
+  "source": "pub fn range(x: u32, y: u32) -> u32 { x.abs_diff(y) }\n",
+  "accepted": true,
+  "iterations": 0,
+  "proof": null,
+  "rust": "#![no_std]\n#[no_mangle]\npub extern \"C\" fn r2r_range(x: u32, y: u32) -> u32 { x.abs_diff(y) }\n",
+  "wall_s": 0.04415301900007762,
+  "calls": 1,
+  "retries": 0,
+  "tokens": 111,
+  "api_usd": 0,
+  "history": [
+   {
+    "prompt_hash": "466047795d31290add7b0fde91eec4208693dda387f38067b6c4f8fe53daf282",
+    "response": "{\n    \"expression\": \"x.abs_diff(y)\"\n}",
+    "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "usage": {
+     "prompt_tokens": 99,
+     "completion_tokens": 12,
+     "total_tokens": 111
+    }
+   }
+  ]
+ },
+ {
+  "arm": "B",
+  "name": "increase",
+  "source": "#[total]\npub fn increase(x: u32) -> u32\n    requires { x < 4096 }\n    ensures { result ≡ x + 1 }\n{\n    x + 1\n}\n",
+  "accepted": true,
+  "iterations": 0,
+  "proof": null,
+  "rust": "#![no_std]\n#![allow(unused_parens,unused_variables,non_snake_case)]\n// requires  { x < 4096 }\n// ensures  { result ≡ x + 1 }\n#[no_mangle]\npub extern \"C\" fn r2r_increase(v_x: u32) -> u32 {\n    (v_x).wrapping_add(1u32)\n}\n",
+  "wall_s": 0.048830549996637274,
+  "calls": 0,
+  "retries": 0,
+  "tokens": 0,
+  "api_usd": 0,
+  "history": []
+ },
+ {
+  "arm": "B",
+  "name": "greater",
+  "source": "#[total]\npub fn greater(a: u32, b: u32) -> u32\n    ensures { result ≡ cond (ltb a b) b a }\n{\n    if a < b { b } else { a }\n}\n",
+  "accepted": true,
+  "iterations": 0,
+  "proof": null,
+  "rust": "#![no_std]\n#![allow(unused_parens,unused_variables,non_snake_case)]\n// ensures  { result ≡ cond ( ltb a b ) b a }\n#[no_mangle]\npub extern \"C\" fn r2r_greater(v_a: u32, v_b: u32) -> u32 {\n    (if (v_a < v_b) { v_b } else { v_a })\n}\n",
+  "wall_s": 0.061031573997752275,
+  "calls": 0,
+  "retries": 0,
+  "tokens": 0,
+  "api_usd": 0,
+  "history": []
+ },
+ {
+  "arm": "B",
+  "name": "accumulate",
+  "source": "#[total]\npub fn accumulate(x: u32, y: u32, bias: u32) -> u32 {\n    x.wrapping_mul(y).wrapping_add(bias)\n}\n",
+  "accepted": true,
+  "iterations": 0,
+  "proof": null,
+  "rust": "#![no_std]\n#![allow(unused_parens,unused_variables,non_snake_case)]\n#[no_mangle]\npub extern \"C\" fn r2r_accumulate(v_x: u32, v_y: u32, v_bias: u32) -> u32 {\n    ((v_x).wrapping_mul(v_y)).wrapping_add(v_bias)\n}\n",
+  "wall_s": 0.04881828199722804,
+  "calls": 0,
+  "retries": 0,
+  "tokens": 0,
+  "api_usd": 0,
+  "history": []
+ },
+ {
+  "arm": "B",
+  "name": "kind",
+  "source": "pub fn kind(header: u32) -> u32 {\n    match (header >> 8) & 15 {\n        1 => 128,\n        3 => 256,\n        _ => 0,\n    }\n}\n",
+  "accepted": true,
+  "iterations": 0,
+  "proof": null,
+  "rust": "#![no_std]\n#![allow(unused_parens,unused_variables,non_snake_case)]\n#[no_mangle]\npub extern \"C\" fn r2r_kind(v_header: u32) -> u32 {\n    (if (((v_header >> 8u32) & 15u32) == 1u32) { 128u32 } else { (if (((v_header >> 8u32) & 15u32) == 3u32) { 256u32 } else { 0u32 }) })\n}\n",
+  "wall_s": 0.05344435200095177,
+  "calls": 0,
+  "retries": 0,
+  "tokens": 0,
+  "api_usd": 0,
+  "history": []
+ },
+ {
+  "arm": "B",
+  "name": "filter",
+  "source": "pub fn filter(a: u32, b: u32, c: u32) -> u32 {\n    let samples = [a, b, c];\n    let mut total = 0;\n    for i in 0..3 {\n        total = total.wrapping_mul(3).wrapping_add(samples[i]);\n    }\n    total\n}\n",
+  "accepted": true,
+  "iterations": 0,
+  "proof": null,
+  "rust": "#![no_std]\n#![allow(unused_parens,unused_variables,non_snake_case)]\n#[no_mangle]\npub extern \"C\" fn r2r_filter(v_a: u32, v_b: u32, v_c: u32) -> u32 {\n    ((((((0u32).wrapping_mul(3u32)).wrapping_add(v_a)).wrapping_mul(3u32)).wrapping_add(v_b)).wrapping_mul(3u32)).wrapping_add(v_c)\n}\n",
+  "wall_s": 0.05153463099850342,
+  "calls": 0,
+  "retries": 0,
+  "tokens": 0,
+  "api_usd": 0,
+  "history": []
+ },
+ {
+  "arm": "B",
+  "name": "center",
+  "source": "#[total]\npub fn center(x: u32, y: u32) -> u32 {\n    x.midpoint(y)\n}\n",
+  "accepted": false,
+  "failure": "unresolved rule",
+  "wall_s": 0.0008540449998690747,
+  "calls": 0,
+  "retries": 0,
+  "tokens": 0,
+  "api_usd": 0,
+  "history": []
+ },
+ {
+  "arm": "B",
+  "name": "smooth",
+  "source": "pub fn smooth(x: u32, y: u32) -> u32 { x.midpoint(24) }\n",
+  "accepted": false,
+  "failure": "unresolved rule",
+  "wall_s": 0.0009775520011316985,
+  "calls": 0,
+  "retries": 0,
+  "tokens": 0,
+  "api_usd": 0,
+  "history": []
+ },
+ {
+  "arm": "B",
+  "name": "dampen",
+  "source": "pub fn dampen(x: u32, y: u32) -> u32 { x.midpoint(y) >> 1 }\n",
+  "accepted": false,
+  "failure": "unresolved rule",
+  "wall_s": 0.0012623209986486472,
+  "calls": 0,
+  "retries": 0,
+  "tokens": 0,
+  "api_usd": 0,
+  "history": []
+ },
+ {
+  "arm": "B",
+  "name": "offset",
+  "source": "pub fn offset(x: u32, y: u32) -> u32 { x.midpoint(y).wrapping_add(1) }\n",
+  "accepted": false,
+  "failure": "unresolved rule",
+  "wall_s": 0.0008130139976856299,
+  "calls": 0,
+  "retries": 0,
+  "tokens": 0,
+  "api_usd": 0,
+  "history": []
+ },
+ {
+  "arm": "B",
+  "name": "range",
+  "source": "pub fn range(x: u32, y: u32) -> u32 { x.abs_diff(y) }\n",
+  "accepted": true,
+  "iterations": 0,
+  "proof": null,
+  "rust": "#![no_std]\n#![allow(unused_parens,unused_variables,non_snake_case)]\n#[no_mangle]\npub extern \"C\" fn r2r_range(v_x: u32, v_y: u32) -> u32 {\n    (if v_x < v_y { (v_y).wrapping_sub(v_x) } else { (v_x).wrapping_sub(v_y) })\n}\n",
+  "wall_s": 0.04890214199986076,
+  "calls": 0,
+  "retries": 0,
+  "tokens": 0,
+  "api_usd": 0,
+  "history": []
+ },
+ {
+  "arm": "C",
+  "name": "increase",
+  "source": "#[total]\npub fn increase(x: u32) -> u32\n    requires { x < 4096 }\n    ensures { result ≡ x + 1 }\n{\n    x + 1\n}\n",
+  "accepted": true,
+  "iterations": 0,
+  "proof": null,
+  "rust": "#![no_std]\n#![allow(unused_parens,unused_variables,non_snake_case)]\n// requires  { x < 4096 }\n// ensures  { result ≡ x + 1 }\n#[no_mangle]\npub extern \"C\" fn r2r_increase(v_x: u32) -> u32 {\n    (v_x).wrapping_add(1u32)\n}\n",
+  "wall_s": 0.051294134005729575,
+  "calls": 0,
+  "retries": 0,
+  "tokens": 0,
+  "api_usd": 0,
+  "history": []
+ },
+ {
+  "arm": "C",
+  "name": "greater",
+  "source": "#[total]\npub fn greater(a: u32, b: u32) -> u32\n    ensures { result ≡ cond (ltb a b) b a }\n{\n    if a < b { b } else { a }\n}\n",
+  "accepted": true,
+  "iterations": 0,
+  "proof": null,
+  "rust": "#![no_std]\n#![allow(unused_parens,unused_variables,non_snake_case)]\n// ensures  { result ≡ cond ( ltb a b ) b a }\n#[no_mangle]\npub extern \"C\" fn r2r_greater(v_a: u32, v_b: u32) -> u32 {\n    (if (v_a < v_b) { v_b } else { v_a })\n}\n",
+  "wall_s": 0.059523073003219906,
+  "calls": 0,
+  "retries": 0,
+  "tokens": 0,
+  "api_usd": 0,
+  "history": []
+ },
+ {
+  "arm": "C",
+  "name": "accumulate",
+  "source": "#[total]\npub fn accumulate(x: u32, y: u32, bias: u32) -> u32 {\n    x.wrapping_mul(y).wrapping_add(bias)\n}\n",
+  "accepted": true,
+  "iterations": 0,
+  "proof": null,
+  "rust": "#![no_std]\n#![allow(unused_parens,unused_variables,non_snake_case)]\n#[no_mangle]\npub extern \"C\" fn r2r_accumulate(v_x: u32, v_y: u32, v_bias: u32) -> u32 {\n    ((v_x).wrapping_mul(v_y)).wrapping_add(v_bias)\n}\n",
+  "wall_s": 0.05243435000011232,
+  "calls": 0,
+  "retries": 0,
+  "tokens": 0,
+  "api_usd": 0,
+  "history": []
+ },
+ {
+  "arm": "C",
+  "name": "kind",
+  "source": "pub fn kind(header: u32) -> u32 {\n    match (header >> 8) & 15 {\n        1 => 128,\n        3 => 256,\n        _ => 0,\n    }\n}\n",
+  "accepted": true,
+  "iterations": 0,
+  "proof": null,
+  "rust": "#![no_std]\n#![allow(unused_parens,unused_variables,non_snake_case)]\n#[no_mangle]\npub extern \"C\" fn r2r_kind(v_header: u32) -> u32 {\n    (if (((v_header >> 8u32) & 15u32) == 1u32) { 128u32 } else { (if (((v_header >> 8u32) & 15u32) == 3u32) { 256u32 } else { 0u32 }) })\n}\n",
+  "wall_s": 0.05112452899629716,
+  "calls": 0,
+  "retries": 0,
+  "tokens": 0,
+  "api_usd": 0,
+  "history": []
+ },
+ {
+  "arm": "C",
+  "name": "filter",
+  "source": "pub fn filter(a: u32, b: u32, c: u32) -> u32 {\n    let samples = [a, b, c];\n    let mut total = 0;\n    for i in 0..3 {\n        total = total.wrapping_mul(3).wrapping_add(samples[i]);\n    }\n    total\n}\n",
+  "accepted": true,
+  "iterations": 0,
+  "proof": null,
+  "rust": "#![no_std]\n#![allow(unused_parens,unused_variables,non_snake_case)]\n#[no_mangle]\npub extern \"C\" fn r2r_filter(v_a: u32, v_b: u32, v_c: u32) -> u32 {\n    ((((((0u32).wrapping_mul(3u32)).wrapping_add(v_a)).wrapping_mul(3u32)).wrapping_add(v_b)).wrapping_mul(3u32)).wrapping_add(v_c)\n}\n",
+  "wall_s": 0.06297982099931687,
+  "calls": 0,
+  "retries": 0,
+  "tokens": 0,
+  "api_usd": 0,
+  "history": []
+ },
+ {
+  "arm": "C",
+  "name": "center",
+  "source": "#[total]\npub fn center(x: u32, y: u32) -> u32 {\n    x.midpoint(y)\n}\n",
+  "accepted": false,
+  "failure": "safety, contract or equivalence check failed: [y = 1311817732, x = 3221225472]",
+  "wall_s": 0.006631905001995619,
+  "calls": 1,
+  "retries": 0,
+  "tokens": 134,
+  "api_usd": 0,
+  "history": [
+   {
+    "prompt_hash": "063ff05e5ac8850383a585478811a5ac5cb48f939b9e017d086dca106284d2d2",
+    "response": "{\n    \"expression\": \"x + (y - x) / 2\"\n}",
+    "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "usage": {
+     "prompt_tokens": 116,
+     "completion_tokens": 18,
+     "total_tokens": 134
+    }
+   }
+  ]
+ },
+ {
+  "arm": "C",
+  "name": "smooth",
+  "source": "pub fn smooth(x: u32, y: u32) -> u32 { x.midpoint(24) }\n",
+  "accepted": false,
+  "failure": "safety, contract or equivalence check failed: [x = 4294967295]",
+  "wall_s": 0.008703904000867624,
+  "calls": 1,
+  "retries": 0,
+  "tokens": 130,
+  "api_usd": 0,
+  "history": [
+   {
+    "prompt_hash": "256504fbb090d320c067510409ba69ee85aa75c3341d2691555e50fef97e021f",
+    "response": "{\n    \"expression\": \"x * (x + 1) / 2\"\n}",
+    "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "usage": {
+     "prompt_tokens": 111,
+     "completion_tokens": 19,
+     "total_tokens": 130
+    }
+   }
+  ]
+ },
+ {
+  "arm": "C",
+  "name": "dampen",
+  "source": "pub fn dampen(x: u32, y: u32) -> u32 { x.midpoint(y) >> 1 }\n",
+  "accepted": true,
+  "iterations": 0,
+  "proof": null,
+  "rust": "#![no_std]\n#![allow(unused_parens,unused_variables,non_snake_case)]\n#[no_mangle]\npub extern \"C\" fn r2r_dampen(v_x: u32, v_y: u32) -> u32 {\n    ((v_x).midpoint(v_y) >> 1u32)\n}\n",
+  "wall_s": 0.051260043001093436,
+  "calls": 1,
+  "retries": 0,
+  "tokens": 129,
+  "api_usd": 0,
+  "history": [
+   {
+    "prompt_hash": "16d294f96b191e9487599328db3167449fdac50f92f87b1e7d71dc4093b52fb5",
+    "response": "{\n    \"expression\": \"x.midpoint(y) >> 1\"\n}",
+    "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "usage": {
+     "prompt_tokens": 113,
+     "completion_tokens": 16,
+     "total_tokens": 129
+    }
+   }
+  ]
+ },
+ {
+  "arm": "C",
+  "name": "offset",
+  "source": "pub fn offset(x: u32, y: u32) -> u32 { x.midpoint(y).wrapping_add(1) }\n",
+  "accepted": true,
+  "iterations": 0,
+  "proof": null,
+  "rust": "#![no_std]\n#![allow(unused_parens,unused_variables,non_snake_case)]\n#[no_mangle]\npub extern \"C\" fn r2r_offset(v_x: u32, v_y: u32) -> u32 {\n    ((v_x).midpoint(v_y)).wrapping_add(1u32)\n}\n",
+  "wall_s": 0.04304308699647663,
+  "calls": 1,
+  "retries": 0,
+  "tokens": 133,
+  "api_usd": 0,
+  "history": [
+   {
+    "prompt_hash": "ff3ac6c2adc7d7beb281a9f9d148357404dc0afe77126ebc9455fb717fb04dec",
+    "response": "{\n    \"expression\": \"x.midpoint(y).wrapping_add(1)\"\n}",
+    "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "usage": {
+     "prompt_tokens": 115,
+     "completion_tokens": 18,
+     "total_tokens": 133
+    }
+   }
+  ]
+ },
+ {
+  "arm": "C",
+  "name": "range",
+  "source": "pub fn range(x: u32, y: u32) -> u32 { x.abs_diff(y) }\n",
+  "accepted": true,
+  "iterations": 0,
+  "proof": null,
+  "rust": "#![no_std]\n#![allow(unused_parens,unused_variables,non_snake_case)]\n#[no_mangle]\npub extern \"C\" fn r2r_range(v_x: u32, v_y: u32) -> u32 {\n    (if v_x < v_y { (v_y).wrapping_sub(v_x) } else { (v_x).wrapping_sub(v_y) })\n}\n",
+  "wall_s": 0.044468097999924794,
+  "calls": 0,
+  "retries": 0,
+  "tokens": 0,
+  "api_usd": 0,
+  "history": []
+ },
+ {
+  "arm": "D",
+  "name": "increase",
+  "source": "#[total]\npub fn increase(x: u32) -> u32\n    requires { x < 4096 }\n    ensures { result ≡ x + 1 }\n{\n    x + 1\n}\n",
+  "accepted": true,
+  "iterations": 0,
+  "proof": null,
+  "rust": "#![no_std]\n#![allow(unused_parens,unused_variables,non_snake_case)]\n// requires  { x < 4096 }\n// ensures  { result ≡ x + 1 }\n#[no_mangle]\npub extern \"C\" fn r2r_increase(v_x: u32) -> u32 {\n    (v_x).wrapping_add(1u32)\n}\n",
+  "wall_s": 0.05067966299975524,
+  "calls": 0,
+  "retries": 0,
+  "tokens": 0,
+  "api_usd": 0,
+  "history": []
+ },
+ {
+  "arm": "D",
+  "name": "greater",
+  "source": "#[total]\npub fn greater(a: u32, b: u32) -> u32\n    ensures { result ≡ cond (ltb a b) b a }\n{\n    if a < b { b } else { a }\n}\n",
+  "accepted": true,
+  "iterations": 0,
+  "proof": null,
+  "rust": "#![no_std]\n#![allow(unused_parens,unused_variables,non_snake_case)]\n// ensures  { result ≡ cond ( ltb a b ) b a }\n#[no_mangle]\npub extern \"C\" fn r2r_greater(v_a: u32, v_b: u32) -> u32 {\n    (if (v_a < v_b) { v_b } else { v_a })\n}\n",
+  "wall_s": 0.07035909700061893,
+  "calls": 0,
+  "retries": 0,
+  "tokens": 0,
+  "api_usd": 0,
+  "history": []
+ },
+ {
+  "arm": "D",
+  "name": "accumulate",
+  "source": "#[total]\npub fn accumulate(x: u32, y: u32, bias: u32) -> u32 {\n    x.wrapping_mul(y).wrapping_add(bias)\n}\n",
+  "accepted": true,
+  "iterations": 0,
+  "proof": null,
+  "rust": "#![no_std]\n#![allow(unused_parens,unused_variables,non_snake_case)]\n#[no_mangle]\npub extern \"C\" fn r2r_accumulate(v_x: u32, v_y: u32, v_bias: u32) -> u32 {\n    ((v_x).wrapping_mul(v_y)).wrapping_add(v_bias)\n}\n",
+  "wall_s": 0.04970415100251557,
+  "calls": 0,
+  "retries": 0,
+  "tokens": 0,
+  "api_usd": 0,
+  "history": []
+ },
+ {
+  "arm": "D",
+  "name": "kind",
+  "source": "pub fn kind(header: u32) -> u32 {\n    match (header >> 8) & 15 {\n        1 => 128,\n        3 => 256,\n        _ => 0,\n    }\n}\n",
+  "accepted": true,
+  "iterations": 0,
+  "proof": null,
+  "rust": "#![no_std]\n#![allow(unused_parens,unused_variables,non_snake_case)]\n#[no_mangle]\npub extern \"C\" fn r2r_kind(v_header: u32) -> u32 {\n    (if (((v_header >> 8u32) & 15u32) == 1u32) { 128u32 } else { (if (((v_header >> 8u32) & 15u32) == 3u32) { 256u32 } else { 0u32 }) })\n}\n",
+  "wall_s": 0.04616786500264425,
+  "calls": 0,
+  "retries": 0,
+  "tokens": 0,
+  "api_usd": 0,
+  "history": []
+ },
+ {
+  "arm": "D",
+  "name": "filter",
+  "source": "pub fn filter(a: u32, b: u32, c: u32) -> u32 {\n    let samples = [a, b, c];\n    let mut total = 0;\n    for i in 0..3 {\n        total = total.wrapping_mul(3).wrapping_add(samples[i]);\n    }\n    total\n}\n",
+  "accepted": true,
+  "iterations": 0,
+  "proof": null,
+  "rust": "#![no_std]\n#![allow(unused_parens,unused_variables,non_snake_case)]\n#[no_mangle]\npub extern \"C\" fn r2r_filter(v_a: u32, v_b: u32, v_c: u32) -> u32 {\n    ((((((0u32).wrapping_mul(3u32)).wrapping_add(v_a)).wrapping_mul(3u32)).wrapping_add(v_b)).wrapping_mul(3u32)).wrapping_add(v_c)\n}\n",
+  "wall_s": 0.04763001800165512,
+  "calls": 0,
+  "retries": 0,
+  "tokens": 0,
+  "api_usd": 0,
+  "history": []
+ },
+ {
+  "arm": "D",
+  "name": "center",
+  "source": "#[total]\npub fn center(x: u32, y: u32) -> u32 {\n    x.midpoint(y)\n}\n",
+  "accepted": false,
+  "failure": "Overflow, contract violation or inequivalence. Avoid unchecked arithmetic. Previous response: {",
+  "wall_s": 9.836897748005867,
+  "calls": 3,
+  "retries": 2,
+  "tokens": 452,
+  "api_usd": 0,
+  "history": [
+   {
+    "prompt_hash": "063ff05e5ac8850383a585478811a5ac5cb48f939b9e017d086dca106284d2d2",
+    "response": "{\n    \"expression\": \"x + (y - x) / 2\"\n}",
+    "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "usage": {
+     "prompt_tokens": 116,
+     "completion_tokens": 18,
+     "total_tokens": 134
+    }
+   },
+   {
+    "prompt_hash": "4c0c10e6c42c00badc2b4d84e36e151be417f15da98571d319697ef7bd7b6a8b",
+    "response": "{\n    \"expression\": \"x + y\"\n}",
+    "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "usage": {
+     "prompt_tokens": 151,
+     "completion_tokens": 11,
+     "total_tokens": 162
+    }
+   },
+   {
+    "prompt_hash": "6ea7d536e0c863c62e4354c26cf00b362e65afe27baa8122584ad1353d03fe4f",
+    "response": "{\n    \"expression\": \"x * 2\"\n}",
+    "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "usage": {
+     "prompt_tokens": 144,
+     "completion_tokens": 12,
+     "total_tokens": 156
+    }
+   }
+  ]
+ },
+ {
+  "arm": "D",
+  "name": "smooth",
+  "source": "pub fn smooth(x: u32, y: u32) -> u32 { x.midpoint(24) }\n",
+  "accepted": false,
+  "failure": "Overflow, contract violation or inequivalence. Avoid unchecked arithmetic. Previous response: {",
+  "wall_s": 5.763274591001391,
+  "calls": 3,
+  "retries": 2,
+  "tokens": 462,
+  "api_usd": 0,
+  "history": [
+   {
+    "prompt_hash": "256504fbb090d320c067510409ba69ee85aa75c3341d2691555e50fef97e021f",
+    "response": "{\n    \"expression\": \"x * (x + 1) / 2\"\n}",
+    "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "usage": {
+     "prompt_tokens": 111,
+     "completion_tokens": 19,
+     "total_tokens": 130
+    }
+   },
+   {
+    "prompt_hash": "9ca8cf35a82a0575eb5e8f7237e69d815cf4325df2b96cce26fadd96fc4d9155",
+    "response": "{\n    \"expression\": \"x * (x + 1) / 2\"\n}",
+    "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "usage": {
+     "prompt_tokens": 147,
+     "completion_tokens": 19,
+     "total_tokens": 166
+    }
+   },
+   {
+    "prompt_hash": "9ca8cf35a82a0575eb5e8f7237e69d815cf4325df2b96cce26fadd96fc4d9155",
+    "response": "{\n    \"expression\": \"x * (x + 1) / 2\"\n}",
+    "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "usage": {
+     "prompt_tokens": 147,
+     "completion_tokens": 19,
+     "total_tokens": 166
+    }
+   }
+  ]
+ },
+ {
+  "arm": "D",
+  "name": "dampen",
+  "source": "pub fn dampen(x: u32, y: u32) -> u32 { x.midpoint(y) >> 1 }\n",
+  "accepted": true,
+  "iterations": 0,
+  "proof": null,
+  "rust": "#![no_std]\n#![allow(unused_parens,unused_variables,non_snake_case)]\n#[no_mangle]\npub extern \"C\" fn r2r_dampen(v_x: u32, v_y: u32) -> u32 {\n    ((v_x).midpoint(v_y) >> 1u32)\n}\n",
+  "wall_s": 0.06697950400121044,
+  "calls": 1,
+  "retries": 0,
+  "tokens": 129,
+  "api_usd": 0,
+  "history": [
+   {
+    "prompt_hash": "16d294f96b191e9487599328db3167449fdac50f92f87b1e7d71dc4093b52fb5",
+    "response": "{\n    \"expression\": \"x.midpoint(y) >> 1\"\n}",
+    "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "usage": {
+     "prompt_tokens": 113,
+     "completion_tokens": 16,
+     "total_tokens": 129
+    }
+   }
+  ]
+ },
+ {
+  "arm": "D",
+  "name": "offset",
+  "source": "pub fn offset(x: u32, y: u32) -> u32 { x.midpoint(y).wrapping_add(1) }\n",
+  "accepted": true,
+  "iterations": 0,
+  "proof": null,
+  "rust": "#![no_std]\n#![allow(unused_parens,unused_variables,non_snake_case)]\n#[no_mangle]\npub extern \"C\" fn r2r_offset(v_x: u32, v_y: u32) -> u32 {\n    ((v_x).midpoint(v_y)).wrapping_add(1u32)\n}\n",
+  "wall_s": 0.07082521799748065,
+  "calls": 1,
+  "retries": 0,
+  "tokens": 133,
+  "api_usd": 0,
+  "history": [
+   {
+    "prompt_hash": "ff3ac6c2adc7d7beb281a9f9d148357404dc0afe77126ebc9455fb717fb04dec",
+    "response": "{\n    \"expression\": \"x.midpoint(y).wrapping_add(1)\"\n}",
+    "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "usage": {
+     "prompt_tokens": 115,
+     "completion_tokens": 18,
+     "total_tokens": 133
+    }
+   }
+  ]
+ },
+ {
+  "arm": "D",
+  "name": "range",
+  "source": "pub fn range(x: u32, y: u32) -> u32 { x.abs_diff(y) }\n",
+  "accepted": true,
+  "iterations": 0,
+  "proof": null,
+  "rust": "#![no_std]\n#![allow(unused_parens,unused_variables,non_snake_case)]\n#[no_mangle]\npub extern \"C\" fn r2r_range(v_x: u32, v_y: u32) -> u32 {\n    (if v_x < v_y { (v_y).wrapping_sub(v_x) } else { (v_x).wrapping_sub(v_y) })\n}\n",
+  "wall_s": 0.0505039370036684,
+  "calls": 0,
+  "retries": 0,
+  "tokens": 0,
+  "api_usd": 0,
+  "history": []
+ },
+ {
+  "arm": "E",
+  "name": "increase",
+  "source": "#[total]\npub fn increase(x: u32) -> u32\n    requires { x < 4096 }\n    ensures { result ≡ x + 1 }\n{\n    x + 1\n}\n",
+  "accepted": true,
+  "iterations": 0,
+  "proof": "application",
+  "rust": "#![no_std]\n#![allow(unused_parens,unused_variables,non_snake_case)]\n// requires  { x < 4096 }\n// ensures  { result ≡ x + 1 }\n#[no_mangle]\npub extern \"C\" fn r2r_increase(v_x: u32) -> u32 {\n    (v_x).wrapping_add(1u32)\n}\n",
+  "wall_s": 1.731823013004032,
+  "calls": 0,
+  "retries": 0,
+  "tokens": 0,
+  "api_usd": 0,
+  "history": []
+ },
+ {
+  "arm": "E",
+  "name": "greater",
+  "source": "#[total]\npub fn greater(a: u32, b: u32) -> u32\n    ensures { result ≡ cond (ltb a b) b a }\n{\n    if a < b { b } else { a }\n}\n",
+  "accepted": true,
+  "iterations": 0,
+  "proof": "application",
+  "rust": "#![no_std]\n#![allow(unused_parens,unused_variables,non_snake_case)]\n// ensures  { result ≡ cond ( ltb a b ) b a }\n#[no_mangle]\npub extern \"C\" fn r2r_greater(v_a: u32, v_b: u32) -> u32 {\n    (if (v_a < v_b) { v_b } else { v_a })\n}\n",
+  "wall_s": 1.6031263949989807,
+  "calls": 0,
+  "retries": 0,
+  "tokens": 0,
+  "api_usd": 0,
+  "history": []
+ },
+ {
+  "arm": "E",
+  "name": "accumulate",
+  "source": "#[total]\npub fn accumulate(x: u32, y: u32, bias: u32) -> u32 {\n    x.wrapping_mul(y).wrapping_add(bias)\n}\n",
+  "accepted": true,
+  "iterations": 0,
+  "proof": "application",
+  "rust": "#![no_std]\n#![allow(unused_parens,unused_variables,non_snake_case)]\n#[no_mangle]\npub extern \"C\" fn r2r_accumulate(v_x: u32, v_y: u32, v_bias: u32) -> u32 {\n    ((v_x).wrapping_mul(v_y)).wrapping_add(v_bias)\n}\n",
+  "wall_s": 1.5776635439979145,
+  "calls": 0,
+  "retries": 0,
+  "tokens": 0,
+  "api_usd": 0,
+  "history": []
+ },
+ {
+  "arm": "E",
+  "name": "kind",
+  "source": "pub fn kind(header: u32) -> u32 {\n    match (header >> 8) & 15 {\n        1 => 128,\n        3 => 256,\n        _ => 0,\n    }\n}\n",
+  "accepted": false,
+  "failure": "RV mismatch (256,): 1 expected 128 Previous response: {",
+  "wall_s": 66.78992899900186,
+  "calls": 2,
+  "retries": 1,
+  "tokens": 348,
+  "api_usd": 0,
+  "history": [
+   {
+    "prompt_hash": "9157250b4233fed89e0ff65bc9b68bba8d68173d3fa3405ce09faa8f32238c40",
+    "response": "{\n    \"expression\": \"((header >> 8) & 15) == 1\"\n}",
+    "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "usage": {
+     "prompt_tokens": 143,
+     "completion_tokens": 22,
+     "total_tokens": 165
+    }
+   },
+   {
+    "prompt_hash": "fa4cfa42d5e44776c139c014cd00dff5e9aace0135e0f88137ff0ba0f0ee941a",
+    "response": "{\n    \"expression\": \"(header >> 8) & 15\"\n}",
+    "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "usage": {
+     "prompt_tokens": 166,
+     "completion_tokens": 17,
+     "total_tokens": 183
+    }
+   }
+  ]
+ },
+ {
+  "arm": "E",
+  "name": "filter",
+  "source": "pub fn filter(a: u32, b: u32, c: u32) -> u32 {\n    let samples = [a, b, c];\n    let mut total = 0;\n    for i in 0..3 {\n        total = total.wrapping_mul(3).wrapping_add(samples[i]);\n    }\n    total\n}\n",
+  "accepted": true,
+  "iterations": 0,
+  "proof": "application",
+  "rust": "#![no_std]\n#![allow(unused_parens,unused_variables,non_snake_case)]\n#[no_mangle]\npub extern \"C\" fn r2r_filter(v_a: u32, v_b: u32, v_c: u32) -> u32 {\n    ((((((0u32).wrapping_mul(3u32)).wrapping_add(v_a)).wrapping_mul(3u32)).wrapping_add(v_b)).wrapping_mul(3u32)).wrapping_add(v_c)\n}\n",
+  "wall_s": 4.384960944997147,
+  "calls": 0,
+  "retries": 0,
+  "tokens": 0,
+  "api_usd": 0,
+  "history": []
+ },
+ {
+  "arm": "E",
+  "name": "center",
+  "source": "#[total]\npub fn center(x: u32, y: u32) -> u32 {\n    x.midpoint(y)\n}\n",
+  "accepted": false,
+  "failure": "Overflow, contract violation or inequivalence. Avoid unchecked arithmetic. Previous response: {",
+  "wall_s": 0.009035230003064498,
+  "calls": 3,
+  "retries": 2,
+  "tokens": 452,
+  "api_usd": 0,
+  "history": [
+   {
+    "prompt_hash": "063ff05e5ac8850383a585478811a5ac5cb48f939b9e017d086dca106284d2d2",
+    "response": "{\n    \"expression\": \"x + (y - x) / 2\"\n}",
+    "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "usage": {
+     "prompt_tokens": 116,
+     "completion_tokens": 18,
+     "total_tokens": 134
+    }
+   },
+   {
+    "prompt_hash": "4c0c10e6c42c00badc2b4d84e36e151be417f15da98571d319697ef7bd7b6a8b",
+    "response": "{\n    \"expression\": \"x + y\"\n}",
+    "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "usage": {
+     "prompt_tokens": 151,
+     "completion_tokens": 11,
+     "total_tokens": 162
+    }
+   },
+   {
+    "prompt_hash": "6ea7d536e0c863c62e4354c26cf00b362e65afe27baa8122584ad1353d03fe4f",
+    "response": "{\n    \"expression\": \"x * 2\"\n}",
+    "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "usage": {
+     "prompt_tokens": 144,
+     "completion_tokens": 12,
+     "total_tokens": 156
+    }
+   }
+  ]
+ },
+ {
+  "arm": "E",
+  "name": "smooth",
+  "source": "pub fn smooth(x: u32, y: u32) -> u32 { x.midpoint(24) }\n",
+  "accepted": false,
+  "failure": "Overflow, contract violation or inequivalence. Avoid unchecked arithmetic. Previous response: {",
+  "wall_s": 0.0257801150000887,
+  "calls": 3,
+  "retries": 2,
+  "tokens": 462,
+  "api_usd": 0,
+  "history": [
+   {
+    "prompt_hash": "256504fbb090d320c067510409ba69ee85aa75c3341d2691555e50fef97e021f",
+    "response": "{\n    \"expression\": \"x * (x + 1) / 2\"\n}",
+    "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "usage": {
+     "prompt_tokens": 111,
+     "completion_tokens": 19,
+     "total_tokens": 130
+    }
+   },
+   {
+    "prompt_hash": "9ca8cf35a82a0575eb5e8f7237e69d815cf4325df2b96cce26fadd96fc4d9155",
+    "response": "{\n    \"expression\": \"x * (x + 1) / 2\"\n}",
+    "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "usage": {
+     "prompt_tokens": 147,
+     "completion_tokens": 19,
+     "total_tokens": 166
+    }
+   },
+   {
+    "prompt_hash": "9ca8cf35a82a0575eb5e8f7237e69d815cf4325df2b96cce26fadd96fc4d9155",
+    "response": "{\n    \"expression\": \"x * (x + 1) / 2\"\n}",
+    "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "usage": {
+     "prompt_tokens": 147,
+     "completion_tokens": 19,
+     "total_tokens": 166
+    }
+   }
+  ]
+ },
+ {
+  "arm": "E",
+  "name": "dampen",
+  "source": "pub fn dampen(x: u32, y: u32) -> u32 { x.midpoint(y) >> 1 }\n",
+  "accepted": false,
+  "failure": "Overflow, contract violation or inequivalence. Avoid unchecked arithmetic. Previous response: {",
+  "wall_s": 42.62146079500235,
+  "calls": 3,
+  "retries": 2,
+  "tokens": 436,
+  "api_usd": 0,
+  "history": [
+   {
+    "prompt_hash": "16d294f96b191e9487599328db3167449fdac50f92f87b1e7d71dc4093b52fb5",
+    "response": "{\n    \"expression\": \"x.midpoint(y) >> 1\"\n}",
+    "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "usage": {
+     "prompt_tokens": 113,
+     "completion_tokens": 16,
+     "total_tokens": 129
+    }
+   },
+   {
+    "prompt_hash": "74db1af889aaa1b81e81a24483c29d5ee578dfa309f895840359079a88d9abb6",
+    "response": "{\n    \"expression\": \"x + y\"\n}",
+    "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "usage": {
+     "prompt_tokens": 140,
+     "completion_tokens": 11,
+     "total_tokens": 151
+    }
+   },
+   {
+    "prompt_hash": "7dcd0b97a2fd3e10fc67482a97b1b5c0b838eebc423fc1e9f10cfc403f9e5449",
+    "response": "{\n    \"expression\": \"x * (y - 1)\"\n}",
+    "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "usage": {
+     "prompt_tokens": 141,
+     "completion_tokens": 15,
+     "total_tokens": 156
+    }
+   }
+  ]
+ },
+ {
+  "arm": "E",
+  "name": "offset",
+  "source": "pub fn offset(x: u32, y: u32) -> u32 { x.midpoint(y).wrapping_add(1) }\n",
+  "accepted": false,
+  "failure": "Overflow, contract violation or inequivalence. Avoid unchecked arithmetic. Previous response: {",
+  "wall_s": 13.68162070899416,
+  "calls": 3,
+  "retries": 2,
+  "tokens": 467,
+  "api_usd": 0,
+  "history": [
+   {
+    "prompt_hash": "ff3ac6c2adc7d7beb281a9f9d148357404dc0afe77126ebc9455fb717fb04dec",
+    "response": "{\n    \"expression\": \"x.midpoint(y).wrapping_add(1)\"\n}",
+    "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "usage": {
+     "prompt_tokens": 115,
+     "completion_tokens": 18,
+     "total_tokens": 133
+    }
+   },
+   {
+    "prompt_hash": "4d8d95c5bd6570d33bc2137f81e7c56526bb614b5816bd3005887d493a030eb8",
+    "response": "{\n    \"expression\": \"x + (y - 1) % 2\"\n}",
+    "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "usage": {
+     "prompt_tokens": 145,
+     "completion_tokens": 19,
+     "total_tokens": 164
+    }
+   },
+   {
+    "prompt_hash": "68c5b060864571e63f9a544f1baa2904da34ec44013510e93a199797207f55f6",
+    "response": "{\n    \"expression\": \"x + (y - 1) % 2\"\n}",
+    "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "usage": {
+     "prompt_tokens": 151,
+     "completion_tokens": 19,
+     "total_tokens": 170
+    }
+   }
+  ]
+ },
+ {
+  "arm": "E",
+  "name": "range",
+  "source": "pub fn range(x: u32, y: u32) -> u32 { x.abs_diff(y) }\n",
+  "accepted": true,
+  "iterations": 0,
+  "proof": "application",
+  "rust": "#![no_std]\n#![allow(unused_parens,unused_variables,non_snake_case)]\n#[no_mangle]\npub extern \"C\" fn r2r_range(v_x: u32, v_y: u32) -> u32 {\n    (if v_x < v_y { (v_y).wrapping_sub(v_x) } else { (v_x).wrapping_sub(v_y) })\n}\n",
+  "wall_s": 1.7030944939979236,
+  "calls": 0,
+  "retries": 0,
+  "tokens": 0,
+  "api_usd": 0,
+  "history": []
+ }
+]

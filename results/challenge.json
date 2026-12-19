@@ -1,0 +1,3599 @@
+{
+ "split": "challenge",
+ "commit": "0018e3066bbb9e1979f70f797ad2ca80587acebd",
+ "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+ "rows": [
+  {
+   "family": "debounce",
+   "source": "pub fn debounce_1(x: u32, y: u32, z: u32) -> u32 { if x < 1 { y } else { if x > 33 { z } else { x } } }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "debounce_1",
+   "translate_ms": 8.2049,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 28,
+    "elf_bytes": 4488,
+    "text_sha256": "345ef6503f232c5c60729af9cd7cbb1cfb7f7a508084295dbf7468cff3e939aa",
+    "elf_sha256": "38b0884a06c4e46b9b455544e8f0af6c5beac69edee489f1c3189376f9e9e553",
+    "link_ms": 49.77605099702487,
+    "passed": 64,
+    "emulate_ms": 12.053101003402844,
+    "qemu": 64
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 18,
+    "elf_bytes": 4480,
+    "text_sha256": "cecd1f5b93ed0c0f39391a4152e3975d7453a4590800627b70b3bb98cdf11597",
+    "elf_sha256": "406798340c72819ef12c404d4a52b40e5a467a44ae70c46de5f1c2fd4f1b6010",
+    "link_ms": 8.411379996687174,
+    "passed": 64,
+    "emulate_ms": 2.2646590005024336,
+    "qemu": 64
+   }
+  },
+  {
+   "family": "packet_field",
+   "source": "pub fn packet_field_1(x: u32, y: u32, z: u32) -> u32 { (x >> 1) & 1 }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "packet_field_1",
+   "translate_ms": 1.6134,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 12,
+    "elf_bytes": 4476,
+    "text_sha256": "fca3051c52504b649c5ae91e6a688762a895f2aac097675f90268bf0c772621f",
+    "elf_sha256": "f7c8b66dffbcbc3c81e79c93a94f29aa519b0a28ec5a3596c65c63ab3c4eb9b7",
+    "link_ms": 10.135065000213217,
+    "passed": 64,
+    "emulate_ms": 1.81204699765658,
+    "qemu": 64
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 6,
+    "elf_bytes": 4472,
+    "text_sha256": "4900c9c9459ce73773be0b16794ef6da9d7eda945c78e4768567f6ebc6264aa8",
+    "elf_sha256": "9ac9922c33a9bc4e8d536a8301829dcc982355d7232a001d9427f33ae2af4aff",
+    "link_ms": 7.107603996701073,
+    "passed": 64,
+    "emulate_ms": 1.6101739965961315,
+    "qemu": 64
+   }
+  },
+  {
+   "family": "clipped",
+   "source": "pub fn clipped_1(x: u32, y: u32, z: u32) -> u32 { x.saturating_sub(1).min(y.saturating_add(z)) }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "clipped_1",
+   "translate_ms": 0.7624,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 44,
+    "elf_bytes": 4504,
+    "text_sha256": "a66cfdef9f1c797ad3dd90a64329419ee81a7fab8f9d450444f1ee95106b3be6",
+    "elf_sha256": "1ad9bf3edd8625e794acf4f84660f9b040f3a35ad0bf988d6a89d996ee9c5b99",
+    "link_ms": 8.14546499896096,
+    "passed": 64,
+    "emulate_ms": 1.8296540001756512,
+    "qemu": 64
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 36,
+    "elf_bytes": 4496,
+    "text_sha256": "c165ab56f01124ccac7993285abd4499469548f4b45b87425c7d53ea5348e8ca",
+    "elf_sha256": "b02cfcb128cb1696a3783cd972d55c439384a109442571b69fb1a3b5cafe45cb",
+    "link_ms": 7.384345000900794,
+    "passed": 64,
+    "emulate_ms": 2.049064001766965,
+    "qemu": 64
+   }
+  },
+  {
+   "family": "fir3",
+   "source": "pub fn fir3_1(x: u32, y: u32, z: u32) -> u32 { let taps = [x, y, z]; let mut t = 0; for j in 0..3 { t = t.wrapping_mul(3).wrapping_add(taps[j]); } t }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "fir3_1",
+   "translate_ms": 0.8976,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 28,
+    "elf_bytes": 4484,
+    "text_sha256": "7f7b240b7eb8ece01454cc3181bbba646d194950680cbbae1946990e04eac6d3",
+    "elf_sha256": "3af0aba74dd41561ead4580a34a6efc385949aab26cd85bef2469ef1ef9b1e17",
+    "link_ms": 8.863691000442486,
+    "passed": 64,
+    "emulate_ms": 2.4147650037775747,
+    "qemu": 64
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 18,
+    "elf_bytes": 4476,
+    "text_sha256": "ec6e56242f69d3ad601ff0ce283bd5f7b30a85e4ef968f371f79afb5f57aa790",
+    "elf_sha256": "b8eba21a295a06f96180f1dc86eb87a5ac5559f730f310e716da76a6771b6fed",
+    "link_ms": 8.048805000726134,
+    "passed": 64,
+    "emulate_ms": 2.042344000074081,
+    "qemu": 64
+   }
+  },
+  {
+   "family": "lookup",
+   "source": "pub fn lookup_1(x: u32, y: u32, z: u32) -> u32 { match x { 1 => y, 17 => z, _ => 0, } }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "lookup_1",
+   "translate_ms": 1.0262,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 32,
+    "elf_bytes": 4492,
+    "text_sha256": "ef8e3612560bdc1b36ea289ce74c9d4f68919f745dcc09d9519696fccc9485f7",
+    "elf_sha256": "20e0cdeed189ec3afb716130b3c69731ffe61c020729169b52bde19922015677",
+    "link_ms": 10.645964001014363,
+    "passed": 64,
+    "emulate_ms": 2.702116995351389,
+    "qemu": 64
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 20,
+    "elf_bytes": 4480,
+    "text_sha256": "a28e6c93d3624f2144ea5315c1eda747a8b62b6b3b4343c542d9bde9a9d49fa0",
+    "elf_sha256": "0d8e0aa06a17e48194b5b80a025195d7765a4ee0e483270e93187cac2037f2a6",
+    "link_ms": 8.486954997351859,
+    "passed": 64,
+    "emulate_ms": 2.398830998572521,
+    "qemu": 64
+   }
+  },
+  {
+   "family": "halfway",
+   "source": "pub fn halfway_1(x: u32, y: u32, z: u32) -> u32 { x.midpoint(y).wrapping_add(z >> 1) }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "halfway_1",
+   "translate_ms": 0.6482,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 28,
+    "elf_bytes": 4488,
+    "text_sha256": "5459e5e056c2f5d23759dc5cf0cfd6f14b4503038757f89522cfdf242e2fd10a",
+    "elf_sha256": "2f047ef9fcb814d3077781c3844d686863f503097d479e1a796549462d76473b",
+    "link_ms": 8.625492999271955,
+    "passed": 64,
+    "emulate_ms": 3.393097002117429,
+    "qemu": 64
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 16,
+    "elf_bytes": 4476,
+    "text_sha256": "7043b3a1ee15a58ebd97251f6e55703b58e883d8adf7448e9836d3f08b789432",
+    "elf_sha256": "5dba90d77ce79cfa09ac5b1bec19da424979c5dd5ab212704cf4e1fdcfd8137c",
+    "link_ms": 8.285702002467588,
+    "passed": 64,
+    "emulate_ms": 2.3380290003842674,
+    "qemu": 64
+   }
+  },
+  {
+   "family": "debounce",
+   "source": "pub fn debounce_2(x: u32, y: u32, z: u32) -> u32 { if x < 2 { y } else { if x > 34 { z } else { x } } }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "debounce_2",
+   "translate_ms": 0.708,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 32,
+    "elf_bytes": 4492,
+    "text_sha256": "843b0815735f32c9f0e6adc8125c355beda8ac93f16d7e0c773879c4b8388c49",
+    "elf_sha256": "27e592717b6d344c253baaad9df87d02a9e41b93cdcd6ca664812eb882908211",
+    "link_ms": 8.845108000969049,
+    "passed": 64,
+    "emulate_ms": 1.9468600003165193,
+    "qemu": 64
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 22,
+    "elf_bytes": 4484,
+    "text_sha256": "78bdaeb11e1b43fbc5cd7bd9d79add9c8a3b91be833ed0431cd786c53946ff8b",
+    "elf_sha256": "92b38bc568749733631656e252da4203c5991ca810b4377d62bb283cd7c6d005",
+    "link_ms": 8.106803004920948,
+    "passed": 64,
+    "emulate_ms": 2.087732995278202,
+    "qemu": 64
+   }
+  },
+  {
+   "family": "packet_field",
+   "source": "pub fn packet_field_2(x: u32, y: u32, z: u32) -> u32 { (x >> 2) & 3 }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "packet_field_2",
+   "translate_ms": 0.6724,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 12,
+    "elf_bytes": 4476,
+    "text_sha256": "5a41a9647e70c3ab2e295849efc704052e0daaddd37acb5e23dc6376b3f9bd73",
+    "elf_sha256": "5a7614344a31579e6a255934c49b6e4a2d8f4303c72fe2d07316f546460edbbe",
+    "link_ms": 12.038701002893504,
+    "passed": 64,
+    "emulate_ms": 2.7342260000295937,
+    "qemu": 64
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 6,
+    "elf_bytes": 4472,
+    "text_sha256": "d5e3df51a48435e53b3b358a1d7e146c3b715267663996015f24c039e018d717",
+    "elf_sha256": "a37a6a18bf7716c88bebea1748becb3e3235f9f0b8fb2b260b495a5cf2a22889",
+    "link_ms": 7.82849299866939,
+    "passed": 64,
+    "emulate_ms": 2.0012230015709065,
+    "qemu": 64
+   }
+  },
+  {
+   "family": "clipped",
+   "source": "pub fn clipped_2(x: u32, y: u32, z: u32) -> u32 { x.saturating_sub(2).min(y.saturating_add(z)) }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "clipped_2",
+   "translate_ms": 0.8733,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 44,
+    "elf_bytes": 4504,
+    "text_sha256": "e1f77ea9cee2e27d0be05224c69a445326ff299bcbd497b7fd525fa746ca4334",
+    "elf_sha256": "09f49c818fec6a1239d801412d862a274d2042197b123bcdcf0a2e970eb06ad5",
+    "link_ms": 12.157049000961706,
+    "passed": 64,
+    "emulate_ms": 2.1069610011181794,
+    "qemu": 64
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 36,
+    "elf_bytes": 4496,
+    "text_sha256": "4bd679a13057c9c812bb9076a55cf21be987c5e46d251ca18d982b1447f14b27",
+    "elf_sha256": "fc8f29e381e3eec4cfc929f496f0b2f2cb3177ebb4d574715eb5ef18c252d506",
+    "link_ms": 9.499719002633356,
+    "passed": 64,
+    "emulate_ms": 1.9179369992343709,
+    "qemu": 64
+   }
+  },
+  {
+   "family": "fir3",
+   "source": "pub fn fir3_2(x: u32, y: u32, z: u32) -> u32 { let taps = [x, y, z]; let mut t = 0; for j in 0..3 { t = t.wrapping_mul(4).wrapping_add(taps[j]); } t }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "fir3_2",
+   "translate_ms": 1.3677,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 20,
+    "elf_bytes": 4476,
+    "text_sha256": "0eacb94bd79c65782681f352ed823a01d74a4448663003338c46250caea9a3d8",
+    "elf_sha256": "cb2f6d91813c6a38acdbe71d154211ab78e34e5008c7bfd89884e85bccee77e6",
+    "link_ms": 29.19844799907878,
+    "passed": 64,
+    "emulate_ms": 2.438470000925008,
+    "qemu": 64
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 10,
+    "elf_bytes": 4468,
+    "text_sha256": "a13b80730059ac955ca1f21c0456f71737978a97f203b12dca66c37b79365737",
+    "elf_sha256": "4b3e721042079de6b84a30b2836a7e64d91fbc2c8994962a3be7ce5cf5f1cc83",
+    "link_ms": 9.86708200071007,
+    "passed": 64,
+    "emulate_ms": 2.9735759962932207,
+    "qemu": 64
+   }
+  },
+  {
+   "family": "lookup",
+   "source": "pub fn lookup_2(x: u32, y: u32, z: u32) -> u32 { match x { 2 => y, 18 => z, _ => 0, } }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "lookup_2",
+   "translate_ms": 0.6335,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 32,
+    "elf_bytes": 4492,
+    "text_sha256": "812a531827290afc0abcf8356d35feabbaab4b8442c4065b17f41deae94738a1",
+    "elf_sha256": "5a8dd4f9c79688f9a70dfac0a8e49dea1fae8d0a35dc0a1083e97a625019d470",
+    "link_ms": 8.65800199972,
+    "passed": 64,
+    "emulate_ms": 3.5436129983281717,
+    "qemu": 64
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 20,
+    "elf_bytes": 4480,
+    "text_sha256": "35d6f671415c91e3ce3513ae86162c55c7534cb9b0013074c8f7a3f5955cb628",
+    "elf_sha256": "2964344d4ac5372341761b5795f3d434d394dd91386b16bf10ebe2416656b836",
+    "link_ms": 8.854567997332197,
+    "passed": 64,
+    "emulate_ms": 1.9394150003790855,
+    "qemu": 64
+   }
+  },
+  {
+   "family": "halfway",
+   "source": "pub fn halfway_2(x: u32, y: u32, z: u32) -> u32 { x.midpoint(y).wrapping_add(z >> 2) }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "halfway_2",
+   "translate_ms": 0.6094,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 28,
+    "elf_bytes": 4488,
+    "text_sha256": "9c29a56b5c290ecad1a2c6d3dd4f86db1837c619d42ba016d223debd398d022f",
+    "elf_sha256": "e185519c9517ab51727c7cf96c6f7a924c0bda35c2172f6b87515f08b7411734",
+    "link_ms": 10.897963999013882,
+    "passed": 64,
+    "emulate_ms": 2.509397003450431,
+    "qemu": 64
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 16,
+    "elf_bytes": 4476,
+    "text_sha256": "e08afb02ff053b7c85633d3c9a54170fd92218adc392b1e5a5ea918dbf8f5909",
+    "elf_sha256": "1c9e7077c32786ebebe80998fb0ddc44a6efa7a291fbbdda620a76bdc7522b23",
+    "link_ms": 11.820487001386937,
+    "passed": 64,
+    "emulate_ms": 2.2010530010447837,
+    "qemu": 64
+   }
+  },
+  {
+   "family": "debounce",
+   "source": "pub fn debounce_3(x: u32, y: u32, z: u32) -> u32 { if x < 3 { y } else { if x > 35 { z } else { x } } }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "debounce_3",
+   "translate_ms": 0.8129,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 32,
+    "elf_bytes": 4492,
+    "text_sha256": "dd9eb7d129cdd085ee53d78202fa2a98e4aaa6f9e4bc4cf725719cb031211015",
+    "elf_sha256": "40f9a601ef250822b48839fec52af07616a50b2ced8fbbcc19bdebf554bc9bca",
+    "link_ms": 27.9130039998563,
+    "passed": 64,
+    "emulate_ms": 2.484439995896537,
+    "qemu": 64
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 22,
+    "elf_bytes": 4484,
+    "text_sha256": "87a90a412dc0cad7c9ff29d1db7846f185edce401f03a99ff75fe8b1e4b07b66",
+    "elf_sha256": "35cd65ca132cb9df138273b3f8dd47a3c2e9d3dfc7345c877379a54969bf753d",
+    "link_ms": 7.384215001366101,
+    "passed": 64,
+    "emulate_ms": 1.8887730038841255,
+    "qemu": 64
+   }
+  },
+  {
+   "family": "packet_field",
+   "source": "pub fn packet_field_3(x: u32, y: u32, z: u32) -> u32 { (x >> 3) & 7 }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "packet_field_3",
+   "translate_ms": 0.5543,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 12,
+    "elf_bytes": 4476,
+    "text_sha256": "c5d46a9d90dec6a0256d599c4760aa64e760cde3d0dd53efc019220da2952fad",
+    "elf_sha256": "45d4d5d1b83669ba1a29e6b82989304df6e62b02a7e562aa56dc3b76cfd0baa0",
+    "link_ms": 10.163067003304604,
+    "passed": 64,
+    "emulate_ms": 3.6463380019995384,
+    "qemu": 64
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 6,
+    "elf_bytes": 4472,
+    "text_sha256": "89ac98414d3da0045b60d46492523b20eb0cdaebf7057bebc84d61b232161543",
+    "elf_sha256": "a919b0ff38034cdc5fe905e8f78bf3a9b209d7f2768d0d544b46a9654490ed09",
+    "link_ms": 10.422047998872586,
+    "passed": 64,
+    "emulate_ms": 1.9798700013780035,
+    "qemu": 64
+   }
+  },
+  {
+   "family": "clipped",
+   "source": "pub fn clipped_3(x: u32, y: u32, z: u32) -> u32 { x.saturating_sub(3).min(y.saturating_add(z)) }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "clipped_3",
+   "translate_ms": 0.5698,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 44,
+    "elf_bytes": 4504,
+    "text_sha256": "0821367b422b68d6f4ca02c1acf023108de5e16befffbf78d3ce3a06d421bd7a",
+    "elf_sha256": "d53f13c2bae018092ab4765de875ff7378654a8beebfdb9b23292bbc825dd3c4",
+    "link_ms": 10.059902000648435,
+    "passed": 64,
+    "emulate_ms": 2.7345459966454655,
+    "qemu": 64
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 36,
+    "elf_bytes": 4496,
+    "text_sha256": "18dee328d3f3ea9e56907f55792e441f4b16ed32d15513ad2fb57793c86c24e7",
+    "elf_sha256": "394b50e8c34b48a1c2bd1a8a014790a42571060c9c69aad91fc37207de411e5a",
+    "link_ms": 126.8293539978913,
+    "passed": 64,
+    "emulate_ms": 3.3995170015259646,
+    "qemu": 64
+   }
+  },
+  {
+   "family": "fir3",
+   "source": "pub fn fir3_3(x: u32, y: u32, z: u32) -> u32 { let taps = [x, y, z]; let mut t = 0; for j in 0..3 { t = t.wrapping_mul(5).wrapping_add(taps[j]); } t }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "fir3_3",
+   "translate_ms": 0.8285,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 28,
+    "elf_bytes": 4484,
+    "text_sha256": "0c48cf39f56bfe5a47867b2124481ca1171b3c507b09e6faad3ad5514b3bb3e3",
+    "elf_sha256": "d7ab485c27da3fc207961a335a2aa3655d105c3bc4c35462212d2a3a07b54c66",
+    "link_ms": 14.365151997481007,
+    "passed": 64,
+    "emulate_ms": 3.3027509998646565,
+    "qemu": 64
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 18,
+    "elf_bytes": 4476,
+    "text_sha256": "30e21e34a778d8915c0b07412ff20ffedfd16393859e2f93d26423c078d23988",
+    "elf_sha256": "f589448da90e3a88129fdbd445eeb9d3a78ab6c96813e3a37569a3c5d738830a",
+    "link_ms": 10.121571001945995,
+    "passed": 64,
+    "emulate_ms": 2.1547340002143756,
+    "qemu": 64
+   }
+  },
+  {
+   "family": "lookup",
+   "source": "pub fn lookup_3(x: u32, y: u32, z: u32) -> u32 { match x { 3 => y, 19 => z, _ => 0, } }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "lookup_3",
+   "translate_ms": 0.9525,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 32,
+    "elf_bytes": 4492,
+    "text_sha256": "42ce1d910bd71098dc7166cf281220419780df41737479034d4e3123c9d99fe9",
+    "elf_sha256": "095c3dc554b17d10de4aaa3926d5d4ae865da3eaa3684a8b9f4b55bf9af21b7c",
+    "link_ms": 12.843931996030733,
+    "passed": 64,
+    "emulate_ms": 2.568695999798365
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 20,
+    "elf_bytes": 4480,
+    "text_sha256": "b2855cdf7add87eb08f7d73b92ed50bdb2f6da28968b2446be44f5322d258148",
+    "elf_sha256": "8ded382ca47963508fadbba9b7f14dc8952228baa105e48ae29179312c22afe3",
+    "link_ms": 14.62639700184809,
+    "passed": 64,
+    "emulate_ms": 4.688857996370643
+   }
+  },
+  {
+   "family": "halfway",
+   "source": "pub fn halfway_3(x: u32, y: u32, z: u32) -> u32 { x.midpoint(y).wrapping_add(z >> 3) }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "halfway_3",
+   "translate_ms": 0.6285,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 28,
+    "elf_bytes": 4488,
+    "text_sha256": "f933da88ab8b357a0060d9227e42eea2a5e69e9f6eae2ae23a371ce9a4557d4a",
+    "elf_sha256": "2626b06abc81d8375ee6c2450790646c67ea51223ea61f7729e3de2d825b2ee7",
+    "link_ms": 22.78119900438469,
+    "passed": 64,
+    "emulate_ms": 3.349512000568211
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 16,
+    "elf_bytes": 4476,
+    "text_sha256": "0239751a77e3f7fe43f882bb9eb8727f1adf8f48e875395f985ffca55bf53461",
+    "elf_sha256": "6664d4241a3e5ec63f55a41e9324482df1d5cd3687b3fcb58a64863d0fdb0bea",
+    "link_ms": 9.37516700651031,
+    "passed": 64,
+    "emulate_ms": 2.7408259993535466
+   }
+  },
+  {
+   "family": "debounce",
+   "source": "pub fn debounce_4(x: u32, y: u32, z: u32) -> u32 { if x < 4 { y } else { if x > 36 { z } else { x } } }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "debounce_4",
+   "translate_ms": 0.748,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 32,
+    "elf_bytes": 4492,
+    "text_sha256": "46b5e1af43a76abb135599f932548e650a27c8fe079e4e4ba0a0af478f632fab",
+    "elf_sha256": "8c727f40eeccf03fd7f22b13c5e21e06844c07458ee1c753a0b2d77024bace1a",
+    "link_ms": 14.300704999186564,
+    "passed": 64,
+    "emulate_ms": 2.004146001127083
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 22,
+    "elf_bytes": 4484,
+    "text_sha256": "f70b8b46b0d0abb499df5664efdac484d4634c123c708f005516bc874c144fb9",
+    "elf_sha256": "cbdda83ac4eb5fbb5f230256a39b11abbc4f54a04c66671f5b120ea03e63fde8",
+    "link_ms": 13.243875000625849,
+    "passed": 64,
+    "emulate_ms": 2.7636700033326633
+   }
+  },
+  {
+   "family": "packet_field",
+   "source": "pub fn packet_field_4(x: u32, y: u32, z: u32) -> u32 { (x >> 4) & 15 }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "packet_field_4",
+   "translate_ms": 0.6113,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 12,
+    "elf_bytes": 4476,
+    "text_sha256": "e7d9679eabe6cf260ce2e5a32db0810b4969088b032b3121442a0cc558478e0c",
+    "elf_sha256": "235cb5f515911f8d99aca3c71b218289d93d742fa9ef35fbe29c78e051155363",
+    "link_ms": 14.43498599837767,
+    "passed": 64,
+    "emulate_ms": 1.7772749997675419
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 6,
+    "elf_bytes": 4472,
+    "text_sha256": "323189e764e57258d7a42d9f08ca20ae6b07dc458e2a5f207ac9d7b9ed0c0b27",
+    "elf_sha256": "361c34d694fc1d0c0ea42b451b7935fea72dd4989e36b74399543c004dd2f4e1",
+    "link_ms": 9.317725998698734,
+    "passed": 64,
+    "emulate_ms": 1.9185269993613474
+   }
+  },
+  {
+   "family": "clipped",
+   "source": "pub fn clipped_4(x: u32, y: u32, z: u32) -> u32 { x.saturating_sub(4).min(y.saturating_add(z)) }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "clipped_4",
+   "translate_ms": 0.5439,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 44,
+    "elf_bytes": 4504,
+    "text_sha256": "281352f81652b88d2b9c19638e7318f551cb497d394495fc5dd41b87e34d1ac4",
+    "elf_sha256": "b1a65aa26df5aa6f2c7966cee5e4bf0b09b97e88db6b1540fa9aa558a4bce5a6",
+    "link_ms": 12.46305800304981,
+    "passed": 64,
+    "emulate_ms": 1.7886819987324998
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 36,
+    "elf_bytes": 4496,
+    "text_sha256": "253993a8f0ac9b6f9a96ef0e374b7428442ba8da3b8af2eb57a2b58d05d9c661",
+    "elf_sha256": "2cd3090b38102ecd3f9e8b10ab23403fc5fac59ac79df9766282acf9070dbbb0",
+    "link_ms": 10.845914999663364,
+    "passed": 64,
+    "emulate_ms": 4.246431999490596
+   }
+  },
+  {
+   "family": "fir3",
+   "source": "pub fn fir3_4(x: u32, y: u32, z: u32) -> u32 { let taps = [x, y, z]; let mut t = 0; for j in 0..3 { t = t.wrapping_mul(6).wrapping_add(taps[j]); } t }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "fir3_4",
+   "translate_ms": 0.848,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 36,
+    "elf_bytes": 4492,
+    "text_sha256": "26e80a1463fe6fd9ad86cb961bf4ee1f5999e1cfa1d2e7c9d026df19a23d41c1",
+    "elf_sha256": "1f8e7d54422ef06b605374691e2fb6a69c37feb55f9d153f8bc56dde769d6977",
+    "link_ms": 10.77769300172804,
+    "passed": 64,
+    "emulate_ms": 2.3386699976981618
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 22,
+    "elf_bytes": 4480,
+    "text_sha256": "d38c7c7e0135011af7d47ffe6d761aa8ddd975da1062cd918c8035d09bb02163",
+    "elf_sha256": "45183b35d1cb05e6448b3d6de38af105e3f920a74a77bac4e5e7d53a52908077",
+    "link_ms": 31.468738001422025,
+    "passed": 64,
+    "emulate_ms": 2.160281997930724
+   }
+  },
+  {
+   "family": "lookup",
+   "source": "pub fn lookup_4(x: u32, y: u32, z: u32) -> u32 { match x { 4 => y, 20 => z, _ => 0, } }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "lookup_4",
+   "translate_ms": 0.9199,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 32,
+    "elf_bytes": 4492,
+    "text_sha256": "f12976fac4a3edc5cbcb566446fd9db5dd934c34102dff5ca9f5af9567dea4fd",
+    "elf_sha256": "1c84fdfc74507b981470c745e51f0682a0cc6df28a7305a73a7e2360d06581dc",
+    "link_ms": 11.964427998464089,
+    "passed": 64,
+    "emulate_ms": 3.142198998830281
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 20,
+    "elf_bytes": 4480,
+    "text_sha256": "e6628faf2e2ca606385a3d84d7c1fecf6338ce4023c68d81ecf79f5cbd82123c",
+    "elf_sha256": "3c46ce05dc1f47f13d5902609096f113f631a43c278e3ef1dd4f0772a048de1c",
+    "link_ms": 8.400304999668151,
+    "passed": 64,
+    "emulate_ms": 2.127533000020776
+   }
+  },
+  {
+   "family": "halfway",
+   "source": "pub fn halfway_4(x: u32, y: u32, z: u32) -> u32 { x.midpoint(y).wrapping_add(z >> 4) }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "halfway_4",
+   "translate_ms": 0.7711,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 28,
+    "elf_bytes": 4488,
+    "text_sha256": "5cfababe5cb1a8191a172334266a1fbb987d9ef009b2e5121a560af1fbe66c90",
+    "elf_sha256": "cbaf16de272de8d4b069eb12b80f312bbe7edaba2e5b73d347eab4021e5f8747",
+    "link_ms": 11.521512002218515,
+    "passed": 64,
+    "emulate_ms": 1.868242005002685
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 16,
+    "elf_bytes": 4476,
+    "text_sha256": "67e804448b226871d6b70fccf4495f5df790980ccef6ce1e73e63a2e328cb7da",
+    "elf_sha256": "729fd719e41907e9d21a91f16b54e11d041361d91f4f2ebf8c3379ee51f9a482",
+    "link_ms": 6.955880002351478,
+    "passed": 64,
+    "emulate_ms": 1.6599090013187379
+   }
+  },
+  {
+   "family": "debounce",
+   "source": "pub fn debounce_5(x: u32, y: u32, z: u32) -> u32 { if x < 5 { y } else { if x > 37 { z } else { x } } }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "debounce_5",
+   "translate_ms": 0.8436,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 32,
+    "elf_bytes": 4492,
+    "text_sha256": "143f07a4639f0a138d2a4c9afc9b83778f872dc7ff40c7c958276a4f560199f5",
+    "elf_sha256": "9ea413a091330e438f666b09221877aa1f93f1a30447cc1763ff2e109171a060",
+    "link_ms": 13.390565000008792,
+    "passed": 64,
+    "emulate_ms": 2.4625870064483024
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 22,
+    "elf_bytes": 4484,
+    "text_sha256": "f1a29accbda84c94ae826eddefa261867b46d3af4a2fb7e2a3c7d76dfd9eee29",
+    "elf_sha256": "d763dc8870ab8d3e5c263e0b5546e5ed36505d45846f38aeac41d8377991ef43",
+    "link_ms": 6.937641999684274,
+    "passed": 64,
+    "emulate_ms": 2.076516000670381
+   }
+  },
+  {
+   "family": "packet_field",
+   "source": "pub fn packet_field_5(x: u32, y: u32, z: u32) -> u32 { (x >> 5) & 31 }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "packet_field_5",
+   "translate_ms": 0.6018,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 12,
+    "elf_bytes": 4476,
+    "text_sha256": "3b95833e140c6221038ea9aafc541b6012b466b33365af042881ab1ab3fef9d3",
+    "elf_sha256": "3221b3e79ddb83e2cacfed9e79f28b8b5451687611a7be69138b101387bb59ae",
+    "link_ms": 15.582815001835115,
+    "passed": 64,
+    "emulate_ms": 2.211719001934398
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 6,
+    "elf_bytes": 4472,
+    "text_sha256": "a38ecfb02bd6288dbdf4e2b61a506d8b317fadd42fef4570f4e07faeea9c59a5",
+    "elf_sha256": "668e2412f316f1f091f1463d52b8ee7742a2f1db31c41f7e960eec4187e3f34e",
+    "link_ms": 10.132536997844,
+    "passed": 64,
+    "emulate_ms": 1.7447059944970533
+   }
+  },
+  {
+   "family": "clipped",
+   "source": "pub fn clipped_5(x: u32, y: u32, z: u32) -> u32 { x.saturating_sub(5).min(y.saturating_add(z)) }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "clipped_5",
+   "translate_ms": 0.5954,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 44,
+    "elf_bytes": 4504,
+    "text_sha256": "c0272b2067fe8a0397edcf219799f45bdfbbc0a92bc0d6996f7f3c6b6f740899",
+    "elf_sha256": "219519ea9f8a8f25ba6416567dff710f4868b1b5e684e3774bc301b104d77569",
+    "link_ms": 8.318180000060238,
+    "passed": 64,
+    "emulate_ms": 2.0618039998225868
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 36,
+    "elf_bytes": 4496,
+    "text_sha256": "7f780ca78e7ff285bfbc70504f55a8f2b0cbaed82f09b393ef6aeafe3bd48f17",
+    "elf_sha256": "93bcd7e519e1b9c125cdaed7858d1d78375ae1484c9010f46e7a5f98e5b537c1",
+    "link_ms": 9.773662000952754,
+    "passed": 64,
+    "emulate_ms": 1.8288630017195828
+   }
+  },
+  {
+   "family": "fir3",
+   "source": "pub fn fir3_5(x: u32, y: u32, z: u32) -> u32 { let taps = [x, y, z]; let mut t = 0; for j in 0..3 { t = t.wrapping_mul(7).wrapping_add(taps[j]); } t }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "fir3_5",
+   "translate_ms": 0.7777,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 28,
+    "elf_bytes": 4484,
+    "text_sha256": "427d4570e2eb584ae8187401a51bd1a6956556847c6c6ec73e09501ddc1bde65",
+    "elf_sha256": "81de11459ca2ae4c53567586144a3c51f061736724b3c53c126dcb6bb9183857",
+    "link_ms": 7.847332002711482,
+    "passed": 64,
+    "emulate_ms": 2.0567859974107705
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 18,
+    "elf_bytes": 4476,
+    "text_sha256": "adb601aa700f1619b9bdc33741759edf0ddd0c0576b41a6957d555a45018dec0",
+    "elf_sha256": "9c8d47c9bf9f05a02301f89a5907a73346bbfe068550348f1f617b35e1161356",
+    "link_ms": 10.366649003117345,
+    "passed": 64,
+    "emulate_ms": 3.675104002468288
+   }
+  },
+  {
+   "family": "lookup",
+   "source": "pub fn lookup_5(x: u32, y: u32, z: u32) -> u32 { match x { 5 => y, 21 => z, _ => 0, } }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "lookup_5",
+   "translate_ms": 0.6256,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 32,
+    "elf_bytes": 4492,
+    "text_sha256": "b3c44f919b6c4d20314fa629abeeddb3f96a71082abb289f404d662f2b1292c1",
+    "elf_sha256": "714ef754b19c9add91e4a2769a5aa7c029d58f5c51565af1113a81eaa58b99c3",
+    "link_ms": 7.391006001853384,
+    "passed": 64,
+    "emulate_ms": 1.8963239999720827
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 20,
+    "elf_bytes": 4480,
+    "text_sha256": "4821800340ab35450bcb2ee51c087f291eae2e42f1d291fe83a23a686ecfea42",
+    "elf_sha256": "c0e78a14c057912283983d368c0caf44ac5e2e0d53f829a9783c922435205fc3",
+    "link_ms": 14.827710998360999,
+    "passed": 64,
+    "emulate_ms": 2.013518998865038
+   }
+  },
+  {
+   "family": "halfway",
+   "source": "pub fn halfway_5(x: u32, y: u32, z: u32) -> u32 { x.midpoint(y).wrapping_add(z >> 5) }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "halfway_5",
+   "translate_ms": 0.8235,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 28,
+    "elf_bytes": 4488,
+    "text_sha256": "c1d97ba5663e08f528a62e07f613fe2a269d7418eb39c39d3b2e342def76146c",
+    "elf_sha256": "4a18e120a49971c17c1b3b972d2cdf574812aecbc4075279070e62d4e3b8aa01",
+    "link_ms": 7.680759998038411,
+    "passed": 64,
+    "emulate_ms": 2.0314569992478937
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 16,
+    "elf_bytes": 4476,
+    "text_sha256": "6fd82219039ff7084edb31946c66cb14fb63f89e26885932b917e23119bf1976",
+    "elf_sha256": "1932217a1272af4a10334da422c4a2d2b9c1320d426bfc16dc6156d8725455df",
+    "link_ms": 17.705707999994047,
+    "passed": 64,
+    "emulate_ms": 3.98571600089781
+   }
+  },
+  {
+   "family": "debounce",
+   "source": "pub fn debounce_6(x: u32, y: u32, z: u32) -> u32 { if x < 6 { y } else { if x > 38 { z } else { x } } }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "debounce_6",
+   "translate_ms": 0.6669,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 32,
+    "elf_bytes": 4492,
+    "text_sha256": "4e48247928b69d157d9501d3b94112a8c1d9a9dc9f3428c89e6360c6c81c31c4",
+    "elf_sha256": "2191596f9be9d8c3f8a409e54bdecb6471080e220f8c0e039971db45bd25d2e2",
+    "link_ms": 9.654828005295713,
+    "passed": 64,
+    "emulate_ms": 2.433102003124077
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 22,
+    "elf_bytes": 4484,
+    "text_sha256": "52da37258968d5e0f970f714938fae266ee8db2dd2b923ef8b981bc77685b6de",
+    "elf_sha256": "291161b0a44dcd6d5c56055bf15f8848476ee37c13f90400e2b69250684fc107",
+    "link_ms": 8.944144996348768,
+    "passed": 64,
+    "emulate_ms": 1.7688309962977655
+   }
+  },
+  {
+   "family": "packet_field",
+   "source": "pub fn packet_field_6(x: u32, y: u32, z: u32) -> u32 { (x >> 6) & 63 }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "packet_field_6",
+   "translate_ms": 0.5822,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 12,
+    "elf_bytes": 4476,
+    "text_sha256": "e93816a0f5bcea615d046ece79b1ca11a984e07a872f9ca1e178323444dcc8a8",
+    "elf_sha256": "a3b8909211e2c48eb5e5861e84963ae54dc5f4ab028feb3e7ee4016bcb5a649d",
+    "link_ms": 9.472947996982839,
+    "passed": 64,
+    "emulate_ms": 3.73886799934553
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 6,
+    "elf_bytes": 4472,
+    "text_sha256": "ce2982c3a752bbdc5ec543b554d70fdf3a6fa76971be150e48f534ac3bbea72b",
+    "elf_sha256": "c912f508b41dbfb698dc7f6feecf45aacaf91d205e6d9592cef75c24636df497",
+    "link_ms": 12.251192005351186,
+    "passed": 64,
+    "emulate_ms": 2.4850190020515583
+   }
+  },
+  {
+   "family": "clipped",
+   "source": "pub fn clipped_6(x: u32, y: u32, z: u32) -> u32 { x.saturating_sub(6).min(y.saturating_add(z)) }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "clipped_6",
+   "translate_ms": 0.6734,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 44,
+    "elf_bytes": 4504,
+    "text_sha256": "490ce8e9c0d111e512dfdca0359affb12a5ff223e745be5e2c2a73988b271c1c",
+    "elf_sha256": "5bea83af826c3b96d3a27756d7e3f8318108c5eefab3d5810016cfb4eced7744",
+    "link_ms": 10.150427995540667,
+    "passed": 64,
+    "emulate_ms": 1.8948619981529191
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 36,
+    "elf_bytes": 4496,
+    "text_sha256": "3d144192221263bf25d8b624c03d94b8782f54149cb7fde4c1a3e7d8b037967c",
+    "elf_sha256": "d07716e933078064be9111faf082d9c38869cd4b055c7b21bd204c0be6d91eed",
+    "link_ms": 11.115091998362914,
+    "passed": 64,
+    "emulate_ms": 2.5973070005420595
+   }
+  },
+  {
+   "family": "fir3",
+   "source": "pub fn fir3_6(x: u32, y: u32, z: u32) -> u32 { let taps = [x, y, z]; let mut t = 0; for j in 0..3 { t = t.wrapping_mul(8).wrapping_add(taps[j]); } t }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "fir3_6",
+   "translate_ms": 0.7821,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 20,
+    "elf_bytes": 4476,
+    "text_sha256": "9a55f891a17e7c21802f686e7d48913af996fb1ebff075edaf3d43065169c227",
+    "elf_sha256": "3c19b0bff04fed1eb067c881ada0f85833d2423a688fe1713844e8e7887513b0",
+    "link_ms": 9.052330002305098,
+    "passed": 64,
+    "emulate_ms": 2.194943997892551
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 10,
+    "elf_bytes": 4468,
+    "text_sha256": "f5524357e7b60601ec6ab0280b00aa6f7a1d10268c6ff85c0bd104eb2732f70e",
+    "elf_sha256": "68db385fe38eab9a0a8463f37293f37f48f962ac37ccb4d28a12dcf6972a661e",
+    "link_ms": 7.823340005415957,
+    "passed": 64,
+    "emulate_ms": 1.9308749979245476
+   }
+  },
+  {
+   "family": "lookup",
+   "source": "pub fn lookup_6(x: u32, y: u32, z: u32) -> u32 { match x { 6 => y, 22 => z, _ => 0, } }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "lookup_6",
+   "translate_ms": 0.869,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 32,
+    "elf_bytes": 4492,
+    "text_sha256": "eb05088dcdb8b3950fa803b212164467ad51f90e46fb4f2dfa111b0511a6185f",
+    "elf_sha256": "3d42572e9315db87a2f00461242ca66410c110207f9175a5211fb8965c84dac3",
+    "link_ms": 6.6710150058497675,
+    "passed": 64,
+    "emulate_ms": 1.998348001507111
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 20,
+    "elf_bytes": 4480,
+    "text_sha256": "53d2912e0b4a8ae588c166a3234af9863c52eaf749889953bac6fb146104333f",
+    "elf_sha256": "c485427ff49363187c642e4e332351d8f0c7395c1c555c4fc41d881fe5b90e2d",
+    "link_ms": 9.630587002902757,
+    "passed": 64,
+    "emulate_ms": 3.3258140028920025
+   }
+  },
+  {
+   "family": "halfway",
+   "source": "pub fn halfway_6(x: u32, y: u32, z: u32) -> u32 { x.midpoint(y).wrapping_add(z >> 6) }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "halfway_6",
+   "translate_ms": 0.6908,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 28,
+    "elf_bytes": 4488,
+    "text_sha256": "a35de9eac46ef423b122e77ca468d1074bd81ab7cf2bf585265815acaf2d3184",
+    "elf_sha256": "8065dbf3f6c1f82690e58b3ebaaafed2916ff155e82a18db8a8814fc0e73777e",
+    "link_ms": 8.60705500235781,
+    "passed": 64,
+    "emulate_ms": 1.9673610004247166
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 16,
+    "elf_bytes": 4476,
+    "text_sha256": "923ed51ba282d2b58bb3e5ad80097997b499643a2c10ad278f30a396d5aa751f",
+    "elf_sha256": "4130405a172196bc9bfe16befdaf642eb618aeac7805089b12462d30a695a785",
+    "link_ms": 10.906438001256902,
+    "passed": 64,
+    "emulate_ms": 2.626160996442195
+   }
+  },
+  {
+   "family": "debounce",
+   "source": "pub fn debounce_7(x: u32, y: u32, z: u32) -> u32 { if x < 7 { y } else { if x > 39 { z } else { x } } }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "debounce_7",
+   "translate_ms": 0.7125,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 32,
+    "elf_bytes": 4492,
+    "text_sha256": "c6ef42d659593c2a93fffa43889b348faa03cac6b65915361d309fda2622af97",
+    "elf_sha256": "f54eeb1263cb6e9ca11a2d991ed8188aa8f156000eee512f0e59d8117ce272be",
+    "link_ms": 15.413245004310738,
+    "passed": 64,
+    "emulate_ms": 1.7993079964071512
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 22,
+    "elf_bytes": 4484,
+    "text_sha256": "ff8d9ef46aa5f60503a6936f1ee45554a3952e32ab72d64e4de0fc527e2d1652",
+    "elf_sha256": "83a3d979ab16e235872e55bbb54119ddbc6bfdec5f809cccb8b78f709b24ee9d",
+    "link_ms": 13.178286004404072,
+    "passed": 64,
+    "emulate_ms": 2.4487840055371635
+   }
+  },
+  {
+   "family": "packet_field",
+   "source": "pub fn packet_field_7(x: u32, y: u32, z: u32) -> u32 { (x >> 7) & 127 }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "packet_field_7",
+   "translate_ms": 0.6127,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 12,
+    "elf_bytes": 4476,
+    "text_sha256": "cc616fc485edc91d033085f6093aee74344d6dcfec9726c04db9b1703ccd2292",
+    "elf_sha256": "6425639d6c7dbaf4dc4b8d58e31befa528a3d8ed0d4ea649b39b30def12ea3d7",
+    "link_ms": 9.48862199584255,
+    "passed": 64,
+    "emulate_ms": 1.8143909983336926
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 6,
+    "elf_bytes": 4472,
+    "text_sha256": "87c1cfe73ef0bb362affb3282873a6e59a86ca4ee34d07dfa31112ff324300ab",
+    "elf_sha256": "9ba3a11b586dbada471ff87b4199f5d4d3c791969d82bb87328db0b199ce4547",
+    "link_ms": 8.160416997270659,
+    "passed": 64,
+    "emulate_ms": 1.7545000009704381
+   }
+  },
+  {
+   "family": "clipped",
+   "source": "pub fn clipped_7(x: u32, y: u32, z: u32) -> u32 { x.saturating_sub(7).min(y.saturating_add(z)) }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "clipped_7",
+   "translate_ms": 0.6128,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 44,
+    "elf_bytes": 4504,
+    "text_sha256": "05fa29cf115885448a526ebdbb02a4c599066329faa3491a6f7f4e24f21451f6",
+    "elf_sha256": "d7c421956a8be0ce0f4e8e5971d27b978d3f60124e5d6a8ddc8b22f06b2c3402",
+    "link_ms": 7.133938001061324,
+    "passed": 64,
+    "emulate_ms": 1.951717000338249
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 36,
+    "elf_bytes": 4496,
+    "text_sha256": "b4fca61024e623a07892ed5d9ec825e1f12edea70268c4374f6d546c6480f5ef",
+    "elf_sha256": "e9f070a180e5bf7961fbdf5d6ab5f0381778eb02c370720e51865acd21bbb3ef",
+    "link_ms": 11.460902998805977,
+    "passed": 64,
+    "emulate_ms": 2.387702996202279
+   }
+  },
+  {
+   "family": "fir3",
+   "source": "pub fn fir3_7(x: u32, y: u32, z: u32) -> u32 { let taps = [x, y, z]; let mut t = 0; for j in 0..3 { t = t.wrapping_mul(9).wrapping_add(taps[j]); } t }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "fir3_7",
+   "translate_ms": 0.8481,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 28,
+    "elf_bytes": 4484,
+    "text_sha256": "faac0e5ce29ffc0f038c7e5e1a5efb854ccb15e16a6efd1fbfd103522d6adac2",
+    "elf_sha256": "e017bfba646d7390ee827ef979041adac08dcf4c68136c66ecada533460386c2",
+    "link_ms": 7.0481789953191765,
+    "passed": 64,
+    "emulate_ms": 1.6916259992285632
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 18,
+    "elf_bytes": 4476,
+    "text_sha256": "cd481d3ac456bff77566233718a73d40d2ee9d4b1a67fd5ea39883a211aacd4c",
+    "elf_sha256": "4256acc9a99de708748caf47722707825ceefb33fabe9cba755d8b8ce1113a4c",
+    "link_ms": 8.549602003768086,
+    "passed": 64,
+    "emulate_ms": 2.3694850024185143
+   }
+  },
+  {
+   "family": "lookup",
+   "source": "pub fn lookup_7(x: u32, y: u32, z: u32) -> u32 { match x { 7 => y, 23 => z, _ => 0, } }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "lookup_7",
+   "translate_ms": 0.6798,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 32,
+    "elf_bytes": 4492,
+    "text_sha256": "d504e67af4437d91877e6eaa0c9cd9ed326998cb5e3f4248ce5c70f02273d133",
+    "elf_sha256": "a845e6b2b8c496b324dc45a35cc739a64cd004fa2cfec46bf35b0672d0661339",
+    "link_ms": 7.107737998012453,
+    "passed": 64,
+    "emulate_ms": 2.579252999566961
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 20,
+    "elf_bytes": 4480,
+    "text_sha256": "076dec4cecf2e8764c428012acb0dfcab75f3be624db5d7c0c8a6a112dae5f65",
+    "elf_sha256": "99365ca6afe46057190dea91ccdc2dde2a93e2ca60e78aaef46ae2b19b985cd0",
+    "link_ms": 7.787255999573972,
+    "passed": 64,
+    "emulate_ms": 2.376094002102036
+   }
+  },
+  {
+   "family": "halfway",
+   "source": "pub fn halfway_7(x: u32, y: u32, z: u32) -> u32 { x.midpoint(y).wrapping_add(z >> 7) }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "halfway_7",
+   "translate_ms": 0.6007,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 28,
+    "elf_bytes": 4488,
+    "text_sha256": "56f0d67273b4072474ac1477a5f59f1005e3206a8fbcd2e23754dd4595252229",
+    "elf_sha256": "eb52a44e442489d4159ecc274194ae5dd8cb3ed50db2311d0d0a912b83bf894d",
+    "link_ms": 8.08499900449533,
+    "passed": 64,
+    "emulate_ms": 1.6774839969002642
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 16,
+    "elf_bytes": 4476,
+    "text_sha256": "b991697362b95b7ecd419614f59d5e1a1c0967b7e85423f947147bfd9f7affe6",
+    "elf_sha256": "881b0acd88157ede82a3d2e445a33079214df56c121bf5d5ca45f8bf9a133543",
+    "link_ms": 20.754393000970595,
+    "passed": 64,
+    "emulate_ms": 4.231666003761347
+   }
+  },
+  {
+   "family": "debounce",
+   "source": "pub fn debounce_8(x: u32, y: u32, z: u32) -> u32 { if x < 8 { y } else { if x > 40 { z } else { x } } }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "debounce_8",
+   "translate_ms": 0.7351,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 32,
+    "elf_bytes": 4492,
+    "text_sha256": "c376eea32d7bc5bc5b6198a865ae069d346b82bf7e2e484a5a690b5dcdcac76a",
+    "elf_sha256": "a2e90693359e3448db9519977ff51afe894bca5b058115e1be297beb26b69381",
+    "link_ms": 7.788743998389691,
+    "passed": 64,
+    "emulate_ms": 1.7885720008052886
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 22,
+    "elf_bytes": 4484,
+    "text_sha256": "4d1a567040ff97fd418e15f49e700f016d41a8500f0be7fcb8fdf3c2ff154819",
+    "elf_sha256": "5a44bea59113332890a5da7bd9c73c877724ace70e350836641b7e83c06ed498",
+    "link_ms": 9.833705000346527,
+    "passed": 64,
+    "emulate_ms": 2.7135729978908785
+   }
+  },
+  {
+   "family": "packet_field",
+   "source": "pub fn packet_field_8(x: u32, y: u32, z: u32) -> u32 { (x >> 8) & 255 }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "packet_field_8",
+   "translate_ms": 0.7241,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 12,
+    "elf_bytes": 4476,
+    "text_sha256": "678adf924fde1d48069d781e159f7157b84ff82d6b3eb7b16ca8b1a8e0c40d3f",
+    "elf_sha256": "67287edd25578af75b115d82de8a7dd578fc7bc3cd2ba207277d74ddc40ec302",
+    "link_ms": 6.798852999054361,
+    "passed": 64,
+    "emulate_ms": 1.5303629988920875
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 6,
+    "elf_bytes": 4472,
+    "text_sha256": "2da9b31552fe1e168e1b6e69d5d372d61a46661d863860dbeda49feadaf8267c",
+    "elf_sha256": "3e1ee01323e8f5c922c1d18ec119cf9a7a8a24992598e5a8bf6bc10e8127d69b",
+    "link_ms": 10.993228999723215,
+    "passed": 64,
+    "emulate_ms": 5.354045002604835
+   }
+  },
+  {
+   "family": "clipped",
+   "source": "pub fn clipped_8(x: u32, y: u32, z: u32) -> u32 { x.saturating_sub(8).min(y.saturating_add(z)) }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "clipped_8",
+   "translate_ms": 0.6356,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 44,
+    "elf_bytes": 4504,
+    "text_sha256": "9359a80613a37b26ea562035ecbf74ca09f2daec71477dbefdd1b1667f521589",
+    "elf_sha256": "9519c42e69b87b19eb42d9c8da04f9144615445b7caec9bafdd8d1351898165c",
+    "link_ms": 7.042196004476864,
+    "passed": 64,
+    "emulate_ms": 1.8105650015058927
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 36,
+    "elf_bytes": 4496,
+    "text_sha256": "d538537c0dec51c002ac25b65dc523716c0e18edc4c06e2ce7c5ea5b0eb76794",
+    "elf_sha256": "f8a53260697a5dee16989d83e9dbd742262a2dcff55388689668988d247823bd",
+    "link_ms": 10.847329001990147,
+    "passed": 64,
+    "emulate_ms": 2.5300760025857016
+   }
+  },
+  {
+   "family": "fir3",
+   "source": "pub fn fir3_8(x: u32, y: u32, z: u32) -> u32 { let taps = [x, y, z]; let mut t = 0; for j in 0..3 { t = t.wrapping_mul(10).wrapping_add(taps[j]); } t }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "fir3_8",
+   "translate_ms": 0.7593,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 24,
+    "elf_bytes": 4480,
+    "text_sha256": "977c70179064cd2d5ce7e7486155d893a909a522397aa7b453234bcc90ff1c2d",
+    "elf_sha256": "e3674241629248568c872746b82f04c3d3f3c708acf56a71606ac3252732e7f4",
+    "link_ms": 6.760975993529428,
+    "passed": 64,
+    "emulate_ms": 1.9606210044003092
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 16,
+    "elf_bytes": 4472,
+    "text_sha256": "757d68cea6a973dd686f7b1bf8765f90286667c1a8ffc3ac835371e2675923a1",
+    "elf_sha256": "bb91cf5704b299bf9374ee2b8c9df36066fde9035264369620e15c6aebae4411",
+    "link_ms": 8.691655995789915,
+    "passed": 64,
+    "emulate_ms": 2.931530005298555
+   }
+  },
+  {
+   "family": "lookup",
+   "source": "pub fn lookup_8(x: u32, y: u32, z: u32) -> u32 { match x { 8 => y, 24 => z, _ => 0, } }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "lookup_8",
+   "translate_ms": 0.7048,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 32,
+    "elf_bytes": 4492,
+    "text_sha256": "b9aa32fd9abe9ec9f0c7e5f5a26346db179fb9ae6071501c230ae9aefb645a87",
+    "elf_sha256": "ed6890883e5d73f1c28285cb1dc1a9dc8fde737629c27eab0647b81522716b07",
+    "link_ms": 8.166141997207887,
+    "passed": 64,
+    "emulate_ms": 1.8230339992442168
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 20,
+    "elf_bytes": 4480,
+    "text_sha256": "56c294fb4bd13161613b1b969e49ae9d408c563d26fd81cc445de3e9cfb0be19",
+    "elf_sha256": "4ecef0ba9ca896be24c4399437f662589e90c77d6f00217ae8045e07d2a3779c",
+    "link_ms": 11.696266003127676,
+    "passed": 64,
+    "emulate_ms": 2.5480129988864064
+   }
+  },
+  {
+   "family": "halfway",
+   "source": "pub fn halfway_8(x: u32, y: u32, z: u32) -> u32 { x.midpoint(y).wrapping_add(z >> 8) }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "halfway_8",
+   "translate_ms": 0.6753,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 28,
+    "elf_bytes": 4488,
+    "text_sha256": "8c42c8c58d93bd0b98f33fdcde54b5f503ba4d75903127a61c19c99b75ea254c",
+    "elf_sha256": "7de553ee2443ec74f2fd94a17febe019a2e6c8aa20c200a76c91913f1c269523",
+    "link_ms": 7.458184998540673,
+    "passed": 64,
+    "emulate_ms": 1.9886529989889823
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 16,
+    "elf_bytes": 4476,
+    "text_sha256": "8b2472b9aacbfebdf7a9f77787ebfb57047fabdea9dc8df1101701ba178b8e6f",
+    "elf_sha256": "c7da0b8db826db2698b51d79cca6b6a927aff1124e0b8c5611ac7f4cde516706",
+    "link_ms": 12.047725002048537,
+    "passed": 64,
+    "emulate_ms": 2.560943001299165
+   }
+  },
+  {
+   "family": "debounce",
+   "source": "pub fn debounce_9(x: u32, y: u32, z: u32) -> u32 { if x < 9 { y } else { if x > 41 { z } else { x } } }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "debounce_9",
+   "translate_ms": 0.877,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 32,
+    "elf_bytes": 4492,
+    "text_sha256": "44139b9c42c0f4e075f1dcea48c3a9637a1b2da1be4cda24a4f3633f4d920421",
+    "elf_sha256": "88621e482a4fd78eb306b89cf8b1fd868940b9cc802bf311051f6fe1b62ed6ae",
+    "link_ms": 10.287721001077443,
+    "passed": 64,
+    "emulate_ms": 1.7643660030444153
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 22,
+    "elf_bytes": 4484,
+    "text_sha256": "d86a4565aaf06fef5c776d8b7a9da813146f455c6f91fec49ff6ef7f8b5436e9",
+    "elf_sha256": "212d6ee868fd8bdba8a2d4d9e78fe68067b5cf99108ed7c5070a7fd953b6a641",
+    "link_ms": 12.178532000689302,
+    "passed": 64,
+    "emulate_ms": 2.3271309983101673
+   }
+  },
+  {
+   "family": "packet_field",
+   "source": "pub fn packet_field_9(x: u32, y: u32, z: u32) -> u32 { (x >> 9) & 511 }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "packet_field_9",
+   "translate_ms": 0.873,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 12,
+    "elf_bytes": 4476,
+    "text_sha256": "d6032bff44bf1420eda6868c01e2c8eec73e1f46a2049ca51daec187147ce399",
+    "elf_sha256": "6b67feab310b18e6f98d318cf6d8c620426513f591dd8dfe099e80d3c7ed6e49",
+    "link_ms": 9.19070300005842,
+    "passed": 64,
+    "emulate_ms": 1.704985996184405
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 6,
+    "elf_bytes": 4472,
+    "text_sha256": "158b400ac6baa0bd3e4084f44e6b4ab6521a5e6a6c0cde1b9aecf9a4600a32f3",
+    "elf_sha256": "5aa0c2eca8098b4af256b193425e36890583c888bbdf4f4569a62f7fb426ee30",
+    "link_ms": 10.573286999715492,
+    "passed": 64,
+    "emulate_ms": 2.9784110010950826
+   }
+  },
+  {
+   "family": "clipped",
+   "source": "pub fn clipped_9(x: u32, y: u32, z: u32) -> u32 { x.saturating_sub(9).min(y.saturating_add(z)) }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "clipped_9",
+   "translate_ms": 0.586,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 44,
+    "elf_bytes": 4504,
+    "text_sha256": "76f318800835ecb467d2ba9038b72db2916ccd05d133ca4a5bfd3384e263f657",
+    "elf_sha256": "52f2818226b7e90540feddebc5119e2e3cd3eb45cbde85913db28ad6c10ce676",
+    "link_ms": 8.820918003038969,
+    "passed": 64,
+    "emulate_ms": 1.9543310045264661
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 36,
+    "elf_bytes": 4496,
+    "text_sha256": "8d54d81d632685d2b0e6e150973eaa52518dc5fa13dad1c365f57b4284f82f2c",
+    "elf_sha256": "118c7e7fc508122488a34eccfd44c9d04c90acd70fbfa3307613376c504a4def",
+    "link_ms": 17.74206200207118,
+    "passed": 64,
+    "emulate_ms": 7.956109999213368
+   }
+  },
+  {
+   "family": "fir3",
+   "source": "pub fn fir3_9(x: u32, y: u32, z: u32) -> u32 { let taps = [x, y, z]; let mut t = 0; for j in 0..3 { t = t.wrapping_mul(11).wrapping_add(taps[j]); } t }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "fir3_9",
+   "translate_ms": 0.8209,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 24,
+    "elf_bytes": 4480,
+    "text_sha256": "16ff7416210ba745006ed2c763d9d04bc47395a81a44e6bcb893ada8f18635a8",
+    "elf_sha256": "66da8de5d18355743a5ffbb8c28f7f88a3d503d5971522de974d85c89ec6146c",
+    "link_ms": 7.294290000572801,
+    "passed": 64,
+    "emulate_ms": 1.6822920006234199
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 16,
+    "elf_bytes": 4472,
+    "text_sha256": "d648d34387ad862abbbfcb251c73bc31545e81bb5bf2b2721a21719583f62496",
+    "elf_sha256": "c820282044838ae6ccd6a4902e854ca143e390558f75fe8bc42393ffb413de5b",
+    "link_ms": 26.53814500081353,
+    "passed": 64,
+    "emulate_ms": 2.473131004080642
+   }
+  },
+  {
+   "family": "lookup",
+   "source": "pub fn lookup_9(x: u32, y: u32, z: u32) -> u32 { match x { 9 => y, 25 => z, _ => 0, } }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "lookup_9",
+   "translate_ms": 0.6775,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 32,
+    "elf_bytes": 4492,
+    "text_sha256": "ab94b58f3ade6543753e4a200952b8d4cd94c6a10ce4c7392f890d0cc14e22f8",
+    "elf_sha256": "2e6b56d108c7366a6cbbdfb7c0c76cc3b24b7e082489f2ba9be86c279b7d652b",
+    "link_ms": 7.464374997653067,
+    "passed": 64,
+    "emulate_ms": 1.7362529979436658
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 20,
+    "elf_bytes": 4480,
+    "text_sha256": "51411912fa95ae2eb4cef4111ac813f44d3b7ed58968ddf5ce69d436197f9ed5",
+    "elf_sha256": "151566c1f3cf307d303acc1c41135da050d97f0dbbbccfe561ef802c51b234a2",
+    "link_ms": 12.586040000314824,
+    "passed": 64,
+    "emulate_ms": 10.565509997832123
+   }
+  },
+  {
+   "family": "halfway",
+   "source": "pub fn halfway_9(x: u32, y: u32, z: u32) -> u32 { x.midpoint(y).wrapping_add(z >> 9) }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "halfway_9",
+   "translate_ms": 0.6011,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 28,
+    "elf_bytes": 4488,
+    "text_sha256": "431160354232623b25f500f8c7f5876bdd5e6db87c4cf29d547a0477bcde5fff",
+    "elf_sha256": "64b9e41f9a4d9a1b5de9333a3b9063b65b1304ca2bd438b4a2836c5c26b8781b",
+    "link_ms": 6.665883003734052,
+    "passed": 64,
+    "emulate_ms": 1.5326370048569515
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 16,
+    "elf_bytes": 4476,
+    "text_sha256": "1fd0be74334839d3079d066f096e90514f1b94534402b73c5da88eef9797f177",
+    "elf_sha256": "4a92184842181f8982f8c4df63e11c186ff6aac491bfcb3d4c9fda0c35efc445",
+    "link_ms": 9.2956150037935,
+    "passed": 64,
+    "emulate_ms": 2.5958550031646155
+   }
+  },
+  {
+   "family": "debounce",
+   "source": "pub fn debounce_10(x: u32, y: u32, z: u32) -> u32 { if x < 10 { y } else { if x > 42 { z } else { x } } }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "debounce_10",
+   "translate_ms": 0.8378,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 32,
+    "elf_bytes": 4492,
+    "text_sha256": "fe8a524c110163d2aacb2618d11890a5e8def03df75fa66075965a6a02274c04",
+    "elf_sha256": "d14bc9ccc07783dd209e949f18aba8a02c950b97d563cba222892e11bf3dea9e",
+    "link_ms": 6.548156998178456,
+    "passed": 64,
+    "emulate_ms": 2.1315589983714744
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 22,
+    "elf_bytes": 4484,
+    "text_sha256": "d9eca88251a9fead497cb848ec7e10655f92b27ae32e7edc0261eb49432cda92",
+    "elf_sha256": "953e935871af16dd30079d794056b45c046225052e3eef840b255aa3df31a52b",
+    "link_ms": 8.713593997526914,
+    "passed": 64,
+    "emulate_ms": 2.0644660035031848
+   }
+  },
+  {
+   "family": "packet_field",
+   "source": "pub fn packet_field_10(x: u32, y: u32, z: u32) -> u32 { (x >> 10) & 1023 }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "packet_field_10",
+   "translate_ms": 0.7125,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 12,
+    "elf_bytes": 4476,
+    "text_sha256": "620d584cdc2c2c968742379a3063bfda3e25a95824304d1f1c23ed1624bc72a9",
+    "elf_sha256": "dffbaf8cc8589ba495bd0b4103fae15861d6858da252c8936dfa3ca62648660e",
+    "link_ms": 6.660094004473649,
+    "passed": 64,
+    "emulate_ms": 1.652888000535313
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 6,
+    "elf_bytes": 4472,
+    "text_sha256": "edb461a31b1a98f46e80afb8a48d8a15794ac5a2fe1e70f6e08491a3ff073bf4",
+    "elf_sha256": "b15f305f00e7f2ed188a90a3a8b4b54cd954206e773f0175bc4884ec79e7486a",
+    "link_ms": 7.85035100125242,
+    "passed": 64,
+    "emulate_ms": 1.7567030008649454
+   }
+  },
+  {
+   "family": "clipped",
+   "source": "pub fn clipped_10(x: u32, y: u32, z: u32) -> u32 { x.saturating_sub(10).min(y.saturating_add(z)) }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "clipped_10",
+   "translate_ms": 0.6212,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 44,
+    "elf_bytes": 4504,
+    "text_sha256": "852d6c1f4478cc59bf14e3815195809a57e3316c1fed43c7baf1341980b5e130",
+    "elf_sha256": "524a52a07889f3ee0ae144e4ef371f7680a5014b17bd3774caaa6673dc898a50",
+    "link_ms": 7.087292004143819,
+    "passed": 64,
+    "emulate_ms": 1.6738900012569502
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 36,
+    "elf_bytes": 4496,
+    "text_sha256": "dd0da57c4782675d193fd2ba69a989fb94dd307f744485993ce0739ba6a3fa64",
+    "elf_sha256": "52fad7fe83e97eec94e6c760ab7620d882a27baab747726dda9fdb71e940436e",
+    "link_ms": 10.085146997880656,
+    "passed": 64,
+    "emulate_ms": 1.9350619986653328
+   }
+  },
+  {
+   "family": "fir3",
+   "source": "pub fn fir3_10(x: u32, y: u32, z: u32) -> u32 { let taps = [x, y, z]; let mut t = 0; for j in 0..3 { t = t.wrapping_mul(12).wrapping_add(taps[j]); } t }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "fir3_10",
+   "translate_ms": 0.9215,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 36,
+    "elf_bytes": 4492,
+    "text_sha256": "d3f61149bcf53a829a2a40396d6b27f710e7a6f0a8e8532c50aa306bd5670e86",
+    "elf_sha256": "52389811fbf23374c184c4d695829c0507d1199bbdd1d572a9ee06707c504868",
+    "link_ms": 8.590205005020835,
+    "passed": 64,
+    "emulate_ms": 3.195890996721573
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 22,
+    "elf_bytes": 4480,
+    "text_sha256": "19c5070ad45b1088ef3eaa73680e8853624894d49497145742812904de9f21f7",
+    "elf_sha256": "4c7a261e14e672613f03f235827f876256c53863436c22c1908537582f804aad",
+    "link_ms": 8.521029994881246,
+    "passed": 64,
+    "emulate_ms": 1.7234730039490387
+   }
+  },
+  {
+   "family": "lookup",
+   "source": "pub fn lookup_10(x: u32, y: u32, z: u32) -> u32 { match x { 10 => y, 26 => z, _ => 0, } }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "lookup_10",
+   "translate_ms": 0.6736,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 32,
+    "elf_bytes": 4492,
+    "text_sha256": "4c2fdf9edf90c6123365835f36a1b359447fc2df101d8cae335481fe80310a84",
+    "elf_sha256": "6620e855a996416e37c31b346125404ccd6c38bcdfb4c49d7b4e78a83d72ce3a",
+    "link_ms": 6.98996199935209,
+    "passed": 64,
+    "emulate_ms": 2.0827549960813485
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 20,
+    "elf_bytes": 4480,
+    "text_sha256": "b52bbfebd83f4ee76e2276fd67419e99439524cc799477d5e051cd4baeda00af",
+    "elf_sha256": "a8191ce52dafe3a4de964291de704e492e9ae3712ade0ccd62ade2d17fbd9e48",
+    "link_ms": 7.001532998401672,
+    "passed": 64,
+    "emulate_ms": 1.9695630035130307
+   }
+  },
+  {
+   "family": "halfway",
+   "source": "pub fn halfway_10(x: u32, y: u32, z: u32) -> u32 { x.midpoint(y).wrapping_add(z >> 10) }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "halfway_10",
+   "translate_ms": 0.7594,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 28,
+    "elf_bytes": 4488,
+    "text_sha256": "41368948ac142bc315d6e12c449ffdb04cc8c9d4387d50728635110de579d201",
+    "elf_sha256": "408888668a71fa84e957a3dbb47caef8b8793572f2162653c3a62ba599135fe6",
+    "link_ms": 6.861566995212343,
+    "passed": 64,
+    "emulate_ms": 1.7764440053724684
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 16,
+    "elf_bytes": 4476,
+    "text_sha256": "061855d56052869e25233c203b92796e4a8159d33d487225b90741ddf2f8e8e8",
+    "elf_sha256": "dcb310ffe9af636f3ff143c7a1b35184ff68ae27ce729a6e3e927761ee0d7d25",
+    "link_ms": 7.6036390018998645,
+    "passed": 64,
+    "emulate_ms": 1.6680799963069148
+   }
+  },
+  {
+   "family": "debounce",
+   "source": "pub fn debounce_11(x: u32, y: u32, z: u32) -> u32 { if x < 11 { y } else { if x > 43 { z } else { x } } }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "debounce_11",
+   "translate_ms": 0.731,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 32,
+    "elf_bytes": 4492,
+    "text_sha256": "879b05f7070ef7c94330d2f8315e833a0d614cab9c8f3c3e3480a7082a00432c",
+    "elf_sha256": "3f0b000d0ac455cc4295aa40e72fe52ce097bcb7400e691da1c56aaf67490243",
+    "link_ms": 6.771341999410652,
+    "passed": 64,
+    "emulate_ms": 2.0802310027647763
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 22,
+    "elf_bytes": 4484,
+    "text_sha256": "734a2b306bdd35a13fc90fb4924ed1c66a04afec42d615d125508e7e0b6c5aa3",
+    "elf_sha256": "a630359b5b699dd3f40a40dfe36b05b7ea1ef07547473c2aa686d99deff2454b",
+    "link_ms": 8.181148004950956,
+    "passed": 64,
+    "emulate_ms": 1.7605090033612214
+   }
+  },
+  {
+   "family": "packet_field",
+   "source": "pub fn packet_field_11(x: u32, y: u32, z: u32) -> u32 { (x >> 11) & 2047 }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "packet_field_11",
+   "translate_ms": 0.6201,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 12,
+    "elf_bytes": 4476,
+    "text_sha256": "6e4b55086c0a583e34d6179c58790d818c7dbcfe2bc703af0e3cc9f048d8a54a",
+    "elf_sha256": "e52a449ef97f0a30a9d6715670160edacf6db37c90e5b943ae0c5a7f29978368",
+    "link_ms": 37.295786998583935,
+    "passed": 64,
+    "emulate_ms": 2.4639289986225776
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 6,
+    "elf_bytes": 4472,
+    "text_sha256": "648682fdde7f2062600b214509481d103cb8bb756e57d356403968fc30a1a127",
+    "elf_sha256": "6afd938dfd73cb234ce81152f91b71872020e3d950e1620c3b91f9a306011906",
+    "link_ms": 8.853088998876046,
+    "passed": 64,
+    "emulate_ms": 1.8999280000571162
+   }
+  },
+  {
+   "family": "clipped",
+   "source": "pub fn clipped_11(x: u32, y: u32, z: u32) -> u32 { x.saturating_sub(11).min(y.saturating_add(z)) }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "clipped_11",
+   "translate_ms": 0.6386,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 44,
+    "elf_bytes": 4504,
+    "text_sha256": "01b8cea0094371cf7b11d58f94b41613b0d7ec35ccbfb2c0c43176734fc5be9f",
+    "elf_sha256": "8f4af018e089367333fa48eecf8747186916c561f3dec292b204875ae7838d3d",
+    "link_ms": 21.07767500274349,
+    "passed": 64,
+    "emulate_ms": 2.5548260018695146
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 36,
+    "elf_bytes": 4496,
+    "text_sha256": "869ee06e637fe615e25c08f164217d3f4bd512782233a1f0ed60c01f75e4c7f1",
+    "elf_sha256": "d082b8ee296e5fdf03952a3144d66c29f82b1fc0301981344b0389fcf8b9ac50",
+    "link_ms": 7.995879001100548,
+    "passed": 64,
+    "emulate_ms": 3.512193994538393
+   }
+  },
+  {
+   "family": "fir3",
+   "source": "pub fn fir3_11(x: u32, y: u32, z: u32) -> u32 { let taps = [x, y, z]; let mut t = 0; for j in 0..3 { t = t.wrapping_mul(13).wrapping_add(taps[j]); } t }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "fir3_11",
+   "translate_ms": 1.0131,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 24,
+    "elf_bytes": 4480,
+    "text_sha256": "84c0813b2512317e32723e494a5042a66f7e8bf9dfee924b1fad2b2d747bb8f8",
+    "elf_sha256": "4716f7b650e7b6850e06adfda6c026fdfca8bdf19dbf4bdd02eced42851692ed",
+    "link_ms": 10.076161001052242,
+    "passed": 64,
+    "emulate_ms": 43.722859998524655
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 16,
+    "elf_bytes": 4472,
+    "text_sha256": "796048d196baf6851936b5fa892ac6eb8074e5c6838567977046c725032dbd42",
+    "elf_sha256": "94aa06dd6ad958f17c8d27e050191b2ec0c1b173badd800496d5c53c3185d57d",
+    "link_ms": 9.476567000092473,
+    "passed": 64,
+    "emulate_ms": 3.418327003601007
+   }
+  },
+  {
+   "family": "lookup",
+   "source": "pub fn lookup_11(x: u32, y: u32, z: u32) -> u32 { match x { 11 => y, 27 => z, _ => 0, } }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "lookup_11",
+   "translate_ms": 0.62,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 32,
+    "elf_bytes": 4492,
+    "text_sha256": "636efade7da40e3c2bbb0877b995e1496972784cb69a7495e6a30469e86869d4",
+    "elf_sha256": "098ec911de8f90a619a8203d7ac7655eaf8c09ce8b135c89cb8da9beca2a4873",
+    "link_ms": 68.22610199742485,
+    "passed": 64,
+    "emulate_ms": 2.04245400527725
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 20,
+    "elf_bytes": 4480,
+    "text_sha256": "26fa818bd4726bf4d3ecb83ac168e21c0999333f5bd68cf011375a2bc6a99322",
+    "elf_sha256": "4816405aa4af821370d6b3670565f0934055a2521b1f882cbfa0a96384fbb88e",
+    "link_ms": 18.065498996293172,
+    "passed": 64,
+    "emulate_ms": 1.6458360041724518
+   }
+  },
+  {
+   "family": "halfway",
+   "source": "pub fn halfway_11(x: u32, y: u32, z: u32) -> u32 { x.midpoint(y).wrapping_add(z >> 11) }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "halfway_11",
+   "translate_ms": 0.706,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 28,
+    "elf_bytes": 4488,
+    "text_sha256": "f96e766e6e2268c512cc9b76877f99ea1f18a0fe9033f74536ecb753a98764b1",
+    "elf_sha256": "258ba0eb4d6cbfdf2f2be091c8abb5ca1697a516ff7edc9f29b2af274d7b613d",
+    "link_ms": 10.591492005914915,
+    "passed": 64,
+    "emulate_ms": 2.0198600032017566
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 16,
+    "elf_bytes": 4476,
+    "text_sha256": "05ad1b6521e10404e82d2decfb48c9d06b39e27f61aa800158acdbd36e61ee4e",
+    "elf_sha256": "5b2a2179cfa5569952613cc9ad462391432e43c5c8e387adcf74c0d4a0ade88e",
+    "link_ms": 9.494063000602182,
+    "passed": 64,
+    "emulate_ms": 1.858406001701951
+   }
+  },
+  {
+   "family": "debounce",
+   "source": "pub fn debounce_12(x: u32, y: u32, z: u32) -> u32 { if x < 12 { y } else { if x > 44 { z } else { x } } }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "debounce_12",
+   "translate_ms": 0.6785,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 32,
+    "elf_bytes": 4492,
+    "text_sha256": "25d5c8a8480031c0160212ec263411d02f68962e32ef4d22c991060094e86b51",
+    "elf_sha256": "32293c0c103909c02b23162484ead9c54dedf422a6064429c3e850acf9fd5093",
+    "link_ms": 13.767402000667062,
+    "passed": 64,
+    "emulate_ms": 2.094392999424599
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 22,
+    "elf_bytes": 4484,
+    "text_sha256": "2ceddf4ef67d9e6bd266ba5fd4d7b14185a92090292816cb606a58118fd0ab82",
+    "elf_sha256": "19d10fb02dda81fe66f948b7a0a13108ceb46adf874b427018447874ae6484d3",
+    "link_ms": 9.060311997018289,
+    "passed": 64,
+    "emulate_ms": 1.9654560019262135
+   }
+  },
+  {
+   "family": "packet_field",
+   "source": "pub fn packet_field_12(x: u32, y: u32, z: u32) -> u32 { (x >> 12) & 4095 }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "packet_field_12",
+   "translate_ms": 0.6378,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 12,
+    "elf_bytes": 4476,
+    "text_sha256": "1dd43a778296e0c4d6b332124eb90551a01ba6c33645c56cdd43433ededb2786",
+    "elf_sha256": "cf371191e745f6a14647c10b632143b3529ca0d3ed7aa1766321fd3914092181",
+    "link_ms": 10.538933005591389,
+    "passed": 64,
+    "emulate_ms": 2.2816040000179783
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 6,
+    "elf_bytes": 4472,
+    "text_sha256": "1b7fe97b02fe35c41ae5aca8268bb3a148c12969d10e9432b00d3d76bd2dade0",
+    "elf_sha256": "1ba5bb60d4899aa48e5e35d38e4ee5ea95c27b7dd30fe9b53d9b3b67f546fdc8",
+    "link_ms": 8.025162998819724,
+    "passed": 64,
+    "emulate_ms": 1.7416600021533668
+   }
+  },
+  {
+   "family": "clipped",
+   "source": "pub fn clipped_12(x: u32, y: u32, z: u32) -> u32 { x.saturating_sub(12).min(y.saturating_add(z)) }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "clipped_12",
+   "translate_ms": 3.9201,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 44,
+    "elf_bytes": 4504,
+    "text_sha256": "84dedd7e08e1baaa1b75fd035ad6875eb4ae1ebec9da3eb19c45858828bbef78",
+    "elf_sha256": "99ed8742ba26a8f86d6b868d7efd6ef9b0b8b80e6b93c0847a22857618bf3114",
+    "link_ms": 14.656024999567308,
+    "passed": 64,
+    "emulate_ms": 1.9583180037443526
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 36,
+    "elf_bytes": 4496,
+    "text_sha256": "735ec78966b5bd9c4b9bba4fd68c5e90d85929a0435fe53ff38bd0d26bb764f7",
+    "elf_sha256": "735926061d9a68c71b520c224032108642c64ac814446b2288f3ddc78dc54df2",
+    "link_ms": 8.915261998481583,
+    "passed": 64,
+    "emulate_ms": 1.7042239996953867
+   }
+  },
+  {
+   "family": "fir3",
+   "source": "pub fn fir3_12(x: u32, y: u32, z: u32) -> u32 { let taps = [x, y, z]; let mut t = 0; for j in 0..3 { t = t.wrapping_mul(14).wrapping_add(taps[j]); } t }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "fir3_12",
+   "translate_ms": 0.8185,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 36,
+    "elf_bytes": 4492,
+    "text_sha256": "9a909eb5f50f7778439f7b0a0fd4e499bc8de317698c16a8fe386aef76aad393",
+    "elf_sha256": "ff44af2a394366dbe352ebefab6aa3abbad7a911e84cf64ce3676df1df7b63c8",
+    "link_ms": 7.72736100043403,
+    "passed": 64,
+    "emulate_ms": 1.8945010015158914
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 22,
+    "elf_bytes": 4480,
+    "text_sha256": "7e0640cb8d117b7cedb66c31779d76bfbbff6072a695ad0366870023760ee108",
+    "elf_sha256": "89340bbad805ce58d97258dc437d32d080f756fcd8b6695530a3a5e44ba4bedb",
+    "link_ms": 11.267451001913287,
+    "passed": 64,
+    "emulate_ms": 2.029933995800093
+   }
+  },
+  {
+   "family": "lookup",
+   "source": "pub fn lookup_12(x: u32, y: u32, z: u32) -> u32 { match x { 12 => y, 28 => z, _ => 0, } }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "lookup_12",
+   "translate_ms": 0.6342,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 32,
+    "elf_bytes": 4492,
+    "text_sha256": "895769744ca74aca6dd2849c257a381b32efd975b95f2102a9859684743e9bbd",
+    "elf_sha256": "aa1c94f1c851ff63246c34b452dd5219df6bfc489cacf50dcaf463187b03608e",
+    "link_ms": 9.893292000924703,
+    "passed": 64,
+    "emulate_ms": 2.3715690040262416
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 20,
+    "elf_bytes": 4480,
+    "text_sha256": "54da4b4ea1bda8d2094f612da535928b34fc8f071b881cf1983d2a05ae3e2459",
+    "elf_sha256": "d6c7d1a8d9b4f597460d7793b764a0421c0d63b1a76458dc679a8cff55de97d4",
+    "link_ms": 8.15120399784064,
+    "passed": 64,
+    "emulate_ms": 1.8047750054392964
+   }
+  },
+  {
+   "family": "halfway",
+   "source": "pub fn halfway_12(x: u32, y: u32, z: u32) -> u32 { x.midpoint(y).wrapping_add(z >> 12) }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "halfway_12",
+   "translate_ms": 0.5668,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 28,
+    "elf_bytes": 4488,
+    "text_sha256": "d982d9b3ea752b2784f887c1eef6a71f6b6fa37a9f48908605ed26d52924917a",
+    "elf_sha256": "118ab383c12a2d4991d1ae007556f0a4032dcda9d67953e1b0ed3cd12d2d8ac4",
+    "link_ms": 8.58731100015575,
+    "passed": 64,
+    "emulate_ms": 1.7415409965906292
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 16,
+    "elf_bytes": 4476,
+    "text_sha256": "8c8c4e5d437ca47fd6c1a805f2d71d738cacc3caecaae897e85c8aa739d6eb40",
+    "elf_sha256": "6ee7f079b0a43f109ef5546204beb7e30cea7c69c6745dc0ab2978b33974ceee",
+    "link_ms": 6.523814998217858,
+    "passed": 64,
+    "emulate_ms": 1.9096930045634508
+   }
+  },
+  {
+   "family": "debounce",
+   "source": "pub fn debounce_13(x: u32, y: u32, z: u32) -> u32 { if x < 13 { y } else { if x > 45 { z } else { x } } }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "debounce_13",
+   "translate_ms": 0.7554,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 32,
+    "elf_bytes": 4492,
+    "text_sha256": "ba7d57cc8c07289de806639b663fabf979ffc4411739cd2fcb5d598b310b380d",
+    "elf_sha256": "daecff741b3e56d19ee4b1b432f82cff0e259554e62d89d5007038640e5db360",
+    "link_ms": 10.047497999039479,
+    "passed": 64,
+    "emulate_ms": 2.155829999537673
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 22,
+    "elf_bytes": 4484,
+    "text_sha256": "dbc60d7ebf4a8ae2d2f8f4f0290644a4422995293b53c9e68dcbbdb3fc4d3c3a",
+    "elf_sha256": "1a52dc1024cd976a1f725ab6e3d92360535a9d7578c8a544c8cd62035c4afd6f",
+    "link_ms": 10.63940599851776,
+    "passed": 64,
+    "emulate_ms": 3.772955999011174
+   }
+  },
+  {
+   "family": "packet_field",
+   "source": "pub fn packet_field_13(x: u32, y: u32, z: u32) -> u32 { (x >> 13) & 8191 }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "packet_field_13",
+   "translate_ms": 0.5904,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 12,
+    "elf_bytes": 4476,
+    "text_sha256": "f1f75496a37c9a429bd4981dc598a6c59a99e92ff25d0411dfef1aa7ec336a95",
+    "elf_sha256": "0259cb787f0e2bf7f10ade3b047fab7b0b05f9b56c212c74b2dc235d820b39e5",
+    "link_ms": 12.00136799889151,
+    "passed": 64,
+    "emulate_ms": 2.6169690027018078
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 6,
+    "elf_bytes": 4472,
+    "text_sha256": "b1d807e55a6a8728348651488d59d6a6cd8fb9bacc5bcfd872b4974abfe7ca59",
+    "elf_sha256": "ea3f96af49d9007a414fc577a93873088ca04fb59c08704a2c7e0ca896d85667",
+    "link_ms": 12.835401001211721,
+    "passed": 64,
+    "emulate_ms": 1.824354003474582
+   }
+  },
+  {
+   "family": "clipped",
+   "source": "pub fn clipped_13(x: u32, y: u32, z: u32) -> u32 { x.saturating_sub(13).min(y.saturating_add(z)) }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "clipped_13",
+   "translate_ms": 0.5599,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 44,
+    "elf_bytes": 4504,
+    "text_sha256": "2caace34884a3a6ee5e72e73f3017284f7d8f9b42e3aa7908f0bcec5407b1bcb",
+    "elf_sha256": "40d39799f6571878fc5cf549a3fe604e2551264005d9d9f7e090f0b1721256dc",
+    "link_ms": 10.747225998784415,
+    "passed": 64,
+    "emulate_ms": 3.917746005754452
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 36,
+    "elf_bytes": 4496,
+    "text_sha256": "04796c74a1adb390496114bcd0c1ba240b166f2f173b5b641a886d0fb3aa8434",
+    "elf_sha256": "33e9ca74b8135807547509c344a411ca8d84612a606ff996b30445bc36958351",
+    "link_ms": 7.016354997176677,
+    "passed": 64,
+    "emulate_ms": 1.944395000464283
+   }
+  },
+  {
+   "family": "fir3",
+   "source": "pub fn fir3_13(x: u32, y: u32, z: u32) -> u32 { let taps = [x, y, z]; let mut t = 0; for j in 0..3 { t = t.wrapping_mul(15).wrapping_add(taps[j]); } t }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "fir3_13",
+   "translate_ms": 0.8911,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 28,
+    "elf_bytes": 4484,
+    "text_sha256": "4bf42228ea7a9bbc68a045f02f5dcf760057b9d4edf06d0862935955e79e809d",
+    "elf_sha256": "643d0dc8f2a7c09b2369c6253a65180d5648ba198daf371983aea3d1c519e332",
+    "link_ms": 8.570469995902386,
+    "passed": 64,
+    "emulate_ms": 2.2570369983441196
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 18,
+    "elf_bytes": 4476,
+    "text_sha256": "1c76b83dd0704dc4ec743dc218df6c27aaf828debb9935902013522a26815140",
+    "elf_sha256": "0379691867f824a8c888e0386f1c0613bd8190a986727a5d96a99a5cce9aaabe",
+    "link_ms": 8.014523002202623,
+    "passed": 64,
+    "emulate_ms": 2.1479110000655055
+   }
+  },
+  {
+   "family": "lookup",
+   "source": "pub fn lookup_13(x: u32, y: u32, z: u32) -> u32 { match x { 13 => y, 29 => z, _ => 0, } }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "lookup_13",
+   "translate_ms": 0.7174,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 32,
+    "elf_bytes": 4492,
+    "text_sha256": "ea81b61fb6c19aba6091e1dad5066c1adb82beb2b0cbe85ab68aebfacd723b9f",
+    "elf_sha256": "8b752bb1fcf11984756912a53fea9d1790e156df2c6dacfb106640c0f18d50fa",
+    "link_ms": 10.280387999955565,
+    "passed": 64,
+    "emulate_ms": 1.7091929985326715
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 20,
+    "elf_bytes": 4480,
+    "text_sha256": "99b5a3914c416eb8c7c0d08e1c65e9f05adf7933d8483c7de123c53026173b4b",
+    "elf_sha256": "54f78901e8f12e3ac77f822f2a0911b7f673ba6619750bd3ae579c1974628c44",
+    "link_ms": 20.10120499471668,
+    "passed": 64,
+    "emulate_ms": 1.8267979976371862
+   }
+  },
+  {
+   "family": "halfway",
+   "source": "pub fn halfway_13(x: u32, y: u32, z: u32) -> u32 { x.midpoint(y).wrapping_add(z >> 13) }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "halfway_13",
+   "translate_ms": 2.2873,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 28,
+    "elf_bytes": 4488,
+    "text_sha256": "938a4304953b7fbd4cf579caa13de6a75a00e0b4481f5d5897fccea56efc99c1",
+    "elf_sha256": "8b12ddd512ca2078e5205d846769d2c376e8a39dfe50fe3a6905388434cecc0a",
+    "link_ms": 7.931968997581862,
+    "passed": 64,
+    "emulate_ms": 1.860850999946706
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 16,
+    "elf_bytes": 4476,
+    "text_sha256": "a3c275d5200d1b82e0bb14f8a82905bf91bdd873d48e034d434b33f1c782d22e",
+    "elf_sha256": "4fe19b99c86a99bc1685e696b14c40fd9f85a016794e985718af1261e6ebfd13",
+    "link_ms": 17.658156997640617,
+    "passed": 64,
+    "emulate_ms": 4.381012004159857
+   }
+  },
+  {
+   "family": "debounce",
+   "source": "pub fn debounce_14(x: u32, y: u32, z: u32) -> u32 { if x < 14 { y } else { if x > 46 { z } else { x } } }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "debounce_14",
+   "translate_ms": 0.6748,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 32,
+    "elf_bytes": 4492,
+    "text_sha256": "9e84ae265092e6ff1006bfee22ee5480b7bb8e4610cd035010760f43dd6fffa5",
+    "elf_sha256": "581174146deea0b0ab075f09781f2411494fb8a29c5ccba98f91c2d1da1dfd48",
+    "link_ms": 7.662919000722468,
+    "passed": 64,
+    "emulate_ms": 1.9694439979502931
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 22,
+    "elf_bytes": 4484,
+    "text_sha256": "0a1c1b9f693371bdd6cce5768e5f38f4a8e832a1f3266e01a059f5a881e54712",
+    "elf_sha256": "f105266406d9fe3053e36e124cb35ae14c61cab659906d3f2ab4e80c25e4afe6",
+    "link_ms": 7.108694000635296,
+    "passed": 64,
+    "emulate_ms": 1.9049360053031705
+   }
+  },
+  {
+   "family": "packet_field",
+   "source": "pub fn packet_field_14(x: u32, y: u32, z: u32) -> u32 { (x >> 14) & 16383 }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "packet_field_14",
+   "translate_ms": 0.5354,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 12,
+    "elf_bytes": 4476,
+    "text_sha256": "c4be2d7a13ebf8fbc78bc8eed39f5427c99497eb02681f9cde5da9f6f6781236",
+    "elf_sha256": "f772fa098c9e67d9da8b7c42e279934420c524edfbe7ebb918b9b83bdf4021c0",
+    "link_ms": 7.787030997860711,
+    "passed": 64,
+    "emulate_ms": 2.7033790029236116
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 6,
+    "elf_bytes": 4472,
+    "text_sha256": "14a09553a4a455a8472bcdd0c104890613811c676f4f341b0133bc325efadd0c",
+    "elf_sha256": "7abe0e301b9d750789221d39849603f60af4afd26b9d94c493be160bda223bda",
+    "link_ms": 9.178658998280298,
+    "passed": 64,
+    "emulate_ms": 2.0095330037293024
+   }
+  },
+  {
+   "family": "clipped",
+   "source": "pub fn clipped_14(x: u32, y: u32, z: u32) -> u32 { x.saturating_sub(14).min(y.saturating_add(z)) }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "clipped_14",
+   "translate_ms": 2.646,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 44,
+    "elf_bytes": 4504,
+    "text_sha256": "980a619e21323301841550ce348f23ebe65651ca3c000aee48aed5e4c3c5ca78",
+    "elf_sha256": "2b22d2d76d0ef37e44713c241c451a3a18e8dd88185141fae3604519c83c9a93",
+    "link_ms": 6.994488001510035,
+    "passed": 64,
+    "emulate_ms": 2.2114390012575313
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 36,
+    "elf_bytes": 4496,
+    "text_sha256": "1779701ddcc061f3a802984a2eb58755d9466972302dd5def1a8ba9c39ea9db7",
+    "elf_sha256": "54219bcf826b9feb0ecb992c73796b8167422dd0346a258b881524bbe91ce4ba",
+    "link_ms": 17.697395000141114,
+    "passed": 64,
+    "emulate_ms": 2.6799719998962246
+   }
+  },
+  {
+   "family": "fir3",
+   "source": "pub fn fir3_14(x: u32, y: u32, z: u32) -> u32 { let taps = [x, y, z]; let mut t = 0; for j in 0..3 { t = t.wrapping_mul(16).wrapping_add(taps[j]); } t }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "fir3_14",
+   "translate_ms": 0.8591,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 20,
+    "elf_bytes": 4476,
+    "text_sha256": "75265699d6da0c142b12e6ccdb7e88548484253b35589c760e1daa58773bf4ed",
+    "elf_sha256": "1369f678e4c530e53ab06251a4d480fd29142fd1eb1996438d1cc41416e90119",
+    "link_ms": 8.5261390049709,
+    "passed": 64,
+    "emulate_ms": 2.109976005158387
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 10,
+    "elf_bytes": 4468,
+    "text_sha256": "df6c5bbbce7d849d3063dfca743f1fb6da52f1e717d20c10f306491b44a88314",
+    "elf_sha256": "7c7fdfbfeae1a63cfa72da7fe69a407fe340805cb898804c6fd268a6db5d8c10",
+    "link_ms": 46.4391040004557,
+    "passed": 64,
+    "emulate_ms": 2.0836650001001544
+   }
+  },
+  {
+   "family": "lookup",
+   "source": "pub fn lookup_14(x: u32, y: u32, z: u32) -> u32 { match x { 14 => y, 30 => z, _ => 0, } }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "lookup_14",
+   "translate_ms": 1.6428,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 32,
+    "elf_bytes": 4492,
+    "text_sha256": "d220d25b6e7c757113df4dffda19d61c091f3cbb62a34f070e8bdcf00afead1e",
+    "elf_sha256": "1b0a3c2e13c63534fd69d14ea8762a9df940cc7eb6b109e4bcd3b62ed02ab226",
+    "link_ms": 8.228013997722883,
+    "passed": 64,
+    "emulate_ms": 1.979168999241665
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 20,
+    "elf_bytes": 4480,
+    "text_sha256": "3c737bf2eb9ccd090ecd1dfd4b13b6b947ffb1d98cd9468329ea1cec3b021a59",
+    "elf_sha256": "0ca26b58d81ae8dbe8328ae1e3272ff0b569a62dbd8385dac87c5eb23c1ac720",
+    "link_ms": 17.4149749946082,
+    "passed": 64,
+    "emulate_ms": 1.9858979940181598
+   }
+  },
+  {
+   "family": "halfway",
+   "source": "pub fn halfway_14(x: u32, y: u32, z: u32) -> u32 { x.midpoint(y).wrapping_add(z >> 14) }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "halfway_14",
+   "translate_ms": 0.6185,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 28,
+    "elf_bytes": 4488,
+    "text_sha256": "66193e57b22803810071d1adad288262fd747757434332470143ee248df66100",
+    "elf_sha256": "4a637c842c27cfcbeb2a42baf84f0d580a5daac845c30d41c87ebabdc00d4cc5",
+    "link_ms": 7.761612003378104,
+    "passed": 64,
+    "emulate_ms": 3.4038029989460483
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 16,
+    "elf_bytes": 4476,
+    "text_sha256": "57de31b8918da1384719e856dee09894959fbf6ebf2ad21e275ff9b6aa0e969f",
+    "elf_sha256": "03d8c377dd631441e0fd2016a0c7b43dcc16dd19e525fee34a66738bb94f9eb5",
+    "link_ms": 11.314182003843598,
+    "passed": 64,
+    "emulate_ms": 1.9808399956673384
+   }
+  },
+  {
+   "family": "debounce",
+   "source": "pub fn debounce_15(x: u32, y: u32, z: u32) -> u32 { if x < 15 { y } else { if x > 47 { z } else { x } } }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "debounce_15",
+   "translate_ms": 0.6371,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 32,
+    "elf_bytes": 4492,
+    "text_sha256": "697d92599b62eac48d6974dfb67936bca6225ff0a7f7093ec06e95b75d115776",
+    "elf_sha256": "fce6a3bbc3c326b5cc419e53015f6f0506a83fcf095a580288fa1b6557e6cdfe",
+    "link_ms": 6.745291997503955,
+    "passed": 64,
+    "emulate_ms": 1.9219030000385828
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 22,
+    "elf_bytes": 4484,
+    "text_sha256": "ef6782e31a2e7e6b2a84d1a2c0c3cd9a050234e3226ec737f8f2f3cb664a48b9",
+    "elf_sha256": "a11edf7b15e6919119f23cb7f3561d6504c3640313193c912498369de11c9180",
+    "link_ms": 9.197327002766542,
+    "passed": 64,
+    "emulate_ms": 1.5710739971837029
+   }
+  },
+  {
+   "family": "packet_field",
+   "source": "pub fn packet_field_15(x: u32, y: u32, z: u32) -> u32 { (x >> 15) & 32767 }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "packet_field_15",
+   "translate_ms": 1.1284,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 12,
+    "elf_bytes": 4476,
+    "text_sha256": "a034a8cd1a14c52969567615539315d40123cc05fbdbb80d62b3729127f0f4b3",
+    "elf_sha256": "38b9ad3bdd25af36a913e1f2386d3bfd3efdf5862e439db3c4116681f2ad23af",
+    "link_ms": 6.156747003842611,
+    "passed": 64,
+    "emulate_ms": 1.9360939986654557
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 6,
+    "elf_bytes": 4472,
+    "text_sha256": "9663b1824ad576dc1b31b60dac7626ec03f788f03c2336c2b0c87bfca248f138",
+    "elf_sha256": "8ab6dc2ea0c828c86c4af019f3cd63b38aeda4725ab88b53f61c4e19b7de3440",
+    "link_ms": 7.856408999941777,
+    "passed": 64,
+    "emulate_ms": 1.9601189997047186
+   }
+  },
+  {
+   "family": "clipped",
+   "source": "pub fn clipped_15(x: u32, y: u32, z: u32) -> u32 { x.saturating_sub(15).min(y.saturating_add(z)) }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "clipped_15",
+   "translate_ms": 0.6192,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 44,
+    "elf_bytes": 4504,
+    "text_sha256": "6a1bf620ed40e1c36506ce1f84d78eb98e0cdbac38bd6e2bf038e971e3c27a41",
+    "elf_sha256": "25e303d3dac6d7b61a569b92a97ec62879b09f1c4ad3e8831ecb98aa5bbd3607",
+    "link_ms": 7.849039000575431,
+    "passed": 64,
+    "emulate_ms": 2.178629001718946
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 36,
+    "elf_bytes": 4496,
+    "text_sha256": "13cebbab33ef916c804f442efb43d927cdae41f848c38957cdbc322ce26188e8",
+    "elf_sha256": "b8483436f2240dd80d82e8595d647acbc6e6be9b776057fd2c467782045824d7",
+    "link_ms": 19.965897001384292,
+    "passed": 64,
+    "emulate_ms": 1.805145999242086
+   }
+  },
+  {
+   "family": "fir3",
+   "source": "pub fn fir3_15(x: u32, y: u32, z: u32) -> u32 { let taps = [x, y, z]; let mut t = 0; for j in 0..3 { t = t.wrapping_mul(17).wrapping_add(taps[j]); } t }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "fir3_15",
+   "translate_ms": 0.8224,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 28,
+    "elf_bytes": 4484,
+    "text_sha256": "66f7511024240777f60eedd7cf4f2115e87dadabeaf315958747977d65d936bf",
+    "elf_sha256": "028dbcb282282ca97328e0a02d74973ceef9cc15d941a8f6eadb031e27302a05",
+    "link_ms": 8.769500003836583,
+    "passed": 64,
+    "emulate_ms": 2.3364959997707047
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 18,
+    "elf_bytes": 4476,
+    "text_sha256": "3faf8ee9ced8691cc8ecf68bdb84d618fd08d74b2b2c198df25dd3a609872c05",
+    "elf_sha256": "946e28c4bbdcbebdbb91d331dcdb58fcaaa3b6b29c6e22d95bca14186865653e",
+    "link_ms": 6.462382996687666,
+    "passed": 64,
+    "emulate_ms": 1.9854469937854446
+   }
+  },
+  {
+   "family": "lookup",
+   "source": "pub fn lookup_15(x: u32, y: u32, z: u32) -> u32 { match x { 15 => y, 31 => z, _ => 0, } }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "lookup_15",
+   "translate_ms": 0.645,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 32,
+    "elf_bytes": 4492,
+    "text_sha256": "5456eb64317a2ff4bd179e90b1e5cad03b09f1325f6a6a6b7dc95864150a1547",
+    "elf_sha256": "6bb3e1488364bbd22aec6d7b94688043ced34323db90193a768c65d851036bac",
+    "link_ms": 10.509027997613885,
+    "passed": 64,
+    "emulate_ms": 2.182435004215222
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 20,
+    "elf_bytes": 4480,
+    "text_sha256": "308fc18b3cbf36e84b6fd90baf8d1aabe493496f874c1e7e2d70801e2eaa0bff",
+    "elf_sha256": "54984b690112b581ab3b37ca79b2d8f074d9d6a507a5263f88a3daeee32f4ddc",
+    "link_ms": 9.542471001623198,
+    "passed": 64,
+    "emulate_ms": 2.368983994529117
+   }
+  },
+  {
+   "family": "halfway",
+   "source": "pub fn halfway_15(x: u32, y: u32, z: u32) -> u32 { x.midpoint(y).wrapping_add(z >> 15) }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "halfway_15",
+   "translate_ms": 0.6435,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 28,
+    "elf_bytes": 4488,
+    "text_sha256": "de6dfb832709d66e883b0444ba8184c9ff187e9393565251c27e2ca9840e465a",
+    "elf_sha256": "4d0f66cffdd6324ecd13f7aa80947a4bf569112e83081a88ff1c98b9c36c9823",
+    "link_ms": 12.346082003205083,
+    "passed": 64,
+    "emulate_ms": 1.8327389989281073
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 16,
+    "elf_bytes": 4476,
+    "text_sha256": "1e8e0954c1391289467581f7e544a4849c39668f40f75e5af1fb1d3b551a971c",
+    "elf_sha256": "be8a34b3032acca14d84b4d138214782cc2639d53bd4956c92918d0f9ced51e6",
+    "link_ms": 14.90598500095075,
+    "passed": 64,
+    "emulate_ms": 2.8930420012329705
+   }
+  },
+  {
+   "family": "debounce",
+   "source": "pub fn debounce_16(x: u32, y: u32, z: u32) -> u32 { if x < 16 { y } else { if x > 48 { z } else { x } } }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "debounce_16",
+   "translate_ms": 0.63,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 32,
+    "elf_bytes": 4492,
+    "text_sha256": "cf62d0676e99a001d5f0630678626501c93d49c1d1752080fc2194e399253b08",
+    "elf_sha256": "dae827e89ec7dc049e12fc56f65f34a4a94c0196b0c797d5be1581295a70aa5e",
+    "link_ms": 9.827075999055523,
+    "passed": 64,
+    "emulate_ms": 2.128744003130123
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 22,
+    "elf_bytes": 4484,
+    "text_sha256": "26c569fd26b8afadbf173d07e00c08f2a76084d075fd6d4e8f115db8bea0f4c7",
+    "elf_sha256": "548f647b91fd65e9ecdf4ffcbc1b02d599b37fe438aa31dec6681b70c7c2a492",
+    "link_ms": 8.267228004115168,
+    "passed": 64,
+    "emulate_ms": 2.485008997609839
+   }
+  },
+  {
+   "family": "packet_field",
+   "source": "pub fn packet_field_16(x: u32, y: u32, z: u32) -> u32 { (x >> 16) & 65535 }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "packet_field_16",
+   "translate_ms": 0.6669,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 8,
+    "elf_bytes": 4472,
+    "text_sha256": "410f80fcee92c3a2c37f21db83a93284091db54751855d65d21280512de7b8ad",
+    "elf_sha256": "a195d50120edac49271b8d1f581840fd0e70e1fd709d4b9e05140c93e1cb2283",
+    "link_ms": 9.304585000791121,
+    "passed": 64,
+    "emulate_ms": 1.7031940005836077
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 4,
+    "elf_bytes": 4468,
+    "text_sha256": "df165ff33a61b22c317d6a2f77f32f1dec9158ecc83ad93648ca87df57b61fb6",
+    "elf_sha256": "838bf99cf47bb685f34c47a752723fed8f1ba682fd62ba04324db390cfd876ef",
+    "link_ms": 16.099991000373848,
+    "passed": 64,
+    "emulate_ms": 2.4773369950708
+   }
+  },
+  {
+   "family": "clipped",
+   "source": "pub fn clipped_16(x: u32, y: u32, z: u32) -> u32 { x.saturating_sub(16).min(y.saturating_add(z)) }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "clipped_16",
+   "translate_ms": 0.5903,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 44,
+    "elf_bytes": 4504,
+    "text_sha256": "e10f8aa0423927c262e119ef6216c66252ee4ce570a45b889962bfc167c4c298",
+    "elf_sha256": "30498beae20e8109290d1661c95bd19c407830760c448ec849827447b440673a",
+    "link_ms": 9.136051005043555,
+    "passed": 64,
+    "emulate_ms": 2.180381001380738
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 36,
+    "elf_bytes": 4496,
+    "text_sha256": "693472ccf0cd7c51a8eda0dc0aadc1adc28e069ffad44ca1904addb01cc3cb17",
+    "elf_sha256": "210e8b61209d94a4154dfc72cc790c5a3f67dca3d2525b3c0478cffd3d967e2b",
+    "link_ms": 8.166756000719033,
+    "passed": 64,
+    "emulate_ms": 1.9055869997828268
+   }
+  },
+  {
+   "family": "fir3",
+   "source": "pub fn fir3_16(x: u32, y: u32, z: u32) -> u32 { let taps = [x, y, z]; let mut t = 0; for j in 0..3 { t = t.wrapping_mul(18).wrapping_add(taps[j]); } t }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "fir3_16",
+   "translate_ms": 0.7469,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 24,
+    "elf_bytes": 4480,
+    "text_sha256": "69c8dcf5a5ac3da3e6239484150a883df7b8ed832efc18ac5bb9056569bcc2c1",
+    "elf_sha256": "c94ecbee55c06a084336ef7a67b969096e0b8dd9023fff6c4f95f7bb3301a431",
+    "link_ms": 9.085445002710912,
+    "passed": 64,
+    "emulate_ms": 1.9819130029645748
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 16,
+    "elf_bytes": 4472,
+    "text_sha256": "fc5b5a6cdae2990b01192dbb9311ddb9f4f06c88fa523f6b6a5ae27663a5f005",
+    "elf_sha256": "7e67d08eadf53a84a9e14108a04dd7105df7622913c4e0b48c5c6e82c3566f7b",
+    "link_ms": 14.962774999730755,
+    "passed": 64,
+    "emulate_ms": 3.7116940002306364
+   }
+  },
+  {
+   "family": "lookup",
+   "source": "pub fn lookup_16(x: u32, y: u32, z: u32) -> u32 { match x { 16 => y, 32 => z, _ => 0, } }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "lookup_16",
+   "translate_ms": 1.1235,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 32,
+    "elf_bytes": 4492,
+    "text_sha256": "8101d3ad6de484f067a1cd07f04a97f5b8827f7e9c6a7ead22490682568c4618",
+    "elf_sha256": "97dc8f5f533d5ddbbf84a8facd8538f09b877a683c9678cc3d402d09627f1f9e",
+    "link_ms": 8.542267998564057,
+    "passed": 64,
+    "emulate_ms": 2.2339330025715753
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 22,
+    "elf_bytes": 4484,
+    "text_sha256": "37b81c0c76fc3a1d770ba2d9eca000e63d1788f22b84ba0b8a7a243f89c48fe7",
+    "elf_sha256": "56bda55071d4169e3690637348bb4a6046ce31110c0ccb9d60633683ec5e2093",
+    "link_ms": 16.45553100388497,
+    "passed": 64,
+    "emulate_ms": 8.709121997526381
+   }
+  },
+  {
+   "family": "halfway",
+   "source": "pub fn halfway_16(x: u32, y: u32, z: u32) -> u32 { x.midpoint(y).wrapping_add(z >> 16) }",
+   "parsed": true,
+   "translated": true,
+   "calls": 0,
+   "tokens": 0,
+   "usd": 0,
+   "repairs": 0,
+   "name": "halfway_16",
+   "translate_ms": 0.6644,
+   "host": {
+    "compiled": true
+   },
+   "rv32im": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 28,
+    "elf_bytes": 4488,
+    "text_sha256": "e2835f5b532e80cb0c1d0e7e04d24657ea0b3fdae4ff72cd66d8ed08049f1a96",
+    "elf_sha256": "2b9ae60bca9b67a95865bb994dd63882960bbcffcc28a92eb92d62d293ab73c3",
+    "link_ms": 8.22537000203738,
+    "passed": 64,
+    "emulate_ms": 1.8911369988927618
+   },
+   "rv32imc": {
+    "compiled": true,
+    "linked": true,
+    "text_bytes": 16,
+    "elf_bytes": 4476,
+    "text_sha256": "0d2472bd1c81df85905fbb8374683c39532f568618dbaf11601e62900e7de525",
+    "elf_sha256": "8b30112c857e75f418276070c083f747eafa0bd68936fb4acde69c16e4cabf12",
+    "link_ms": 13.511432996892836,
+    "passed": 64,
+    "emulate_ms": 1.93738399684662
+   }
+  }
+ ],
+ "batch_s": {
+  "0_host": 0.07333796999591868,
+  "0_rv32im": 0.07751476200064644,
+  "0_rv32imc": 0.08554636600456433
+ },
+ "wall_s": 7.0185803870044765,
+ "peak_child_kib": 92304,
+ "peak_self_kib": 66224
+}

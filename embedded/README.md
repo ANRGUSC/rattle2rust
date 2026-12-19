@@ -14,3 +14,9 @@ python embedded/headers.py
 ```
 
 The archive is needed only to reproduce selection. The pinned Rattle grammar checks batches of ten. The isolated header host runs both AnTT kernels, then changes the first modulus as a negative control. The execution ledger records the exact text bytes and ELF digests. The two emulators each run the same 128 vectors per image, including each one-hot input, field boundaries and seeded random words.
+
+## Machine proofs
+
+Run `python embedded/allproofs.py` after building the fields. Then run `python embedded/archive.py` to bind the proofs to the emulator ledger and create `build/embedded/certificates.zip`. The tracked archive includes the 200 ELFs, ten Lean modules with their dependency audits, the source of the Rattle header proofs, the raw header table and compact AnTT audit. Each Lean module can also be rechecked directly with `lake env lean -M1600 -j2 /absolute/path/to/module.lean` from the prepared RV2Lean checkout.
+
+All 200 proofs establish a normal return, the modeled frame, equality with the source expression, the exact mathematical field value, its range and satisfaction of the shared contract for all input words. There is no input restriction beyond the word type. The two-shift optimization originally exhausted the Lean kernel memory budget on large constants. Field.lean proves the sequence parametrically and instantiates it against the byte-specific validation theorem for each image. All checks use the trust assumptions in the [contract study](../docs/Rattle2Rust-Contracts.md), including the isolated-header host, the external pairing of formulas, and the return convention. The generated sources do not establish correspondence with an upstream Rust implementation or a peripheral. The execution of a full linked application is a separate experiment.

@@ -1,0 +1,11 @@
+// Byte stream with a configurable delimiter. Keep a running length and XOR.
+// Bit 31 pulses on a delimiter, reporting the completed frame.
+pub fn framer(state: u32, sample: u32, delimiter: u32) -> u32
+    requires { delimiter < 256 }
+{
+    let byte = sample & 255;
+    let active = if state >> 31 == 1 { 0 } else { state };
+    let count = (active >> 8).saturating_add(1).min(8388607);
+    if byte == delimiter { active | 2147483648 }
+    else { (count << 8) | ((active & 255) ^ byte) }
+}

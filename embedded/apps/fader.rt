@@ -1,0 +1,10 @@
+// Approach a 10-bit brightness target without overshoot.
+pub fn fader(state: u32, target: u32, increment: u32) -> u32
+    requires { increment < 1024 }
+    ensures { result < 1024 }
+{
+    let current = state & 1023;
+    let goal = target.min(1023);
+    if current < goal { current.saturating_add(increment).min(goal) }
+    else { current.saturating_sub(increment).max(goal) }
+}

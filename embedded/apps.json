@@ -1,0 +1,92 @@
+[
+  {
+    "app": "framer",
+    "arch": "rv32im",
+    "reader": "read_uart0_at_cmd_char_0",
+    "text_bytes": 256,
+    "events": 4107,
+    "elf_sha256": "1fd1618d551eb80f6f2081cbf5e09923b7f8bdd4f612bae0705eef491c774fc9",
+    "trace_sha256": "4cc3700277af0c178f4584d483d7d11347e2bf240d43d4d4d5911efdca197cb6"
+  },
+  {
+    "app": "framer",
+    "arch": "rv32imc",
+    "reader": "read_uart0_at_cmd_char_0",
+    "text_bytes": 182,
+    "events": 4107,
+    "elf_sha256": "85ab83a6e5fd08918aeebcc3b307d4f1e47de0ec7d97957e9127607b3bdfb8d0",
+    "trace_sha256": "4cc3700277af0c178f4584d483d7d11347e2bf240d43d4d4d5911efdca197cb6"
+  },
+  {
+    "app": "pulses",
+    "arch": "rv32im",
+    "reader": "read_rmt_rx_filter_thres_75",
+    "text_bytes": 256,
+    "events": 4358,
+    "elf_sha256": "6eeb6572b89999e6a4e259a5d5c318dd335f3dd2c1f9f4daedd7b34a4d3098d7",
+    "trace_sha256": "46422d4c76e4eb6fe9e50cdf6e850d689386779e4e3c661c5ef9f3795486955b"
+  },
+  {
+    "app": "pulses",
+    "arch": "rv32imc",
+    "reader": "read_rmt_rx_filter_thres_75",
+    "text_bytes": 180,
+    "events": 4358,
+    "elf_sha256": "6d0d03e59a802ffae19c5cb070fcb7e54eb72f5b3081798843630437f75b8997",
+    "trace_sha256": "46422d4c76e4eb6fe9e50cdf6e850d689386779e4e3c661c5ef9f3795486955b"
+  },
+  {
+    "app": "fader",
+    "arch": "rv32im",
+    "reader": "read_ledc_duty_scale_87",
+    "text_bytes": 256,
+    "events": 4102,
+    "elf_sha256": "8ea7d309fe9dec938ddcee6d00408039313d3c82561729beebe501313c820cc6",
+    "trace_sha256": "92036869212a0896c7dcc9e7af425d9f510893bdaaffb746d8218197471ba1a5"
+  },
+  {
+    "app": "fader",
+    "arch": "rv32imc",
+    "reader": "read_ledc_duty_scale_87",
+    "text_bytes": 184,
+    "events": 4102,
+    "elf_sha256": "2aaa0aeb2fef145989e1f03e033d662cf2b2096849881503cde9e1908420d6b6",
+    "trace_sha256": "92036869212a0896c7dcc9e7af425d9f510893bdaaffb746d8218197471ba1a5"
+  },
+  {
+    "app": "backlog",
+    "arch": "rv32im",
+    "reader": "read_twai0_rx_message_counter_78",
+    "text_bytes": 268,
+    "events": 4123,
+    "elf_sha256": "eb150b04a276b260f11ddcf00484fe21ae8c629cbd6ccdb1d063f97bf5121919",
+    "trace_sha256": "876dccf45ddbff5fc4a9c9eecfae5f6d51d9c5ebc96693f49447fced3ed1886b"
+  },
+  {
+    "app": "backlog",
+    "arch": "rv32imc",
+    "reader": "read_twai0_rx_message_counter_78",
+    "text_bytes": 190,
+    "events": 4123,
+    "elf_sha256": "6730c0239d655f43e6119c2df29bfed2e60391658390fd4a713c053de0709b2a",
+    "trace_sha256": "876dccf45ddbff5fc4a9c9eecfae5f6d51d9c5ebc96693f49447fced3ed1886b"
+  },
+  {
+    "app": "watchdog",
+    "arch": "rv32im",
+    "reader": "read_dma_infifo_cnt_92",
+    "text_bytes": 280,
+    "events": 4109,
+    "elf_sha256": "d0a58ec4af7c08093c8300cdb002e75a31ca1d3db9250043e3d5782d68cfa820",
+    "trace_sha256": "4d59f6ee9786e666b802198c72bd5b0a5bafc3fc49727f5306cdcabb2df5d61e"
+  },
+  {
+    "app": "watchdog",
+    "arch": "rv32imc",
+    "reader": "read_dma_infifo_cnt_92",
+    "text_bytes": 184,
+    "events": 4109,
+    "elf_sha256": "2d0d01ee4902efb6998068b0f8f4018cf52e863446be18fdbc1323b0f9327d1b",
+    "trace_sha256": "4d59f6ee9786e666b802198c72bd5b0a5bafc3fc49727f5306cdcabb2df5d61e"
+  }
+]

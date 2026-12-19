@@ -1,0 +1,12 @@
+// Filter the CAN receive queue depth. Raise an alarm with hysteresis.
+pub fn backlog(state: u32, limit: u32, depth: u32) -> u32
+    requires { depth < 128 }
+    ensures { result < 256 }
+{
+    let high = limit.min(127).max(2);
+    let mean = ((state & 127) * 3 + depth + 2) >> 2;
+    let alarm = if mean >= high { 128 } else {
+        if mean <= (high >> 1) { 0 } else { state & 128 }
+    };
+    mean | alarm
+}

@@ -1,0 +1,8 @@
+// Count accepted pulses and accumulate their duration in ticks.
+pub fn pulses(state: u32, ticks: u32, threshold: u32) -> u32
+    requires { threshold < 256 }
+{
+    let count = (state >> 24).saturating_add(1).min(255);
+    let duration = (state & 16777215).saturating_add(ticks).min(16777215);
+    if ticks > threshold { (count << 24) | duration } else { state }
+}

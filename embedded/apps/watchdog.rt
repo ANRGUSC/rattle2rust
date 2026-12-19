@@ -1,0 +1,11 @@
+// Monitor a DMA receive FIFO. Bit 31 indicates a stalled nonempty queue.
+// An event with bit zero set acknowledges progress and clears the timeout.
+pub fn watchdog(state: u32, event: u32, pending: u32) -> u32
+    requires { pending < 64 }
+{
+    let age = (state & 65535).saturating_add(1).min(65535);
+    let peak = ((state >> 16) & 63).max(pending);
+    let stalled = if pending == 0 || (event & 1) != 0 { 0 } else { age };
+    let alarm = if stalled >= 8 { 2147483648 } else { 0 };
+    (peak << 16) | stalled | alarm
+}

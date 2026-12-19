@@ -1,0 +1,50 @@
+pub fn program(s: &mut [u32], event: u32, arg: u32, io: fn(u32,u32,u32) -> u32) {
+    if event == 0 {
+        io(36,2,1);
+        io(1,115200,0);
+        io(7,0,0);
+        io(305,4,0);
+        if io(307,0,0) == 0 { return; }
+        io(308,0,0);
+        io(306,65,0);
+        io(8,3232236545,0);
+        io(316,80,0);
+        io(305,5,0);
+    } else if event == 1 && io(317,0,0) != 0 {
+        io(305,6,0);
+        let mut count = 0;
+        while io(309,0,0) != 0 {
+            if io(310,0,0) != 0 {
+                let c = io(311,0,0);
+                io(14,c,0);
+                if c == 10 {
+                    if count == 0 {
+                        io(313,72,0);
+                        io(313,67,0);
+                        io(312,0,0);
+                        io(314,1,0);
+                        io(314,0,0);
+                        io(312,0,0);
+                        break;
+                    }
+                    count = 0;
+                } else if c != 13 {
+                    let mut j = 0;
+                    while j < 5 {
+                        s[j] = s[j+1];
+                        j += 1;
+                    }
+                    s[5] = c;
+                    if count < 6 { count += 1; }
+                }
+                // Match the last six characters of the line, including on CR.
+                if count == 6 && s[0] == 71 && s[1] == 69 && s[2] == 84 && s[3] == 32 && s[4] == 47 {
+                    if s[5] == 72 { io(37,2,1); }
+                    if s[5] == 76 { io(37,2,0); }
+                }
+            }
+        }
+        io(315,0,0);
+        io(305,7,0);
+    }
+}

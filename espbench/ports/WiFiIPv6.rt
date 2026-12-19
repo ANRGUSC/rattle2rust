@@ -1,0 +1,65 @@
+pub fn program(s: &mut [u32], event: u32, arg: u32, io: fn(u32,u32,u32) -> u32) {
+    if event == 0 {
+        io(1,115200,0);
+        io(227,1,0);
+        io(226,0,0);
+        io(63,3,0);
+        io(320,0,0);
+        io(321,0,0);
+        io(322,0,0);
+        io(64,0,0);
+    } else if event == 2 {
+        if arg == 0 { io(318,0,0); }
+        else if arg == 2 { io(319,0,0); }
+        else if arg == 4 { io(329,83,54); io(8,io(323,0,0),0); }
+        else if arg == 8 { io(329,65,58); io(8,io(324,0,0),0); }
+        else if arg == 5 {
+            io(328,11,0);
+            io(329,83,52);
+            io(8,io(65,0,0),0);
+            io(331,2390,0);
+            s[0] = 1;
+        } else if arg == 6 {
+            s[0] = 0;
+            io(328,12,0);
+            io(2,1000,0);
+            io(64,0,0);
+        }
+    } else if event == 1 {
+        if s[0] == 1 {
+            let address = io(325,0,0);
+            io(332,address,123);
+            let mut i = 0;
+            while i < 48 {
+                let mut b = 0;
+                if i == 0 { b = 227; }
+                if i == 2 { b = 6; }
+                if i == 3 { b = 236; }
+                if i == 12 || i == 14 { b = 49; }
+                if i == 13 { b = 78; }
+                if i == 15 { b = 52; }
+                io(333,i,b);
+                i += 1;
+            }
+            io(334,0,0);
+            io(2,1000,0);
+            let size = io(335,0,0);
+            if size != 0 {
+                let mut stamp = 0u32;
+                if size >= 48 {
+                    i = 0;
+                    while i < 48 {
+                        let b = io(336,i,0);
+                        if i >= 40 && i <= 43 { stamp = (stamp << 8) | b; }
+                        i += 1;
+                    }
+                }
+                io(337,0,0);
+                let epoch = stamp.wrapping_sub(2208988800);
+                io(330,(epoch % 86400)/3600,epoch % 3600);
+            }
+            io(2,9000,0);
+        }
+        while io(253,0,0) != 0 { io(14,io(254,0,0),0); }
+    }
+}

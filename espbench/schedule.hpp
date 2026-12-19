@@ -59,12 +59,19 @@ int main() {
   scenarios = 1;
   rounds = 12;
 #endif
+#ifdef CASE_WiFiBlueToothSwitch
+  scenarios = 1;
+  rounds = 34;
+#endif
   for (seed = 0; seed < scenarios; seed++) {
     cycleNo = 0;
+#ifdef CASE_WiFiIPv6
+    wifi_connected = false;
+#endif
 #ifdef CASE_ESP_NOW_Broadcast_Master
     msg_count = 0;
 #endif
-#ifdef CASE_WiFiClientConnect
+#if defined(CASE_SimpleWiFiServer) || defined(CASE_WiFiClientConnect)
     attempts = 0;
 #endif
 #ifdef CASE_WiFiMultiAdvanced
@@ -186,6 +193,24 @@ int main() {
       if (!cycleNo)
         Network.dispatch(0);
       Network.dispatch(cycleNo + 1);
+#endif
+#ifdef CASE_WiFiBlueToothSwitch
+      pins[0] = (cycleNo % 4) < 2;
+      emit(0, 2, cycleNo % 8);
+      WiFi.event(cycleNo % 8);
+#endif
+#ifdef CASE_WiFiIPv6
+      Serial.left = cycleNo;
+      if (!cycleNo)
+        for (u status : {0, 2, 3, 4, 8}) {
+          emit(0, 2, status);
+          WiFi.event(status);
+        }
+      if (cycleNo == 1 || cycleNo == 3 || cycleNo == 4) {
+        u status = cycleNo == 3 ? 6 : 5;
+        emit(0, 2, status);
+        WiFi.event(status);
+      }
 #endif
 #ifdef CASE_WiFiUDPClient
       ticks += 1000;

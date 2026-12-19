@@ -320,6 +320,16 @@
     "rv32imc": "pass"
   },
   {
+    "sketch": "SimpleWiFiServer",
+    "blob": "ad5bdee6ec5553446b39218a9e18593145350734",
+    "events": 30,
+    "operations": 1790,
+    "trace": "3971a28f051635cb77a3f0def8c9db1763028d98f15859eaf2a71ebdfbf9d557",
+    "port": "972d9d8701a4ef1d2da167147d397dd05e87d1eb5b9d743ab42d02a6ee1a5358",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
     "sketch": "Simple_tone",
     "blob": "bba7d4f4d9d9cc2d23f604f1597e3f9db3caf88e",
     "events": 325,
@@ -410,6 +420,26 @@
     "rv32imc": "pass"
   },
   {
+    "sketch": "WiFiAccessPoint",
+    "blob": "19fd105b3f8fef6c451980a19948b36cefc65ad7",
+    "events": 30,
+    "operations": 1705,
+    "trace": "bf3e0e4168b3ab6deaa8144dbd49e1004c011d8019cafb979f25666045861080",
+    "port": "d995676f6dbcffefc6e6e42d9b22caa568f1a627429ede957f6f934e5f8ff056",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "WiFiBlueToothSwitch",
+    "blob": "805458ce694c77cfb7f49427a186392c552ff9ba",
+    "events": 69,
+    "operations": 129,
+    "trace": "d5f72283b724e1017428682a1131ead02e7a28398c8005283fd06dbe8095b6e6",
+    "port": "77b1624371c13ddcce4fcb45c8cbc70b42f6dd844e696f18311a4a0650c06a1b",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
     "sketch": "WiFiClientBasic",
     "blob": "3cbfb4a652a731b8cb3e54b3c87eff598ebcb056",
     "events": 30,
@@ -436,6 +466,16 @@
     "operations": 1331,
     "trace": "bac4232b15944be37953fd6ec00e5356269f23de08d9167a73c5d6ff4bd64819",
     "port": "233dfaaaf353c41a4022057b1f679bb7072eac1a788ae62ea425c92eb5ec4879",
+    "rv32im": "pass",
+    "rv32imc": "pass"
+  },
+  {
+    "sketch": "WiFiIPv6",
+    "blob": "d7241a2f1a474d224003243aa029e6a0e4aef1a6",
+    "events": 70,
+    "operations": 1586,
+    "trace": "ff65058c035735de961ed980cfb390593413a288bf739402f6fab83895a1db98",
+    "port": "d8eae56c80e3333a2d6631ffc0b22d518b788421ca3f5df3a80451a8406cec5a",
     "rv32im": "pass",
     "rv32imc": "pass"
   },

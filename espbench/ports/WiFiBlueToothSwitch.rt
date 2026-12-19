@@ -1,0 +1,39 @@
+pub fn program(s: &mut [u32], event: u32, arg: u32, io: fn(u32,u32,u32) -> u32) {
+    if event == 0 {
+        s[0] = 1;
+        io(1,115200,0);
+        io(36,0,2);
+        io(226,0,0);
+        io(322,0,0);
+        io(329,69,68);
+        io(8,io(248,0,0),0);
+        io(328,14,0);
+    } else if event == 1 {
+        let pin = io(38,0,0);
+        if pin == 0 && s[0] != 0 {
+            let step = s[1];
+            if step == 0 { io(328,0,0); io(326,0,0); }
+            else if step == 1 { io(328,1,0); io(327,0,0); }
+            else if step == 2 || step == 4 { io(328,2,0); io(64,0,0); }
+            else if step == 3 {
+                io(328,3,0);
+                io(63,2,0);
+                io(328,4,0);
+                io(321,0,0);
+            } else if step == 5 { io(328,5,0); io(63,0,0); }
+            else if step == 6 { io(328,6,0); io(64,0,0); io(326,0,0); }
+            else { io(328,7,0); io(63,0,0); io(327,0,0); }
+            s[1] = (step + 1) % 8;
+            io(2,100,0);
+        }
+        s[0] = pin;
+    } else if event == 2 {
+        if arg < 4 {
+            io(328,arg+8,0);
+            if arg == 0 { io(318,0,0); }
+            if arg == 2 { io(319,0,0); }
+        } else if arg == 4 { io(329,83,54); io(8,io(323,0,0),0); }
+        else if arg == 5 { io(329,83,52); io(8,io(65,0,0),0); }
+        else if arg < 8 { io(328,arg+6,0); }
+    }
+}

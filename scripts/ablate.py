@@ -68,6 +68,8 @@ def main():
         if a.api or a.gguf
         else json.loads((ROOT / "results/replay.json").read_text())
     )
+    if replay is not None:
+        replay.update(json.loads((ROOT / "results/replay-additions.json").read_text()))
     model = (
         Local(a.gguf, json.loads(a.cache.read_text()) if a.cache else {})
         if a.gguf

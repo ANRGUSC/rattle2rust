@@ -1,0 +1,38 @@
+{
+ "45d4a9601c9b7539e897522e488573c058277ec93f32d3cf7f2bb3e9f4abfae2": {
+  "response": "{\n    \"expression\": \"state\"\n}",
+  "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+  "usage": {
+   "prompt_tokens": 144,
+   "completion_tokens": 9,
+   "total_tokens": 153
+  }
+ },
+ "4c696aafad8e986e02e9b442d4f292769a5dca14036f1fb94f4e98a8f9d86163": {
+  "response": "{\n    \"expression\": \"header >> 8 & 15\"\n}",
+  "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+  "usage": {
+   "prompt_tokens": 154,
+   "completion_tokens": 16,
+   "total_tokens": 170
+  }
+ },
+ "fd02d9745911bbc7c423ecdffd85a97bb79a6544bb9653403600959f0eb07d05": {
+  "response": "{\n    \"expression\": \"x + y - (x * y)\"\n}",
+  "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+  "usage": {
+   "prompt_tokens": 141,
+   "completion_tokens": 16,
+   "total_tokens": 157
+  }
+ },
+ "7581031efe7e862fa73fcdb7876a038ecde1cfe5021992835f730b37c4378090": {
+  "response": "{\n    \"expression\": \"x + y - (x * y)\"\n}",
+  "model": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+  "usage": {
+   "prompt_tokens": 146,
+   "completion_tokens": 16,
+   "total_tokens": 162
+  }
+ }
+}

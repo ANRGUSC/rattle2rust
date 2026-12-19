@@ -1,0 +1,58 @@
+pub fn program(s: &mut [u32], event: u32, arg: u32, io: fn(u32,u32,u32) -> u32) {
+    if event == 0 {
+        io(1,115200,0);
+        while io(690,0,0) == 0 { io(2,1,0); }
+        io(660,9,0);
+        io(63,1,0);
+        io(64,0,0);
+        while io(68,0,0) != 3 { io(2,500,0); io(662,46,1); }
+        io(662,67,13);
+        io(660,10,0);
+        io(662,73,12);
+        io(8,io(65,0,0),0);
+        io(668,2,0);
+        io(670,0,0);
+        io(671,0,80);
+        io(660,3,0);
+    } else if event == 1 {
+        let route = io(685,0,0);
+        if route < 3 {
+            let path = io(676,0,0);
+            let status = io(684,0,0);
+            if status == 0 {
+                if io(691,path,0) != 0 { io(692,path,0); }
+                s[0] = io(693,path,1);
+                io(662,85,25);
+                io(661,path,0);
+            } else if status == 1 {
+                let size = io(694,0,0);
+                if s[0] != 0 { io(688,size,0); }
+                io(662,85,22);
+                io(8,size,0);
+            } else if status == 2 {
+                let total = io(694,0,0);
+                if s[0] != 0 { io(689,0,0); s[0] = 0; }
+                io(662,85,19);
+                io(8,total,0);
+            }
+        } else if route == 3 { io(678,200,0); }
+        else {
+            io(673,0,0);
+            io(674,0,0);
+            let n = io(675,0,0);
+            if n > 120 { return; }
+            let mut k = 0;
+            while k < io(675,0,0) && k < n {
+                s[8+k as usize] = io(687,k,0);
+                k += 1;
+            }
+            k = 0;
+            while k < n {
+                io(686,k,s[8+k as usize]);
+                k += 1;
+            }
+            io(678,404,4);
+        }
+        io(2,2,0);
+    }
+}

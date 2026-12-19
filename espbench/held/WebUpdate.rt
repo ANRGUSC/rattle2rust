@@ -1,0 +1,65 @@
+pub fn program(s: &mut [u32], event: u32, arg: u32, io: fn(u32,u32,u32) -> u32) {
+    if event == 0 {
+        io(1,115200,0);
+        io(7,0,0);
+        io(660,11,0);
+        io(63,3,0);
+        io(64,0,0);
+        if io(79,0,0) == 3 {
+            io(658,101,0);
+            io(679,2,0);
+            io(667,0,0);
+            io(668,1,0);
+            io(671,0,80);
+            io(659,80,0);
+            io(664,82,101);
+        } else { io(660,13,0); }
+    } else if event == 1 {
+        let part = io(685,0,0);
+        if part == 4 {
+            if io(680,0,0) == 0 { io(681,0,0); }
+            else { io(682,0,0); io(678,200,3); }
+        } else if part == 3 {
+            if s[0] == 0 { io(681,0,0); }
+            else {
+                io(682,0,0);
+                if io(698,0,0) != 0 { io(678,200,8); }
+                else {
+                    io(678,200,9);
+                    io(2,500,0);
+                    io(23,0,0);
+                }
+            }
+        } else {
+            let status = io(684,0,0);
+            if status == 0 {
+                io(4,1,0);
+                s[0] = io(680,0,0);
+                if s[0] == 0 { io(660,12,0); }
+                else {
+                    let origin = io(683,1,0);
+                    let host = io(683,0,0);
+                    if origin != host {
+                        io(665,0,0);
+                        s[0] = 0;
+                    } else {
+                        io(664,85,102);
+                        if io(695,0,0) == 0 { io(699,0,0); }
+                    }
+                }
+            } else {
+                let size = io(694,0,0);
+                if s[0] != 0 {
+                    if status == 1 {
+                        if io(696,size,0) != size { io(699,0,0); }
+                    } else if status == 2 {
+                        if io(697,1,0) != 0 { io(666,size,0); }
+                        else { io(699,0,0); }
+                        io(4,0,0);
+                    } else { io(666,status,0); }
+                }
+            }
+        }
+        io(2,2,0);
+    }
+}

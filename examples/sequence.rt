@@ -1,0 +1,4 @@
+pub fn newer(seq: u32, previous: u32) -> bool {
+    let delta = seq.wrapping_sub(previous);
+    delta != 0 && delta < 0x8000_0000
+}

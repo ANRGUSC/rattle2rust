@@ -103,6 +103,17 @@ set_option linter.unusedVariables false
 set_option linter.unusedSimpArgs false
 set_option maxHeartbeats 1200000
 abbrev WordR := Fin (2^32)
+theorem fullMask (x : WordR) : mask (mask (modulus - 1) &&& x.val) = x.val := by
+  change mask ((2^32 - 1) &&& x.val) = _
+  rw [Nat.and_comm, Nat.and_two_pow_sub_one_eq_mod, Nat.mod_eq_of_lt x.isLt]
+  exact Nat.mod_eq_of_lt x.isLt
+theorem booleanSelect (x y : WordR) (hx : x.val < 2) :
+    mask (mask (modulus - x.val) &&& y.val) = (if x.val = 1 then y.val else 0) := by
+  by_cases h : x.val = 1
+  · rw [h, if_pos rfl]; exact fullMask y
+  · rw [if_neg h, show x.val = 0 by omega]
+    change mask (0 &&& y.val) = 0
+    rw [Nat.zero_and]; rfl
 theorem rLow (a : Nat) : mask (mask a &&& unsigned 1) = (if a % 2 = 1 then 1 else 0) := by
   change mask (mask a &&& 1) = _
   rw [Nat.and_one_is_mod]
@@ -125,12 +136,16 @@ theorem rBound (x : WordR) : mask x.val = x.val := Nat.mod_eq_of_lt x.isLt
 
 def bridge(f, name, c):
     witness = validate(f)
-    demand(all(t == U for t in f.args.values()), "boolean ABI proof")
     d = dict(zip(f.args, ["x.val", "y.val", "z.val"]))
+    abi = []
+    for n, ty in f.args.items():
+        if ty == B:
+            abi.append(f"({d[n]} < 2)")
+            d[n] = f"({d[n]} = 1)"
     body = expr(f.body, d)
     if f.ret == B:
         body = f"(if {body} then 1 else 0)"
-    req = [clause(t, d) for k, _, t in f.clauses if k == "requires"]
+    req = abi + [clause(t, d) for k, _, t in f.clauses if k == "requires"]
     post = [clause(t, dict(d, result="v")) for k, _, t in f.clauses if k == "ensures"]
     hypotheses = " ".join(f"(h{i} : {h})" for i, h in enumerate(req))
     correct = "C.Correct" if c else "Correct"
@@ -139,7 +154,9 @@ namespace {name}
 def source (x y z : WordR) : Nat := {body}
 """
     if req:
-        vals = " ".join(f"⟨{v}, by decide⟩" for v in [*witness.values(), 0, 0, 0][:3])
+        vals = " ".join(
+            f"⟨{int(v)}, by decide⟩" for v in [*witness.values(), 0, 0, 0][:3]
+        )
         src += f"""theorem inhabited : ∃ x y z : WordR, {' ∧ '.join(req)} := by
   exact ⟨{vals.replace('⟩ ⟨','⟩, ⟨')}, by decide +kernel⟩
 #print axioms inhabited
@@ -150,6 +167,8 @@ def source (x y z : WordR) : Nat := {body}
     simp only [scalar, source, Nat.zero_add, Nat.add_zero, mask_mask, rBound, Nat.mul_comm, Nat.add_comm, Nat.xor_comm, Nat.and_comm, Nat.or_comm]
     all_goals first
       | rfl
+      | (apply booleanSelect <;> omega)
+      | (simp only [Nat.mod_mod, rLow] <;> rfl)
       | ((repeat' first | split) <;> first | rfl | omega)
       | (simp only [show y.val ≠ 0 by omega, if_false, rLow])
       | (rw [rOr] <;> first | rfl | (rw [Nat.or_comm] <;> rfl))
@@ -217,7 +236,7 @@ def check(file, goals):
             "lake",
             "env",
             "lean",
-            "-M1024",
+            "-M" + os.getenv("R2R_LEAN_MEMORY", "1024"),
             "-j" + os.getenv("R2R_LEAN_THREADS", "1"),
             file.resolve(),
         ],
@@ -246,6 +265,8 @@ def verify(f, elf, lift=None):
     lift = lift or prepare()
     name = "Cert_" + elf.stem
     file = elf.with_name(name + ".lean")
+    for ext in (".failure", ".audit", ".lean"):
+        file.with_suffix(ext).unlink(missing_ok=True)
     machine, goals = produce(lift, f, elf, name)
     if len(goals) > 1:
         try:
@@ -264,5 +285,14 @@ def verify(f, elf, lift=None):
         except (ValueError, subprocess.TimeoutExpired) as err:
             file.with_suffix(".failure").write_text(str(err))
     file.write_text(machine)
-    check(file, goals)
+    try:
+        check(file, goals)
+    except (ValueError, subprocess.TimeoutExpired) as err:
+        if len(goals) == 1:
+            raise
+        file.with_suffix(".failure").write_text(str(err))
+        machine = lift.generate(elf.read_bytes(), name, state_only=True)
+        file.write_text(machine + "\n#print axioms " + goals[0] + "\n")
+        check(file, goals[:1])
+        return "state"
     return "scalar" if len(goals) > 1 else "state"

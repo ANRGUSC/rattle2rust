@@ -120,3 +120,17 @@ class Pipeline(unittest.TestCase):
 
         for _, s in list(programs())[:16]:
             rust(parse(s))
+
+    def test_counted_loop(self):
+        f = parse((ROOT / "examples/window.rt").read_text())[0]
+        self.assertEqual(run(f.body, dict(a=4294967295, b=3, c=2)), 4)
+        for step in ("i+=2;", "i+=1; i+=1;", "i-=1;", ""):
+            with self.assertRaises(ValueError):
+                parse("fn f(x:u32)->u32 {let mut i=0; while i<3 {" + step + "} i}")
+
+    def test_median(self):
+        f = parse((ROOT / "examples/median.rt").read_text())[-1]
+        import itertools
+
+        for row in itertools.product([0, 1, 2, 4294967295], repeat=3):
+            self.assertEqual(run(f.body, dict(zip(f.args, row))), sorted(row)[1])

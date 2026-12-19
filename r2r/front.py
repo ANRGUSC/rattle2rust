@@ -38,7 +38,7 @@ def num(n):
 
 def binary(op, a, b):
     t = B if op in ["&&", "||"] else a.ty if op in ["==", "!="] else U
-    demand(a.ty == b.ty == t, "operand type for " + op)
+    demand(t in (U, B) and a.ty == b.ty == t, "operand type for " + op)
     return E(op, (a, b), B if op in comparisons or t == B else U)
 
 
@@ -55,7 +55,7 @@ def subst(e, m):
 
 
 def select(c, a, b):
-    demand(c.ty == B and a.ty == b.ty, "if types")
+    demand(c.ty == B and a.ty in (U, B) and a.ty == b.ty, "if types")
     return E("if", (c, a, b), a.ty)
 
 
@@ -202,6 +202,26 @@ class Parser:
                 demand(ty is None or ty == v.ty, "binding type")
                 env[n] = v
                 effects.append(v)
+            elif self.eat("while"):
+                # A counted loop has exactly one unit step, at the end, with no early exits.
+                n = self.ident()
+                demand(
+                    n in mutable and env[n].op == "num", "while needs a literal counter"
+                )
+                start = env[n].args[0]
+                self.take("<")
+                end = int(self.take())
+                demand(0 <= start < end <= 32, "while unroll bound")
+                self.take("{")
+                at = self.i
+                for i in range(start, end):
+                    self.i = at
+                    env[n] = num(i)
+                    while self.peek() != n:
+                        assignment()
+                    for tok in (n, "+=", "1", ";", "}"):
+                        self.take(tok)
+                env[n] = num(end)
             elif self.eat("for"):
                 n = self.ident()
                 demand(n not in env, "shadowing")

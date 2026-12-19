@@ -1,0 +1,7 @@
+#[total]
+pub fn limit(level: u32, threshold: u32) -> u32
+    ensures { result ≤ threshold }
+    ensures bound { result ≤ level }
+{
+    if level < threshold { level } else { threshold }
+}

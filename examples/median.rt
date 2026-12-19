@@ -1,0 +1,10 @@
+pub fn low(x: u32, y: u32) -> u32 {
+    if x < y { x } else { y }
+}
+pub fn high(x: u32, y: u32) -> u32 {
+    if x < y { y } else { x }
+}
+#[total]
+pub fn median(x: u32, y: u32, z: u32) -> u32 {
+    high(low(x, y), low(high(x, y), z))
+}

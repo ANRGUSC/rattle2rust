@@ -15,7 +15,7 @@ EXPECTED = [
 ]
 
 
-def validate(text, name, stimulated):
+def validate(text, name, stimulated, physical=False):
     if any(
         x in text
         for x in (
@@ -29,6 +29,9 @@ def validate(text, name, stimulated):
         raise ValueError("firmware exception")
     lines = [s.strip() for s in text.splitlines() if s.startswith("R2R ")]
     boot = "R2R boot " + name
+    fixtures = [s for s in lines if s.startswith("R2R fixture")]
+    if fixtures != (["R2R fixture GPIO6-4 GPIO7-5"] if physical else []):
+        raise ValueError("wrong physical fixture marker")
     if name == "StartCounter":
         # The image reboots inside setup, so it never reaches loop.
         values = []
@@ -99,6 +102,8 @@ def emulate(folder, seconds):
             "-M",
             "esp32c3",
             "-nographic",
+            "-icount",
+            "shift=3,align=off,sleep=off",
             "-nic",
             "none",
             "-drive",
@@ -157,4 +162,4 @@ if __name__ == "__main__":
         name = m["program"]
         test = m["timer"]
     print(data, flush=True)
-    print("PASS", validate(data, name, test))
+    print("PASS", validate(data, name, test, physical=bool(args.serial)))

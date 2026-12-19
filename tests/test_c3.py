@@ -9,6 +9,14 @@ class TestC3(unittest.TestCase):
         rows.extend(f"R2R live {name} {i} 37 0 8 19 18" for i in (25, 64))
         transcript = "\n".join(rows)
         validate(transcript, name, True)
+        with self.assertRaises(ValueError):
+            validate(transcript, name, True, physical=True)
+        wired = transcript.replace(
+            EXPECTED[0], "R2R fixture GPIO6-4 GPIO7-5\n" + EXPECTED[0]
+        )
+        validate(wired, name, True, physical=True)
+        with self.assertRaises(ValueError):
+            validate(wired, name, True)
         for bad in (
             transcript.replace(" 37 ", " 36 "),
             transcript.replace(" 8 ", " 7 "),

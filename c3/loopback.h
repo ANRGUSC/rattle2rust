@@ -6,6 +6,7 @@ static void pulse(unsigned index) {
   delay(2);
 }
 static void prepareLoopback() {
+  Serial.println("R2R fixture GPIO6-4 GPIO7-5");
   for (unsigned p = 6; p <= 7; ++p) {
     pinMode(p, OUTPUT);
     digitalWrite(p, HIGH);

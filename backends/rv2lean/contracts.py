@@ -32,6 +32,8 @@ def attach(b, name, certificate, override=None):
     source_pre = conjunction(pre)
     domain = conjunction(abi + [predicate(c, b.name, "domain")])
     relation = predicate(c, b.name, "relation")
+    alt_domain = conjunction(abi + [predicate(c, b.name, "domain_model m")])
+    alt_post = relation.replace("_relation ", "_relation_model m ")
     bound = "2" if c.result == B else "2^32"
     mode = {"noPanic": "noPanic", "partial": "partialRun", "total": "totalRun"}[c.mode]
     args = " ".join("h" + str(i) for i in range(len(pre)))
@@ -97,10 +99,31 @@ theorem portableCorrect {intro} (s : State) (input : inputDomain x y z) :
   exact ⟨source x y z, application x y z s {args}, bounded,
     (relationEquivalent x y z _ bounded).mpr eqPost⟩
 
+theorem modelDomain (m : ScalarModel) {intro} :
+    ({alt_domain}) ↔ ({source_pre}) := by
+  rw [{b.name}_domain_transport]
+  exact domainEquivalent x y z
+
+theorem modelRelation (m : ScalarModel) {intro} (v : Nat) (hv : v < {bound}) :
+    {alt_post} ↔ {post} := by
+  rw [{b.name}_relation_transport]
+  exact relationEquivalent x y z v hv
+
+theorem modelCorrect (m : ScalarModel) {intro} (s : State) (input : {alt_domain}) :
+    ∃ v, {machine} ∧ v < {bound} ∧ {alt_post} := by
+  rw [{b.name}_domain_transport] at input
+  obtain ⟨v, ret, bound, rel⟩ := portableCorrect x y z s input
+  refine ⟨v, ret, bound, ?_⟩
+  rw [{b.name}_relation_transport]
+  exact rel
+
 theorem observedMode {intro} (s : State) (input : inputDomain x y z) :
     ∃ v, {machine} ∧ outcome .{mode} True False (outputRelation x y z v) := by
   obtain ⟨v, hret, _, hrel⟩ := portableCorrect x y z s input
   exact ⟨v, hret, (normalOutcome .{mode} _).mpr hrel⟩
+#print axioms modelDomain
+#print axioms modelRelation
+#print axioms modelCorrect
 #print axioms observedMode
 #print axioms domainEquivalent
 #print axioms relationEquivalent

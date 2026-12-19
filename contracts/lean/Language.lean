@@ -118,3 +118,115 @@ theorem flagRoundTrip (b : Bool) : decide (b.toNat = 1) = b := by
 end Portable
 #print axioms Portable.flagDomain
 #print axioms Portable.flagRoundTrip
+
+namespace Portable
+/-- The only semantic assumptions for transporting the Boolean decision to a
+second representation. No field mentions a formula or a whole contract. -/
+structure ScalarModel where
+  N : Type
+  B : Type
+  nat : Nat → N
+  bit : Bool → B
+  (plus minus times divide rem : N → N → N)
+  (eq lt le : N → N → B)
+  neg : B → B
+  (same both : B → B → B)
+  chooseN : B → N → N → N
+  chooseB : B → B → B → B
+  faithful : ∀ x y, bit x = bit y → x = y
+  plus_ok : ∀ x y, plus (nat x) (nat y) = nat (x + y)
+  minus_ok : ∀ x y, minus (nat x) (nat y) = nat (x - y)
+  times_ok : ∀ x y, times (nat x) (nat y) = nat (x * y)
+  divide_ok : ∀ x y, divide (nat x) (nat y) = nat (x / y)
+  rem_ok : ∀ x y, rem (nat x) (nat y) = nat (x % y)
+  eq_ok : ∀ x y, eq (nat x) (nat y) = bit (eqb x y)
+  lt_ok : ∀ x y, lt (nat x) (nat y) = bit (ltb x y)
+  le_ok : ∀ x y, le (nat x) (nat y) = bit (leb x y)
+  neg_ok : ∀ x, neg (bit x) = bit (not x)
+  same_ok : ∀ x y, same (bit x) (bit y) = bit (beq x y)
+  both_ok : ∀ x y, both (bit x) (bit y) = bit (x && y)
+  chooseN_ok : ∀ t x y, chooseN (bit t) (nat x) (nat y) = nat (cond t x y)
+  chooseB_ok : ∀ t x y, chooseB (bit t) (bit x) (bit y) = bit (cond t x y)
+
+namespace ScalarModel
+-- A witness that the primitive laws are simultaneously satisfiable.
+def standard : ScalarModel where
+  N := Nat
+  B := Bool
+  nat := id
+  bit := id
+  plus := Nat.add
+  minus := Nat.sub
+  times := Nat.mul
+  divide := Nat.div
+  rem := Nat.mod
+  eq := eqb
+  lt := ltb
+  le := leb
+  neg := Portable.not
+  same := beq
+  both := Bool.and
+  chooseN := cond
+  chooseB := cond
+  faithful := fun _ _ h => h
+  plus_ok := fun _ _ => rfl
+  minus_ok := fun _ _ => rfl
+  times_ok := fun _ _ => rfl
+  divide_ok := fun _ _ => rfl
+  rem_ok := fun _ _ => rfl
+  eq_ok := fun _ _ => rfl
+  lt_ok := fun _ _ => rfl
+  le_ok := fun _ _ => rfl
+  neg_ok := fun _ => rfl
+  same_ok := fun _ _ => rfl
+  both_ok := fun _ _ => rfl
+  chooseN_ok := fun _ _ _ => rfl
+  chooseB_ok := fun _ _ _ => rfl
+
+variable (m : ScalarModel) (ns : Nat → Nat) (bs : Nat → Bool)
+
+def num : Number → m.N
+  | nLit k => m.nat k
+  | nRef i => m.nat (ns i)
+  | nPlus a b => m.plus (num a) (num b)
+  | nMinus a b => m.minus (num a) (num b)
+  | nTimes a b => m.times (num a) (num b)
+  | nDiv a b => m.divide (num a) (num b)
+  | nRem a b => m.rem (num a) (num b)
+  | nPick i a b => m.chooseN (m.bit (bs i)) (num a) (num b)
+
+def flag : Flag → m.B
+  | bYes => m.bit true
+  | bNo => m.bit false
+  | bRef i => m.bit (bs i)
+  | bNeg a => m.neg (flag a)
+  | bSame a b => m.eq (m.num ns bs a) (m.num ns bs b)
+  | bPick t a b => m.chooseB (flag t) (flag a) (flag b)
+
+def run : Formula → m.B
+  | pTop => m.bit true
+  | pEqN a b => m.eq (m.num ns bs a) (m.num ns bs b)
+  | pEqB a b => m.same (m.flag ns bs a) (m.flag ns bs b)
+  | pLt a b => m.lt (m.num ns bs a) (m.num ns bs b)
+  | pLe a b => m.le (m.num ns bs a) (m.num ns bs b)
+  | pBoth a b => m.both (run a) (run b)
+  | pIff a b => m.same (run a) (run b)
+
+theorem num_commutes (a : Number) : m.num ns bs a = m.nat (number ns bs a) := by
+  induction a <;> simp_all [num, number, m.plus_ok, m.minus_ok, m.times_ok,
+    m.divide_ok, m.rem_ok, m.chooseN_ok]
+
+theorem flag_commutes (a : Flag) : m.flag ns bs a = m.bit (flagValue ns bs a) := by
+  induction a <;> simp_all [flag, flagValue, num_commutes, m.eq_ok, m.neg_ok, m.chooseB_ok]
+
+theorem commutes (p : Formula) : m.run ns bs p = m.bit (accept ns bs p) := by
+  induction p <;> simp_all [run, accept, num_commutes, flag_commutes, m.eq_ok, m.lt_ok,
+    m.le_ok, m.same_ok, m.both_ok]
+
+theorem transport (p : Formula) : m.run ns bs p = m.bit true ↔ accept ns bs p = true := by
+  rw [commutes]
+  exact ⟨m.faithful _ _, congrArg m.bit⟩
+end ScalarModel
+end Portable
+#print axioms Portable.ScalarModel.standard
+#print axioms Portable.ScalarModel.transport

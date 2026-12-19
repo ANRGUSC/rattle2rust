@@ -93,3 +93,27 @@ def suite():
         len(items) == len(set(b.name for b, m in items)) == 14, "study cohort changed"
     )
     return items
+
+
+def prelude():
+    """Check the upstream origins of the operators imported into the clause proofs."""
+    name = "logic/generated/src/Prelude.antt"
+    src = blob(name)
+    imports = {
+        "Prim.Native.Nat": ["ℕ", "◌%◌", "◌*◌", "◌+◌", "◌-◌", "◌/◌", "◌<◌", "◌≤◌"],
+        "std.Bool": ["Bool", "cond", "false", "not", "true"],
+        "native.Bool": ["eqb"],
+        "std.Path": ["◌≡◌"],
+        "std.Logic": ["◌↔◌"],
+    }
+    for mod, names in imports.items():
+        line = re.search(
+            r"^pub from " + re.escape(mod) + r" use ([^\n]+)$",
+            src.replace("use\n    ", "use "),
+            re.M,
+        )
+        require(
+            line and set(names) <= set(line[1].split(", ")),
+            "prelude import drift " + mod,
+        )
+    return dict(path=name, sha256=digest(src), imports=imports)

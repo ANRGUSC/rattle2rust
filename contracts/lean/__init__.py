@@ -27,6 +27,12 @@ def {key} {params} : Prop := accept {ns} {bs} {key}_tree = true
 theorem {key}_reflects {params} :
     {key} {' '.join(x for x,t in slots if t)} ↔ holds {ns} {bs} {key}_tree :=
   reflects _ _ _
+def {key}_model (m : ScalarModel) {params} : Prop :=
+  m.run {ns} {bs} {key}_tree = m.bit true
+theorem {key}_transport (m : ScalarModel) {params} :
+    {key}_model m {' '.join(x for x,t in slots if t)} ↔ {key} {' '.join(x for x,t in slots if t)} :=
+  m.transport _ _ _
+#print axioms {key}_transport
 #print axioms {key}_reflects
 """)
     return "\n".join(items)

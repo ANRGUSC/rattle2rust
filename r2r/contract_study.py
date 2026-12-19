@@ -2,7 +2,8 @@
 
 import hashlib, json, os, re, subprocess, time, tempfile, argparse
 from pathlib import Path
-from frontends.rattle.suite import ROOT, PIN, REPO, suite, digest
+from frontends.rattle.suite import ROOT, PIN, REPO, suite, digest, prelude
+from frontends.rattle import extraction
 from frontends.rattle.contracts import require
 from contracts.lean import LANGUAGE
 from contracts.antt import render
@@ -52,6 +53,8 @@ def lean_text(group, overrides=None):
     starts = ["import RV2Lean.Rules", LANGUAGE.read_text()]
     goals = [
         "Portable.reflects",
+        "Portable.ScalarModel.standard",
+        "Portable.ScalarModel.transport",
         "Portable.normalOutcome",
         "Portable.flagDomain",
         "Portable.flagRoundTrip",
@@ -70,6 +73,11 @@ def lean_text(group, overrides=None):
                 "satisfies",
                 b.name + "_domain_reflects",
                 b.name + "_relation_reflects",
+                b.name + "_domain_transport",
+                b.name + "_relation_transport",
+                "modelDomain",
+                "modelRelation",
+                "modelCorrect",
                 "observedMode",
                 "domainEquivalent",
                 "relationEquivalent",
@@ -89,6 +97,7 @@ def emit(out, items):
     src.mkdir(exist_ok=True)
     antt = render([b for b, m in items])
     (src / "Lib.antt").write_text(antt)
+    (out / "Extraction.antt").write_text(extraction.render(items))
     manifest = []
     for b, m in items:
         manifest.append(
@@ -105,6 +114,7 @@ def emit(out, items):
         dict(
             format=1,
             rattle=PIN,
+            prelude=prelude(),
             equations=common_equations(antt, LANGUAGE.read_text()),
             contracts=manifest,
         ),
@@ -186,10 +196,9 @@ def command(args, cwd, env=None):
 
 def antt(out, items):
     lib = REPO / "antt/lib"
-    bin_dir = REPO / "antt/target/release"
     require(
         not subprocess.check_output(
-            ["git", "status", "--porcelain", "--untracked-files=normal", "--", "antt"],
+            ["git", "status", "--porcelain", "--untracked-files=normal"],
             cwd=REPO,
         ),
         "AnTT working tree differs from pin",
@@ -199,18 +208,28 @@ def antt(out, items):
         for b, m in items
         for side in ("domain", "relation")
     ]
-    path = out / "src/Lib.antt"
+    cfg = dict(
+        name="ContractStudy",
+        mounts={"std": str(lib), "native": str(lib / "native")},
+        **{"native-extensions": ["nat"]},
+    )
+    check_project(out, items, "antt", out / "src/Lib.antt", names, cfg)
+    ref = REPO / "rattle/reference"
+    cfg = json.loads((ref / "antt-project.json").read_text())
+    cfg["mounts"] = {k: str((ref / v).resolve()) for k, v in cfg["mounts"].items()}
+    cfg["name"] = "RattleCheck"
+    names = ["RattleCheck." + b.name + "_extracted" for b, _ in items]
+    check_project(out, items, "extraction", out / "Extraction.antt", names, cfg)
+
+
+def check_project(out, items, key, path, names, cfg):
     t = time.monotonic()
+    bin_dir = REPO / "antt/target/release"
+    steps = ["--step-limit", "100000000"]
+    exts = cfg["native-extensions"]
     with tempfile.TemporaryDirectory(dir=out) as work:
         root = Path(work).resolve()
-        write_json(
-            root / "antt-project.json",
-            dict(
-                name="ContractStudy",
-                mounts={"std": str(lib), "native": str(lib / "native")},
-                **{"native-extensions": ["nat"]},
-            ),
-        )
+        write_json(root / "antt-project.json", cfg)
         (root / "src").mkdir()
         src = root / "src/Lib.antt"
         src.write_bytes(path.read_bytes())
@@ -220,14 +239,14 @@ def antt(out, items):
             result = command([bin_dir / args[0], *args[1:]], root, env)
             log = result.stdout + result.stderr
             if result.returncode:
-                (out / "antt.failure").write_text(log)
+                (out / (key + ".failure")).write_text(log)
                 raise ValueError("AnTT check failed: " + log[:1000])
             return log
 
-        log = run(["antt", "check", "--no-cache", "src"])
+        log = run(["antt", "check", *steps, "--no-cache", "src"])
         require("0 rejected, 0 with holes" in log, log)
         # Checking a directory in a fresh cache exports all checked modules for replay.
-        run(["antt", "check", "src"])
+        run(["antt", "check", *steps, "src"])
         show = [arg for name in names for arg in ("--show", name)]
         replay = run(
             [
@@ -235,7 +254,8 @@ def antt(out, items):
                 "--kernel",
                 "both",
                 "--allow-native-ext",
-                "nat",
+                ",".join(exts),
+                *steps,
                 "--hashes",
                 *show,
                 "cache",
@@ -252,17 +272,17 @@ def antt(out, items):
                 "missing statement " + name,
             )
         require(replay.count("axioms: none") == len(names), "axiom audit")
-        (out / "antt.audit").write_text(replay)
+        (out / (key + ".audit")).write_text(replay)
     data = dict(
         functions=len(items),
         statements=names,
         kernels=["new", "proved"],
-        native=["nat"],
+        native=exts,
         axioms=[],
         sha256=digest(path.read_text()),
         seconds=round(time.monotonic() - t, 3),
     )
-    write_json(out / "antt.json", data)
+    write_json(out / (key + ".json"), data)
     print("AnTT checked", len(names), "statements with both kernels", flush=True)
 
 

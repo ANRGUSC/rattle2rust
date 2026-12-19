@@ -11,11 +11,6 @@ from .model import Model, attempt
 
 
 def main():
-    if sys.argv[1:2] == ["antt2lean"]:
-        from .antt_bridge import main as bridge
-
-        return bridge(sys.argv[2:])
-
     if sys.argv[1:2] == ["contracts"]:
         from .contract_study import main as study
 
@@ -28,7 +23,6 @@ def main():
             "translate",
             "program",
             "contracts",
-            "antt2lean",
             "build",
             "test",
             "verify",

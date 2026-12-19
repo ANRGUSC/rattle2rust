@@ -3,4 +3,9 @@ set -eu
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 export PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}"
 if [ -f "$ROOT/.venv/bin/activate" ]; then . "$ROOT/.venv/bin/activate"; fi
+# Keep optional extensions outside the frozen ESP benchmark compiler.
+if [ "${1:-}" = antt2lean ]; then
+    shift
+    exec python3 -m r2r.antt_bridge "$@"
+fi
 exec python3 -m r2r.cli "$@"

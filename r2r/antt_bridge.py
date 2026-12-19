@@ -94,15 +94,7 @@ def compare(items, source):
     return "\n".join([*lines, "end Bridge", ""]), goals
 
 
-def main(argv):
-    try:
-        from antt2lean.source import module
-        from antt2lean.translate import translate
-        from antt2lean.check import audit, check_file, ALLOWED
-    except ImportError as exc:
-        raise RuntimeError(
-            "Install the optional antt2lean dependency (see docs/antt2lean.md)"
-        ) from exc
+def main(argv=None):
     p = argparse.ArgumentParser(prog="rattle2rust antt2lean")
     p.add_argument(
         "file",
@@ -115,6 +107,14 @@ def main(argv):
         "--both", action="store_true", help="also recheck with both AnTT kernels"
     )
     args = p.parse_args(argv)
+    try:
+        from antt2lean.source import module
+        from antt2lean.translate import translate
+        from antt2lean.check import audit, check_file, ALLOWED
+    except ImportError as exc:
+        raise RuntimeError(
+            "Install the optional antt2lean dependency (see docs/antt2lean.md)"
+        ) from exc
     if args.file:
         text = args.file.read_text()
         fs = parse(text)
@@ -163,3 +163,7 @@ def main(argv):
         + "\n"
     )
     print(f"{len(goals)} predicate equivalences checked in Lean. {report}")
+
+
+if __name__ == "__main__":
+    main()

@@ -44,3 +44,13 @@ class BridgeTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LauncherTests(unittest.TestCase):
+    def test_bridge_help_without_optional_toolchain(self):
+        import subprocess
+
+        launcher = Path(__file__).resolve().parents[1] / "rattle2rust"
+        help_text = subprocess.check_output([launcher, "antt2lean", "--help"], text=True)
+        self.assertIn("rattle2rust antt2lean", help_text)
+        self.assertIn("--both", help_text)

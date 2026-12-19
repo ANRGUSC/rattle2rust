@@ -10,4 +10,4 @@ def main (args : List String) : IO Unit := do
    | .ok s =>
      count := count+1
      IO.println s!"PASS {c.name} {s.pos} {(toJson s.frames).compress}"
- if count != 100 then throw (IO.userError s!"passed {count}")
+ if count != ((args[1]?).getD "100").toNat! then throw (IO.userError s!"passed {count}")

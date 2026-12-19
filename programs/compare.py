@@ -13,32 +13,37 @@ OUT = ROOT / "build/sem"
 HERE = ROOT / "programs"
 
 
-def check():
+def check(expansion=None):
+    out = OUT if expansion is None else expansion[0]
     soft, hard = resource.getrlimit(resource.RLIMIT_STACK)
     if soft != -1 and soft < 536870912:
         resource.setrlimit(resource.RLIMIT_STACK, (536870912, hard))
-    OUT.mkdir(parents=True, exist_ok=True)
-    rows = list(cases())
-    assert len(rows) == len({r["name"] for r in rows}) == 100
-    inputs = OUT / "cases.jsonl"
+    out.mkdir(parents=True, exist_ok=True)
+    rows = list(cases()) if expansion is None else expansion[1]
+    assert (
+        len(rows)
+        == len({r["name"] for r in rows})
+        == (100 if expansion is None else expansion[2])
+    )
+    inputs = out / "cases.jsonl"
     inputs.write_text(
         "".join(json.dumps(r, separators=(",", ":")) + "\n" for r in rows)
     )
-    env = dict(os.environ, LEAN_PATH=str(OUT))
+    env = dict(os.environ, LEAN_PATH=str(out))
     for stem in ["Exec", "Compile", "Concurrent"]:
         subprocess.run(
-            ["lean", "-o", OUT / (stem + ".olean"), "programs/" + stem + ".lean"],
+            ["lean", "-o", out / (stem + ".olean"), "programs/" + stem + ".lean"],
             env=env,
             cwd=ROOT,
             check=True,
         )
     result = subprocess.check_output(
-        ["lean", "-s", "524288", "--run", HERE / "Run.lean", inputs],
+        ["lean", "-s", "524288", "--run", HERE / "Run.lean", inputs, str(len(rows))],
         env=env,
         cwd=ROOT,
         text=True,
     )
-    (OUT / "lean.log").write_text(result)
+    (out / "lean.log").write_text(result)
     template = (ROOT / "espbench/replay.rs").read_text()
     needle = "program::program(&mut s,event,arg,device);"
     assert template.count(needle) == 1
@@ -56,7 +61,7 @@ def check():
     for r, line in zip(rows, logs):
         flag, name, pos, rest = line.split(" ", 3)
         assert (flag, name, int(pos)) == ("PASS", r["name"], len(r["trace"]))
-        folder = OUT / name
+        folder = out / name
         folder.mkdir(exist_ok=True)
         (folder / "replay.rs").write_text(template)
         (folder / "events.bin").write_bytes(
@@ -65,7 +70,15 @@ def check():
         frames = json.loads(rest)
         expected = b"".join(struct.pack("<128I", *frame) for frame in frames)
         assert len(frames) == sum(row[0] == 0 for row in r["trace"])
-        (path,) = list((ROOT / "espbench").glob("*/" + name + ".rt"))
+        if expansion is None:
+            (path,) = list((ROOT / "espbench").glob("*/" + name + ".rt"))
+        else:
+            path = folder / "program.rt"
+            if any(
+                frame != [pc] + [0] * 127
+                for frame, pc in zip(frames, r["expected"], strict=True)
+            ):
+                raise ValueError(name + " C++ graph edge mismatch")
         code = lower(path.read_text(), folder)
         for arch in ("rv32imc", "rv32im"):
             lib = compile_lowered(code, folder, arch)
@@ -99,7 +112,8 @@ def check():
             )
         )
         print(name, len(frames), flush=True)
-    (OUT / "states.json").write_text(json.dumps(allrows, indent=2) + "\n")
+        (out / "states.json").write_text(json.dumps(allrows, indent=2) + "\n")
+    (out / "states.json").write_text(json.dumps(allrows, indent=2) + "\n")
 
 
 if __name__ == "__main__":

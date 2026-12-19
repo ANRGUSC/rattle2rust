@@ -11,7 +11,7 @@ def main(sdk, split):
     rows = json.loads((HERE / "frozen.json").read_text())["programs"]
     out = HERE.parent / "build/expanded" / split
     out.mkdir(parents=True, exist_ok=True)
-    for i, r in enumerate(rows):
+    for i, r in reversed(list(enumerate(rows))):
         if r["split"] != split:
             continue
         source = sdk / r["path"]
@@ -32,7 +32,9 @@ def main(sdk, split):
                         "arduino-cli",
                         "compile",
                         "--jobs",
-                        "3",
+                        "2",
+                        "--build-path",
+                        str(Path(tmp) / "build"),
                         "-b",
                         target,
                         "--output-dir",

@@ -81,6 +81,15 @@ def code(elf):
         e = ELFFile(file)
         s = e.get_section_by_name(".text")
         demand(s["sh_addr"] == e.header["e_entry"], "non-leaf entry")
+        demand(
+            not any(
+                section["sh_flags"] & 2
+                and section["sh_size"]
+                and section.name != ".text"
+                for section in e.iter_sections()
+            ),
+            "leaf emulation requires a self-contained .text section",
+        )
         return s["sh_addr"], s.data()
 
 

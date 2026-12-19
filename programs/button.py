@@ -1,4 +1,4 @@
-"""Emit the unoptimized command tree consumed by the C3 correspondence theorem."""
+"""Emit the unoptimized command trees used in the five C3 proofs."""
 
 import json, hashlib
 from lift import ROOT, lift
@@ -17,14 +17,23 @@ def term(t):
 
 
 if __name__ == "__main__":
-    data = (ROOT / "espbench/held/FunctionalInterruptStruct.rt").read_bytes()
-    p = lift(data)
-    assert p["slots"] == 3
-    print(
-        "import Exec\nnamespace Embedded\n-- SHA256 " + hashlib.sha256(data).hexdigest()
-    )
-    print(
-        "def button : Cmd :=\n  "
-        + term(p["body"]).replace(" (.seq ", "\n  (.seq ").lstrip()
-    )
+
+    print("import Exec\nnamespace Embedded")
+    for stem, folder, name in [
+        ("button", "held", "FunctionalInterruptStruct"),
+        ("counter", "ports", "StartCounter"),
+        ("single", "held", "LEDCSingleChannel"),
+        ("software", "held", "LEDCSoftwareFade"),
+        ("delta", "held", "SigmaDelta"),
+    ]:
+        data = (ROOT / f"espbench/{folder}/{name}.rt").read_bytes()
+        p = lift(data)
+        assert p["slots"] == (3 if stem in ("button", "counter") else 2)
+        print("-- " + name + " SHA256 " + hashlib.sha256(data).hexdigest())
+        print(
+            "def "
+            + stem
+            + " : Cmd :=\n  "
+            + term(p["body"]).replace(" (.seq ", "\n  (.seq ").lstrip()
+        )
     print("end Embedded")

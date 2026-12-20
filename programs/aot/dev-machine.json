@@ -1,0 +1,642 @@
+[
+  {
+    "index": 1,
+    "text_sha256": "3ba686c16e1ad69716cfaa84c4fb2e43e8dfcda841e953f8eca88792c22e8b79",
+    "words": 2223,
+    "paths": 2896,
+    "max_steps": 78,
+    "mutation_rejected": true
+  },
+  {
+    "index": 2,
+    "text_sha256": "9ef56811550cc07c31a29b543c7f0e740154432423d56a7a095d0f0795f3d4b3",
+    "words": 278,
+    "paths": 327,
+    "max_steps": 64,
+    "mutation_rejected": true
+  },
+  {
+    "index": 3,
+    "text_sha256": "14e49690629cfc04388deb3df35cb6f8fc64a6f538ed5c1a2722bb756b38d401",
+    "words": 198,
+    "paths": 236,
+    "max_steps": 65,
+    "mutation_rejected": true
+  },
+  {
+    "index": 4,
+    "text_sha256": "d5f6bd1f2bc63568ca7b65ff6f97fd2b7d18b9b14799676af4044835234a8e4e",
+    "words": 218,
+    "paths": 274,
+    "max_steps": 64,
+    "mutation_rejected": true
+  },
+  {
+    "index": 5,
+    "text_sha256": "518ef28beab5dcd461953a8be9ba66fc75c885f5fb2f9bd327ec6bcf8e985d3f",
+    "words": 1078,
+    "paths": 1489,
+    "max_steps": 76,
+    "mutation_rejected": true
+  },
+  {
+    "index": 6,
+    "text_sha256": "3c7a51748028e107e9a4c8e298fad6915ce90dacf2ca589ff96ad22346c7979b",
+    "words": 175,
+    "paths": 220,
+    "max_steps": 63,
+    "mutation_rejected": true
+  },
+  {
+    "index": 7,
+    "text_sha256": "939a1780cfd7d4192f619862bda5db887f4330804bdd0483ebd03f55ebd18225",
+    "words": 948,
+    "paths": 1319,
+    "max_steps": 74,
+    "mutation_rejected": true
+  },
+  {
+    "index": 8,
+    "text_sha256": "9a88ec172f7ba3a560660fcd3091e1f7f036f999fc8111501210c563287fbda8",
+    "words": 1443,
+    "paths": 2294,
+    "max_steps": 81,
+    "mutation_rejected": true
+  },
+  {
+    "index": 9,
+    "text_sha256": "d48c7a8abb758acbc2aecd67ea1b49cccf2ee4103be815155f4df9a9dc6665b9",
+    "words": 57,
+    "paths": 71,
+    "max_steps": 56,
+    "mutation_rejected": true
+  },
+  {
+    "index": 10,
+    "text_sha256": "1e647116c99d805f846fb574a55a55e241867e4650f841deeee6ee0f3c7f0bd3",
+    "words": 914,
+    "paths": 1106,
+    "max_steps": 72,
+    "mutation_rejected": true
+  },
+  {
+    "index": 11,
+    "text_sha256": "80170ca3e5b45337f7e61cbf402645dbe0c3562363a1927b2b6ee4c3edc19fe0",
+    "words": 1063,
+    "paths": 1441,
+    "max_steps": 73,
+    "mutation_rejected": true
+  },
+  {
+    "index": 12,
+    "text_sha256": "b3f2abb4c449f1a02c835abf9dfa260507bfc8d04431252e864f6ac53f00bd99",
+    "words": 702,
+    "paths": 1063,
+    "max_steps": 74,
+    "mutation_rejected": true
+  },
+  {
+    "index": 13,
+    "text_sha256": "c5b072cdf9627908f2ee6e00e0199985f293140fa02009a1ceb4dd39b3d0a9f7",
+    "words": 145,
+    "paths": 192,
+    "max_steps": 59,
+    "mutation_rejected": true
+  },
+  {
+    "index": 14,
+    "text_sha256": "3134aacbca99d4dbdb1bb429c3c3625c9c4c1796d32affadcedffa69735c24be",
+    "words": 579,
+    "paths": 763,
+    "max_steps": 70,
+    "mutation_rejected": true
+  },
+  {
+    "index": 15,
+    "text_sha256": "a67c33a63b7802d5da4ed7bdce6bd4469f572c377f7d997b6fb17a98d82d16f4",
+    "words": 533,
+    "paths": 816,
+    "max_steps": 69,
+    "mutation_rejected": true
+  },
+  {
+    "index": 16,
+    "text_sha256": "05b8f1a883aec6f5234b713b10f7b08b96603b881434f32fcfc387e71b763131",
+    "words": 319,
+    "paths": 375,
+    "max_steps": 62,
+    "mutation_rejected": true
+  },
+  {
+    "index": 17,
+    "text_sha256": "1acc2e54586222a1c9707f63acf90ce7ba0d3de8cc9769a86989e1f9a67a0160",
+    "words": 359,
+    "paths": 485,
+    "max_steps": 65,
+    "mutation_rejected": true
+  },
+  {
+    "index": 18,
+    "text_sha256": "1c428d13c405a8ccce930253b48e829fc1cc24776dfd6b64f54ad5cb13f215c5",
+    "words": 284,
+    "paths": 350,
+    "max_steps": 67,
+    "mutation_rejected": true
+  },
+  {
+    "index": 19,
+    "text_sha256": "99a0541435471cbf141af3919680eccf5188afbe93b104c8ab18f8b0ebf05402",
+    "words": 608,
+    "paths": 804,
+    "max_steps": 71,
+    "mutation_rejected": true
+  },
+  {
+    "index": 20,
+    "text_sha256": "59dff58d01be5419fd3a5170b8a5e849a7b998c548ec9e04ff44d9bc21e39591",
+    "words": 1065,
+    "paths": 1440,
+    "max_steps": 73,
+    "mutation_rejected": true
+  },
+  {
+    "index": 21,
+    "text_sha256": "7884647205215afbbd3ee97f29a800c621ddd7b3f339da0d63f61a3ad033e2d6",
+    "words": 342,
+    "paths": 426,
+    "max_steps": 64,
+    "mutation_rejected": true
+  },
+  {
+    "index": 22,
+    "text_sha256": "f44f4af3c156dca0046a9c5f9416f6c1a558b2daf1c5a77b254142b57892d16f",
+    "words": 1103,
+    "paths": 1433,
+    "max_steps": 75,
+    "mutation_rejected": true
+  },
+  {
+    "index": 23,
+    "text_sha256": "c1e25a06667ac695a6a2e113d5990883a1e902c9c1eb89b72ab3285041797d1d",
+    "words": 285,
+    "paths": 374,
+    "max_steps": 67,
+    "mutation_rejected": true
+  },
+  {
+    "index": 24,
+    "text_sha256": "f44f00c17a55ecb18826dfd740b257a56a9a01b1a0857b8573700042df0ddaf8",
+    "words": 323,
+    "paths": 392,
+    "max_steps": 64,
+    "mutation_rejected": true
+  },
+  {
+    "index": 25,
+    "text_sha256": "8ea3e8cac00861cf4fa487bae71a783234fdeabbd75e9af977bb90b2d27643c1",
+    "words": 1049,
+    "paths": 1426,
+    "max_steps": 73,
+    "mutation_rejected": true
+  },
+  {
+    "index": 26,
+    "text_sha256": "e690dfdb8af2e23854a9295f4bf7e8f999f19f5ebc1e8549cd8a576a1fc86a41",
+    "words": 155,
+    "paths": 193,
+    "max_steps": 61,
+    "mutation_rejected": true
+  },
+  {
+    "index": 27,
+    "text_sha256": "201f93b1cb7faea6519dd74453fdfb8295ea003284e16d1ab76d3daa4863a0c9",
+    "words": 464,
+    "paths": 606,
+    "max_steps": 68,
+    "mutation_rejected": true
+  },
+  {
+    "index": 28,
+    "text_sha256": "020137bd197bec5be70e258e6380e145082f1092c323cf18b63ae7ea89fa135e",
+    "words": 315,
+    "paths": 401,
+    "max_steps": 64,
+    "mutation_rejected": true
+  },
+  {
+    "index": 29,
+    "text_sha256": "51b8fcad47be4ed296970f51079e8fab644b4e63648def80b9280ddf186722b2",
+    "words": 371,
+    "paths": 506,
+    "max_steps": 64,
+    "mutation_rejected": true
+  },
+  {
+    "index": 30,
+    "text_sha256": "5658231c8aac50bc1e173a7d8581d1c42ab3a6a59f703254b34bb162323585fc",
+    "words": 335,
+    "paths": 450,
+    "max_steps": 64,
+    "mutation_rejected": true
+  },
+  {
+    "index": 31,
+    "text_sha256": "404109c875c3cde675805dd70c0f3bfd8e8cb9bec18040d2e346b4e1d872a150",
+    "words": 1397,
+    "paths": 1712,
+    "max_steps": 74,
+    "mutation_rejected": true
+  },
+  {
+    "index": 32,
+    "text_sha256": "281c911ec964a63ae5832bbf35bb57fc5a5ca8c8231e925649ad7d1b940e8131",
+    "words": 609,
+    "paths": 740,
+    "max_steps": 72,
+    "mutation_rejected": true
+  },
+  {
+    "index": 33,
+    "text_sha256": "dd2567241cbb326ae4e589dd5063e9e81a843617a233a7f1ffbf7a0e8fe55352",
+    "words": 352,
+    "paths": 458,
+    "max_steps": 65,
+    "mutation_rejected": true
+  },
+  {
+    "index": 34,
+    "text_sha256": "ba2a00474919eefbaa0a10ed707d810812f43dd34078927bda2e5a1d73d97168",
+    "words": 316,
+    "paths": 366,
+    "max_steps": 63,
+    "mutation_rejected": true
+  },
+  {
+    "index": 35,
+    "text_sha256": "1e871bb6da5b0f6cf9c84c080b342b9e8f3bf4f065c63f09556dbd34e569e08e",
+    "words": 184,
+    "paths": 235,
+    "max_steps": 64,
+    "mutation_rejected": true
+  },
+  {
+    "index": 36,
+    "text_sha256": "7cd9bd213ee44d9051ea8a0de26e275067694a75ba7bc41cde89fc08bcb62e08",
+    "words": 989,
+    "paths": 1360,
+    "max_steps": 73,
+    "mutation_rejected": true
+  },
+  {
+    "index": 37,
+    "text_sha256": "e9c078e3f4755d7946f8ba009824ac9e36b59d314f5d0eb6b66936e689b0a33d",
+    "words": 750,
+    "paths": 905,
+    "max_steps": 70,
+    "mutation_rejected": true
+  },
+  {
+    "index": 38,
+    "text_sha256": "4ba12420c961c209c8af2704d838e138a3e3899ade6a48817c38a10f3d5432cb",
+    "words": 518,
+    "paths": 702,
+    "max_steps": 69,
+    "mutation_rejected": true
+  },
+  {
+    "index": 39,
+    "text_sha256": "9ddad4cce02b72dac85f2f44bb5afed9ede40f140af9f4532ad88dc5bebcf905",
+    "words": 510,
+    "paths": 688,
+    "max_steps": 71,
+    "mutation_rejected": true
+  },
+  {
+    "index": 40,
+    "text_sha256": "ba365a7ef458120a08e67c82abbf7fb6911b643440b272bc0bc7ef6cdee60dcf",
+    "words": 619,
+    "paths": 858,
+    "max_steps": 71,
+    "mutation_rejected": true
+  },
+  {
+    "index": 41,
+    "text_sha256": "3ebe8a56f82edcd8a1e64d5c2222965163185e06bb304753a2e794c9f7b23bb2",
+    "words": 839,
+    "paths": 1148,
+    "max_steps": 74,
+    "mutation_rejected": true
+  },
+  {
+    "index": 42,
+    "text_sha256": "6221d7565f0d5934174ed9027272249999183eb3d220eda69544772c085382f5",
+    "words": 717,
+    "paths": 983,
+    "max_steps": 73,
+    "mutation_rejected": true
+  },
+  {
+    "index": 43,
+    "text_sha256": "f773c3e23bd65310aa3e9e7fa571a077349267e2a0bf77f9ff6a856376331c0a",
+    "words": 525,
+    "paths": 704,
+    "max_steps": 69,
+    "mutation_rejected": true
+  },
+  {
+    "index": 44,
+    "text_sha256": "acfd85223350d77bd4a2dc4949fa94a2d89605d0d0f2e9dacac1292f3fdaec9f",
+    "words": 1292,
+    "paths": 1791,
+    "max_steps": 74,
+    "mutation_rejected": true
+  },
+  {
+    "index": 45,
+    "text_sha256": "917bf86662d01338c06493bac811df8567121c8b9344943c0268642a008b672e",
+    "words": 495,
+    "paths": 628,
+    "max_steps": 67,
+    "mutation_rejected": true
+  },
+  {
+    "index": 46,
+    "text_sha256": "d87a6ec571aad9401df747d8cdca472619d81f619d4bfc6226401ce3822291b6",
+    "words": 584,
+    "paths": 758,
+    "max_steps": 70,
+    "mutation_rejected": true
+  },
+  {
+    "index": 47,
+    "text_sha256": "f9f3e8893126faebb29d6d6a72d651eed0adc9e8b2ddf59b2619d67359e4da5d",
+    "words": 242,
+    "paths": 304,
+    "max_steps": 64,
+    "mutation_rejected": true
+  },
+  {
+    "index": 48,
+    "text_sha256": "af7de3ef51735e04a042fb032e157d04ba98af0c0898d16e6d8d464b1bf7cc8d",
+    "words": 381,
+    "paths": 465,
+    "max_steps": 65,
+    "mutation_rejected": true
+  },
+  {
+    "index": 49,
+    "text_sha256": "dc9aa90c9ecfc816b40f763dc50b6ada0f1dcb2c45faccd81b0d0498b4d893cc",
+    "words": 1079,
+    "paths": 1480,
+    "max_steps": 72,
+    "mutation_rejected": true
+  },
+  {
+    "index": 50,
+    "text_sha256": "78b32a801fa4115cba1cd56e2ca5c9f95886ed1445ff0f99cec303fc63bad1d2",
+    "words": 127,
+    "paths": 158,
+    "max_steps": 59,
+    "mutation_rejected": true
+  },
+  {
+    "index": 51,
+    "text_sha256": "312907204fd9f843ad135377be9d82cf4e97a57773b5dfa30e6529273b3d1b75",
+    "words": 466,
+    "paths": 643,
+    "max_steps": 68,
+    "mutation_rejected": true
+  },
+  {
+    "index": 52,
+    "text_sha256": "1de36ef62c5f5028fee6fab92b3caa05f7568df002609ce4ac94574fc2bd356e",
+    "words": 546,
+    "paths": 800,
+    "max_steps": 71,
+    "mutation_rejected": true
+  },
+  {
+    "index": 53,
+    "text_sha256": "de1a7bcb0f64537c26502aa3bbd554e8fe3b12fabb66344b92848c2eb7cda3d2",
+    "words": 781,
+    "paths": 1039,
+    "max_steps": 74,
+    "mutation_rejected": true
+  },
+  {
+    "index": 54,
+    "text_sha256": "8be7ed9e55a0e137c59e5eba8e5a673095a0105eca7da5a2f4da9b5005fb916c",
+    "words": 261,
+    "paths": 352,
+    "max_steps": 67,
+    "mutation_rejected": true
+  },
+  {
+    "index": 55,
+    "text_sha256": "3afe5e6b06f1e639460b3a29b1a1737e1eacd20fd4c401c7e9c460f31057c349",
+    "words": 899,
+    "paths": 1130,
+    "max_steps": 73,
+    "mutation_rejected": true
+  },
+  {
+    "index": 56,
+    "text_sha256": "86886fd9e098f29ed158c037132d9d7a50dbc557dcce2c3887cb9e1f41bb16e9",
+    "words": 129,
+    "paths": 160,
+    "max_steps": 60,
+    "mutation_rejected": true
+  },
+  {
+    "index": 57,
+    "text_sha256": "30bc75fba2cd52df0d71e6a9dbf6cfb9ad39aa4fd30feac29a32dcd1bd1d56f7",
+    "words": 1069,
+    "paths": 1471,
+    "max_steps": 73,
+    "mutation_rejected": true
+  },
+  {
+    "index": 58,
+    "text_sha256": "1f1e96c97b9cb928b856ed0837e7e078a468ef33066adbfadc9e8b3eeeb2dd9d",
+    "words": 386,
+    "paths": 509,
+    "max_steps": 70,
+    "mutation_rejected": true
+  },
+  {
+    "index": 59,
+    "text_sha256": "0507fea4cc69559828e50f541309682919b6c2ee033d4cf454155b3209ca9fbc",
+    "words": 994,
+    "paths": 1274,
+    "max_steps": 76,
+    "mutation_rejected": true
+  },
+  {
+    "index": 60,
+    "text_sha256": "2d80c89a8fbe84e1e38fbcf066f5beab5ae41b44eac8b708c0b04ebc0afba894",
+    "words": 868,
+    "paths": 1126,
+    "max_steps": 73,
+    "mutation_rejected": true
+  },
+  {
+    "index": 61,
+    "text_sha256": "0b5da00e01c94751586e05f32d52f7272f889bab4a7c901a353cecc2a1848780",
+    "words": 264,
+    "paths": 347,
+    "max_steps": 65,
+    "mutation_rejected": true
+  },
+  {
+    "index": 62,
+    "text_sha256": "28ec7c84e6114bb9776178b6ebce59f1858e0fafff44e7363ed47b26e66ec9f3",
+    "words": 1266,
+    "paths": 1718,
+    "max_steps": 78,
+    "mutation_rejected": true
+  },
+  {
+    "index": 63,
+    "text_sha256": "4f2f1cbee934a9767750484eec93d9ec4e64c86293a0e2cfb9cf7c94f5265d37",
+    "words": 381,
+    "paths": 465,
+    "max_steps": 65,
+    "mutation_rejected": true
+  },
+  {
+    "index": 64,
+    "text_sha256": "2943f5e939b86723e2d928c28bd5d2eae00f70d59417c3787e282de18c406cf2",
+    "words": 357,
+    "paths": 447,
+    "max_steps": 66,
+    "mutation_rejected": true
+  },
+  {
+    "index": 65,
+    "text_sha256": "03de5666b80f646348c54fe559bcd08b77d3777ac44f65ac36d5daa08da0f86d",
+    "words": 855,
+    "paths": 1227,
+    "max_steps": 73,
+    "mutation_rejected": true
+  },
+  {
+    "index": 66,
+    "text_sha256": "97238c86ff42784bf8643ff73750d44a1e45d6e6d264b2a5017eab7b83e67f0c",
+    "words": 337,
+    "paths": 461,
+    "max_steps": 66,
+    "mutation_rejected": true
+  },
+  {
+    "index": 67,
+    "text_sha256": "4f3487f52311af54e800ca008df98b0f373b0a1ffa9eefd520ef6a1f49e737cc",
+    "words": 902,
+    "paths": 1191,
+    "max_steps": 74,
+    "mutation_rejected": true
+  },
+  {
+    "index": 68,
+    "text_sha256": "97060a77780243348a4e991d7093b9a1ebe911b477e05807da08e77dd71bb020",
+    "words": 409,
+    "paths": 585,
+    "max_steps": 68,
+    "mutation_rejected": true
+  },
+  {
+    "index": 69,
+    "text_sha256": "3af0159f2510f9eceede9499501ffb55f848d78669883ab2ce4626d51428a372",
+    "words": 165,
+    "paths": 212,
+    "max_steps": 64,
+    "mutation_rejected": true
+  },
+  {
+    "index": 70,
+    "text_sha256": "4a1519751b161b002ba929900d4fc9a43019fe6fb2109f21c0668963a1f14d64",
+    "words": 655,
+    "paths": 877,
+    "max_steps": 73,
+    "mutation_rejected": true
+  },
+  {
+    "index": 71,
+    "text_sha256": "8bad7de057d17d1e5173a428e2f344144cc48b5de75e5c3f4091a0adf5d83394",
+    "words": 317,
+    "paths": 439,
+    "max_steps": 68,
+    "mutation_rejected": true
+  },
+  {
+    "index": 72,
+    "text_sha256": "da43522bca349fe30179d40bba86d39a6ca7b92f1cacd493a9f56dd97fe01681",
+    "words": 686,
+    "paths": 926,
+    "max_steps": 70,
+    "mutation_rejected": true
+  },
+  {
+    "index": 73,
+    "text_sha256": "c9791250a140a4d37f48a089eb5d5cc53470612936bb539aaf6dce559c12e31c",
+    "words": 389,
+    "paths": 508,
+    "max_steps": 69,
+    "mutation_rejected": true
+  },
+  {
+    "index": 74,
+    "text_sha256": "e14b4a87dac58d038cfaf5254bebd5abd6bda203610842b80eee3e4ec5e2bcca",
+    "words": 275,
+    "paths": 343,
+    "max_steps": 64,
+    "mutation_rejected": true
+  },
+  {
+    "index": 75,
+    "text_sha256": "8654dfdbd2eba5f95cb1da001fcb3de5496679adeb0ba0f2ee1c045d2a664230",
+    "words": 542,
+    "paths": 731,
+    "max_steps": 71,
+    "mutation_rejected": true
+  },
+  {
+    "index": 76,
+    "text_sha256": "38896c01a96561f8d1615cc41236e0c011de38e2d97120ef18429cae87edcda5",
+    "words": 593,
+    "paths": 838,
+    "max_steps": 72,
+    "mutation_rejected": true
+  },
+  {
+    "index": 77,
+    "text_sha256": "d83be549be898b74a12e86415adfe3b129000366104342c1052ef4f0c1dbbade",
+    "words": 408,
+    "paths": 584,
+    "max_steps": 70,
+    "mutation_rejected": true
+  },
+  {
+    "index": 78,
+    "text_sha256": "085c953c2fc69ed1cd303efe9cddb0666a1ffbba6419946332fc5e02602205f7",
+    "words": 464,
+    "paths": 615,
+    "max_steps": 68,
+    "mutation_rejected": true
+  },
+  {
+    "index": 79,
+    "text_sha256": "54507597361acdeb0d4e3ab15199ec1c65a4b2562259f3082494aae00ce4c7e7",
+    "words": 304,
+    "paths": 358,
+    "max_steps": 65,
+    "mutation_rejected": true
+  },
+  {
+    "index": 80,
+    "text_sha256": "eba0275022db9c1da5917fd6671298f53f0c82e4d81262fc30a3ac0d70a5994c",
+    "words": 602,
+    "paths": 755,
+    "max_steps": 72,
+    "mutation_rejected": true
+  }
+]

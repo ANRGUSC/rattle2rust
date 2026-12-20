@@ -1,0 +1,162 @@
+[
+  {
+    "index": 81,
+    "text_sha256": "81cf157c694e983cd2df7c1e212c9fef89eec9d953ef0c7a825093b3b5383f40",
+    "words": 584,
+    "paths": 907,
+    "max_steps": 71,
+    "mutation_rejected": true
+  },
+  {
+    "index": 82,
+    "text_sha256": "5dfdfad64e60db71a8b5b1ec2c941290350394c977ce403a4c6c6b8cc92e120f",
+    "words": 393,
+    "paths": 511,
+    "max_steps": 68,
+    "mutation_rejected": true
+  },
+  {
+    "index": 83,
+    "text_sha256": "182bde9bc3df10d01fe7f68d711b5c7046c8bbe35c165c7523980a19374b191a",
+    "words": 496,
+    "paths": 636,
+    "max_steps": 67,
+    "mutation_rejected": true
+  },
+  {
+    "index": 84,
+    "text_sha256": "13109c6b1c26a8604b29a5d1a14b8a6433fdd0f871cb03ea4f8980b31c939970",
+    "words": 509,
+    "paths": 684,
+    "max_steps": 68,
+    "mutation_rejected": true
+  },
+  {
+    "index": 85,
+    "text_sha256": "dd9fa7adc2cf872eeba5958b53adcdda4b5f2d392b7d5e46bf6364ac04e2a00d",
+    "words": 1010,
+    "paths": 1389,
+    "max_steps": 73,
+    "mutation_rejected": true
+  },
+  {
+    "index": 86,
+    "text_sha256": "24e83560dd7b740814b6a1a941570bf3bd7f6740566aab112c88b3676104da5b",
+    "words": 990,
+    "paths": 1361,
+    "max_steps": 73,
+    "mutation_rejected": true
+  },
+  {
+    "index": 87,
+    "text_sha256": "9c6a863866fd35b829e0300df20a0cb44445d97230c8ce95fac3942f6bafc5dd",
+    "words": 282,
+    "paths": 371,
+    "max_steps": 63,
+    "mutation_rejected": true
+  },
+  {
+    "index": 88,
+    "text_sha256": "088ef58de60ca9be28e58eed2a52d28623a28b33472b832dfd683aa4fa5c7c36",
+    "words": 354,
+    "paths": 446,
+    "max_steps": 64,
+    "mutation_rejected": true
+  },
+  {
+    "index": 89,
+    "text_sha256": "f51b051cc7bd342f8b03db8be59f5e8fd34b189c03b4bc5d30ac0426fcc9778f",
+    "words": 411,
+    "paths": 513,
+    "max_steps": 68,
+    "mutation_rejected": true
+  },
+  {
+    "index": 90,
+    "text_sha256": "429ce2ac2cf76ef8c54aa1d47cec2235b7d5d8c3adb9ee8a0837b7b27885b989",
+    "words": 356,
+    "paths": 450,
+    "max_steps": 64,
+    "mutation_rejected": true
+  },
+  {
+    "index": 91,
+    "text_sha256": "519ff6d77da53a2e5074e0ee90728a9adf7162dc81a3e52201786f2d317f6dd1",
+    "words": 595,
+    "paths": 749,
+    "max_steps": 69,
+    "mutation_rejected": true
+  },
+  {
+    "index": 92,
+    "text_sha256": "601a635f1be0373abae793d2d1bdc0b5245781be8126384943561a1ca2b80e08",
+    "words": 504,
+    "paths": 654,
+    "max_steps": 71,
+    "mutation_rejected": true
+  },
+  {
+    "index": 93,
+    "text_sha256": "77848e0afc4c720f3b83db6b2efb4754e70fd222a55a7afb9b58fafd2a24e918",
+    "words": 440,
+    "paths": 556,
+    "max_steps": 67,
+    "mutation_rejected": true
+  },
+  {
+    "index": 94,
+    "text_sha256": "7b6b0c3eff845b4725f38ba8fd63844aac4c4eb3f259deb364a0bf1a7f1cd2ec",
+    "words": 763,
+    "paths": 983,
+    "max_steps": 70,
+    "mutation_rejected": true
+  },
+  {
+    "index": 95,
+    "text_sha256": "5133d0f1634786dcdf66a58b7b073e3e79f9469f8f974ae8a5a4a7e0b17d280a",
+    "words": 1324,
+    "paths": 1917,
+    "max_steps": 77,
+    "mutation_rejected": true
+  },
+  {
+    "index": 96,
+    "text_sha256": "e24dd1a4f0094d8233755147f4efa46c2da97490cb93b040d486aeeb2629ea3a",
+    "words": 359,
+    "paths": 466,
+    "max_steps": 65,
+    "mutation_rejected": true
+  },
+  {
+    "index": 97,
+    "text_sha256": "7b22ab24398a144bb730b8a683ce3d6363cff121b394877ad48ae48a06e59264",
+    "words": 264,
+    "paths": 329,
+    "max_steps": 63,
+    "mutation_rejected": true
+  },
+  {
+    "index": 98,
+    "text_sha256": "e66fbf0f95d7851baee36d5efda1060f85cfa59c1574d94f6f96a129e74da229",
+    "words": 444,
+    "paths": 671,
+    "max_steps": 74,
+    "mutation_rejected": true
+  },
+  {
+    "index": 99,
+    "text_sha256": "a7ae95fc1165388e1a7cf5c401ebbb81c6f275290caff3e6a4dce619a669b21a",
+    "words": 290,
+    "paths": 355,
+    "max_steps": 64,
+    "mutation_rejected": true
+  },
+  {
+    "index": 100,
+    "text_sha256": "deb62cb90127dfc46a8582388158497f50cac73dc79a7d1fd846c24d5b7ab351",
+    "words": 278,
+    "paths": 351,
+    "max_steps": 63,
+    "mutation_rejected": true
+  }
+]

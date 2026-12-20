@@ -14,7 +14,7 @@ extern void *memcpy(void *,const void *,u),*memmove(void *,const void *,u),*mems
 extern u strlen(const char *);
 enum Kind {dev_zero,dev_yes,dev_ready,dev_wifi,dev_role,dev_heap,dev_time,dev_queue,
  dev_client,dev_camera,dev_string,dev_endpoint,dev_zigbee,dev_hook,dev_tensor,
- dev_clock,dev_available,dev_read,dev_stop,dev_multi,dev_get,dev_uart,dev_pulse};
+ dev_clock,dev_available,dev_read,dev_stop,dev_multi,dev_get,dev_uart,dev_pulse,dev_epoch,dev_utc,dev_date,dev_sync};
 struct Decl {u valid,n,behavior,output;byte widths[16];};
 struct View {u id,n;};
 #include "devices.h"
@@ -70,6 +70,21 @@ static void checkpoint(u id){
 }
 static u model(u k,u *a){
     switch(k){
+#ifdef WALLCLOCK
+    // A fixed Monday at 00:00 UTC with a modeled synchronization delay.
+    static u pending;
+    case dev_sync:pending=profile==2?4:2;return 0;
+    case dev_epoch:{
+        u now=pending?0:1704067200u;
+        if(pending)pending--;
+        if(a[0])*(wide *)a[0]=now;
+        return now;}
+    case dev_utc:{
+        require(*(wide *)a[0]==1704067200u,57);
+        u *t=(u*)a[1];memset(t,0,36);t[3]=1;t[5]=124;t[6]=1;
+        return a[1];}
+    case dev_date:return (u)"Mon Jan  1 00:00:00 2024\n";
+#endif
     case dev_zero:return 0;
     case dev_yes:return 1;
     case dev_ready:return profile!=1 && (profile!=3 || calls>16);
@@ -135,7 +150,14 @@ wide service(u id,const u *args){
     // Emit the response after a nested callback. The return tag is separate.
     if(p->output)memset((void*)data[0],0,p->output);
     u result=model(p->behavior,data);
-    emit(4);emit(id);emit(result);
+    emit(4);emit(id);
+#ifdef WALLCLOCK
+    if(p->behavior==dev_utc){
+        require(result==data[1],58);
+        emit(normalize(result));
+    }else
+#endif
+    emit(result);
     if(p->behavior==dev_stop){
         checkpoint(10);emit(3);emit(id+1);finish(0);
     }

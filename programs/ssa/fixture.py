@@ -5,7 +5,14 @@ from collect import SDK
 import re
 
 
-def behavior(k):
+def behavior(k, wallclock):
+    if wallclock and k in ("time", "gmtime_r", "asctime", "configTime"):
+        return {
+            "time": "epoch",
+            "gmtime_r": "utc",
+            "asctime": "date",
+            "configTime": "sync",
+        }[k]
     if k == "getLocalTime":
         return "clock"
     if k == "_ZN14HardwareSerial9availableEv":
@@ -99,7 +106,7 @@ def fixture(i, d, m):
         ass.append(f".global {k}\n{k}:\n li t0,{s['id']}\n j enter_service")
         fields = ",".join(str(v) for v in s["slots"]) or "0"
         services.append(
-            f"[{s['id']}]={{1,{len(s['slots'])},dev_{behavior(s['name'])},{s['output']},{{{fields}}}}},"
+            f"[{s['id']}]={{1,{len(s['slots'])},dev_{behavior(s['name'], 'time' in m['services'])},{s['output']},{{{fields}}}}},"
         )
     for k, n in m["objects"].items():
         ass.append(f'.global {k}\n.section .external,"aw",@nobits\n.balign 16\n{k}:')
@@ -123,6 +130,8 @@ def fixture(i, d, m):
         "{%d,%d}" % (m["symbols"].index(k), n) for k, n in m["observed"].items() if n
     )
     features = ""
+    if "time" in m["services"]:
+        features += "#define WALLCLOCK 1\n"
     if "_Z17onReceiveFunctionv" in m["symbols"]:
         features += "#define LOOPBACK 1\n"
     if "Serial1" in m["objects"]:

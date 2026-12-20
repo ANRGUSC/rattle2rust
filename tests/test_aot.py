@@ -1,5 +1,6 @@
 """Regression checks on the frozen per-program AOT records. Solver reruns are separate."""
 
+import hashlib
 import json
 from pathlib import Path
 import runpy
@@ -74,3 +75,57 @@ class AOT(unittest.TestCase):
         self.assertEqual(sum(r["paths"] for r in proofs), 77041)
         self.assertEqual(sum(r["imports_called"] for r in runs), 3816)
         self.assertEqual(len({r["source_sha256"] for r in builds}), 100)
+
+    def test_compressed_machine_code(self):
+        summary = read("aot/encodings")
+        combined = read("aot/dev-compressed") + read("aot/held-compressed")
+        self.assertEqual(len(combined), 100)
+        self.assertEqual(sum(r["compressed"] for r in combined), summary["occurrences"])
+        self.assertEqual(sum(summary["forms"].values()), 121889)
+        self.assertEqual(summary["distinct"], 2275)
+        self.assertEqual(len(summary["forms"]), 18)
+        for i, (r, base) in enumerate(
+            zip(
+                combined,
+                read("aot/dev-machine") + read("aot/held-machine"),
+                strict=True,
+            ),
+            1,
+        ):
+            self.assertEqual(i, r["index"])
+            self.assertEqual(r["words"], base["words"])
+            self.assertTrue(r["mutation_rejected"])
+            self.assertNotEqual(r["text_sha256"], base["text_sha256"])
+            self.assertGreater(r["compressed"], 0)
+            self.assertGreaterEqual(r["paths"], r["words"])
+            self.assertTrue(0 < r["max_steps"] <= 512)
+
+    def test_flash_and_event_models(self):
+        certs = read("storage/certificates")
+        self.assertEqual(
+            [r["index"] for r in certs], [7, 11, 20, 25, 36, 44, 49, 57, 85, 86]
+        )
+        self.assertEqual(sum(r["events"] for r in certs), 210)
+        self.assertEqual(sum(r["calls"] for r in certs), 67149)
+        flash = read("storage/c3/flash")
+        self.assertEqual(sum(r["operations"] for r in flash), 18207)
+        self.assertEqual(sum(r["bulk_read"] for r in flash), 3 * 1024**2)
+        self.assertEqual(sum(r["bulk_written"] for r in flash), 5 * 1024**2)
+        for t, f in zip(certs, flash, strict=True):
+            self.assertEqual(f["index"], t["index"])
+            self.assertEqual(
+                t["blob"], read("frozen")["programs"][t["index"] - 1]["blob"]
+            )
+            self.assertTrue(t["mutation_rejected"])
+            self.assertEqual(t["inputs"], 8)
+            src = (HERE / "storage" / (f["name"] + ".rt")).read_bytes()
+            self.assertEqual(hashlib.sha256(src).hexdigest(), t["port"])
+            self.assertEqual(f["source"], t["port"])
+            if t["index"] == 57:
+                self.assertEqual(src.count(b"io(948,file,0);"), 3)
+                bad = src.replace(b"    io(948,file,0);\n", b"")
+                control = read("storage/c3/lifetime")
+                self.assertEqual(control["source"], hashlib.sha256(bad).hexdigest())
+                self.assertEqual(control["observed"], "OBS 937 7 0 0")
+                self.assertEqual(control["expected"], "OBS 937 7 0 13")
+                self.assertIn("FILE /test.txt 0 1048576 1415355845", f["after_remount"])

@@ -1,0 +1,722 @@
+[
+  {
+    "index": 1,
+    "text_sha256": "614e308e93c2cc9fed8bbae329c63350f30015d04a505a5d1db6e9edecfb42e0",
+    "words": 2223,
+    "paths": 2896,
+    "max_steps": 77,
+    "mutation_rejected": true,
+    "compressed": 3861
+  },
+  {
+    "index": 2,
+    "text_sha256": "234420e7cd374bcf04846fa21e21f2973d744799b1924d074dfe96d7d3b1ce7f",
+    "words": 278,
+    "paths": 327,
+    "max_steps": 63,
+    "mutation_rejected": true,
+    "compressed": 643
+  },
+  {
+    "index": 3,
+    "text_sha256": "1a267208d65ba4f9dfaccdd7fb4c0c7674490aefa045d6bf2ff51e145385629f",
+    "words": 198,
+    "paths": 236,
+    "max_steps": 65,
+    "mutation_rejected": true,
+    "compressed": 566
+  },
+  {
+    "index": 4,
+    "text_sha256": "69625fb27d121a247310ebbd484ad4432611bec87e1bbb4a96e08d108421912d",
+    "words": 218,
+    "paths": 274,
+    "max_steps": 64,
+    "mutation_rejected": true,
+    "compressed": 589
+  },
+  {
+    "index": 5,
+    "text_sha256": "f9e72848769a10deb5ba013bc3fced2ff52224ec48143dda3345e2778d890776",
+    "words": 1078,
+    "paths": 1489,
+    "max_steps": 75,
+    "mutation_rejected": true,
+    "compressed": 2172
+  },
+  {
+    "index": 6,
+    "text_sha256": "4f960982f3dba4ed1fc418c38e7a07a1805ea1d87fd41c096d0825993b78d77a",
+    "words": 175,
+    "paths": 220,
+    "max_steps": 63,
+    "mutation_rejected": true,
+    "compressed": 565
+  },
+  {
+    "index": 7,
+    "text_sha256": "5db855faa78819c07292978f2d102d5323dd81460c04128b88179ce3767c6f42",
+    "words": 948,
+    "paths": 1319,
+    "max_steps": 73,
+    "mutation_rejected": true,
+    "compressed": 1838
+  },
+  {
+    "index": 8,
+    "text_sha256": "e51b4c790effda8d2a53d37c69d097130c15841ccfedaf7cb62cd70ae164e69b",
+    "words": 1443,
+    "paths": 2294,
+    "max_steps": 79,
+    "mutation_rejected": true,
+    "compressed": 2876
+  },
+  {
+    "index": 9,
+    "text_sha256": "c7e4c234785c27ca697b13df8e035939888c2e95de76f0733568e52ae36bdee3",
+    "words": 57,
+    "paths": 71,
+    "max_steps": 56,
+    "mutation_rejected": true,
+    "compressed": 232
+  },
+  {
+    "index": 10,
+    "text_sha256": "9c097757639b06fd0d07563da63dda52fbc993e0f61da04e62c35e0494f4cb3e",
+    "words": 914,
+    "paths": 1106,
+    "max_steps": 71,
+    "mutation_rejected": true,
+    "compressed": 1860
+  },
+  {
+    "index": 11,
+    "text_sha256": "d52b778fae5c82869fd346178096068f930a2626aa5358494bdf0ddef5b9a135",
+    "words": 1063,
+    "paths": 1441,
+    "max_steps": 71,
+    "mutation_rejected": true,
+    "compressed": 1944
+  },
+  {
+    "index": 12,
+    "text_sha256": "ee699e0c315323e870229299cc77b8ac34251952b1bf929353d11e356d95c4cf",
+    "words": 702,
+    "paths": 1063,
+    "max_steps": 71,
+    "mutation_rejected": true,
+    "compressed": 1642
+  },
+  {
+    "index": 13,
+    "text_sha256": "b2c299b58f63a2fc117a4d90febfe80e5df591beb97213fd7771636fd2bfacb5",
+    "words": 145,
+    "paths": 192,
+    "max_steps": 59,
+    "mutation_rejected": true,
+    "compressed": 453
+  },
+  {
+    "index": 14,
+    "text_sha256": "5fe5268f42a056b340c57cc92496846397d8a2fe22a6f4a00d6183f059131b6d",
+    "words": 579,
+    "paths": 763,
+    "max_steps": 69,
+    "mutation_rejected": true,
+    "compressed": 1186
+  },
+  {
+    "index": 15,
+    "text_sha256": "54383961c3d300c9f241aafd372a4918c980df9210f4ff6f29e3f050a5a1637c",
+    "words": 533,
+    "paths": 816,
+    "max_steps": 68,
+    "mutation_rejected": true,
+    "compressed": 1232
+  },
+  {
+    "index": 16,
+    "text_sha256": "ec6193ab1c186e4bca1c247fb46d6adb2e711e294d7230761eeb81d3cb76b5c4",
+    "words": 319,
+    "paths": 375,
+    "max_steps": 62,
+    "mutation_rejected": true,
+    "compressed": 766
+  },
+  {
+    "index": 17,
+    "text_sha256": "2ac42fd4e50b8301bca5720c1b891788f7a5bab835ac718f2859bbf993754640",
+    "words": 359,
+    "paths": 485,
+    "max_steps": 65,
+    "mutation_rejected": true,
+    "compressed": 877
+  },
+  {
+    "index": 18,
+    "text_sha256": "8abc205e91cbc7dd2e4d9d783c86077d6508102433886a35f05fedf8b7c35906",
+    "words": 284,
+    "paths": 350,
+    "max_steps": 67,
+    "mutation_rejected": true,
+    "compressed": 775
+  },
+  {
+    "index": 19,
+    "text_sha256": "6953f56c3e7f9c566ef6eb56fbf261abd5c25c9f661a2d4c4120c92c9f5a5d27",
+    "words": 608,
+    "paths": 804,
+    "max_steps": 71,
+    "mutation_rejected": true,
+    "compressed": 1274
+  },
+  {
+    "index": 20,
+    "text_sha256": "998354fdbf8ff8d2a1056d875477a422ef8b0c6615f5ae780433a4ef66208a13",
+    "words": 1065,
+    "paths": 1440,
+    "max_steps": 71,
+    "mutation_rejected": true,
+    "compressed": 1981
+  },
+  {
+    "index": 21,
+    "text_sha256": "c06e6df2e551afdf1439ccc40c7192b423cb4a06371e9b2614537f694068421c",
+    "words": 342,
+    "paths": 426,
+    "max_steps": 63,
+    "mutation_rejected": true,
+    "compressed": 803
+  },
+  {
+    "index": 22,
+    "text_sha256": "7266571f59af3f9390c9c951c617bdb6fe36fb1d02dc0ec2016131e5ec6e55f3",
+    "words": 1103,
+    "paths": 1433,
+    "max_steps": 74,
+    "mutation_rejected": true,
+    "compressed": 2064
+  },
+  {
+    "index": 23,
+    "text_sha256": "5667630b13fa80a56419282ef4225d084823d9795f58867248213e9af003fedb",
+    "words": 285,
+    "paths": 374,
+    "max_steps": 67,
+    "mutation_rejected": true,
+    "compressed": 751
+  },
+  {
+    "index": 24,
+    "text_sha256": "f0b33a3a75954194dab72a15663b94b43574d65228a0578cf104c0ec28d26a03",
+    "words": 323,
+    "paths": 392,
+    "max_steps": 64,
+    "mutation_rejected": true,
+    "compressed": 808
+  },
+  {
+    "index": 25,
+    "text_sha256": "71b3d1f874c216b7917c0058374a386235777236d6dd49e003fd4bb32c57350e",
+    "words": 1049,
+    "paths": 1426,
+    "max_steps": 71,
+    "mutation_rejected": true,
+    "compressed": 1950
+  },
+  {
+    "index": 26,
+    "text_sha256": "0beb64b13dd4d77c759735fe7705e758e53dc3d5397c688ab6ece4c05b6f789b",
+    "words": 155,
+    "paths": 193,
+    "max_steps": 61,
+    "mutation_rejected": true,
+    "compressed": 470
+  },
+  {
+    "index": 27,
+    "text_sha256": "ca8a4fea031e3e445d92eb342a869a5ffb5920755aa50847c53ba7a99c849c16",
+    "words": 464,
+    "paths": 606,
+    "max_steps": 67,
+    "mutation_rejected": true,
+    "compressed": 1039
+  },
+  {
+    "index": 28,
+    "text_sha256": "658a1dd0628caf5d4d632917dba308c4543cb4f69a73ed5b38f5c23c045be2b6",
+    "words": 315,
+    "paths": 401,
+    "max_steps": 63,
+    "mutation_rejected": true,
+    "compressed": 804
+  },
+  {
+    "index": 29,
+    "text_sha256": "131b71b0e85a8e358b1dfff4b734e4cdb3b9b647c2856aeb52c3c2f13b8aa43c",
+    "words": 371,
+    "paths": 506,
+    "max_steps": 64,
+    "mutation_rejected": true,
+    "compressed": 912
+  },
+  {
+    "index": 30,
+    "text_sha256": "6a3c1682ebfafcd3c6143e3ca7b79fb1409534e57ad6cad52fc4a1e54ee1342e",
+    "words": 335,
+    "paths": 450,
+    "max_steps": 64,
+    "mutation_rejected": true,
+    "compressed": 815
+  },
+  {
+    "index": 31,
+    "text_sha256": "a0bc9b702e0a1aa1b0844363ece887686ebea0df056c958a927389358a1c0f9e",
+    "words": 1397,
+    "paths": 1712,
+    "max_steps": 74,
+    "mutation_rejected": true,
+    "compressed": 2562
+  },
+  {
+    "index": 32,
+    "text_sha256": "8b51af1b7d446827617f381a49502328f5328b5fe0d99818c9c4ab6aca2c718c",
+    "words": 609,
+    "paths": 740,
+    "max_steps": 72,
+    "mutation_rejected": true,
+    "compressed": 1251
+  },
+  {
+    "index": 33,
+    "text_sha256": "f2dc9588a555b07424d70a9caeabe11e4e51025da5e6b177a0d3f0785551fd98",
+    "words": 352,
+    "paths": 458,
+    "max_steps": 64,
+    "mutation_rejected": true,
+    "compressed": 924
+  },
+  {
+    "index": 34,
+    "text_sha256": "567b4b238f54d00fd4ef1e1fe89e6a55be2d3c28b1f7d41f8ebf881ae40008aa",
+    "words": 316,
+    "paths": 366,
+    "max_steps": 63,
+    "mutation_rejected": true,
+    "compressed": 767
+  },
+  {
+    "index": 35,
+    "text_sha256": "4315daf9cbc5fdbe4532006686fad4675d533d3ba6f4cd16a1fe359e4ab82d36",
+    "words": 184,
+    "paths": 235,
+    "max_steps": 64,
+    "mutation_rejected": true,
+    "compressed": 552
+  },
+  {
+    "index": 36,
+    "text_sha256": "039c413536f2b89cb916cc35e5d863d3d2be8d251fe7731d30a7ac0685711c2e",
+    "words": 989,
+    "paths": 1360,
+    "max_steps": 71,
+    "mutation_rejected": true,
+    "compressed": 1801
+  },
+  {
+    "index": 37,
+    "text_sha256": "13cbdaa1eca26a831dedfe2afdb60b1c84e5127731568822e61861579f36d9cf",
+    "words": 750,
+    "paths": 905,
+    "max_steps": 69,
+    "mutation_rejected": true,
+    "compressed": 1447
+  },
+  {
+    "index": 38,
+    "text_sha256": "0fce2f32078e40f992640d72fc2dcc1fee24262392b2d13db7cb4b857ce402f3",
+    "words": 518,
+    "paths": 702,
+    "max_steps": 67,
+    "mutation_rejected": true,
+    "compressed": 1126
+  },
+  {
+    "index": 39,
+    "text_sha256": "cc354195bfad11793a110037d282c3594795c3b8ef73cb93dd967a72da76c713",
+    "words": 510,
+    "paths": 688,
+    "max_steps": 70,
+    "mutation_rejected": true,
+    "compressed": 1155
+  },
+  {
+    "index": 40,
+    "text_sha256": "7e4134151102302ef7a0a94bf70a2e0d16b1581b4d0981e7da6c0fdf1635b553",
+    "words": 619,
+    "paths": 858,
+    "max_steps": 69,
+    "mutation_rejected": true,
+    "compressed": 1314
+  },
+  {
+    "index": 41,
+    "text_sha256": "3504db30f7931a0eb329f7c84dcca1fc208280c73e0057c10509fe64e9ac9126",
+    "words": 839,
+    "paths": 1148,
+    "max_steps": 72,
+    "mutation_rejected": true,
+    "compressed": 1673
+  },
+  {
+    "index": 42,
+    "text_sha256": "e35dfa8f47bf8166bb041622da09f00753cdc21cae3612d71de4a6f8e187012f",
+    "words": 717,
+    "paths": 983,
+    "max_steps": 72,
+    "mutation_rejected": true,
+    "compressed": 1459
+  },
+  {
+    "index": 43,
+    "text_sha256": "28439529e03d7f8e3603088101b0f4263a672a54aa1dc3b6ff20f6cd0cef23c2",
+    "words": 525,
+    "paths": 704,
+    "max_steps": 68,
+    "mutation_rejected": true,
+    "compressed": 1189
+  },
+  {
+    "index": 44,
+    "text_sha256": "e42d63e3dc7a16b43c9d588ab378b5904315f83df018e30b6f80abfac6f9993c",
+    "words": 1292,
+    "paths": 1791,
+    "max_steps": 74,
+    "mutation_rejected": true,
+    "compressed": 2381
+  },
+  {
+    "index": 45,
+    "text_sha256": "b51ae21f0ab819c98e2b9136ee071ec2ae985bd5b649437b3333b84f72e296ef",
+    "words": 495,
+    "paths": 628,
+    "max_steps": 66,
+    "mutation_rejected": true,
+    "compressed": 1063
+  },
+  {
+    "index": 46,
+    "text_sha256": "656780a54aa4068b3779c1265ada7e58dc0f1a6a1b6826a010a39079f7f94a02",
+    "words": 584,
+    "paths": 758,
+    "max_steps": 68,
+    "mutation_rejected": true,
+    "compressed": 1158
+  },
+  {
+    "index": 47,
+    "text_sha256": "db268c8f2523560eaeee050a41388193be45cc71abff0831d1977e61457190e4",
+    "words": 242,
+    "paths": 304,
+    "max_steps": 64,
+    "mutation_rejected": true,
+    "compressed": 682
+  },
+  {
+    "index": 48,
+    "text_sha256": "39eb1cf9ed3a77e844a44d0a17d19fe3bf5d39c1909e23ef520cfd11067ede9c",
+    "words": 381,
+    "paths": 465,
+    "max_steps": 65,
+    "mutation_rejected": true,
+    "compressed": 844
+  },
+  {
+    "index": 49,
+    "text_sha256": "8144bb4632cea2da6652d8fced2377057d3d0364f67a611188d44f22baccd8ce",
+    "words": 1079,
+    "paths": 1480,
+    "max_steps": 71,
+    "mutation_rejected": true,
+    "compressed": 2083
+  },
+  {
+    "index": 50,
+    "text_sha256": "f3e2c708a6b3a3068128f6d1342467b3a22805319693bcf53e4801d63096a6c1",
+    "words": 127,
+    "paths": 158,
+    "max_steps": 59,
+    "mutation_rejected": true,
+    "compressed": 441
+  },
+  {
+    "index": 51,
+    "text_sha256": "3278988989cf45c02a0e42541f78cd48d8f92a42082f3b52d4fdb9cb7e7d3795",
+    "words": 466,
+    "paths": 643,
+    "max_steps": 67,
+    "mutation_rejected": true,
+    "compressed": 1060
+  },
+  {
+    "index": 52,
+    "text_sha256": "192e475c2501d2da88d2908e62ff07ba0153e809c55668565ca54528616a15bc",
+    "words": 546,
+    "paths": 800,
+    "max_steps": 68,
+    "mutation_rejected": true,
+    "compressed": 1188
+  },
+  {
+    "index": 53,
+    "text_sha256": "d22180497d8a4b270475f41b5fce6250c804ebc4630c48fa3d9b6b513bfb8d1d",
+    "words": 781,
+    "paths": 1039,
+    "max_steps": 72,
+    "mutation_rejected": true,
+    "compressed": 1541
+  },
+  {
+    "index": 54,
+    "text_sha256": "e5b10278672ce138cda6c0b8874ed737b9d29ee4a8cb3d56763bc8ac63dc4d49",
+    "words": 261,
+    "paths": 352,
+    "max_steps": 67,
+    "mutation_rejected": true,
+    "compressed": 785
+  },
+  {
+    "index": 55,
+    "text_sha256": "943b4cbdba25ef7fd2f8d5d758f05590d8c9451b17283ac55c119c312d9cf7b0",
+    "words": 899,
+    "paths": 1130,
+    "max_steps": 71,
+    "mutation_rejected": true,
+    "compressed": 1698
+  },
+  {
+    "index": 56,
+    "text_sha256": "e318f8bc6ff5f33b20054c1e9ff1b103e72d07d0e5a7a5cfb00363380c81001a",
+    "words": 129,
+    "paths": 160,
+    "max_steps": 60,
+    "mutation_rejected": true,
+    "compressed": 414
+  },
+  {
+    "index": 57,
+    "text_sha256": "f21ddd80fd5766a981abdf9feb1afda31b5481149c0ffd549fd476673d6c5253",
+    "words": 1069,
+    "paths": 1471,
+    "max_steps": 72,
+    "mutation_rejected": true,
+    "compressed": 1949
+  },
+  {
+    "index": 58,
+    "text_sha256": "1d7616713517f948b86afbef370206ab1579bf4f91f67a15fdde4c96b307b357",
+    "words": 386,
+    "paths": 509,
+    "max_steps": 69,
+    "mutation_rejected": true,
+    "compressed": 923
+  },
+  {
+    "index": 59,
+    "text_sha256": "0494f370bee5b1590372374e5a2ff1795b573dc8cf7e97c07e333fed30fe9a76",
+    "words": 994,
+    "paths": 1274,
+    "max_steps": 75,
+    "mutation_rejected": true,
+    "compressed": 1837
+  },
+  {
+    "index": 60,
+    "text_sha256": "f0c064a5c563aced8cb17e48797598267ff2f5836af2a64aa9c6d9557e13cb57",
+    "words": 868,
+    "paths": 1126,
+    "max_steps": 72,
+    "mutation_rejected": true,
+    "compressed": 1719
+  },
+  {
+    "index": 61,
+    "text_sha256": "9eab544cedb9eef95e5b8024bd4d2f71d385243927e74af22089548e037bf614",
+    "words": 264,
+    "paths": 347,
+    "max_steps": 65,
+    "mutation_rejected": true,
+    "compressed": 704
+  },
+  {
+    "index": 62,
+    "text_sha256": "8a99205b4fc6661e357a2ba245f2adea1080081239d9fa19a69592e36fb42ba3",
+    "words": 1266,
+    "paths": 1718,
+    "max_steps": 78,
+    "mutation_rejected": true,
+    "compressed": 2318
+  },
+  {
+    "index": 63,
+    "text_sha256": "0b5a6a56338350cb645bb4bd284935f4dbad2883c1d82ebf038e657f3a49f79a",
+    "words": 381,
+    "paths": 465,
+    "max_steps": 65,
+    "mutation_rejected": true,
+    "compressed": 844
+  },
+  {
+    "index": 64,
+    "text_sha256": "bb16b4809d26fbb09d13dc625550c6d417a9f7263c08b8fcc7cd88f0f4b9edf2",
+    "words": 357,
+    "paths": 447,
+    "max_steps": 65,
+    "mutation_rejected": true,
+    "compressed": 858
+  },
+  {
+    "index": 65,
+    "text_sha256": "6a6519f6eebe75d599b7baf21e7eb991ad14e59407a94cf86d90ade0f249960c",
+    "words": 855,
+    "paths": 1227,
+    "max_steps": 72,
+    "mutation_rejected": true,
+    "compressed": 1660
+  },
+  {
+    "index": 66,
+    "text_sha256": "5a1c66c9ac6510b4d482e926199373fe4a6460a77a33be904db0da75c30b6ba0",
+    "words": 337,
+    "paths": 461,
+    "max_steps": 66,
+    "mutation_rejected": true,
+    "compressed": 843
+  },
+  {
+    "index": 67,
+    "text_sha256": "47c4109d4689fc37cc3caa14b1ec2b7b15a82eea41f74c810451fde72575fcdf",
+    "words": 902,
+    "paths": 1191,
+    "max_steps": 73,
+    "mutation_rejected": true,
+    "compressed": 1775
+  },
+  {
+    "index": 68,
+    "text_sha256": "3f068e0be176fda80857d74047a3fd077d3f7aeab2f5b0574194ae63d0f68254",
+    "words": 409,
+    "paths": 585,
+    "max_steps": 67,
+    "mutation_rejected": true,
+    "compressed": 1194
+  },
+  {
+    "index": 69,
+    "text_sha256": "6b1e1af3ce010fec2b2a469348e967d3a3c4995425733d1301b7928c4e2e0729",
+    "words": 165,
+    "paths": 212,
+    "max_steps": 64,
+    "mutation_rejected": true,
+    "compressed": 548
+  },
+  {
+    "index": 70,
+    "text_sha256": "30b482e419553ca0672ab44ae2d62638c78ddde9dfa99eb6c81398f05bec4178",
+    "words": 655,
+    "paths": 877,
+    "max_steps": 71,
+    "mutation_rejected": true,
+    "compressed": 1356
+  },
+  {
+    "index": 71,
+    "text_sha256": "6f63ac0e23adced056e3bb6e4125299fe47dfc6e504e25fbe46afaf3e395866a",
+    "words": 317,
+    "paths": 439,
+    "max_steps": 67,
+    "mutation_rejected": true,
+    "compressed": 767
+  },
+  {
+    "index": 72,
+    "text_sha256": "420b287c5c6e57abaa035807fe77b1cf13d6b61c3b55aef7699d2f89ae5e9f67",
+    "words": 686,
+    "paths": 926,
+    "max_steps": 70,
+    "mutation_rejected": true,
+    "compressed": 1385
+  },
+  {
+    "index": 73,
+    "text_sha256": "255ffc47495bc5de515b88bea9dc8325b727f467eebe5f7a4083651a0c768f47",
+    "words": 389,
+    "paths": 508,
+    "max_steps": 68,
+    "mutation_rejected": true,
+    "compressed": 811
+  },
+  {
+    "index": 74,
+    "text_sha256": "e586f5f63ad0f8caa9133a899421eabf0ea2309461674b7da02a269464caa9a9",
+    "words": 275,
+    "paths": 343,
+    "max_steps": 62,
+    "mutation_rejected": true,
+    "compressed": 732
+  },
+  {
+    "index": 75,
+    "text_sha256": "367d44731ef16e41842d00e01042cce349190488b746efa1cd0cd3dc72a808c7",
+    "words": 542,
+    "paths": 731,
+    "max_steps": 70,
+    "mutation_rejected": true,
+    "compressed": 1257
+  },
+  {
+    "index": 76,
+    "text_sha256": "c544520739d17b2833bce528fecf100969ed2604ee9bc4dc5ebef255763bf1ca",
+    "words": 593,
+    "paths": 838,
+    "max_steps": 71,
+    "mutation_rejected": true,
+    "compressed": 1337
+  },
+  {
+    "index": 77,
+    "text_sha256": "25c40cce792c267101fd044ed87fdffc0fdd7781408f6611daf241f1ab02d6f2",
+    "words": 408,
+    "paths": 584,
+    "max_steps": 68,
+    "mutation_rejected": true,
+    "compressed": 1070
+  },
+  {
+    "index": 78,
+    "text_sha256": "52c97b3e3ee44a3e656267eb9164445f9d6c671f92bc3da9a402e9709e5b61ed",
+    "words": 464,
+    "paths": 615,
+    "max_steps": 67,
+    "mutation_rejected": true,
+    "compressed": 971
+  },
+  {
+    "index": 79,
+    "text_sha256": "899121053adadddc46c09f87f5d27f7e8885ed072d682d5087ffa397e9eed8ac",
+    "words": 304,
+    "paths": 358,
+    "max_steps": 63,
+    "mutation_rejected": true,
+    "compressed": 787
+  },
+  {
+    "index": 80,
+    "text_sha256": "4dfcdc19ea6c6acfbaa19a1fb81a23ddaf7b8e270dde7572e34d7d07b0224ad5",
+    "words": 602,
+    "paths": 755,
+    "max_steps": 71,
+    "mutation_rejected": true,
+    "compressed": 1274
+  }
+]

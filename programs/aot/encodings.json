@@ -1,0 +1,24 @@
+{
+  "occurrences": 121889,
+  "distinct": 2275,
+  "forms": {
+    "c.add": 4739,
+    "c.addi": 16185,
+    "c.and": 130,
+    "c.andi": 5444,
+    "c.beqz": 19,
+    "c.bnez": 298,
+    "c.j": 8362,
+    "c.jr": 14285,
+    "c.li": 14438,
+    "c.lui": 22040,
+    "c.lw": 26196,
+    "c.mv": 475,
+    "c.or": 193,
+    "c.slli": 1661,
+    "c.srli": 495,
+    "c.sub": 176,
+    "c.sw": 6738,
+    "c.xor": 15
+  }
+}

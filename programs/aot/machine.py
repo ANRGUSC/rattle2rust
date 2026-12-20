@@ -1,4 +1,4 @@
-"""Translation validation of the actual rustc RV32IM ELF at every guest PC.
+"""Translation validation of the linked RV32IM and RV32IMC binaries at every guest PC.
 
 Symbolically execute the linked program function, including its dispatcher,
 helpers and bounds checks. No summary calls into Rattle or the compiler.
@@ -12,9 +12,10 @@ import sys
 import struct
 from elftools.elf.elffile import ELFFile
 from run import IMAGE, OUT, sha, inputs
+from compressed import expand
 
 sys.path.insert(0, str(IMAGE))
-from symbolic import A, B, D, K, M, I, W, spec, z, lit, quo, remu
+from symbolic import A, B, D, K, M, I, spec, z, lit, quo, remu
 
 MASK = 0xFFFFFFFF
 BASE = 0x100000
@@ -23,7 +24,8 @@ STACK = 0x300000
 SAVED = (2, 3, 4, 8, 9, *range(18, 28))
 
 
-def load(file):
+def load(file, compressed):
+    alignment = 2 if compressed else 4
     with file.open("rb") as f:
         elf = ELFFile(f)
         sec = elf.get_section_by_name(".text")
@@ -62,13 +64,24 @@ def load(file):
             offset = pc - sec["sh_addr"]
             if (
                 offset < 0
-                or pc % 4
-                or sym["st_size"] % 4
+                or pc % alignment
+                or sym["st_size"] % alignment
                 or offset + sym["st_size"] > len(data)
             ):
                 raise ValueError("bad symbol extent")
-            for k in range(0, sym["st_size"], 4):
-                code[pc + k] = struct.unpack_from("<I", data, offset + k)[0]
+            k = 0
+            while k < sym["st_size"]:
+                half = struct.unpack_from("<H", data, offset + k)[0]
+                length = 4 if half & 3 == 3 else 2
+                if length < alignment or k + length > sym["st_size"]:
+                    raise ValueError("instruction width")
+                word = (
+                    expand(half)
+                    if length == 2
+                    else struct.unpack_from("<I", data, offset + k)[0]
+                )
+                code[pc + k] = (word, length)
+                k += length
         (start,) = starts
         return start, code, sha(struct.pack("<I", sec["sh_addr"]) + data)
 
@@ -190,7 +203,7 @@ def sat(condition):
 
 
 REGS = [z.BitVec(f"entry{i}", 32) for i in range(32)]
-REGS[:3] = [0, REGS[1] & ~3, STACK]
+REGS[:3] = [0, REGS[1] & ~1, STACK]
 REGS[10:12] = [BASE, WORDS]
 
 
@@ -208,14 +221,14 @@ def execute(code, start, guest, want):
                 bad.append(guard)
                 break
             n += 1
-            w = code[pc]
+            w, length = code[pc]
             opcode = w & 127
             rd = (w >> 7) & 31
             f = (w >> 12) & 7
             a, b = r[(w >> 15) & 31], r[(w >> 20) & 31]
             imm = sx(w >> 20, 12)
             val = None
-            nxt = pc + 4
+            nxt = pc + length
             if opcode == 55:
                 val = w & ~4095
             elif opcode == 23:
@@ -332,13 +345,13 @@ def execute(code, start, guest, want):
     return True, paths, longest
 
 
-def validate(record):
+def validate(record, target="rv32im"):
     i = record["index"]
     rows, _, _, _, info = inputs(i)
-    elf = OUT / f"{i:03}" / "rv32im"
-    if sha(elf.read_bytes()) != record["rv32im_sha256"]:
+    elf = OUT / f"{i:03}" / target
+    if sha(elf.read_bytes()) != record[target + "_sha256"]:
         raise ValueError("ELF changed")
-    start, code, digest = load(elf)
+    start, code, digest = load(elf, target == "rv32imc")
     paths = longest = 0
     for j, (word, e, k) in enumerate(rows):
         pc = 65536 + 4 * j
@@ -353,7 +366,7 @@ def validate(record):
         paths += p
     # Replace the actual first machine instruction with a return.
     corrupt = code.copy()
-    corrupt[start] = 0x8067
+    corrupt[start] = (0x8067, code[start][1])
     if execute(corrupt, start, 65536, expected(*rows[0][1:], 65536))[0]:
         raise ValueError("mutation escaped")
     print(i, len(rows), paths, longest, flush=True)
@@ -364,6 +377,11 @@ def validate(record):
         paths=paths,
         max_steps=longest,
         mutation_rejected=True,
+        **(
+            {"compressed": sum(size == 2 for _, size in code.values())}
+            if target == "rv32imc"
+            else {}
+        ),
     )
 
 
@@ -371,14 +389,14 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("split", choices=["dev", "held"])
     p.add_argument("--jobs", type=int, default=7)
+    p.add_argument("--target", choices=["rv32im", "rv32imc"], default="rv32im")
     p.add_argument("--indices", type=int, nargs="+")
     args = p.parse_args()
     rows = json.loads((OUT / (args.split + ".json")).read_bytes())
     if args.indices:
         rows = [r for r in rows if r["index"] in args.indices]
     with ProcessPoolExecutor(args.jobs) as pool:
-        result = list(pool.map(validate, rows))
+        result = list(pool.map(validate, rows, [args.target] * len(rows)))
     if not args.indices:
-        (OUT / (args.split + "-machine.json")).write_text(
-            json.dumps(result, indent=2) + "\n"
-        )
+        suffix = "-machine.json" if args.target == "rv32im" else "-compressed.json"
+        (OUT / (args.split + suffix)).write_text(json.dumps(result, indent=2) + "\n")

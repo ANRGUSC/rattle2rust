@@ -11,8 +11,9 @@ def append(data, n):
     data.extend(struct.pack("<I", n))
 
 
-def pack(negative=False):
-    paths = [OUT / f"{i:03}" / f"ref{m}" for i in range(1, 101) for m in (0, 1)]
+def pack(negative=False, ready=False):
+    modes = (2,) if ready else (0, 1)
+    paths = [OUT / f"{i:03}" / f"ref{m}" for i in range(1, 101) for m in modes]
     data = bytearray(4 * (1 + len(paths)))
     struct.pack_into("<I", data, 0, len(paths))
     reports = [
@@ -21,6 +22,8 @@ def pack(negative=False):
         for row in json.loads((HERE.parent / (part + ".json")).read_text())
         for c in row["cases"]
     ]
+    if ready:
+        reports = json.loads((HERE.parent / "ready.json").read_text())
     for i, (p, report) in enumerate(zip(paths, reports, strict=True)):
         src = p.with_suffix(".bin").read_bytes()
         frames = p.with_suffix(".frames").read_bytes()

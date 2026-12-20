@@ -5,16 +5,16 @@ import json, hashlib, os, subprocess, tempfile
 from pathlib import Path
 
 
-def verify(log, negative=False):
+def verify(log, negative=False, n=200):
     if any(
         x in log
         for x in ("panic", "assert failed", "Guru Meditation", "abort()", "ERROR")
     ):
         raise ValueError(log[-500:])
-    expected = ["R2R begin 200"] + (
+    expected = [f"R2R begin {n}"] + (
         ["R2R image 0 3"]
         if negative
-        else [f"R2R image {i} 0" for i in range(200)] + ["R2R pass 200"]
+        else [f"R2R image {i} 0" for i in range(n)] + [f"R2R pass {n}"]
     )
     rows = [l for l in log.splitlines() if l.startswith("R2R ")]
     if rows != expected:
@@ -22,11 +22,13 @@ def verify(log, negative=False):
     return rows
 
 
-def test(negative):
-    folder = OUT.parent / ("c3-mutant" if negative else "c3bank")
+def test(negative, ready):
+    folder = OUT.parent / (
+        ("c3-mutant" if negative else "c3bank") + ("-ready" if ready else "")
+    )
     folder.mkdir(exist_ok=True)
     os.chdir(folder)
-    pack(negative)
+    pack(negative, ready)
     for step in ("link", "flash"):
         subprocess.run(["bash", HERE / (step + ".sh")], check=True)
     flash = Path("flash.bin").read_bytes()
@@ -58,7 +60,7 @@ def test(negative):
                 data, _ = child.communicate(timeout=5)
     text = data.decode(errors="replace")
     Path("uart.log").write_text(text)
-    rows = verify(text, negative)
+    rows = verify(text, negative, 100 if ready else 200)
     return dict(
         mutated=negative,
         bank_sha256=hashlib.sha256(Path("bank.bin").read_bytes()).hexdigest(),
@@ -69,6 +71,11 @@ def test(negative):
 
 
 if __name__ == "__main__":
-    result = [test(True), test(False)]
+    import argparse
+
+    p = argparse.ArgumentParser()
+    p.add_argument("--ready", action="store_true")
+    ready = p.parse_args().ready
+    result = [test(True, ready), test(False, ready)]
     Path("results.json").write_text(json.dumps(result, indent=2) + "\n")
     print(result[-1]["uart"][-1])

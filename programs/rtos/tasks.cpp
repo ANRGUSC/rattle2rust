@@ -24,6 +24,7 @@ static Packet tx, rx;
 static TaskHandle_t supervisor, producer, consumer;
 static QueueHandle_t channel;
 static u size, seed, burst;
+static bool saturate;
 static u mainState[128], writer[128], reader[128];
 
 static void create_channel(u n,u bytes) {
@@ -66,7 +67,7 @@ static BaseType_t send_packet(QueueHandle_t q,const void *p,TickType_t wait) {
 }
 static BaseType_t receive_packet(QueueHandle_t q,void *p,TickType_t wait) {
     REQUIRE(q==channel && wait==portMAX_DELAY);
-    if(burst && !result.count) REQUIRE(ulTaskNotifyTake(pdTRUE,portMAX_DELAY)==1);
+    if(saturate && !result.count) REQUIRE(ulTaskNotifyTake(pdTRUE,portMAX_DELAY)==1);
     if(!uxQueueMessagesWaiting(q)) ++result.waits;
     BaseType_t ok=xQueueReceive(q,p,wait);
     REQUIRE(ok==pdPASS && result.count<24);
@@ -166,23 +167,30 @@ static void trial(bool rust) {
     REQUIRE(result.count==result.sent && result.echoed==result.sent);
     REQUIRE(!uxQueueMessagesWaiting(channel) && result.idle==1 && result.polls==1);
     REQUIRE(result.waits>0 && result.peak<=10);
-    if(burst)REQUIRE(result.full==1 && result.peak==10);
+    if(saturate)REQUIRE(result.full==1 && result.peak==10);
     vTaskDelete(producer);vTaskDelete(consumer);
     vQueueDelete(channel);
-    vTaskDelay(1);
 }
 static void dump(const Packet &p) {
     if(!p.n)printf("-");
-    for(u j=0;j<p.n;++j)printf("%02x",p.data[j]);
+    static const char hex[]="0123456789abcdef";
+    char line[129];
+    for(u j=0;j<p.n;++j) {
+        line[2*j]=hex[p.data[j]>>4];
+        line[2*j+1]=hex[p.data[j]&15];
+    }
+    line[2*p.n]=0;
+    fputs(line,stdout);
 }
 static void run_test(void *) {
     supervisor=xTaskGetCurrentTaskHandle();
     printf("QUEUE %s\n",R2R_ID);
     u total=0;
-    for(u test=0;test<1026;++test) {
-        size=test;seed=(test*73+11)&255;burst=0;
-        if(test==1024){size=945;seed=249;burst=63;}
-        if(test==1025){size=1100;seed=31;burst=55;}
+    for(u test=0;test<2050;++test) {
+        size=test%1024;seed=(size*73+11)&255;burst=test<1024?0:63;
+        saturate=test>=2048;
+        if(test==2048){size=945;seed=249;burst=63;}
+        if(test==2049){size=1100;seed=31;burst=55;}
         trial(false);baseline=result;trial(true);
         REQUIRE(!memcmp(&baseline,&result,sizeof result));
         printf("RUN %lu %lu %lu %lu %lu %lu %lu %lu\n",(unsigned long)size,(unsigned long)seed,
@@ -192,6 +200,7 @@ static void run_test(void *) {
             printf("MSG ");dump(result.packets[i]);printf(" ");dump(result.visible[i]);puts("");
         }
         ++total;
+        if (!(total%16)) vTaskDelay(1);
     }
     printf("APP done %lu\n",(unsigned long)total);
     vTaskDelete(nullptr);

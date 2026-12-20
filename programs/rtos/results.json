@@ -1,11 +1,11 @@
 {
-  "build_id": "e33955e46d87de6d537dd68c570671b5f13fcc344d55fdf99058fd2b3bfc6784",
-  "cases": 1026,
-  "messages": 2615,
-  "bytes_consumed": 132605,
-  "echo_bytes": 117348,
+  "build_id": "d28c6a5e4b164674c2d1caa1809551a49818a3c6d38b7aff2f2042c3b19c2a53",
+  "cases": 2050,
+  "messages": 11438,
+  "bytes_consumed": 656381,
+  "echo_bytes": 576822,
   "bytes_left": 393216,
-  "empty_receives": 3621,
+  "empty_receives": 13468,
   "saturation": [
     {
       "input": 945,
@@ -22,5 +22,7 @@
       "full": 1
     }
   ],
-  "uart_sha256": "06c92c05b9d2f31aa801110526581c68732851f8d7055d28cd84f26024280b7f"
+  "unbounded_left": 393216,
+  "cap63_left": 0,
+  "uart_sha256": "97df4d083a7529be0434c2e0963aa6f7b0eb3fab39a30f95d82869993f71017b"
 }

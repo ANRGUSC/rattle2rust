@@ -50,17 +50,20 @@ def verify(log, identity):
         for s in log.splitlines()
         if s.startswith(("QUEUE ", "RUN ", "MSG ", "APP done "))
     ]
-    if not rows or rows[0] != "QUEUE " + identity or rows[-1] != "APP done 1026":
+    if not rows or rows[0] != "QUEUE " + identity or rows[-1] != "APP done 2050":
         raise ValueError(("wrong run", rows[:1], rows[-1:]))
     it = iter(rows[1:-1])
     saturated = []
+    backlog = [0, 0]
     messages = consumed = echoed = waits = left = 0
-    for i in range(1026):
-        n, seed, burst = (
-            (i, (73 * i + 11) & 255, 0)
-            if i < 1024
-            else [(945, 249, 63), (1100, 31, 55)][i - 1024]
-        )
+    for i in range(2050):
+        saturate = i >= 2048
+        if saturate:
+            n, seed, burst = [(945, 249, 63), (1100, 31, 55)][i - 2048]
+        else:
+            n = i % 1024
+            seed = (73 * n + 11) & 255
+            burst = 0 if i < 1024 else 63
         record = next(it).split()
         if record[0] != "RUN":
             raise ValueError(record)
@@ -71,11 +74,11 @@ def verify(log, identity):
         chunk = burst or 63
         if (
             count != (k + chunk - 1) // chunk
-            or high != (10 if burst else int(k > 0))
-            or full != int(burst > 0)
+            or high != (10 if saturate else int(k > 0))
+            or full != int(saturate)
         ):
             raise ValueError(("queue accounting", i, record))
-        if burst:
+        if saturate:
             saturated.append(
                 dict(input=n, burst=burst, messages=count, peak=high, full=full)
             )
@@ -87,19 +90,23 @@ def verify(log, identity):
             echoed += len(visible)
         consumed += k
         left += n - k
+        if not saturate:
+            backlog[i // 1024] += n - k
         messages += count
         waits += blocks
     if next(it, None) is not None:
         raise ValueError("trailing message")
     return dict(
         build_id=identity,
-        cases=1026,
+        cases=2050,
         messages=messages,
         bytes_consumed=consumed,
         echo_bytes=echoed,
         bytes_left=left,
         empty_receives=waits,
         saturation=saturated,
+        unbounded_left=backlog[0],
+        cap63_left=backlog[1],
         uart_sha256=sha(("\n".join(rows) + "\n").encode()),
     )
 

@@ -102,6 +102,7 @@ def boot(d, *, marker=b"APP done ", timeout=25):
         try:
             with selectors.DefaultSelector() as sel:
                 sel.register(child.stdout, selectors.EVENT_READ)
+                matched = False
                 until = time.monotonic() + timeout
                 while time.monotonic() < until and len(log) < 4_000_000:
                     if not sel.select(timeout=1):
@@ -109,8 +110,10 @@ def boot(d, *, marker=b"APP done ", timeout=25):
                     block = os.read(child.stdout.fileno(), 65536)
                     if not block:
                         break
+                    start = max(0, len(log) - len(marker) + 1)
                     log.extend(block)
-                    if marker in log and log.endswith(b"\n"):
+                    matched = matched or log.find(marker, start) >= 0
+                    if matched and log.endswith(b"\n"):
                         break
         finally:
             child.terminate()

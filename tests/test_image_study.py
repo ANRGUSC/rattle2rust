@@ -1,0 +1,83 @@
+"""Fast integrity checks. Rebuilding the traces and proofs is a separate task."""
+
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path
+import unittest
+
+PROGRAMS = Path(__file__).resolve().parents[1] / "programs"
+
+
+def read(name):
+    return json.loads((PROGRAMS / (name + ".json")).read_bytes())
+
+
+class ApplicationEvidence(unittest.TestCase):
+    def test_frozen_inputs_and_profile_coverage(self):
+        self.assertEqual(
+            hashlib.sha256((PROGRAMS / "frozen.json").read_bytes()).hexdigest(),
+            "e4fc79129e3f0390a569f4313e9434e30729733c3c89f01f75f6dc3be8a4ba76",
+        )
+        base = read("image/dev") + read("image/held")
+        ready = read("image/ready")
+        self.assertEqual([len(read("image/" + s)) for s in ("dev", "held")], [80, 20])
+        totals = Counter()
+        for i, (src, row, extra) in enumerate(
+            zip(read("frozen")["programs"], base, ready, strict=True), 1
+        ):
+            self.assertEqual((i, i), (row["index"], extra["index"]))
+            self.assertEqual((src["path"], src["blob"]), (row["source"], row["blob"]))
+            cases = row["cases"] + [extra]
+            self.assertEqual([case["profile"] for case in cases], [0, 1, 2])
+            self.assertTrue(0 < row["visited"] <= extra["combined_visited"] <= row["words"])
+            self.assertTrue(0 < extra["visited"] <= extra["combined_visited"])
+            self.assertIn(extra["exit"], ("returned", "nonreturning import"))
+            if extra["exit"] != "returned":
+                self.assertIn(extra["terminal"], ["esp_deep_sleep_start", "esp_deep_sleep",
+                                                 "_ZN8EspClass7restartEv", "abort"])
+                self.assertEqual(extra["terminal"] == "abort", i == 33)
+            for case in cases:
+                self.assertEqual(case["sketch_words"], row["words"])
+                for key in ("trace_sha256", "translation_sha256", "code_sha256"):
+                    self.assertEqual(len(bytes.fromhex(case[key])), 32)
+                totals["steps"] += case["steps"]
+                totals[case["exit"]] += 1
+            totals["words"] += row["words"]
+            totals["covered"] += extra["combined_visited"]
+        self.assertEqual((totals["steps"], totals["words"], totals["covered"]),
+                         (194135, 38133, 18881))
+        self.assertEqual(totals["budget"], 32)
+        self.assertEqual(sum(x["exit"] == "returned" for x in ready), 93)
+
+    def test_lean_and_board_reports(self):
+        step = read("image/all-observed")["step"]
+        for profile, modes, file in (("all", (0, 1), "results"), ("ready", (2,), "ready")):
+            obj = read("image/" + profile + "-observed")
+            self.assertEqual(obj["step"], step)
+            self.assertEqual([(i, m) for i, m, _ in obj["evidence"]],
+                             [(i, m) for i in range(1, 101) for m in modes])
+            self.assertTrue(all(len(bytes.fromhex(d)) == 32 for _, _, d in obj["evidence"]))
+            negative, base = read("image/board/" + file)
+            n = 100 * len(modes)
+            self.assertTrue(negative["mutated"])
+            self.assertFalse(base["mutated"])
+            self.assertNotEqual(negative["bank_sha256"], base["bank_sha256"])
+            self.assertEqual(negative["uart"], [f"R2R begin {n}", "R2R image 0 3"])
+            self.assertEqual(base["uart"], [f"R2R begin {n}"] +
+                             [f"R2R image {i} 0" for i in range(n)] + [f"R2R pass {n}"])
+
+    def test_direct_port_tables(self):
+        tables = read("finite/results")
+        self.assertEqual(len({t["name"] for t in tables}), 10)
+        self.assertEqual(sum(t["edges"] for t in tables), 4247)
+        for t in tables:
+            self.assertEqual(t["states_including_cold"] * t["inputs"], t["edges"])
+            (src,) = [p for folder in ("touch", "apps")
+                      if (p := PROGRAMS / folder / (t["name"] + ".rt")).exists()]
+            self.assertEqual(hashlib.sha256(src.read_bytes()).hexdigest(), t["port"])
+        wakes = read("wake/states")
+        self.assertEqual({w["name"] for w in wakes},
+                         {"TouchWakeUp", "TimerWakeUp", "ExternalWakeUp"})
+        self.assertEqual(sum(w["events"] for w in wakes), 1170)
+        self.assertTrue(all(w["calls"] == w["events"] * 10 for w in wakes))

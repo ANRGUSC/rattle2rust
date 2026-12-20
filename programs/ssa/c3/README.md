@@ -2,6 +2,8 @@
 
 This kit compares the original C++ application logic and the typed Rattle translation for the same frozen sketch. Each pair uses the same device model, input profile and addresses. Only the serial console uses the board hardware. Wi-Fi, Bluetooth, sensors, storage, timers and other SDK services remain simulated. The tests do not join real networks.
 
+The ports directory contains the actual generated .rt text, indexed from 001 to 100. The manifest links each port to the exact upstream sketch and records both file identities.
+
 The 800 images cover 100 sketches, four profiles and two implementations. Index 9 is the original empty template. Each image is a small ESP32-C3 ROM image for **volatile RAM loading**. Do not install it as an application partition or bootloader. A successful result measures agreement with the recorded observation. A UART log alone cannot establish where it was produced.
 
 ## Check the kit locally

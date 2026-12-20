@@ -2,7 +2,7 @@
 
 from pathlib import Path
 import json, shutil, sys
-from trial import pair, decode, SOURCE
+from trial import pair, decode, sha, SOURCE
 
 HERE = Path(__file__).resolve().parent
 SSA = HERE.parent
@@ -25,13 +25,32 @@ def pack(dest):
     shutil.copyfile(HERE / "emulate.py", dest / "emulate.py")
     if (HERE / "README.md").exists():
         shutil.copyfile(HERE / "README.md", dest / "README.md")
+    frozen = (SSA.parent / "frozen.json").read_bytes()
+    if sha(frozen) != SOURCE:
+        raise ValueError("manifest changed")
+    records = json.loads(frozen)
     reports = rows("c3")
+    (dest / "ports").mkdir()
     bad = 0
     for row, p in zip(reports, rows("results"), strict=True):
         i = row["index"]
         if (i, row["source"]) != (p["index"], p["source"]):
             raise ValueError("source mismatch")
         row["name"] = p["name"]
+        original = records["programs"][i - 1]
+        row["blob"] = original["blob"]
+        row["upstream"] = (
+            "https://github.com/"
+            + records["repo"]
+            + "/blob/"
+            + records["revision"]
+            + "/"
+            + original["path"]
+        )
+        text = (BUILDS / f"{i:03}" / "Program.rt").read_bytes()
+        if sha(text) != row["source"]:
+            raise ValueError("unexpected translation")
+        (dest / "ports" / f"{i:03}.rt").write_bytes(text)
         bundle = dest / "images" / f"{i:03}"
         bundle.mkdir(parents=True)
         for r in row["results"]:

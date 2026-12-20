@@ -128,6 +128,11 @@ def data(root):
     require([x["index"] for x in rows] == list(range(1, 101)), "index coverage")
     for row in rows:
         require(
+            sha((root / "ports" / f"{row['index']:03}.rt").read_bytes())
+            == row["source"],
+            "translation changed",
+        )
+        require(
             [r["profile"] for r in row["results"]] == list(range(4)), "profile coverage"
         )
     return rows
@@ -238,7 +243,9 @@ def main():
         for row in rows:
             for result in row["results"]:
                 pair(HERE, row, result)
-        print("Verified 800 images in 400 pairs. No device connected by this command.")
+        print(
+            "Verified 100 translations and 800 images in 400 pairs. No device connected by this command."
+        )
         return
     for row in rows if args.all else [rows[args.case - 1]]:
         trial(HERE, row, row["results"][args.profile], args.out, args.port)

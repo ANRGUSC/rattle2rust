@@ -1,0 +1,20 @@
+[
+  {
+    "name": "ExternalWakeUp",
+    "events": 65,
+    "calls": 650,
+    "state_sha256": "fc1271fa4f0137fbf98e572b0dd0f5bd568edf7fcae1dca80a9bfd95171e3a7a"
+  },
+  {
+    "name": "TimerWakeUp",
+    "events": 65,
+    "calls": 650,
+    "state_sha256": "fc1271fa4f0137fbf98e572b0dd0f5bd568edf7fcae1dca80a9bfd95171e3a7a"
+  },
+  {
+    "name": "TouchWakeUp",
+    "events": 1040,
+    "calls": 10400,
+    "state_sha256": "ec6a5b66c3a9856f5fbfba2d75d99932733f2bb8c2c20185ae379db60d67e1a6"
+  }
+]

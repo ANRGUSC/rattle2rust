@@ -1,0 +1,14 @@
+// arg is the retained nonnegative boot counter, less than INT_MAX.
+pub fn program(s: &mut [u32], event: u32, arg: u32, io: fn(u32,u32,u32) -> u32) {
+    io(1,115200,0);
+    io(2,1000,0);
+    s[0] = arg + 1;
+    io(900,s[0],0);
+    let reason = io(901,0,0);
+    if reason >= 2 && reason <= 6 { io(902,reason,0); } else { io(905,reason,0); }
+    io(909,33,1);
+    io(910,33,0);
+    io(911,33,0);
+    io(902,7,0);
+    io(912,0,0);
+}

@@ -1,0 +1,102 @@
+[
+  {
+    "name": "TouchRead",
+    "states_including_cold": 2,
+    "inputs": 7,
+    "edges": 14,
+    "fixture": "6da68569c98c6f399cbc7d9c4657760b3808d35bed276158937f0f335855d54f",
+    "port": "5f967cd1e39c2b760252b05460c1fc78d0cb3f59dacf86450432bb3753f43e75",
+    "table": "5d5946541019910aa2dc81bab99be0159f574c55487d958a69569d8f2b27be80",
+    "alphabet": "e3703cb81dfeb90412aab7e504c6d5eb241ba81eafbd2e04150a152e016da1d7"
+  },
+  {
+    "name": "TouchButton",
+    "states_including_cold": 5,
+    "inputs": 7,
+    "edges": 35,
+    "fixture": "541d21ba289ccd89965d6886927d45f7849ee473fd17fd40e3537dd85ccec8b5",
+    "port": "9aa8ba02961e2c8f9648d7e5d498c64faaceab4222a98cdd1515c2cdf06b855e",
+    "table": "a1698e28c6f9d572bf14bb60928f198b2959703a17ba88a89d526a9c6f326e6c",
+    "alphabet": "f9abc120e457bb11502a7639c3a9e98f979e74b9119d1e6baea4aaa7f5743a1f"
+  },
+  {
+    "name": "TouchInterrupt",
+    "states_including_cold": 5,
+    "inputs": 4,
+    "edges": 20,
+    "fixture": "c6fa379d52968860d34564342b4068cdac76af2c8ab6a8c0fcd852231b3da2c5",
+    "port": "1b1dc8e45284ad6e1428f424dbad7a9d83b95c036eb6b3a424452dfba202482f",
+    "table": "e062bc64b3447fcd121edf0d24f2a4c02960b527bb171aeb5f9f01b7fcff1e32",
+    "alphabet": "813bdbf0139c4545960a01dd63b554366f475a2d29579d7497d2ec31ad8ee3ad"
+  },
+  {
+    "name": "TouchButtonV2",
+    "states_including_cold": 5,
+    "inputs": 7,
+    "edges": 35,
+    "fixture": "4e635953d1a538b74314679eceaa41148576a049e4bafb723babf328eb9d3310",
+    "port": "82d34c1424ca4d38a4795ac68ea80a4af17240175d3b4b2f20136847198a8383",
+    "table": "054db9f413f56f3812277039ed8f282d0d5ff0a29963511ceaa449e376847db4",
+    "alphabet": "5997cae5ad41341808d31518f013f31cead0c872e3186c1a406615e27d23462b"
+  },
+  {
+    "name": "CIBoardsTest",
+    "states_including_cold": 2,
+    "inputs": 1025,
+    "edges": 2050,
+    "fixture": "062f3d91647b3b821167275f4f67c890ffc8020acab9a04fe77a8510d701741d",
+    "port": "60dc9e444cbb5f31dcfbcc3e67a1230dc236604d6e6d9c590bb75ca6446f1673",
+    "table": "a288fed04cb10b0bdd53f89e39012ba758e8ba3d8b3d1fb06413361e59dc482b",
+    "alphabet": "60e61189c9c4c139d7af709296af799867b4ed3dcad66ddb546ce7ed0c60f408"
+  },
+  {
+    "name": "ConsumerControl",
+    "states_including_cold": 3,
+    "inputs": 3,
+    "edges": 9,
+    "fixture": "166ffe405795aa5118c322a1a3b8809803f43f73b70da08e7b7d42714fecf9a0",
+    "port": "5c974bf68e1e88c118625ef1a89f7ef062c9966d78849a9bfd2e1476b71567b5",
+    "table": "ed6185609df3c4200ac19395dfdf7119424720b06c5931101d2ae7248553497f",
+    "alphabet": "5615434ee370e35d0fe84a1e93c012b458db0f891f2d59d355d0d8f66a970f5b"
+  },
+  {
+    "name": "MinimalDiagnostics",
+    "states_including_cold": 2,
+    "inputs": 9,
+    "edges": 18,
+    "fixture": "3a48257f57ec4c7f9ba4077f8db2dee260c8f9f96840b761dcb806afc3614189",
+    "port": "5983ae539ca1785e30c3205190788c255e55e07ec71021909aaa5d936ebdeff2",
+    "table": "0fa0be01d6acc033a8fe7551bc211b4dd8f086a8c6cd07d10913a20f0d344044",
+    "alphabet": "40ffdb1f23d1988432cda4dad093f479b627066a5d0fe6e2f605b0166b275f5a"
+  },
+  {
+    "name": "SerialToSerialBT",
+    "states_including_cold": 2,
+    "inputs": 1025,
+    "edges": 2050,
+    "fixture": "49a878d875a5246eff6c10fdf1fb7dbb1912921e539c8f08ca5ed85fa9ed3049",
+    "port": "66830ed24cb8a46f8ac6ebb544f1db44ab851ef91b6cf7c84604535ca0abf675",
+    "table": "5dee49bba4c9fa3f8ee84d9d5ec0872c3181666d1cf9acb69a15e94467968913",
+    "alphabet": "60e61189c9c4c139d7af709296af799867b4ed3dcad66ddb546ce7ed0c60f408"
+  },
+  {
+    "name": "SimpleCLI",
+    "states_including_cold": 2,
+    "inputs": 2,
+    "edges": 4,
+    "fixture": "57e13802c35b82ff4fc7f050bf02539f4c9d6556aa70fed96497be19af8130b8",
+    "port": "033b062c5639ec5b8230b7819e76ae607477d036663a32b460a4355ae35d431e",
+    "table": "fba3a76db201d55a2707d3d5e200707456f0a5aab40c9b34c675f911d7a339f1",
+    "alphabet": "e6d2e912b745d97a3e319fded0c3a3e578e90ec76e15b117a520d2dc863223c2"
+  },
+  {
+    "name": "SimpleNode",
+    "states_including_cold": 2,
+    "inputs": 6,
+    "edges": 12,
+    "fixture": "03dc234ae58025c65afdd0cf3fabf2f907689ff3ecf490cb92d604e98ada8aad",
+    "port": "bbe295729390b40afacdcf6b9b58c20fbb30b6c87dac99469ecc715c18e08c61",
+    "table": "961b33d1f74fdaa2e17657da67a62a9d8db790576c6507a26820a1ccf3fefc0f",
+    "alphabet": "3a15e0111b2873ff5d9a22b163871979bdf8b660bfafdca4722b6c2f5dbaefc0"
+  }
+]

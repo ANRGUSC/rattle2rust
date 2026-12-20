@@ -75,8 +75,8 @@ def build(i):
             for k in ("ulp/ulp_common/include", "ulp/ulp_fsm/include")
         ] + ["-idirafter", str(root / "soc/esp32/register")]
         extra += [
-            "#define DR_REG_RTCIO_BASE 0x3ff48400",
-            "#define DR_REG_SENS_BASE 0x3ff48800",
+            "#define DR_REG_RTCIO_BASE 0x60008400",
+            "#define DR_REG_SENS_BASE 0x60008800",
             '#include "esp32/ulp.h"',
             "#undef RTC_SLOW_MEM",
             "extern uint32_t virtual_rtc[256];",

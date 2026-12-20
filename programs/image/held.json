@@ -518,8 +518,8 @@
     "blob": "789d9fa3dc9046de8bb553156242beeae8110754",
     "chip": "esp32c3",
     "extra": [
-      "#define DR_REG_RTCIO_BASE 0x3ff48400",
-      "#define DR_REG_SENS_BASE 0x3ff48800",
+      "#define DR_REG_RTCIO_BASE 0x60008400",
+      "#define DR_REG_SENS_BASE 0x60008800",
       "#include \"esp32/ulp.h\"",
       "#undef RTC_SLOW_MEM",
       "extern uint32_t virtual_rtc[256];",
@@ -527,26 +527,26 @@
       "extern \"C\" {esp_err_t rtc_gpio_init(gpio_num_t); esp_err_t rtc_gpio_set_direction(gpio_num_t,int); esp_err_t rtc_gpio_set_level(gpio_num_t,int); int rtc_io_number_get(gpio_num_t);}",
       "#define ESP_PD_DOMAIN_RTC_PERIPH ((esp_sleep_pd_domain_t)0)"
     ],
-    "imports": 10,
-    "words": 88,
-    "visited": 60,
+    "imports": 12,
+    "words": 316,
+    "visited": 313,
     "cases": [
       {
         "profile": 0,
-        "code_sha256": "bdfc0416b74132c3592b1d6b5ef3193192c910c8af88c689039082f66562b00d",
-        "translation_sha256": "6da8743d6b8c98eae8690aafa120155af8d4445181c833f37e305614447cba24",
-        "steps": 99,
-        "sketch_words": 88,
-        "trace_sha256": "f81399b4b75050294849ab9218308e1c4c76eb7eb8df1bd2b26dfbeae3bc6e2f",
+        "code_sha256": "36b78faa2cc9063782d069f9ef967405e145d3fed9c21c54567092c6880112a9",
+        "translation_sha256": "6b154fed2c5d38e89eddcfb2724cd11d0ce7eb83f02f9ea4bf33490f1de1a25e",
+        "steps": 1825,
+        "sketch_words": 316,
+        "trace_sha256": "82ea8288f62b3488f9c4e1bb4ac198ba1903e3bf362fe0a7b349eb5c4aa17da9",
         "exit": "nonreturning import"
       },
       {
         "profile": 1,
-        "code_sha256": "c6c6025fbb8407ef44b39132c4a637f47423384a930cf46d10904d2c677d9f26",
-        "translation_sha256": "2294ad09be4bbcf84d02d8f55212dfc7121c46ef879ac8978e9a95f362588fd7",
-        "steps": 99,
-        "sketch_words": 88,
-        "trace_sha256": "17b9d118d817c57c92d5ac9c66bb3a48b78e54070d5847e764e46ab7818d036a",
+        "code_sha256": "75956d6e01d712a72f7c21d843a2d423b42d1c53fc36f8367f114846ae3c3ed1",
+        "translation_sha256": "6b11424a983b16f050c8b2aad572eb9eb506f12ba845e7d754684ad17ce332f4",
+        "steps": 1825,
+        "sketch_words": 316,
+        "trace_sha256": "d48e1338ed775ef5da8c56c4ee14c81e9c0517f07ed0f87d2846af5004f61ed8",
         "exit": "nonreturning import"
       }
     ]

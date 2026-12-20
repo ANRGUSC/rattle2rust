@@ -4,7 +4,7 @@ from collect import *
 from elftools.elf.elffile import ELFFile
 
 
-def scaffold(d, mode=0):
+def scaffold(d, mode=0, response=None):
     # Distinguish calls from global objects using relocation types, not C++ spelling.
     names = set()
     called = set()
@@ -51,8 +51,10 @@ _start:
  li a0,0
  li a7,93
  ecall"""]
-    asm[0] = asm[0].replace("PROFILE", str(mode))
+    asm[0] = asm[0].replace("PROFILE", str(min(mode, 1)))
     names -= set("memcpy memset memmove strlen".split())
+    if mode == 2 and "rmtTransmitCompleted" in names:
+        asm[0] = asm[0].replace("li gp,128", "li gp,1024")
     if uart:
         asm[0] = asm[0].replace("li gp,128", "li gp,1024")
         asm.append(".section .bss\n.balign 4\nrx: .space 8")
@@ -79,6 +81,11 @@ _start:
         asm.append(
             f'.section .imports,"ax"\n.global {name}\n{name}:\n addi gp,gp,-1\n beqz gp,stop'
         )
+        if response is not None:
+            model = response(name)
+            if model is not None:
+                asm.append(model + "\n li a1,0\n ret")
+                continue
         if name in (
             "abort",
             "exit",

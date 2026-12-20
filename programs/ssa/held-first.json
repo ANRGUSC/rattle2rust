@@ -1,0 +1,1792 @@
+[
+  {
+    "index": 81,
+    "name": "httpUpdate",
+    "source": "5c3aa8ff341ef4474a4e8c26f3877653baa132296b2c61f5fcc8f8cdedba54c9",
+    "model": "454d5bfa0cf94b8785d475694d2377441788838980132f7edfdbb39ccde63a1b",
+    "ir": "18acebb3a7376d0e3d0b02494b55a0677615fe0243f811cfc4859f667753b060",
+    "global_bytes": 265,
+    "functions": 16,
+    "blocks": 58,
+    "operations": 273,
+    "indirect": 14,
+    "unwind": 0,
+    "branches": 17,
+    "visited": 403,
+    "pc_sha256": "1b3264fedcacf531242fb7f420cac00d71b3403b293df1ea7e1971ab2c4f66f6",
+    "rv32im": {
+      "cpp_bytes": 1888,
+      "text": {
+        ".cpp": "dc3a92efc5b1fb560568f598889ac483388d988bcf7ac81d9fa7f83e2dbb429c",
+        ".translated": "1b8f97257df9ecf882e306e034b463b55be1036cc732304189c02a1c32f05bfe",
+        ".text": "1499b07ae6ad4377ee0b89ba5cb9a2f1e37262e025c91bf74c065fe835614560"
+      },
+      "mutant_rejected": true,
+      "results": [
+        {
+          "profile": 0,
+          "calls": 44,
+          "states": 4,
+          "terminal": "return",
+          "trace": "95a236073920d2f9e7d22428eed6f4daa362efbb7007afa1dc21d0d28c6971d7"
+        },
+        {
+          "profile": 1,
+          "calls": 22,
+          "states": 4,
+          "terminal": "return",
+          "trace": "f688b86d8b239f02a67776546cd53db20a32a832cb0d4121643288e12866446d"
+        },
+        {
+          "profile": 2,
+          "calls": 44,
+          "states": 4,
+          "terminal": "return",
+          "trace": "95a236073920d2f9e7d22428eed6f4daa362efbb7007afa1dc21d0d28c6971d7"
+        },
+        {
+          "profile": 3,
+          "calls": 44,
+          "states": 4,
+          "terminal": "return",
+          "trace": "56d3f81b07bb2204331322e9ad0eb0e1536341f8d48f948cd9eb1c137a322102"
+        }
+      ]
+    },
+    "rv32imc": {
+      "cpp_bytes": 1888,
+      "text": {
+        ".cpp": "f8628f63fd8dc4b8e8021dc1bff46f94b5f9c254b7687c4aff863c8e31dba1e3",
+        ".translated": "1a2e4bdb95985cb02f6fc5a276f163f9e862d2cd9e6d6e0af09ab8c3f1af0f21",
+        ".text": "e652ede265838380c3072b373a1f11de0cf3290207e88af714fc26af1926c786"
+      },
+      "mutant_rejected": true,
+      "results": [
+        {
+          "profile": 0,
+          "calls": 44,
+          "states": 4,
+          "terminal": "return",
+          "trace": "8a01c1959a11638fc4fabfe05d8516a55952692ddbf827c47af564f0445e490c"
+        },
+        {
+          "profile": 1,
+          "calls": 22,
+          "states": 4,
+          "terminal": "return",
+          "trace": "e0dfd0f79bc4e4583e3de3a2b4eac0e2089e0049506020568cf87d388408fc47"
+        },
+        {
+          "profile": 2,
+          "calls": 44,
+          "states": 4,
+          "terminal": "return",
+          "trace": "8a01c1959a11638fc4fabfe05d8516a55952692ddbf827c47af564f0445e490c"
+        },
+        {
+          "profile": 3,
+          "calls": 44,
+          "states": 4,
+          "terminal": "return",
+          "trace": "4e914320990eaaeef6b5ea55256d930a9a0c57e5f30d1fe6813ae8f9c90ae6bf"
+        }
+      ]
+    }
+  },
+  {
+    "index": 82,
+    "name": "httpUpdateSPIFFS",
+    "source": "73a9a3e63e932f19e264451bf2e888d76e9cdd24c1e1b3196c03cceb7dff2248",
+    "model": "40c27c46ea89fc6fb52d68d144550fbeb6257843f5e66d0ac57576f510392b34",
+    "ir": "914d3c3a63f49f852e41855d1f806f8df40e1887627c3fcb84c7d401c5f8ebae",
+    "global_bytes": 265,
+    "functions": 3,
+    "blocks": 16,
+    "operations": 88,
+    "indirect": 2,
+    "unwind": 0,
+    "branches": 6,
+    "visited": 142,
+    "pc_sha256": "478c5528f1a4757452f092d8a1e2b57389709fd65e7b8227bd8e3275ddd44739",
+    "rv32im": {
+      "cpp_bytes": 912,
+      "text": {
+        ".cpp": "56836276f40ecb508156383a41611b47909fa0b7bbe3050c26907c7319fb8ca6",
+        ".translated": "a4928a53935c9d5480fbe9cc4dffc5a42321382d301bc78ada26ad49b6ec8d37",
+        ".text": "465f90e2706b5b9f7885b3aa893460a88d6f1a5d2a9da76e27e0fa3e3e3c0698"
+      },
+      "mutant_rejected": true,
+      "results": [
+        {
+          "profile": 0,
+          "calls": 38,
+          "states": 4,
+          "terminal": "return",
+          "trace": "64c975eb5d646319519b13dcec926908c5dbc4c3ff0169e8aa4194ead6f881bf"
+        },
+        {
+          "profile": 1,
+          "calls": 22,
+          "states": 4,
+          "terminal": "return",
+          "trace": "b957e2ac67a6d2b9b4a9172b919325762e07b468de7a596ddde90f8c97dbe114"
+        },
+        {
+          "profile": 2,
+          "calls": 38,
+          "states": 4,
+          "terminal": "return",
+          "trace": "64c975eb5d646319519b13dcec926908c5dbc4c3ff0169e8aa4194ead6f881bf"
+        },
+        {
+          "profile": 3,
+          "calls": 38,
+          "states": 4,
+          "terminal": "return",
+          "trace": "39d77873ac82ce2e147eb0abc1b8ae5ae40f10382b66b728b1dfe72567f9c831"
+        }
+      ]
+    },
+    "rv32imc": {
+      "cpp_bytes": 912,
+      "text": {
+        ".cpp": "2ccd7af9209bbcbc8eec420f81c4917e3d8d1fed1cd8f703d0704440dce25f8e",
+        ".translated": "09c5adca48f141d4d78007dea759b72a6e875e21ff76469694489f0af7ba56cb",
+        ".text": "bf7423c61e1016d060e7cdd8c0bed4c67748d640ac59065108249fdb33a99a87"
+      },
+      "mutant_rejected": true,
+      "results": [
+        {
+          "profile": 0,
+          "calls": 38,
+          "states": 4,
+          "terminal": "return",
+          "trace": "619ac0bd667654664001d95b8ba8a666ca1f468a29a9c27054d0c1a9019f7e94"
+        },
+        {
+          "profile": 1,
+          "calls": 22,
+          "states": 4,
+          "terminal": "return",
+          "trace": "1cedb65a448952551c37bd5cddce52fe529a90514cfb9b0fdcbdcf03d9598831"
+        },
+        {
+          "profile": 2,
+          "calls": 38,
+          "states": 4,
+          "terminal": "return",
+          "trace": "619ac0bd667654664001d95b8ba8a666ca1f468a29a9c27054d0c1a9019f7e94"
+        },
+        {
+          "profile": 3,
+          "calls": 38,
+          "states": 4,
+          "terminal": "return",
+          "trace": "7a2e8afe5e4d2bdcd9e16e91987034f8e1d73a1c5a5d2fef1d0d6ec23883ae1e"
+        }
+      ]
+    }
+  },
+  {
+    "index": 83,
+    "error": "incomplete ready case"
+  },
+  {
+    "index": 84,
+    "name": "BasicOTA",
+    "source": "a4bd72a43f22b171b1170312ee32db6e9ff0cc54f34240628b81a3ed3f773055",
+    "model": "458a6d5f2e59b9ef2f62687081efc997d4509377fd4d410ebfa621e94a1b55b9",
+    "ir": "ade08081c7432a7afe740564cc97463eb809e4cab3b5f5fe08f4b26af0fc3d86",
+    "global_bytes": 465,
+    "functions": 10,
+    "blocks": 38,
+    "operations": 134,
+    "indirect": 4,
+    "unwind": 0,
+    "branches": 11,
+    "visited": 181,
+    "pc_sha256": "836a09bf144a3bd707dd5df5dc313d6075ac6fa968e832f29370dc70f1f691a2",
+    "rv32im": {
+      "cpp_bytes": 1292,
+      "text": {
+        ".cpp": "c231196770d7c091cc070813a4fa5ac8ac2d8e6ffecdbdb59f9d4ae1b6da2930",
+        ".translated": "0e86cb980f16afbb3f55eb794f0bf3edd16e44aae0fe942a7c6867bfaf129fd9",
+        ".text": "1b6b598c12c4ec219e6f6db56f7dbafe29cee0c47b1d89b56d7265b222a0e96b"
+      },
+      "mutant_rejected": true,
+      "results": [
+        {
+          "profile": 0,
+          "calls": 16,
+          "states": 4,
+          "terminal": "return",
+          "trace": "a734c1c40f704d4c06b800b2132352e33ab15b56ecc67d71ac84f616cda2f64d"
+        },
+        {
+          "profile": 1,
+          "calls": 16,
+          "states": 4,
+          "terminal": "return",
+          "trace": "7026799fe2eec4dfd72d33fa3ca1e1d42ef5787f1827c59673c9fc8d1c724a8b"
+        },
+        {
+          "profile": 2,
+          "calls": 16,
+          "states": 4,
+          "terminal": "return",
+          "trace": "a734c1c40f704d4c06b800b2132352e33ab15b56ecc67d71ac84f616cda2f64d"
+        },
+        {
+          "profile": 3,
+          "calls": 16,
+          "states": 4,
+          "terminal": "return",
+          "trace": "7026799fe2eec4dfd72d33fa3ca1e1d42ef5787f1827c59673c9fc8d1c724a8b"
+        }
+      ]
+    },
+    "rv32imc": {
+      "cpp_bytes": 1292,
+      "text": {
+        ".cpp": "14b2c9958af85157777b4be4fa159bec7dd6bf14a8069697d22d864ac69582e3",
+        ".translated": "13afd59c583698662d5f85c070e2beab497f0dd1ec4ecf38071f883fe125e186",
+        ".text": "9e57ce0cfe7d3f459bebebad580a14770c9476017da93e9a7c8e58a77e1b47e1"
+      },
+      "mutant_rejected": true,
+      "results": [
+        {
+          "profile": 0,
+          "calls": 16,
+          "states": 4,
+          "terminal": "return",
+          "trace": "17b752f4e9cfe6071c785a1721491df778e5f00dd503fde872981bb5b092e812"
+        },
+        {
+          "profile": 1,
+          "calls": 16,
+          "states": 4,
+          "terminal": "return",
+          "trace": "d2f164f6f397c32bcb4d3ae62cd436632d7de7922325b977723df6e557cd2bc7"
+        },
+        {
+          "profile": 2,
+          "calls": 16,
+          "states": 4,
+          "terminal": "return",
+          "trace": "17b752f4e9cfe6071c785a1721491df778e5f00dd503fde872981bb5b092e812"
+        },
+        {
+          "profile": 3,
+          "calls": 16,
+          "states": 4,
+          "terminal": "return",
+          "trace": "d2f164f6f397c32bcb4d3ae62cd436632d7de7922325b977723df6e557cd2bc7"
+        }
+      ]
+    }
+  },
+  {
+    "index": 85,
+    "name": "FFat_Test",
+    "source": "f862784c2dc6ef33025bbed7c337724c45d9874782e4fb2946622cef45913b9d",
+    "model": "36c46830de35c080088b2872a66b7462b58d53df5a11f8f4f887c84614e25808",
+    "ir": "3d3bce7922c62fdf8a296b6df6695e922f29ad6a5cd1a19bf6a2964301b0bffd",
+    "global_bytes": 600,
+    "functions": 11,
+    "blocks": 56,
+    "operations": 304,
+    "indirect": 3,
+    "unwind": 0,
+    "branches": 24,
+    "visited": 476,
+    "pc_sha256": "80ca5be13b17cbf4c7d5561c1068098e3c82a7b7476ce59ba8e8ca80a551f072",
+    "rv32im": {
+      "cpp_bytes": 3452,
+      "text": {
+        ".cpp": "b2c66bc7f703443eaf5ec2e332ef6f40c81d662e050d00f5e6f0144196124a56",
+        ".translated": "ef03045fde5de55abf3bdecec4f0d93bf230daebcd65a9c785ac1d855cd9d63a",
+        ".text": "fff488c68883173cc9b94b4b6955592289ccecec282f4af2a87626f400a76681"
+      },
+      "mutant_rejected": true,
+      "results": [
+        {
+          "profile": 0,
+          "calls": 44,
+          "states": 4,
+          "terminal": "return",
+          "trace": "621031d5480897d814d9c3fc37913e17e6b1aa64b0fd5ce689f8507e499a3fa4"
+        },
+        {
+          "profile": 1,
+          "calls": 5,
+          "states": 4,
+          "terminal": "return",
+          "trace": "d4e85f3a9721ebba5acbaaea07c16befd0ee88d94fafa90e4613ac622c32fc4f"
+        },
+        {
+          "profile": 2,
+          "calls": 44,
+          "states": 4,
+          "terminal": "return",
+          "trace": "621031d5480897d814d9c3fc37913e17e6b1aa64b0fd5ce689f8507e499a3fa4"
+        },
+        {
+          "profile": 3,
+          "calls": 5,
+          "states": 4,
+          "terminal": "return",
+          "trace": "d4e85f3a9721ebba5acbaaea07c16befd0ee88d94fafa90e4613ac622c32fc4f"
+        }
+      ]
+    },
+    "rv32imc": {
+      "cpp_bytes": 3452,
+      "text": {
+        ".cpp": "9943f1406ce3b3a7ceca882ddbefee5a0d883882ce4cddda45b24a43aeeed369",
+        ".translated": "c48426dac0a83c354cf515fe531cfd346717c46e6239ee3927bb73f00aa09861",
+        ".text": "57ebcc9def17ccb91b9a783f4ca33e231d700fcd893995ddfb2144b8ddd718c9"
+      },
+      "mutant_rejected": true,
+      "results": [
+        {
+          "profile": 0,
+          "calls": 44,
+          "states": 4,
+          "terminal": "return",
+          "trace": "f84e9ecff5e6e0956d1f228d22e343abcaba7f0147e2ea275b2dffa16aeb9d4a"
+        },
+        {
+          "profile": 1,
+          "calls": 5,
+          "states": 4,
+          "terminal": "return",
+          "trace": "26f44c6ac57b63e4d61a6c65a7345f72a838f93093a4c70ac76568cfb8541c70"
+        },
+        {
+          "profile": 2,
+          "calls": 44,
+          "states": 4,
+          "terminal": "return",
+          "trace": "f84e9ecff5e6e0956d1f228d22e343abcaba7f0147e2ea275b2dffa16aeb9d4a"
+        },
+        {
+          "profile": 3,
+          "calls": 5,
+          "states": 4,
+          "terminal": "return",
+          "trace": "26f44c6ac57b63e4d61a6c65a7345f72a838f93093a4c70ac76568cfb8541c70"
+        }
+      ]
+    }
+  },
+  {
+    "index": 86,
+    "name": "FFat_time",
+    "source": "36ab46455f27b79de7fe76cdd1a92a83c95b9dbbdd7dee5206e02c267ddc61eb",
+    "model": "3ac9d8ee6d5e08a046352a9bd6fa91412fcf296c8c1ceebedf0bc3c0b6c60ba7",
+    "ir": "cba3dea212d5b0fc134562edf197dbd61e33450ba2681be40fd688169dae1731",
+    "global_bytes": 189,
+    "functions": 12,
+    "blocks": 46,
+    "operations": 299,
+    "indirect": 3,
+    "unwind": 0,
+    "branches": 17,
+    "visited": 448,
+    "pc_sha256": "44087b130bb1c677326a8199cf65bee62bb0cd736120188940ad4d0a018917da",
+    "rv32im": {
+      "cpp_bytes": 3272,
+      "text": {
+        ".cpp": "b5a358fee30df4b3e650ff7af9310b7cb5c1a4d60fdcdd13398c819876c7ce67",
+        ".translated": "ae90e364362641d4cd7859f91265f24f3c1c6403eaaaf81c006e32d7f3887aaf",
+        ".text": "fb9908ed0fb672ef4488963c049efed6bd85334a72aaef5149568c4b4fd68213"
+      },
+      "mutant_rejected": true,
+      "results": [
+        {
+          "profile": 0,
+          "calls": 43,
+          "states": 4,
+          "terminal": "return",
+          "trace": "a12b3a3d46a4e94b829283a3ea63cc71ff0d7666a8fc1e2677ee803fa47a50c3"
+        },
+        {
+          "profile": 1,
+          "calls": 19,
+          "states": 4,
+          "terminal": "return",
+          "trace": "fcc16ac31c5a74b0d81d01c530377b4d2b6114b121372f540909693346ac0673"
+        },
+        {
+          "profile": 2,
+          "calls": 43,
+          "states": 4,
+          "terminal": "return",
+          "trace": "a12b3a3d46a4e94b829283a3ea63cc71ff0d7666a8fc1e2677ee803fa47a50c3"
+        },
+        {
+          "profile": 3,
+          "calls": 43,
+          "states": 4,
+          "terminal": "return",
+          "trace": "8ca876b53db3793678ae07fff9210cbd5c9d367f88a2542e15f37f94707d7855"
+        }
+      ]
+    },
+    "rv32imc": {
+      "cpp_bytes": 3272,
+      "text": {
+        ".cpp": "59ae33bb885d326ccc5cf2bc23e0b746768be187ff689ffc5d791001310ada71",
+        ".translated": "afc32963dc0cc80f15ccad9ff95d601e135e06965ed4735bb93ef12c7d12f768",
+        ".text": "f8722ee9a53364de87467c8405288e799f5818078bb9fc536e12e16a0e84068b"
+      },
+      "mutant_rejected": true,
+      "results": [
+        {
+          "profile": 0,
+          "calls": 43,
+          "states": 4,
+          "terminal": "return",
+          "trace": "14748129283342b6e26cd0946eea5f166f6eb827de42513eb51bff82fea1952f"
+        },
+        {
+          "profile": 1,
+          "calls": 19,
+          "states": 4,
+          "terminal": "return",
+          "trace": "d7b7f1b6337e038c97d0a287d2bae6ea3332a6b8d4a85a0f19386ff376c1ad26"
+        },
+        {
+          "profile": 2,
+          "calls": 43,
+          "states": 4,
+          "terminal": "return",
+          "trace": "14748129283342b6e26cd0946eea5f166f6eb827de42513eb51bff82fea1952f"
+        },
+        {
+          "profile": 3,
+          "calls": 43,
+          "states": 4,
+          "terminal": "return",
+          "trace": "9daf1395cdaa87cb57525bc766a11040d04dd993ac5eee7ab5e7088f7a3123fb"
+        }
+      ]
+    }
+  },
+  {
+    "index": 87,
+    "name": "WiFiProv",
+    "source": "bc395e8f382166182005bcfc22ca38c3c910d0e40fdd9768b24c55723c78c0cf",
+    "model": "55a8b308266866971a36bf133a610416b3657b4155a69fe14a38572f45f4a41b",
+    "ir": "806f53811887bf4a0f20c555ccba816f9205d25acb1c50c3c3f093cec7e16e77",
+    "global_bytes": 179,
+    "functions": 3,
+    "blocks": 13,
+    "operations": 56,
+    "indirect": 0,
+    "unwind": 0,
+    "branches": 2,
+    "visited": 84,
+    "pc_sha256": "32ab6c0f5e8f6a47b6f719e21732f385446abcd12767cd88533747d197db1815",
+    "rv32im": {
+      "cpp_bytes": 780,
+      "text": {
+        ".cpp": "2feb02dec1b15ad293ac2e1218b7183e6bc63d597d82c5ce257db586bd9edb27",
+        ".translated": "0c127875bd0e836583d3fd7447637d7fd1ea215378dc674020f7f2767042043f",
+        ".text": "3798b3eb4e49f3ecaffd4317688d28e1c213b3482bc38427003b7855c5a98091"
+      },
+      "mutant_rejected": true,
+      "results": [
+        {
+          "profile": 0,
+          "calls": 6,
+          "states": 4,
+          "terminal": "return",
+          "trace": "a9c9a5d77690b0f7ddf94ede9e83f7e78d3d39baaec1d36b15220100d43517b4"
+        },
+        {
+          "profile": 1,
+          "calls": 6,
+          "states": 4,
+          "terminal": "return",
+          "trace": "621ed545efbfd42786b7cf076f1a34df3352c0bff7db91cfca009d1ed67dedd8"
+        },
+        {
+          "profile": 2,
+          "calls": 6,
+          "states": 4,
+          "terminal": "return",
+          "trace": "a9c9a5d77690b0f7ddf94ede9e83f7e78d3d39baaec1d36b15220100d43517b4"
+        },
+        {
+          "profile": 3,
+          "calls": 6,
+          "states": 4,
+          "terminal": "return",
+          "trace": "621ed545efbfd42786b7cf076f1a34df3352c0bff7db91cfca009d1ed67dedd8"
+        }
+      ]
+    },
+    "rv32imc": {
+      "cpp_bytes": 780,
+      "text": {
+        ".cpp": "6493ab52103aee2592d3421f951e2781c43d2fa63358274ec4d24ddcf7b2c546",
+        ".translated": "85777c5b3d1eb1d7800df0fc4e339f3a230e767d2479e1ed39e80568d6adb039",
+        ".text": "8f10637b30ce8c61b12e768a8d9cf0a2f0c83afc06ada094f930bd8fec73fd01"
+      },
+      "mutant_rejected": true,
+      "results": [
+        {
+          "profile": 0,
+          "calls": 6,
+          "states": 4,
+          "terminal": "return",
+          "trace": "8b352a83ba2feedefeff94fc99b86f7296e8a6a80560d50ebc08dae61f5251c9"
+        },
+        {
+          "profile": 1,
+          "calls": 6,
+          "states": 4,
+          "terminal": "return",
+          "trace": "d52a324da2a9054421094e4c1b2ca86cb9e4af98cd52b9e89cf49e2d4adf3a61"
+        },
+        {
+          "profile": 2,
+          "calls": 6,
+          "states": 4,
+          "terminal": "return",
+          "trace": "8b352a83ba2feedefeff94fc99b86f7296e8a6a80560d50ebc08dae61f5251c9"
+        },
+        {
+          "profile": 3,
+          "calls": 6,
+          "states": 4,
+          "terminal": "return",
+          "trace": "d52a324da2a9054421094e4c1b2ca86cb9e4af98cd52b9e89cf49e2d4adf3a61"
+        }
+      ]
+    }
+  },
+  {
+    "index": 88,
+    "name": "WiFiClientInsecure",
+    "source": "5684a6d52af77b8599c876c57ab523c0a2ea0e1557361bce00b712b859933324",
+    "model": "fcbe1adfcc6572d48ea00df542ed75352ef5c440f7187dc079f70e4703d8394b",
+    "ir": "6be8dafa152b7ac9ce558baf4a4df0d3c0d3d313b8e5f94d97322da7442047d3",
+    "global_bytes": 277,
+    "functions": 3,
+    "blocks": 14,
+    "operations": 68,
+    "indirect": 1,
+    "unwind": 0,
+    "branches": 8,
+    "visited": 158,
+    "pc_sha256": "01bea6ce2a55c78652b59bd96b66b7e5222e0dfe7e4ada580bd904917022b5c5",
+    "rv32im": {
+      "cpp_bytes": 888,
+      "text": {
+        ".cpp": "e6b5eff12df125856da32b1bf1d213d68e4212c6045cc6d1fdc3d2304e5c3cb7",
+        ".translated": "da00ee957532221766e83e09a84a8ff995963d8190b8b5cf6b8d3ac14652f357",
+        ".text": "4832cb08e8d5ff9768aa132ece67bc428bbed9eaa3702333ea61be536d43a51a"
+      },
+      "mutant_rejected": true,
+      "results": [
+        {
+          "profile": 0,
+          "calls": 21,
+          "states": 4,
+          "terminal": "return",
+          "trace": "4cf91950ac814c05c48252f9404b9ff6e1a6bb2ab0651d560e9351db7f589014"
+        },
+        {
+          "profile": 1,
+          "calls": 14,
+          "states": 4,
+          "terminal": "return",
+          "trace": "f3410d2f8c571d4ff206082bd14cae3b930ea6d591f7c6f38dfa30607a6b699d"
+        },
+        {
+          "profile": 2,
+          "calls": 21,
+          "states": 4,
+          "terminal": "return",
+          "trace": "4cf91950ac814c05c48252f9404b9ff6e1a6bb2ab0651d560e9351db7f589014"
+        },
+        {
+          "profile": 3,
+          "calls": 14,
+          "states": 4,
+          "terminal": "return",
+          "trace": "f3410d2f8c571d4ff206082bd14cae3b930ea6d591f7c6f38dfa30607a6b699d"
+        }
+      ]
+    },
+    "rv32imc": {
+      "cpp_bytes": 888,
+      "text": {
+        ".cpp": "b20ba7a4ffb8bfa35f04cd55b33c4b5ab012fbf83856f45bd50f44e1a336b4b1",
+        ".translated": "1502cdbbfd30fb1b72868a183e5db46f27e76a20d19929832dce520b2a64447b",
+        ".text": "3475794087db4b5a81ea5bbb7180ef206bf6523d48429b7ebca548be42ff134c"
+      },
+      "mutant_rejected": true,
+      "results": [
+        {
+          "profile": 0,
+          "calls": 21,
+          "states": 4,
+          "terminal": "return",
+          "trace": "986a94483a7237b60706a8171f14868a93fd296b4bb92e321fe9849f0535a17f"
+        },
+        {
+          "profile": 1,
+          "calls": 14,
+          "states": 4,
+          "terminal": "return",
+          "trace": "f499dc0e5e2a65649006b85c8c86ae09f4435b189930dee139b72f6ebe288e59"
+        },
+        {
+          "profile": 2,
+          "calls": 21,
+          "states": 4,
+          "terminal": "return",
+          "trace": "986a94483a7237b60706a8171f14868a93fd296b4bb92e321fe9849f0535a17f"
+        },
+        {
+          "profile": 3,
+          "calls": 14,
+          "states": 4,
+          "terminal": "return",
+          "trace": "f499dc0e5e2a65649006b85c8c86ae09f4435b189930dee139b72f6ebe288e59"
+        }
+      ]
+    }
+  },
+  {
+    "index": 89,
+    "name": "WiFiClientPSK",
+    "source": "b15b555e414da21ab33e195c5b7bae3db3cd353648768dda7d5c4d8771894ccc",
+    "model": "295e13090ef0c81e3f64d464519334088f2b13a5b6dc437cd9ad76ddbbb8c6f9",
+    "ir": "f29725c88f165e6cca16d46c6348c9ffba42a20fc0e3f00236e8862fbdbf8170",
+    "global_bytes": 309,
+    "functions": 3,
+    "blocks": 14,
+    "operations": 73,
+    "indirect": 1,
+    "unwind": 0,
+    "branches": 8,
+    "visited": 174,
+    "pc_sha256": "8a096bd888c63f297144352d3da12764be3f6ba6b7eb04332b3b4f5c44f91337",
+    "rv32im": {
+      "cpp_bytes": 952,
+      "text": {
+        ".cpp": "42ca2c28c8124b3975b841e0e08dcbe7e9ed6b90d79137483f12d43928beec02",
+        ".translated": "577b9219b7568221d62578f999175e0af3f424450fc6efc0c1156e0450d60347",
+        ".text": "edd18e2186a217536be366829cff9528af7f2dd404edce2c65781294e0538af6"
+      },
+      "mutant_rejected": true,
+      "results": [
+        {
+          "profile": 0,
+          "calls": 24,
+          "states": 4,
+          "terminal": "return",
+          "trace": "98ce194ba1ea9b63b0a1476473da2c06c3b11b27ee6900cd5b4721aed4a36cc1"
+        },
+        {
+          "profile": 1,
+          "calls": 16,
+          "states": 4,
+          "terminal": "return",
+          "trace": "0afb2409f9c2a15183ab255f877780da81c4ea1257a00c0741994b629e9ab3a7"
+        },
+        {
+          "profile": 2,
+          "calls": 24,
+          "states": 4,
+          "terminal": "return",
+          "trace": "98ce194ba1ea9b63b0a1476473da2c06c3b11b27ee6900cd5b4721aed4a36cc1"
+        },
+        {
+          "profile": 3,
+          "calls": 16,
+          "states": 4,
+          "terminal": "return",
+          "trace": "0afb2409f9c2a15183ab255f877780da81c4ea1257a00c0741994b629e9ab3a7"
+        }
+      ]
+    },
+    "rv32imc": {
+      "cpp_bytes": 952,
+      "text": {
+        ".cpp": "c3048b1f033b69ea9c02c34a97cb088272b352775f83763338cd5798575fc960",
+        ".translated": "d8d9f185fc2deec4a7acbad80a8e5d31eab21e2e8ec61e85dcf190c271f29185",
+        ".text": "98000621c4660bb9b8c3a04ebb81c84197038497fc16589088aadb3773b0bbf0"
+      },
+      "mutant_rejected": true,
+      "results": [
+        {
+          "profile": 0,
+          "calls": 24,
+          "states": 4,
+          "terminal": "return",
+          "trace": "11f3197ec71618e3444ae405b4526b4b2273f1bdb83aa69afef3ac44ebe0d807"
+        },
+        {
+          "profile": 1,
+          "calls": 16,
+          "states": 4,
+          "terminal": "return",
+          "trace": "24863d3f524b364ddf25a6ac10a1310fe53e6bbfdc984767ea835259ff3763ed"
+        },
+        {
+          "profile": 2,
+          "calls": 24,
+          "states": 4,
+          "terminal": "return",
+          "trace": "11f3197ec71618e3444ae405b4526b4b2273f1bdb83aa69afef3ac44ebe0d807"
+        },
+        {
+          "profile": 3,
+          "calls": 16,
+          "states": 4,
+          "terminal": "return",
+          "trace": "24863d3f524b364ddf25a6ac10a1310fe53e6bbfdc984767ea835259ff3763ed"
+        }
+      ]
+    }
+  },
+  {
+    "index": 90,
+    "name": "WiFiClientSecure",
+    "source": "69b10bb8f768d122af6aa54a0c8525db04222e54c7e7d9998c9b9c0b04ba9e18",
+    "model": "a72ccf3b165efc1f8e2f5eea7d821a2c06ad6cc1496680df3d812c2f668049f1",
+    "ir": "9e235a13da645b401f91cb584963d4931ff346c4857bc4cefd93a8c8ed9ad60e",
+    "global_bytes": 281,
+    "functions": 3,
+    "blocks": 14,
+    "operations": 69,
+    "indirect": 1,
+    "unwind": 0,
+    "branches": 8,
+    "visited": 160,
+    "pc_sha256": "9d86ff9cb6e196a706ea1ac285c406ff3ae3c80fa3cc551fe84b610a508d618a",
+    "rv32im": {
+      "cpp_bytes": 896,
+      "text": {
+        ".cpp": "01b450434bdfb00b7aff18ff1a71fb2a67fe33c35fad8098b95d6b619d72533f",
+        ".translated": "3287ee99d50f1cdaa132154a368e612ab37eb18a5f49255eed0aa52bf3ce4ef3",
+        ".text": "4c8227eec65280a1d9c73de0bc81e7d1b8f5379f360e53f00e809edfc5c838ba"
+      },
+      "mutant_rejected": true,
+      "results": [
+        {
+          "profile": 0,
+          "calls": 21,
+          "states": 4,
+          "terminal": "return",
+          "trace": "82b5c9043a72c34d308fa69e73051a5674d64fcdf70aba073455c666e30a0e7c"
+        },
+        {
+          "profile": 1,
+          "calls": 14,
+          "states": 4,
+          "terminal": "return",
+          "trace": "70395ec956325754dedd71f05c3b241bd6b891779eccf9d40a8a6d9589999ba6"
+        },
+        {
+          "profile": 2,
+          "calls": 21,
+          "states": 4,
+          "terminal": "return",
+          "trace": "82b5c9043a72c34d308fa69e73051a5674d64fcdf70aba073455c666e30a0e7c"
+        },
+        {
+          "profile": 3,
+          "calls": 14,
+          "states": 4,
+          "terminal": "return",
+          "trace": "70395ec956325754dedd71f05c3b241bd6b891779eccf9d40a8a6d9589999ba6"
+        }
+      ]
+    },
+    "rv32imc": {
+      "cpp_bytes": 896,
+      "text": {
+        ".cpp": "312eb8a7b7528aac4ad8193a2b60d68e8da892264dac26ee617a4b440162ac25",
+        ".translated": "0bd825dc86de3dae16f1680c5eeefd4b9d52059b7a852aa26dae0ad257ad4c20",
+        ".text": "180b305b21027ef4e92d52111f7a84470899bbdf7bff1b27bfc058b6b844122f"
+      },
+      "mutant_rejected": true,
+      "results": [
+        {
+          "profile": 0,
+          "calls": 21,
+          "states": 4,
+          "terminal": "return",
+          "trace": "971da475d7ff6dcf67c0a8eb7c9705a5b8b9460d6e25d7a335eee9ba38af89b2"
+        },
+        {
+          "profile": 1,
+          "calls": 14,
+          "states": 4,
+          "terminal": "return",
+          "trace": "d6efb52de6252314522075766ec6a5c44fb9c9025886de2eb77682a55dcfae8d"
+        },
+        {
+          "profile": 2,
+          "calls": 21,
+          "states": 4,
+          "terminal": "return",
+          "trace": "971da475d7ff6dcf67c0a8eb7c9705a5b8b9460d6e25d7a335eee9ba38af89b2"
+        },
+        {
+          "profile": 3,
+          "calls": 14,
+          "states": 4,
+          "terminal": "return",
+          "trace": "d6efb52de6252314522075766ec6a5c44fb9c9025886de2eb77682a55dcfae8d"
+        }
+      ]
+    }
+  },
+  {
+    "index": 91,
+    "name": "WiFiClientSecureEnterprise",
+    "source": "ba2d17e06bd4e8d9516b079d0542483fcd9c74a1be717f0bb3e459daf6396926",
+    "model": "e4d13a2e06f714c6147e5495644cc4b2d00a261817112fc27f3fd94996aedcd8",
+    "ir": "c8f5a2b5de84b0bdc824e440a1e6ff473e23bde84513cafec826a9b2c93c2cfb",
+    "global_bytes": 282,
+    "functions": 3,
+    "blocks": 21,
+    "operations": 129,
+    "indirect": 0,
+    "unwind": 0,
+    "branches": 11,
+    "visited": 299,
+    "pc_sha256": "41f16ce7f27c3d7bc8be97904d20d0f2bfa16d483cd1f1bc9c8a16bcff94ec29",
+    "rv32im": {
+      "cpp_bytes": 1552,
+      "text": {
+        ".cpp": "fd05e4107b81770b90198dd0a23e19db07bb5d72e5a512da620853b61288012a",
+        ".translated": "6596515c9dbf36672f3d03bd83e47bc399932a40c5a18a956d6091a13f22c5d1",
+        ".text": "84362d65b38c96ea8ea9bfab33ba1f9e35d5a08f87dbcd6ca283a15adb63ae50"
+      },
+      "mutant_rejected": true,
+      "results": [
+        {
+          "profile": 0,
+          "calls": 75,
+          "states": 4,
+          "terminal": "return",
+          "trace": "01271b841b3106778b1410801ed49aaf086b4a4c6a9c24c453b878cc66038117"
+        },
+        {
+          "profile": 1,
+          "calls": 41,
+          "states": 4,
+          "terminal": "return",
+          "trace": "a03e7167ff812bf1892fe9be00cd58be39a53519067db0bc9b6dc9b672fa1f7f"
+        },
+        {
+          "profile": 2,
+          "calls": 75,
+          "states": 4,
+          "terminal": "return",
+          "trace": "01271b841b3106778b1410801ed49aaf086b4a4c6a9c24c453b878cc66038117"
+        },
+        {
+          "profile": 3,
+          "calls": 75,
+          "states": 4,
+          "terminal": "return",
+          "trace": "7b1ffd6cb8b37f7ae2ca1602ff3a1d60fc871db3e73f73ec4792e209c1d42be8"
+        }
+      ]
+    },
+    "rv32imc": {
+      "cpp_bytes": 1552,
+      "text": {
+        ".cpp": "f43503e03e9bf333a8a755c03b0508a714a314410bc9ce60946b32344aea9170",
+        ".translated": "481c54ed200de102120877ed784a3ec3107165a71642ba03895be1d2627329d3",
+        ".text": "bf2f49796caecaaebe1b3c9afd160f8e38f2fa9734de6de1d194aaf2c8dda1d5"
+      },
+      "mutant_rejected": true,
+      "results": [
+        {
+          "profile": 0,
+          "calls": 75,
+          "states": 4,
+          "terminal": "return",
+          "trace": "8cb5c7a550b1ff1b5e2bd5b014defaf36e4d6e0ff1c5d16e8594d78e38da55c4"
+        },
+        {
+          "profile": 1,
+          "calls": 41,
+          "states": 4,
+          "terminal": "return",
+          "trace": "a98d682cc9ec8cf552c8f6a8fbf77b511e7ad7d563c7455545afca1e5fca26a7"
+        },
+        {
+          "profile": 2,
+          "calls": 75,
+          "states": 4,
+          "terminal": "return",
+          "trace": "8cb5c7a550b1ff1b5e2bd5b014defaf36e4d6e0ff1c5d16e8594d78e38da55c4"
+        },
+        {
+          "profile": 3,
+          "calls": 75,
+          "states": 4,
+          "terminal": "return",
+          "trace": "c8c25b0c330305db223386e726271038647c02ddd196994aebf251f6c427935f"
+        }
+      ]
+    }
+  },
+  {
+    "index": 92,
+    "name": "WiFiClientSecureProtocolUpgrade",
+    "source": "a5a085b3da86d6435860558091d90dacd3f77353f442a593ed03c24fd6713c1e",
+    "model": "a484dfd337fd6d2260661c29846ca96b671fcde878246073ca6771fc876010b3",
+    "ir": "dc1e60c0ff4c76aceba4eed26b8474899d00dd671432a4f47d30ac4ea29eb096",
+    "global_bytes": 277,
+    "functions": 4,
+    "blocks": 30,
+    "operations": 106,
+    "indirect": 0,
+    "unwind": 0,
+    "branches": 16,
+    "visited": 207,
+    "pc_sha256": "ade92cd407c906930daca49c09a4984b728df4d4b139c34f6ddd8ce92cd046ba",
+    "rv32im": {
+      "cpp_bytes": 1404,
+      "text": {
+        ".cpp": "d028062d91f8b15d08af46ada6be99052d9d99dc4c82f7079dc80ba611a38f02",
+        ".translated": "e2e20152917227bd2f471c4d54374c340382e0a6b7d40721465c81b204248812",
+        ".text": "c6c6350299ea62cd241239243f612924217ea447a868a593d0e3f1b92d3587da"
+      },
+      "mutant_rejected": true,
+      "results": [
+        {
+          "profile": 0,
+          "calls": 24,
+          "states": 4,
+          "terminal": "return",
+          "trace": "d97174f9cc2f651eca1dcb5e8a8028c46074bdeb7c8b4fb47baccc5174d8b96d"
+        },
+        {
+          "profile": 1,
+          "calls": 14,
+          "states": 4,
+          "terminal": "return",
+          "trace": "61a9238e23a445dcc8e6d9afb85754c49dd29914767de3ec271be96c867995d7"
+        },
+        {
+          "profile": 2,
+          "calls": 24,
+          "states": 4,
+          "terminal": "return",
+          "trace": "d97174f9cc2f651eca1dcb5e8a8028c46074bdeb7c8b4fb47baccc5174d8b96d"
+        },
+        {
+          "profile": 3,
+          "calls": 14,
+          "states": 4,
+          "terminal": "return",
+          "trace": "61a9238e23a445dcc8e6d9afb85754c49dd29914767de3ec271be96c867995d7"
+        }
+      ]
+    },
+    "rv32imc": {
+      "cpp_bytes": 1404,
+      "text": {
+        ".cpp": "eb29af4104751b1e27216ed5259fb8afc54256bf0fe96a477939514819878208",
+        ".translated": "5b26e62e3e7e0b73d74cedd792a9b2b7baf123637c3f9f4cfa3ba34c5e4251b1",
+        ".text": "b918215dda2d36fbafa1e5fb648f1eb795696155f4bba1b93e198058340c55ff"
+      },
+      "mutant_rejected": true,
+      "results": [
+        {
+          "profile": 0,
+          "calls": 24,
+          "states": 4,
+          "terminal": "return",
+          "trace": "ce9bfa01baed0665e9707756a1807c2cb01f4ec0dfbd3470be3e60b4113037b3"
+        },
+        {
+          "profile": 1,
+          "calls": 14,
+          "states": 4,
+          "terminal": "return",
+          "trace": "7a29ce2f3c16ca63e1f2e11e381905c537128b41380449f53f5034a1d8f174d8"
+        },
+        {
+          "profile": 2,
+          "calls": 24,
+          "states": 4,
+          "terminal": "return",
+          "trace": "ce9bfa01baed0665e9707756a1807c2cb01f4ec0dfbd3470be3e60b4113037b3"
+        },
+        {
+          "profile": 3,
+          "calls": 14,
+          "states": 4,
+          "terminal": "return",
+          "trace": "7a29ce2f3c16ca63e1f2e11e381905c537128b41380449f53f5034a1d8f174d8"
+        }
+      ]
+    }
+  },
+  {
+    "index": 93,
+    "name": "WiFiClientShowPeerCredentials",
+    "source": "b5aade47b664ebad1c078e40e4dbc3cc522d86dc2507ac106cccd7ff0ac04260",
+    "model": "4b3eec479869d750a78d043851b75f762f9ecb68787eb0a3ef3629cb22106ddb",
+    "ir": "6a747b158158f4f5e916fbcc5bc75b552d7d573d68be61c9efa868043cdbfdd8",
+    "global_bytes": 165,
+    "functions": 3,
+    "blocks": 18,
+    "operations": 83,
+    "indirect": 0,
+    "unwind": 0,
+    "branches": 8,
+    "visited": 172,
+    "pc_sha256": "75edd1c39aa00f1110108405e4961c6f43bc5ceab74e61e6f0624d2de9503457",
+    "rv32im": {
+      "cpp_bytes": 988,
+      "text": {
+        ".cpp": "c5cbe864815167e75b60f7d88f0d59086b2ac16120e7678b8472e9ccbb74c6ed",
+        ".translated": "6e28987a7e0d4ec698ca7cd1a2fdca77ef92c8150b5c8724e84518f6266957f8",
+        ".text": "c14117c2a7bb9c56a36c19184dd3565fc653082f2274da45d8a38607375ccf8e"
+      },
+      "mutant_rejected": true,
+      "results": [
+        {
+          "profile": 0,
+          "calls": 33,
+          "states": 4,
+          "terminal": "return",
+          "trace": "581871067207b5e98e5e7777ea840a738a768e7b5e7caa0be459bc0b8fad035e"
+        },
+        {
+          "profile": 1,
+          "calls": 25,
+          "states": 4,
+          "terminal": "return",
+          "trace": "d09ce8807a3f2b795829a59b5d24e066ccb3c1ff442d26a20b55314d9665e5bd"
+        },
+        {
+          "profile": 2,
+          "calls": 35,
+          "states": 4,
+          "terminal": "return",
+          "trace": "73c9bc2fd32894abc309d9ae90ef23b20af401efa072b480d1bc5ed02028d9e0"
+        },
+        {
+          "profile": 3,
+          "calls": 30,
+          "states": 4,
+          "terminal": "return",
+          "trace": "e83fba37064910690ca23630f311fda05f9f1213c9d432f3168c618dd63631cc"
+        }
+      ]
+    },
+    "rv32imc": {
+      "cpp_bytes": 988,
+      "text": {
+        ".cpp": "874c0ffca0c271958050c0af93b3a8dfddf0ca7b51282e7911a7aed5aea1380d",
+        ".translated": "428b2395d252a00929d73f53454d181ad6cf15a25c7b1d7d270e4935ae4bee02",
+        ".text": "80b4c4693b82b78c9cfc63bb6527e08510c212f50b952f2f5f8bf0e35cae5304"
+      },
+      "mutant_rejected": true,
+      "results": [
+        {
+          "profile": 0,
+          "calls": 33,
+          "states": 4,
+          "terminal": "return",
+          "trace": "95de48049059e66b29d7f9628138d159c2e711c0639c017a2aa7d3ffffa65e9a"
+        },
+        {
+          "profile": 1,
+          "calls": 25,
+          "states": 4,
+          "terminal": "return",
+          "trace": "1d1f117deeeeb19e43aa8f35d2db13dcfb8735f2c5333b83e22ab816993e93f5"
+        },
+        {
+          "profile": 2,
+          "calls": 35,
+          "states": 4,
+          "terminal": "return",
+          "trace": "e25cf88515ec63f9477f2eca0acb1348605e575be5b7c5ee0f3cdb91f7183d94"
+        },
+        {
+          "profile": 3,
+          "calls": 30,
+          "states": 4,
+          "terminal": "return",
+          "trace": "d6df98b96a2a8b074d8a085583e9d581c27113351ccf1882cf15236092faa717"
+        }
+      ]
+    }
+  },
+  {
+    "index": 94,
+    "name": "WiFiClientTrustOnFirstUse",
+    "source": "ea5f9e6ee3cf609ae9426f87c18c401f744c3b79448d7be856def13cae18a2be",
+    "model": "dcdb8d4697860967ae090ca149e8ed98c64deae44229a0385305a3f147092ac5",
+    "ir": "d21df69fbd7f7a3f47f22afb88646a14049a557ce27b759774e3c336fab8b526",
+    "global_bytes": 298,
+    "functions": 6,
+    "blocks": 51,
+    "operations": 204,
+    "indirect": 0,
+    "unwind": 0,
+    "branches": 23,
+    "visited": 227,
+    "pc_sha256": "ed35f8a7f0e8984126bb86172cf1b7f61303178c3c047928f3847571d83435ae",
+    "rv32im": {
+      "cpp_bytes": 2408,
+      "text": {
+        ".cpp": "ddd52f16cd0ac019d4b8e4878a234623d80b35876509a8babf745c162d340bf9",
+        ".translated": "201620ff0e101ad48d612a4905cc560eaf33605760b3d570d23be174f529c5ec",
+        ".text": "4eec2ef8b51503b44e1698641016249e3bebbaa476e3f3fcf1eed633694cadc1"
+      },
+      "mutant_rejected": true,
+      "results": [
+        {
+          "profile": 0,
+          "calls": 27,
+          "states": 4,
+          "terminal": "return",
+          "trace": "2960740b614d9f508351a44dd3de5dca0f9478d6f3cfb947ed63fad3d10259af"
+        },
+        {
+          "profile": 1,
+          "calls": 8,
+          "states": 4,
+          "terminal": "return",
+          "trace": "496572e732376c9219de10764130ff507277540ff2673b0dac3be55a368e8540"
+        },
+        {
+          "profile": 2,
+          "calls": 27,
+          "states": 4,
+          "terminal": "return",
+          "trace": "2960740b614d9f508351a44dd3de5dca0f9478d6f3cfb947ed63fad3d10259af"
+        },
+        {
+          "profile": 3,
+          "calls": 8,
+          "states": 4,
+          "terminal": "return",
+          "trace": "496572e732376c9219de10764130ff507277540ff2673b0dac3be55a368e8540"
+        }
+      ]
+    },
+    "rv32imc": {
+      "cpp_bytes": 2408,
+      "text": {
+        ".cpp": "a014bd1c4338efd9c6509b7e8cabbd0f3993fa8dc39ed877af7e3df70918a10c",
+        ".translated": "0d6c557c09a4642b09cb84b2e24d326cd819f5fed1b4184c9635011b83918c2d",
+        ".text": "2a3a1e99a78ff20919dbc3bb66423ffbdb6403f699c8934d066f8af140b526b5"
+      },
+      "mutant_rejected": true,
+      "results": [
+        {
+          "profile": 0,
+          "calls": 27,
+          "states": 4,
+          "terminal": "return",
+          "trace": "4f9c337df5b38d368edae5c19b8182386a97b6c0a9664a665d012e44d4b49356"
+        },
+        {
+          "profile": 1,
+          "calls": 8,
+          "states": 4,
+          "terminal": "return",
+          "trace": "a9367fe7f604b49ea942108938f9e0e112586c1bfad1037637f4aaa5e3a4ee51"
+        },
+        {
+          "profile": 2,
+          "calls": 27,
+          "states": 4,
+          "terminal": "return",
+          "trace": "4f9c337df5b38d368edae5c19b8182386a97b6c0a9664a665d012e44d4b49356"
+        },
+        {
+          "profile": 3,
+          "calls": 8,
+          "states": 4,
+          "terminal": "return",
+          "trace": "a9367fe7f604b49ea942108938f9e0e112586c1bfad1037637f4aaa5e3a4ee51"
+        }
+      ]
+    }
+  },
+  {
+    "index": 95,
+    "name": "WebUpdater",
+    "source": "9f9b7078a08f96a0eaecde72d02447c162e79e893f31787045005f5665577d8e",
+    "model": "1a6fe879bfc29be8f540056ddaa9d4da567911d4373caa186b137e08c7169090",
+    "ir": "f10658a783f2a929a70cab1b1d5bc83b150ca0869c8fe4777492785f77c9a03f",
+    "global_bytes": 862,
+    "functions": 23,
+    "blocks": 106,
+    "operations": 566,
+    "indirect": 6,
+    "unwind": 0,
+    "branches": 46,
+    "visited": 384,
+    "pc_sha256": "d87dfc23b95c9fd9393be061869985d012680de34e95a4538ef73156e351f29b",
+    "rv32im": {
+      "cpp_bytes": 4212,
+      "text": {
+        ".cpp": "e0c58fe2ba435a5c3c17862cdfcfe2415c8360b0a68fc343a1725e23ac07f5de",
+        ".translated": "df913e5691a5d69f53e1168a00fe55b23534c27f13bd3f8d62253437cc143096",
+        ".text": "7aeac8a81b19ca4ebbcc9d5222161db6df3451711f4e504692b9dd1c89b95348"
+      },
+      "mutant_rejected": true,
+      "results": [
+        {
+          "profile": 0,
+          "calls": 34,
+          "states": 4,
+          "terminal": "return",
+          "trace": "05402b482f330994aa0830610a6fbacb40529ab2967955ca1cbbf7a474b428e5"
+        },
+        {
+          "profile": 1,
+          "calls": 33,
+          "states": 4,
+          "terminal": "return",
+          "trace": "5c7744a39b37b8563d4ac2f15ba1a119ff7a30b46e5356b9af17fd704403a4a5"
+        },
+        {
+          "profile": 2,
+          "calls": 34,
+          "states": 4,
+          "terminal": "return",
+          "trace": "05402b482f330994aa0830610a6fbacb40529ab2967955ca1cbbf7a474b428e5"
+        },
+        {
+          "profile": 3,
+          "calls": 33,
+          "states": 4,
+          "terminal": "return",
+          "trace": "3b21467896e273840138064b8363be8d0b299b0a37c050ef0a3dda1450eb5a8b"
+        }
+      ]
+    },
+    "rv32imc": {
+      "cpp_bytes": 4212,
+      "text": {
+        ".cpp": "e5b75d336d84a9c2f30bb4a08480cde375740143fa96ce522807fb251e3a98eb",
+        ".translated": "bdefe91b0bc71c0a18268c78000005bf3deb4fb4206559f090d265fd778b4447",
+        ".text": "e884a1c581c85ac394ce4d0c6535ea27ffcdbc7d95558aff58e2b27dca9508ff"
+      },
+      "mutant_rejected": true,
+      "results": [
+        {
+          "profile": 0,
+          "calls": 34,
+          "states": 4,
+          "terminal": "return",
+          "trace": "40507fdaf42072b2daeaa5d2bef656d2fb0fed576f345d73ce1284c96a5e481c"
+        },
+        {
+          "profile": 1,
+          "calls": 33,
+          "states": 4,
+          "terminal": "return",
+          "trace": "0cc191185d9af077f1919c2e64c027234df7c9dbe79ad326e28bf0fe0b974356"
+        },
+        {
+          "profile": 2,
+          "calls": 34,
+          "states": 4,
+          "terminal": "return",
+          "trace": "40507fdaf42072b2daeaa5d2bef656d2fb0fed576f345d73ce1284c96a5e481c"
+        },
+        {
+          "profile": 3,
+          "calls": 33,
+          "states": 4,
+          "terminal": "return",
+          "trace": "a55ebcb18be491c1f9a809875f21b9cb99003fb21d03b3996626baf057a2ab64"
+        }
+      ]
+    }
+  },
+  {
+    "index": 96,
+    "name": "HWCDC_Events",
+    "source": "16228e992afef581fd4bfc9c212732e5310ab29c72e447bd159f3f1621813687",
+    "model": "2af7c1683fd8401f3f790f065b54ef522c253c870886d250b353f87ae7f5b3dc",
+    "ir": "469503423f632ece288fd6c8cdc9a6d2d0794dd17e1831f03809287ec17305f9",
+    "global_bytes": 113,
+    "functions": 5,
+    "blocks": 16,
+    "operations": 72,
+    "indirect": 2,
+    "unwind": 0,
+    "branches": 7,
+    "visited": 110,
+    "pc_sha256": "404051b87b152beb615c32966032427f37269614e275b2919c0ebc4952e2c042",
+    "rv32im": {
+      "cpp_bytes": 880,
+      "text": {
+        ".cpp": "f90192cb0c3cbbb1d76899a62bb19668f9370e390501b28c0818212776acb6e3",
+        ".translated": "1817ac61ac4daeab723591fc4c96ef19523f84934b814bf34e438a0cae286803",
+        ".text": "d4054e7e2281942ff939ebbd06f078d1c9f65c59bf372f3e701c794d27c01168"
+      },
+      "mutant_rejected": true,
+      "results": [
+        {
+          "profile": 0,
+          "calls": 21,
+          "states": 4,
+          "terminal": "return",
+          "trace": "9e5eebafc89992b085d76dc569916aab52efbaf89a1c55f85032895e3142074a"
+        },
+        {
+          "profile": 1,
+          "calls": 21,
+          "states": 4,
+          "terminal": "return",
+          "trace": "7f218d07f1a7655a236ec98b366fffa49036725b84ce7b9e8beaf08d509172da"
+        },
+        {
+          "profile": 2,
+          "calls": 21,
+          "states": 4,
+          "terminal": "return",
+          "trace": "9e5eebafc89992b085d76dc569916aab52efbaf89a1c55f85032895e3142074a"
+        },
+        {
+          "profile": 3,
+          "calls": 21,
+          "states": 4,
+          "terminal": "return",
+          "trace": "f16de3d21e83dd689d0d9a69ae1329e0ffaf29730fe1eb2465024b4322a0e408"
+        }
+      ]
+    },
+    "rv32imc": {
+      "cpp_bytes": 880,
+      "text": {
+        ".cpp": "4532fe77d9ec214f8bfde3d344e9852a2657d953169b3e5f62f3a20756211fe5",
+        ".translated": "cfa2dec59b223c688bae485a438ba078e2b7f8b6abd0bf9f636bbeeebe721c9f",
+        ".text": "54b8db394ff5a1471ef7977e8b6b91fe0d6825c5fd975e0d93e43735fa4a84a8"
+      },
+      "mutant_rejected": true,
+      "results": [
+        {
+          "profile": 0,
+          "calls": 21,
+          "states": 4,
+          "terminal": "return",
+          "trace": "950fe4b1d510d7e37a09ae0e32f0baff64e8a99590c71f3fc9a62d0930fefb14"
+        },
+        {
+          "profile": 1,
+          "calls": 21,
+          "states": 4,
+          "terminal": "return",
+          "trace": "ad6e58e5ada4a5d729b5c48cfa04f0f1dc5af8d184c84df6456961a8af8c6dca"
+        },
+        {
+          "profile": 2,
+          "calls": 21,
+          "states": 4,
+          "terminal": "return",
+          "trace": "950fe4b1d510d7e37a09ae0e32f0baff64e8a99590c71f3fc9a62d0930fefb14"
+        },
+        {
+          "profile": 3,
+          "calls": 21,
+          "states": 4,
+          "terminal": "return",
+          "trace": "42fe5a7483c5ba5bdac61b86450639714a5ac102d7d6501f51c679d04767718f"
+        }
+      ]
+    }
+  },
+  {
+    "index": 97,
+    "name": "ExternalWakeUp",
+    "source": "fc000114da47e58288ed9b04d799174df97c29fb914745893ff74145eb542835",
+    "model": "3971ea06ff8dd8c30827b60bec09600fb5d03988a392c00d126f5cf96949b2d3",
+    "ir": "76c9de3ff29e205e70f47b6ca2efc79e2a527514ba68b6b7db8e7f0ac2f4815d",
+    "global_bytes": 80,
+    "functions": 4,
+    "blocks": 11,
+    "operations": 43,
+    "indirect": 0,
+    "unwind": 0,
+    "branches": 1,
+    "visited": 90,
+    "pc_sha256": "ecf9a9229ac4fd58dd287bb80b72198e9f0ef9a06c80e2a7185ddc56478beb04",
+    "rv32im": {
+      "cpp_bytes": 500,
+      "text": {
+        ".cpp": "3ba739704c3b748e985cfbe82272042bcfbfaf5b63c4188bffe31996ff0f1df7",
+        ".translated": "1ed0af37187c5f9deab9b7c1c428af8381eedc9481aa2c7a9ea80e23fd63a8cf",
+        ".text": "8a3553ff7fd1e2a046eb77432306ded6c5b20d5afb6f0bbebabcd1345a45520c"
+      },
+      "mutant_rejected": true,
+      "results": [
+        {
+          "profile": 0,
+          "calls": 15,
+          "states": 2,
+          "terminal": "esp_deep_sleep_start",
+          "trace": "5a5895bd00f3d07e731d4f08de79ac64fb9cbeef00ffe4db04fe34c897afb159"
+        },
+        {
+          "profile": 1,
+          "calls": 15,
+          "states": 2,
+          "terminal": "esp_deep_sleep_start",
+          "trace": "23828c213fdbaad189da52b9d0167a7e1cfdb6472ddb20b34f50752887e236fe"
+        },
+        {
+          "profile": 2,
+          "calls": 15,
+          "states": 2,
+          "terminal": "esp_deep_sleep_start",
+          "trace": "5a5895bd00f3d07e731d4f08de79ac64fb9cbeef00ffe4db04fe34c897afb159"
+        },
+        {
+          "profile": 3,
+          "calls": 15,
+          "states": 2,
+          "terminal": "esp_deep_sleep_start",
+          "trace": "23828c213fdbaad189da52b9d0167a7e1cfdb6472ddb20b34f50752887e236fe"
+        }
+      ]
+    },
+    "rv32imc": {
+      "cpp_bytes": 500,
+      "text": {
+        ".cpp": "a74205dc099809a74ae4353190f382a78686ffcea859f210b0a951e88a97cc1e",
+        ".translated": "dfa0b39df2521db32565a42b24de647cb56f6389bd2847d81e055092acb4846d",
+        ".text": "eb1689a335a0d0935ae04ce720e7bdf732f7f3128ba13415366ac7c60a086eaa"
+      },
+      "mutant_rejected": true,
+      "results": [
+        {
+          "profile": 0,
+          "calls": 15,
+          "states": 2,
+          "terminal": "esp_deep_sleep_start",
+          "trace": "1cf6ea62991428f54337386784079c4e8787db6d6b28c8a1affa468910caade8"
+        },
+        {
+          "profile": 1,
+          "calls": 15,
+          "states": 2,
+          "terminal": "esp_deep_sleep_start",
+          "trace": "3a8e3f37daae5b24e5e57d63bdbed5c1467e07f6e0a44828c811b5586ef9ffa3"
+        },
+        {
+          "profile": 2,
+          "calls": 15,
+          "states": 2,
+          "terminal": "esp_deep_sleep_start",
+          "trace": "1cf6ea62991428f54337386784079c4e8787db6d6b28c8a1affa468910caade8"
+        },
+        {
+          "profile": 3,
+          "calls": 15,
+          "states": 2,
+          "terminal": "esp_deep_sleep_start",
+          "trace": "3a8e3f37daae5b24e5e57d63bdbed5c1467e07f6e0a44828c811b5586ef9ffa3"
+        }
+      ]
+    }
+  },
+  {
+    "index": 98,
+    "name": "SmoothBlink_ULP_Code",
+    "source": "047f2f072d751d401eae7535b872c2add57b4fe6ae55ac5f8300bbf8be0b15d4",
+    "model": "e583f1e1ed7549ee31577797e983b39479f5c07ed58d2ce53cca233da20702d5",
+    "ir": "1f5c13e1d1b83db03905d8764e01c49c071b78fe03bb6741c6195fdde729bcce",
+    "global_bytes": 1108,
+    "functions": 3,
+    "blocks": 5,
+    "operations": 188,
+    "indirect": 0,
+    "unwind": 0,
+    "branches": 1,
+    "visited": 223,
+    "pc_sha256": "078d87be742b4e5fc235151e45b6428a81d1bfca8bfcce0a538d967ddbaaca8a",
+    "rv32im": {
+      "cpp_bytes": 908,
+      "text": {
+        ".cpp": "fc316351e30cc2b3aaef1213cdda67b0dd96cf7d7e0ed9e244c3348122584438",
+        ".translated": "50fd5268bc1e77865395bb74bd667e031c218c45c5be077dd17540a2570e69ca",
+        ".text": "715573f870f9990bde7ad09173a6810a44e8fa646779ba23f5b47c066aaa2521"
+      },
+      "mutant_rejected": true,
+      "results": [
+        {
+          "profile": 0,
+          "calls": 12,
+          "states": 2,
+          "terminal": "esp_deep_sleep_start",
+          "trace": "6e6eacb8e38e56bf810c0bf9f0df6ec5b2b3948e651ab57ac9304a08cba9a778"
+        },
+        {
+          "profile": 1,
+          "calls": 12,
+          "states": 2,
+          "terminal": "esp_deep_sleep_start",
+          "trace": "4dac38744565adce64989209a9a622648301283b445c2fd880999f9cee73b97b"
+        },
+        {
+          "profile": 2,
+          "calls": 12,
+          "states": 2,
+          "terminal": "esp_deep_sleep_start",
+          "trace": "6e6eacb8e38e56bf810c0bf9f0df6ec5b2b3948e651ab57ac9304a08cba9a778"
+        },
+        {
+          "profile": 3,
+          "calls": 12,
+          "states": 2,
+          "terminal": "esp_deep_sleep_start",
+          "trace": "4dac38744565adce64989209a9a622648301283b445c2fd880999f9cee73b97b"
+        }
+      ]
+    },
+    "rv32imc": {
+      "cpp_bytes": 908,
+      "text": {
+        ".cpp": "26f8c9df879f14ce03af544053f3f82d0eb17274ab8a02fa3d67453e926a3d6f",
+        ".translated": "bc051c9bdc11d27063927eac2e6a79cd5789edc5bab98310d5ed327a27ffe2f1",
+        ".text": "af9c9a2aafe2a131b72b33874dda69f52e547865056364d8e0cd4c6f5562f5b3"
+      },
+      "mutant_rejected": true,
+      "results": [
+        {
+          "profile": 0,
+          "calls": 12,
+          "states": 2,
+          "terminal": "esp_deep_sleep_start",
+          "trace": "e71564fbfd641bbd587ed52c9ccfb7cdf2e6b17aa7d5147fb5354a88d87c4fef"
+        },
+        {
+          "profile": 1,
+          "calls": 12,
+          "states": 2,
+          "terminal": "esp_deep_sleep_start",
+          "trace": "fee77c9a01848c596df6bdd990605385ed22b24b6e5e4f2401b1fab8501f30a7"
+        },
+        {
+          "profile": 2,
+          "calls": 12,
+          "states": 2,
+          "terminal": "esp_deep_sleep_start",
+          "trace": "e71564fbfd641bbd587ed52c9ccfb7cdf2e6b17aa7d5147fb5354a88d87c4fef"
+        },
+        {
+          "profile": 3,
+          "calls": 12,
+          "states": 2,
+          "terminal": "esp_deep_sleep_start",
+          "trace": "fee77c9a01848c596df6bdd990605385ed22b24b6e5e4f2401b1fab8501f30a7"
+        }
+      ]
+    }
+  },
+  {
+    "index": 99,
+    "name": "TimerWakeUp",
+    "source": "9e88cbd5afeb15d087b83bf610e09b97a7220a20b92e7eeb4dbd8f84dcafe2a8",
+    "model": "ca7d85cf11c4b8c8ff42067815ae12e54071a1ce56c0aa85b148e54acec3f44d",
+    "ir": "e0f80097361476a48342929924429b7f7d858bf210ef15a5cba491e2ebc0a027",
+    "global_bytes": 80,
+    "functions": 4,
+    "blocks": 11,
+    "operations": 55,
+    "indirect": 0,
+    "unwind": 0,
+    "branches": 1,
+    "visited": 116,
+    "pc_sha256": "f0caa785669ce49c683b121845f5acd9168836fc01a1e1f1b6dbc08d5bd9a158",
+    "rv32im": {
+      "cpp_bytes": 604,
+      "text": {
+        ".cpp": "bd1d3847db70da7df0e46aa7a6b09ae17d48951cae507028c097f412924b698c",
+        ".translated": "d0ec886754e1efc86dd950fcc3bd0764cecfdf3470c8c7ba339ab34bfc4cee75",
+        ".text": "82410df9545d22f67782e9a016074f48412057734068a7a58cc8cbee772d285a"
+      },
+      "mutant_rejected": true,
+      "results": [
+        {
+          "profile": 0,
+          "calls": 21,
+          "states": 2,
+          "terminal": "esp_deep_sleep_start",
+          "trace": "062a430bfb4fbbf3fd70ff27f6a2a84b7679c0ddb889aea0531295ff4c975672"
+        },
+        {
+          "profile": 1,
+          "calls": 21,
+          "states": 2,
+          "terminal": "esp_deep_sleep_start",
+          "trace": "a4dd46a6865bf1d224dc208873390c331611bda31dbd701208a4f1105cdadd2f"
+        },
+        {
+          "profile": 2,
+          "calls": 21,
+          "states": 2,
+          "terminal": "esp_deep_sleep_start",
+          "trace": "062a430bfb4fbbf3fd70ff27f6a2a84b7679c0ddb889aea0531295ff4c975672"
+        },
+        {
+          "profile": 3,
+          "calls": 21,
+          "states": 2,
+          "terminal": "esp_deep_sleep_start",
+          "trace": "7277494ecab1825231f4ec1429dd377d44331cc68924eb7b3297f1c254cca702"
+        }
+      ]
+    },
+    "rv32imc": {
+      "cpp_bytes": 604,
+      "text": {
+        ".cpp": "2d45bf444efd585f8272bcaa6f3f4f2540119b348a185e9c1be59e95768b352c",
+        ".translated": "6de2db84e1cc3b9bd3d6ee749409a5d6cdf3d43d41ebe5061956e8b5e2054c92",
+        ".text": "716e6ef9472e50fe81accb6902b7c2844909080375cdd6f6fc542df2fd6458fc"
+      },
+      "mutant_rejected": true,
+      "results": [
+        {
+          "profile": 0,
+          "calls": 21,
+          "states": 2,
+          "terminal": "esp_deep_sleep_start",
+          "trace": "2251126cc43952b7f4a750a2ce0677d56bc0b4859c45bab78057d89b37ffd077"
+        },
+        {
+          "profile": 1,
+          "calls": 21,
+          "states": 2,
+          "terminal": "esp_deep_sleep_start",
+          "trace": "2e2a6cd4ae6f2afc94abd5e415b4498430a938f0e1fcb5e10e5fb9d1d382b5bf"
+        },
+        {
+          "profile": 2,
+          "calls": 21,
+          "states": 2,
+          "terminal": "esp_deep_sleep_start",
+          "trace": "2251126cc43952b7f4a750a2ce0677d56bc0b4859c45bab78057d89b37ffd077"
+        },
+        {
+          "profile": 3,
+          "calls": 21,
+          "states": 2,
+          "terminal": "esp_deep_sleep_start",
+          "trace": "4d0cb980df804a3259b4baa42909ea8cb8765eb56828f0578fe94030e00abc9b"
+        }
+      ]
+    }
+  },
+  {
+    "index": 100,
+    "name": "TouchWakeUp",
+    "source": "8f2bb0001b8de29490e80954e20a857907fdc99317a94a324d163250a101df77",
+    "model": "922a9b06ec6126b6912489f51f0bb7dfe90b0c63c10a1f9c9652566688ace80b",
+    "ir": "ca52c37fab9a7a75553bee8eb5c8bd577f8056e1a3a7fd3ed41eb35407c1e377",
+    "global_bytes": 84,
+    "functions": 5,
+    "blocks": 15,
+    "operations": 51,
+    "indirect": 0,
+    "unwind": 0,
+    "branches": 2,
+    "visited": 103,
+    "pc_sha256": "3423b1ef9d2aa016788635ffd9d5efe7742833be33ecfb3a03697e435a0d517b",
+    "rv32im": {
+      "cpp_bytes": 576,
+      "text": {
+        ".cpp": "14be6eedda264f0301c3e96fb652c53eda05accfa65c33eb7c7e1d04abd53c94",
+        ".translated": "ef917f111cb903234f60e987c43ac2dd19ef32ecb9f1ca031458a4900886699b",
+        ".text": "1e440c2fd096d0565f679a4abe2ece6750dba3a52957ac7faf33aa88913155d9"
+      },
+      "mutant_rejected": true,
+      "results": [
+        {
+          "profile": 0,
+          "calls": 15,
+          "states": 2,
+          "terminal": "esp_deep_sleep_start",
+          "trace": "4415d32cd3813896fa087bbdb55007a7564b85c1ec4b4510090ec91bbb042772"
+        },
+        {
+          "profile": 1,
+          "calls": 15,
+          "states": 2,
+          "terminal": "esp_deep_sleep_start",
+          "trace": "04587515aed2285d38d03a5a5c5fd781e956af6fb0f9a94912ada7ad030a0880"
+        },
+        {
+          "profile": 2,
+          "calls": 15,
+          "states": 2,
+          "terminal": "esp_deep_sleep_start",
+          "trace": "4415d32cd3813896fa087bbdb55007a7564b85c1ec4b4510090ec91bbb042772"
+        },
+        {
+          "profile": 3,
+          "calls": 15,
+          "states": 2,
+          "terminal": "esp_deep_sleep_start",
+          "trace": "04587515aed2285d38d03a5a5c5fd781e956af6fb0f9a94912ada7ad030a0880"
+        }
+      ]
+    },
+    "rv32imc": {
+      "cpp_bytes": 576,
+      "text": {
+        ".cpp": "ba7438682474995bb00342b1ccdb1b14a97d06d878814f1e375640d83e9a8d94",
+        ".translated": "170cf596271acf3fa5bfa2fdd404acbc4e192898dac84645b248ccb2e5e4dee9",
+        ".text": "8bbc7acd0915a766d1dc81f3c389331054ca20e868a0d0a9010082a4afe5b420"
+      },
+      "mutant_rejected": true,
+      "results": [
+        {
+          "profile": 0,
+          "calls": 15,
+          "states": 2,
+          "terminal": "esp_deep_sleep_start",
+          "trace": "292a8608cc4cbb6e5778fc2781c39c74e3583d152190e0978d995ad3ea12ded2"
+        },
+        {
+          "profile": 1,
+          "calls": 15,
+          "states": 2,
+          "terminal": "esp_deep_sleep_start",
+          "trace": "36d38d15aafbe1830fc3d2f4a0089fa23685507a549b36cced9529922ab5f371"
+        },
+        {
+          "profile": 2,
+          "calls": 15,
+          "states": 2,
+          "terminal": "esp_deep_sleep_start",
+          "trace": "292a8608cc4cbb6e5778fc2781c39c74e3583d152190e0978d995ad3ea12ded2"
+        },
+        {
+          "profile": 3,
+          "calls": 15,
+          "states": 2,
+          "terminal": "esp_deep_sleep_start",
+          "trace": "36d38d15aafbe1830fc3d2f4a0089fa23685507a549b36cced9529922ab5f371"
+        }
+      ]
+    }
+  }
+]

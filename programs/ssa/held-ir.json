@@ -1,0 +1,142 @@
+[
+  {
+    "index": 81,
+    "name": "httpUpdate",
+    "blob": "0cead8c86d4032228ee32c7c19632de245acb833",
+    "chip": "esp32c3",
+    "ir": "18acebb3a7376d0e3d0b02494b55a0677615fe0243f811cfc4859f667753b060"
+  },
+  {
+    "index": 82,
+    "name": "httpUpdateSPIFFS",
+    "blob": "9706e576757724bd24179057150ab52a1a7f883e",
+    "chip": "esp32c3",
+    "ir": "914d3c3a63f49f852e41855d1f806f8df40e1887627c3fcb84c7d401c5f8ebae"
+  },
+  {
+    "index": 83,
+    "name": "httpUpdateSecure",
+    "blob": "d349c6983c1646df901d353fb3d77c805d5d82cb",
+    "chip": "esp32c3",
+    "ir": "6dd8174ca76c7505fe13fe2cfa9b560896ff73f56c7d954adffcad735eb3afed"
+  },
+  {
+    "index": 84,
+    "name": "BasicOTA",
+    "blob": "b3b01be61cdee1851a0955e5cc12ed2173e73d37",
+    "chip": "esp32c3",
+    "ir": "ade08081c7432a7afe740564cc97463eb809e4cab3b5f5fe08f4b26af0fc3d86"
+  },
+  {
+    "index": 85,
+    "name": "FFat_Test",
+    "blob": "e12ba459d287c96ef37522d48bd59c8b8460ff01",
+    "chip": "esp32c3",
+    "ir": "3d3bce7922c62fdf8a296b6df6695e922f29ad6a5cd1a19bf6a2964301b0bffd"
+  },
+  {
+    "index": 86,
+    "name": "FFat_time",
+    "blob": "392647c99230ad150c582ff400bcbe32d242a9ed",
+    "chip": "esp32c3",
+    "ir": "cba3dea212d5b0fc134562edf197dbd61e33450ba2681be40fd688169dae1731"
+  },
+  {
+    "index": 87,
+    "name": "WiFiProv",
+    "blob": "76025d7577055a6699a74c4aa58efa4ef57d108c",
+    "chip": "esp32c3",
+    "ir": "806f53811887bf4a0f20c555ccba816f9205d25acb1c50c3c3f093cec7e16e77"
+  },
+  {
+    "index": 88,
+    "name": "WiFiClientInsecure",
+    "blob": "95009c819ef71a7d099fb65fd1366ed5dadca377",
+    "chip": "esp32c3",
+    "ir": "6be8dafa152b7ac9ce558baf4a4df0d3c0d3d313b8e5f94d97322da7442047d3"
+  },
+  {
+    "index": 89,
+    "name": "WiFiClientPSK",
+    "blob": "42bc8865b9834232d54237aa5db0999515ac34ec",
+    "chip": "esp32c3",
+    "ir": "f29725c88f165e6cca16d46c6348c9ffba42a20fc0e3f00236e8862fbdbf8170"
+  },
+  {
+    "index": 90,
+    "name": "WiFiClientSecure",
+    "blob": "0f95826decbded45d32611930ba40af8b4636f43",
+    "chip": "esp32c3",
+    "ir": "9e235a13da645b401f91cb584963d4931ff346c4857bc4cefd93a8c8ed9ad60e"
+  },
+  {
+    "index": 91,
+    "name": "WiFiClientSecureEnterprise",
+    "blob": "b9e01d15682bf7f82225450bb35795d44eaaf0c7",
+    "chip": "esp32c3",
+    "ir": "c8f5a2b5de84b0bdc824e440a1e6ff473e23bde84513cafec826a9b2c93c2cfb"
+  },
+  {
+    "index": 92,
+    "name": "WiFiClientSecureProtocolUpgrade",
+    "blob": "a6f76cb8aa967dd9b29cb042059aad9a1475ae27",
+    "chip": "esp32c3",
+    "ir": "dc1e60c0ff4c76aceba4eed26b8474899d00dd671432a4f47d30ac4ea29eb096"
+  },
+  {
+    "index": 93,
+    "name": "WiFiClientShowPeerCredentials",
+    "blob": "be120501d169ac3591376d1ae17e2025028a0c2d",
+    "chip": "esp32c3",
+    "ir": "6a747b158158f4f5e916fbcc5bc75b552d7d573d68be61c9efa868043cdbfdd8"
+  },
+  {
+    "index": 94,
+    "name": "WiFiClientTrustOnFirstUse",
+    "blob": "afc588af76cdc7b7c20a3e65f69d76de65db5194",
+    "chip": "esp32c3",
+    "ir": "d21df69fbd7f7a3f47f22afb88646a14049a557ce27b759774e3c336fab8b526"
+  },
+  {
+    "index": 95,
+    "name": "WebUpdater",
+    "blob": "08747fa3e0c7128c3057272051224124eee79ed4",
+    "chip": "esp32c3",
+    "ir": "f10658a783f2a929a70cab1b1d5bc83b150ca0869c8fe4777492785f77c9a03f"
+  },
+  {
+    "index": 96,
+    "name": "HWCDC_Events",
+    "blob": "77028897bc491bfebb9d63449296efb4d402c187",
+    "chip": "esp32c3",
+    "ir": "469503423f632ece288fd6c8cdc9a6d2d0794dd17e1831f03809287ec17305f9"
+  },
+  {
+    "index": 97,
+    "name": "ExternalWakeUp",
+    "blob": "aed57c49047b45ae8d7dbdb55c1653c252272477",
+    "chip": "esp32c3",
+    "ir": "76c9de3ff29e205e70f47b6ca2efc79e2a527514ba68b6b7db8e7f0ac2f4815d"
+  },
+  {
+    "index": 98,
+    "name": "SmoothBlink_ULP_Code",
+    "blob": "789d9fa3dc9046de8bb553156242beeae8110754",
+    "chip": "esp32c3",
+    "ir": "1f5c13e1d1b83db03905d8764e01c49c071b78fe03bb6741c6195fdde729bcce"
+  },
+  {
+    "index": 99,
+    "name": "TimerWakeUp",
+    "blob": "a6e88557b46ff5b2b2544d72fb994b2e939c75fa",
+    "chip": "esp32c3",
+    "ir": "e0f80097361476a48342929924429b7f7d858bf210ef15a5cba491e2ebc0a027"
+  },
+  {
+    "index": 100,
+    "name": "TouchWakeUp",
+    "blob": "9d2b248ba44def2fe7b45af99f4ac1bc5c34c45c",
+    "chip": "esp32c3",
+    "ir": "ca52c37fab9a7a75553bee8eb5c8bd577f8056e1a3a7fd3ed41eb35407c1e377"
+  }
+]

@@ -1,0 +1,35 @@
+[
+  {
+    "name": "ExternalWakeUp",
+    "text_sha256": "06ef1d5072c688b2eaf6d06da30dc39c4dd0ebee97366806de7e0231f65bc1f0",
+    "cpp_paths": 7,
+    "rust_paths": 2,
+    "cpp_words": 76,
+    "rust_words": 66,
+    "longest_path": 66,
+    "difference": "unsat",
+    "changed_delay": "sat"
+  },
+  {
+    "name": "TimerWakeUp",
+    "text_sha256": "6425029aafa2caa935b8a49810d62c3604946022fb25e5fb343b93c065acf4ca",
+    "cpp_paths": 7,
+    "rust_paths": 2,
+    "cpp_words": 77,
+    "rust_words": 67,
+    "longest_path": 67,
+    "difference": "unsat",
+    "changed_delay": "sat"
+  },
+  {
+    "name": "TouchWakeUp",
+    "text_sha256": "3b40a443abcbceef94807808c20f11ecab6720db6e4eb2cf98536e5d252a4f96",
+    "cpp_paths": 14,
+    "rust_paths": 4,
+    "cpp_words": 93,
+    "rust_words": 72,
+    "longest_path": 76,
+    "difference": "unsat",
+    "changed_delay": "sat"
+  }
+]

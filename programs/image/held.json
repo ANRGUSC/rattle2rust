@@ -1,0 +1,617 @@
+[
+  {
+    "index": 81,
+    "source": "libraries/HTTPUpdate/examples/httpUpdate/httpUpdate.ino",
+    "blob": "0cead8c86d4032228ee32c7c19632de245acb833",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 18,
+    "words": 416,
+    "visited": 98,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "b5528cb607359f063b0670a8ecde070846e10c4733648d69027c2493d88d1f0b",
+        "translation_sha256": "c5c224f187c90dccbacd24213e1362f870e544d62c39f1cb490a86277040f8a8",
+        "steps": 290,
+        "sketch_words": 416,
+        "trace_sha256": "7cb4cb5e7c155b5f85713e7dab1ee21a0a02c83815c05a190dca2ecd2ee7d96e",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "badfbc1cbc755b246376a1eda871f69d2c1f8e2d0a147e6b99950516586e53ff",
+        "translation_sha256": "1cef6f27dcf7412a00b84ec61db39f54af182fa32f4cdd2abc86b78bddc49c0b",
+        "steps": 290,
+        "sketch_words": 416,
+        "trace_sha256": "f1978b760428d5c4f69a6f70e09527659d94ae30316e56ddb580614a67fbf1d1",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 82,
+    "source": "libraries/HTTPUpdate/examples/httpUpdateSPIFFS/httpUpdateSPIFFS.ino",
+    "blob": "9706e576757724bd24179057150ab52a1a7f883e",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 19,
+    "words": 219,
+    "visited": 98,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "4c72df9b11d642baf24e35059166d3100133ce5e8d689c9254e8c518932b30b5",
+        "translation_sha256": "3a88821c265ac72997910d6cceb270b6e1ff9650b88566f17f85df69e7922fed",
+        "steps": 290,
+        "sketch_words": 219,
+        "trace_sha256": "96a85acc6fa5a9c06ec5794b2d96fb6db5597961f2ae7c59ec3e8bbdde8075f3",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "26f6f4d28b87efec45fd1b9676a832651fb9f0c921b536d5ff0aefdfd81cf66a",
+        "translation_sha256": "f8d2305136bd8333de3c6e0eeb352a0c94c5f297d2a5182bb004dfd2cc7b9de2",
+        "steps": 290,
+        "sketch_words": 219,
+        "trace_sha256": "06626475ed69efb918f492dbd32b70736480a8e894e193bda76b5536092ea637",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 83,
+    "source": "libraries/HTTPUpdate/examples/httpUpdateSecure/httpUpdateSecure.ino",
+    "blob": "d349c6983c1646df901d353fb3d77c805d5d82cb",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 27,
+    "words": 276,
+    "visited": 96,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "6ea13f3e081c26d6bd0acab94822cfe61f86d1ee8b0851b1e4d456f779ce9275",
+        "translation_sha256": "78c9c738a39974903bc0783f2f55b847bbe9ff8095f4be42c986197c86d6986b",
+        "steps": 286,
+        "sketch_words": 276,
+        "trace_sha256": "28d774b9512366c5592130d52e84bcbf945742f5ac897fd6e057ce3cefd4b12a",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "a2c3ee4d70dcdab81dc0947975c1364bbccd7d52c12b866d3253acc7dca00b08",
+        "translation_sha256": "dc0a3c49dfb6f75176d19651287cccf4de797be183294c2c50eacceb8763d8b9",
+        "steps": 286,
+        "sketch_words": 276,
+        "trace_sha256": "32bed7ddc2d1b255916743f66332805303535a86ae585e81110420e0a396dc79",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 84,
+    "source": "libraries/ArduinoOTA/examples/BasicOTA/BasicOTA.ino",
+    "blob": "b3b01be61cdee1851a0955e5cc12ed2173e73d37",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 25,
+    "words": 297,
+    "visited": 60,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "f04ea30c4d733673d5249bc14a48ef2ebc923acb9490cf308295a59fb8995009",
+        "translation_sha256": "8050596259cbfd86b8eb5d8022759158f581a1907ee5675c64ef430362ef8de9",
+        "steps": 109,
+        "sketch_words": 297,
+        "trace_sha256": "eca23a1a9dd9eb8a95808c7f07c37df773908aa4c679f50843acbe904c22f999",
+        "exit": "nonreturning import"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "65264b3d53863f9fc5548bc586f9b9bfbd0a77d28f37cbb38bf0dab7f1f76c25",
+        "translation_sha256": "2ccc6069a06aabb3b30b62b3fd0167c00191b1fa284c26f06576a0431b880142",
+        "steps": 109,
+        "sketch_words": 297,
+        "trace_sha256": "e345a4da88f36545fd2dde0b7fd6956cc65405f331f08a48bed990905458624e",
+        "exit": "nonreturning import"
+      }
+    ]
+  },
+  {
+    "index": 85,
+    "source": "libraries/FFat/examples/FFat_Test/FFat_Test.ino",
+    "blob": "e12ba459d287c96ef37522d48bd59c8b8460ff01",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 27,
+    "words": 791,
+    "visited": 458,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "1275c8044a390c0cf9fa2f36c0f9e30fd30252a95ff72d78bf4b31218782284e",
+        "translation_sha256": "3a007ee337e0d34f1b334f26d0eb598e6b02b757f868d4ef52dafc0ef3451ad4",
+        "steps": 96,
+        "sketch_words": 791,
+        "trace_sha256": "b33eaa9cbab5b9df1b294f45ddffd722208ec7a1d907e8baebc42192d66c8588",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "8efecd9576f0d40dcadcb64f47230b6e4fd034ebead379156fbe1ede7192ffd8",
+        "translation_sha256": "bbd05b9a41673e852eba6fc4e2dc70c181986055d92aabe1055f81eb7131fe38",
+        "steps": 814,
+        "sketch_words": 791,
+        "trace_sha256": "2012a2a5ee022a1305228da2ab007767c8e7b7fde09707eeffb585253eb79db2",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 86,
+    "source": "libraries/FFat/examples/FFat_time/FFat_time.ino",
+    "blob": "392647c99230ad150c582ff400bcbe32d242a9ed",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 32,
+    "words": 743,
+    "visited": 427,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "b51759ee965167d93ef9d80543972b9c2b3104896c988c84844223ce67b6bec7",
+        "translation_sha256": "1e4a2ef86cdfc4d7e1ec66ae359888f29bf44c7c006719d0dd25ed0ce5ad101c",
+        "steps": 254,
+        "sketch_words": 743,
+        "trace_sha256": "112ffaab3e17dcffb943e46420cac27ee1873a3164108064cf24b1d41a44ea8a",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "2f418d1ecba7d143c35dd7a2b57444606d8bfd2ab52560a33fecacfe418e07c3",
+        "translation_sha256": "83b1a70af511ec36ad748a5b909d2052e9fec0c80dff3f6900e39c840e59e0e2",
+        "steps": 737,
+        "sketch_words": 743,
+        "trace_sha256": "2f5b0a634f43af9118dab643c36d9823f85141393e1af4b3bf0aa8c90ffc4f1c",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 87,
+    "source": "libraries/WiFiProv/examples/WiFiProv/WiFiProv.ino",
+    "blob": "76025d7577055a6699a74c4aa58efa4ef57d108c",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 9,
+    "words": 173,
+    "visited": 74,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "ec6eb8478ca526366504ec5007ae223d882f854abd1bf85abccc7e8bc0084eb9",
+        "translation_sha256": "b6ac4092cce2492d4084a6fb193e6f00b1b0765ecc61b93ff90d7f32aa2c7780",
+        "steps": 236,
+        "sketch_words": 173,
+        "trace_sha256": "f7fff0f66320f4d87d747dae87935a8263c96fce97fa784cfdfd45712d12ca32",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "f2acaf71b5dbb0b39c94775fe335bcdd0d3fec4d60ea61bc3700821172670880",
+        "translation_sha256": "ee6fdd31f9ec44998e59ccaa1172af26f7ee3fc7252e9eba13224714f9b391e5",
+        "steps": 236,
+        "sketch_words": 173,
+        "trace_sha256": "2fedc4aac5b160585a6d899dbf9f5692bf7449a2bd2df1fc76e64fd33c2839fe",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 88,
+    "source": "libraries/NetworkClientSecure/examples/WiFiClientInsecure/WiFiClientInsecure.ino",
+    "blob": "95009c819ef71a7d099fb65fd1366ed5dadca377",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 19,
+    "words": 185,
+    "visited": 147,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "45cfe78e9dd5e2ea44143ea7d809e197dcd125d2fc31fd9ec434838585ca9044",
+        "translation_sha256": "b8f38553cd7d088d5d422aaa720dd8b5e0ec2dc4f7303facc4119d995f82962d",
+        "steps": 197,
+        "sketch_words": 185,
+        "trace_sha256": "ed1f9af7ff7c0d1ff6cdfcb8a087297f3b6fd1ff146e2fed7accff4234e4bf66",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "8fc2a6f8dc66634954cd8f53d7958de5b7a583812a294d7c1ea8ce96fc096c98",
+        "translation_sha256": "e82651afce43226dd606f44826937a7ad8163483bd28b185f89be68bd2d66a29",
+        "steps": 1264,
+        "sketch_words": 185,
+        "trace_sha256": "c76d005c5593e4b332794252aea4bcec5a585bfbbf133bc91e93ac32d814b606",
+        "exit": "budget"
+      }
+    ]
+  },
+  {
+    "index": 89,
+    "source": "libraries/NetworkClientSecure/examples/WiFiClientPSK/WiFiClientPSK.ino",
+    "blob": "42bc8865b9834232d54237aa5db0999515ac34ec",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 23,
+    "words": 218,
+    "visited": 176,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "4cf021d2410e9f13ef8c7a3a53580aec8b19246dcb0d691d91e705258a23338d",
+        "translation_sha256": "bdf73fb825b4c11256385ccff6c632a5a9681c1bc4a36bcf358b67ef24f5f37f",
+        "steps": 237,
+        "sketch_words": 218,
+        "trace_sha256": "4f6dd19e74bae6160c9da81a70a4df27f1f32a9bfeb8a6ba8666d94dd3d3cd18",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "f1d4f25668ef1d5faed0ecaaeeeb93986bcdcd26ce35c79c34b005afd1f60218",
+        "translation_sha256": "3af4a2a8cd6b5218cb1f6a90b1f528639c0a7b5acac2545bfb36b52cfd3f477e",
+        "steps": 1275,
+        "sketch_words": 218,
+        "trace_sha256": "001f7252c64d0cab6a994c5dc64db52616e3916bfa59918bd1a3bd9e522b95f6",
+        "exit": "budget"
+      }
+    ]
+  },
+  {
+    "index": 90,
+    "source": "libraries/NetworkClientSecure/examples/WiFiClientSecure/WiFiClientSecure.ino",
+    "blob": "0f95826decbded45d32611930ba40af8b4636f43",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 19,
+    "words": 187,
+    "visited": 149,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "8df2c25cde3f3825cfe0279f890c0684e44c7c66934217db4d3e013bc33a0973",
+        "translation_sha256": "76ba106d7507e84cc4baf918945c8a9ac34935443b8ad9b83509217ba1f02da6",
+        "steps": 199,
+        "sketch_words": 187,
+        "trace_sha256": "15b92ad8c742a3ed2ef330c05c91cf676243497d6ea63d79f517a2526da9d981",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "50e5ea68b8a17328535223bf9647aceb0fd118a5aa0c1ff427a7fd65c4af46d5",
+        "translation_sha256": "ee912cf334302e45b9c0ec024854f7feb4b78597720cae4f26a1336be1d426b8",
+        "steps": 1266,
+        "sketch_words": 187,
+        "trace_sha256": "96a143ad444e664887848a691421e07583c595dc0809a96e5f3cf97de10c48d8",
+        "exit": "budget"
+      }
+    ]
+  },
+  {
+    "index": 91,
+    "source": "libraries/NetworkClientSecure/examples/WiFiClientSecureEnterprise/WiFiClientSecureEnterprise.ino",
+    "blob": "b9e01d15682bf7f82225450bb35795d44eaaf0c7",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 31,
+    "words": 347,
+    "visited": 283,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "2213b527188e535ea02decdc6f7ca7c68502532dd84538b62df10a8288306f97",
+        "translation_sha256": "d4aec521e7bd2c73029a52def9a7f95572d1fd569ccb5dd0784ffb20929f42d9",
+        "steps": 508,
+        "sketch_words": 347,
+        "trace_sha256": "89445987f80be923daff8c56acdd13a7a55e1a5a83e4bbeccf9040a5df60c603",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "40e6805ec267e49bf2f413c03b9b526433b5ba3f7edc433119d40109cee02e62",
+        "translation_sha256": "49e06269f5b4300aed9cf6f7056736254b38cd52345868dd43ed87d6e742bdee",
+        "steps": 1284,
+        "sketch_words": 347,
+        "trace_sha256": "b1370e6ee344d118834745ed181b3c4d321919cae0461abbf96d0ad24a8c63c7",
+        "exit": "budget"
+      }
+    ]
+  },
+  {
+    "index": 92,
+    "source": "libraries/NetworkClientSecure/examples/WiFiClientSecureProtocolUpgrade/WiFiClientSecureProtocolUpgrade.ino",
+    "blob": "a6f76cb8aa967dd9b29cb042059aad9a1475ae27",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 22,
+    "words": 312,
+    "visited": 189,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "8f8d53c9c415b063e1f796b176ad85af2ccfa8f078a02b645d59a8411b71a597",
+        "translation_sha256": "e154e4f04ceec5fc64cc8421d84c33a260b8c27fa9ecabb880ecce3bacda824c",
+        "steps": 202,
+        "sketch_words": 312,
+        "trace_sha256": "898b3f47cc87f89599b14127c340386b23689f52953df107548294a79a963231",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "a72bca9cba35cfe25cdac95cef559f80cc5cffc85732dc2dc920b4e018727187",
+        "translation_sha256": "be783099c16535888a262b01d0760be914ced440cb58484f2a384c1e14755448",
+        "steps": 337,
+        "sketch_words": 312,
+        "trace_sha256": "5a6222e643e8f7a368ef8dd3590a5c71eded27c3fb6dfccc2311efe466437ffe",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 93,
+    "source": "libraries/NetworkClientSecure/examples/WiFiClientShowPeerCredentials/WiFiClientShowPeerCredentials.ino",
+    "blob": "be120501d169ac3591376d1ae17e2025028a0c2d",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 26,
+    "words": 221,
+    "visited": 60,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "def8ff2c6f0c039c6885eabae74cafdec27f90cae4297e0beabf2c47dad3d790",
+        "translation_sha256": "3c9c818de7eaeb48993fcd42da061b23228a33fcf9becb266b032e830886d446",
+        "steps": 109,
+        "sketch_words": 221,
+        "trace_sha256": "82ab57df382f215ac4c728ed332fed00256b07af93c700f05270278ac4a58017",
+        "exit": "nonreturning import"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "c52cd4c5ce4a359a73efaf19816621515d588e46fac5a44805f4b8724c8e940c",
+        "translation_sha256": "7a2805cbef098ed6e705b0cdd50d3fa5d0f4f8e0f5c928e43d237e100470cc5c",
+        "steps": 109,
+        "sketch_words": 221,
+        "trace_sha256": "a856514737a7b8cf5ea6c2c116bf8eca8f9bfdbddbe53a5a96a322160f407c94",
+        "exit": "nonreturning import"
+      }
+    ]
+  },
+  {
+    "index": 94,
+    "source": "libraries/NetworkClientSecure/examples/WiFiClientTrustOnFirstUse/WiFiClientTrustOnFirstUse.ino",
+    "blob": "afc588af76cdc7b7c20a3e65f69d76de65db5194",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 31,
+    "words": 521,
+    "visited": 218,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "d04222bda8abe479b489e428c3770ede7de4018500d685ac0da5ec667b53612d",
+        "translation_sha256": "5809ff02d8f9f1b246ee63817e3885ca1b0a6bda647c7107fd4906b0544068bd",
+        "steps": 138,
+        "sketch_words": 521,
+        "trace_sha256": "c56725b48e6d509b3a96bfcf8422fb3ab5e0531880024ad04aa240ca8cc420db",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "0e2154f5211a86214b9d6e7df53528adeb4a598402a72840643b5adf27f77c43",
+        "translation_sha256": "894141966e732341eb6431c87a9a34e4f93f1f6d6842ef932114963c2035154f",
+        "steps": 362,
+        "sketch_words": 521,
+        "trace_sha256": "5ea257932bdfda2e08893bbc4c2c47330236067d557d455fd3edadf74b905de6",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 95,
+    "source": "libraries/HTTPUpdateServer/examples/WebUpdater/WebUpdater.ino",
+    "blob": "08747fa3e0c7128c3057272051224124eee79ed4",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 44,
+    "words": 990,
+    "visited": 131,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "7478e2adcc4d58c3529faeff419abdc2a5506c83e07c61a849064c06e21d4659",
+        "translation_sha256": "f94d41950b32f1582b6fd1cc5af9b84e9a28ea8d2118796d2d97ff22e2f1db68",
+        "steps": 1501,
+        "sketch_words": 990,
+        "trace_sha256": "8bc0150a352579e65ed86f256164ed13b1cb655fab99bf1e393d2dfa705f1a25",
+        "exit": "budget"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "04e0b5248be2780d63e91a061b61112651729bfbd9cdd74bf3eaadab8a5da0d2",
+        "translation_sha256": "66e4936b5c251b82bae6e701d850ae9d96da4fd2968bd5ba01e50b02c79fbc37",
+        "steps": 1501,
+        "sketch_words": 990,
+        "trace_sha256": "9fbb20498d55be7efe3512e36c85931a2bfaf7f852c446d48f9038788bda3162",
+        "exit": "budget"
+      }
+    ]
+  },
+  {
+    "index": 96,
+    "source": "libraries/ESP32/examples/HWCDC_Events/HWCDC_Events.ino",
+    "blob": "77028897bc491bfebb9d63449296efb4d402c187",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 20,
+    "words": 184,
+    "visited": 116,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "466abcf16cb55831e943572b5d13c5a8292303983475c0354ee74cd01b88ffca",
+        "translation_sha256": "00065c8e5de39fc420b1bbecc108dd84721a31f6f87b0cd627fef2746c25d449",
+        "steps": 302,
+        "sketch_words": 184,
+        "trace_sha256": "f58895b7f31b21252636c7400545ab36e756fe30819c01533e69f31fd26a9794",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "0b618aae27bb68ca5b74803de5185d78e1a6811bbfaa6d74cc33a7103fd6fc36",
+        "translation_sha256": "32e2c3e19dfbbbab8908167b141413fc40ac95f63e804f017fcc026ad6998751",
+        "steps": 302,
+        "sketch_words": 184,
+        "trace_sha256": "48b54c513d297d144d9896b5864e130ca0a3c891ca17a2e9d6517ee2f45607c2",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 97,
+    "source": "libraries/ESP32/examples/DeepSleep/ExternalWakeUp/ExternalWakeUp.ino",
+    "blob": "aed57c49047b45ae8d7dbdb55c1653c252272477",
+    "chip": "esp32c3",
+    "extra": [
+      "constexpr gpio_num_t GPIO_NUM_33 = (gpio_num_t)33;",
+      "extern \"C\" {esp_err_t esp_sleep_enable_ext0_wakeup(gpio_num_t,int); esp_err_t rtc_gpio_pullup_dis(gpio_num_t); esp_err_t rtc_gpio_pulldown_en(gpio_num_t);}"
+    ],
+    "imports": 15,
+    "words": 112,
+    "visited": 88,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "5855cd61aa6f7fd84fe39e65649cb7431ddd7157b084cc12d16fc5e1742a7b7e",
+        "translation_sha256": "310db80d9a626a12cf1341c7ab6a6439c0d4ed2f84eb29efbdee75385147808c",
+        "steps": 178,
+        "sketch_words": 112,
+        "trace_sha256": "aec518d4b75190ddca79a75dc94f654c4c97346b60cbd751127cbfb367d87fe8",
+        "exit": "nonreturning import"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "864ec17f0bac087f112087094ef0c96452be7d81f13f3b29dec8be9d5c6e553b",
+        "translation_sha256": "06bf3e27f2922d2e0bb2cef39df60a5fa03918210715f45fe2e074d82a945d0c",
+        "steps": 178,
+        "sketch_words": 112,
+        "trace_sha256": "980d88523f5a34ae53cfa8c7d1bc7ae9c10c5b808c83a977089b4c9e2289a645",
+        "exit": "nonreturning import"
+      }
+    ]
+  },
+  {
+    "index": 98,
+    "source": "libraries/ESP32/examples/DeepSleep/SmoothBlink_ULP_Code/SmoothBlink_ULP_Code.ino",
+    "blob": "789d9fa3dc9046de8bb553156242beeae8110754",
+    "chip": "esp32c3",
+    "extra": [
+      "#define DR_REG_RTCIO_BASE 0x3ff48400",
+      "#define DR_REG_SENS_BASE 0x3ff48800",
+      "#include \"esp32/ulp.h\"",
+      "#undef RTC_SLOW_MEM",
+      "extern uint32_t virtual_rtc[256];",
+      "#define RTC_SLOW_MEM virtual_rtc",
+      "extern \"C\" {esp_err_t rtc_gpio_init(gpio_num_t); esp_err_t rtc_gpio_set_direction(gpio_num_t,int); esp_err_t rtc_gpio_set_level(gpio_num_t,int); int rtc_io_number_get(gpio_num_t);}",
+      "#define ESP_PD_DOMAIN_RTC_PERIPH ((esp_sleep_pd_domain_t)0)"
+    ],
+    "imports": 10,
+    "words": 88,
+    "visited": 60,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "bdfc0416b74132c3592b1d6b5ef3193192c910c8af88c689039082f66562b00d",
+        "translation_sha256": "6da8743d6b8c98eae8690aafa120155af8d4445181c833f37e305614447cba24",
+        "steps": 99,
+        "sketch_words": 88,
+        "trace_sha256": "f81399b4b75050294849ab9218308e1c4c76eb7eb8df1bd2b26dfbeae3bc6e2f",
+        "exit": "nonreturning import"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "c6c6025fbb8407ef44b39132c4a637f47423384a930cf46d10904d2c677d9f26",
+        "translation_sha256": "2294ad09be4bbcf84d02d8f55212dfc7121c46ef879ac8978e9a95f362588fd7",
+        "steps": 99,
+        "sketch_words": 88,
+        "trace_sha256": "17b9d118d817c57c92d5ac9c66bb3a48b78e54070d5847e764e46ab7818d036a",
+        "exit": "nonreturning import"
+      }
+    ]
+  },
+  {
+    "index": 99,
+    "source": "libraries/ESP32/examples/DeepSleep/TimerWakeUp/TimerWakeUp.ino",
+    "blob": "a6e88557b46ff5b2b2544d72fb994b2e939c75fa",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 15,
+    "words": 138,
+    "visited": 114,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "1744b9d1b3354712578d04e2be35066c2c7e2ae5fb1796b1bd5a8bfb8bb9f4ed",
+        "translation_sha256": "e51fb19baa010bb2925fda007280e28334c155fd7ed113fa99189a8de24f6bf7",
+        "steps": 240,
+        "sketch_words": 138,
+        "trace_sha256": "add517deadaa3ead95a58f40ef899ba2a1952e063249e5d8769467276d0e2e35",
+        "exit": "nonreturning import"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "8f4ce939982e3cb62f37b5dc76cd730ce924a0ae11ba34dff6bb61be407dbbc4",
+        "translation_sha256": "71b45d16b5cc156fb1d5f3c7dd128c918f2f7913bb127b0a75d30265e8bf87cf",
+        "steps": 240,
+        "sketch_words": 138,
+        "trace_sha256": "8259d5f82e054dae1e2b7daecf2be5b934c639997095fe203241f19b38e99479",
+        "exit": "nonreturning import"
+      }
+    ]
+  },
+  {
+    "index": 100,
+    "source": "libraries/ESP32/examples/DeepSleep/TouchWakeUp/TouchWakeUp.ino",
+    "blob": "9d2b248ba44def2fe7b45af99f4ac1bc5c34c45c",
+    "chip": "esp32c3",
+    "extra": [
+      "constexpr int T3=3,T7=7;",
+      "extern \"C\" {touch_pad_t esp_sleep_get_touchpad_wakeup_status(); void touchSleepWakeUpEnable(uint8_t,uint32_t);}"
+    ],
+    "imports": 14,
+    "words": 132,
+    "visited": 101,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "c99ce02434e4b3d5146ddc007147ab93e8426486c34bff5beae7c80fcd1b72b7",
+        "translation_sha256": "5505c167b6cf048565bdf993037791db8ec6e55c9340e41553dda9c3b4ed24f8",
+        "steps": 191,
+        "sketch_words": 132,
+        "trace_sha256": "c61af307e6b076177f4a22a111d181a717c27d76d12faa829d38b0c6ed806899",
+        "exit": "nonreturning import"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "9d142feb5278b2c69acf139c000ad0628f8d0c1d38ad84ede1260e27e23d86c6",
+        "translation_sha256": "82cdb2f184d7baafaac29263deb03483e8f005c40ff26c0045577eee219e5705",
+        "steps": 191,
+        "sketch_words": 132,
+        "trace_sha256": "f9f75a718bd4873055941782eff63cf30f44f9315a1c08ad56ffa955c9f389d5",
+        "exit": "nonreturning import"
+      }
+    ]
+  }
+]

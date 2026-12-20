@@ -1,0 +1,2439 @@
+[
+  {
+    "index": 1,
+    "source": "libraries/WebServer/examples/WebServer/WebServer.ino",
+    "blob": "809a95ce1f3b5c254fd9c95ffeeb789ef57133e5",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 76,
+    "words": 1685,
+    "visited": 407,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "a8ef354bc7831059cf1ee88654e97cd22cffafa3d75e118078ac90f95e37ac30",
+        "translation_sha256": "6a4aac0d1aeef5421d13aa28566f6837dd4cb063379a0f86994a303a64398fbe",
+        "steps": 747,
+        "sketch_words": 1685,
+        "trace_sha256": "ccb817c00fec66e60f9dc7d3e5b91351e0520ec69f192bb4c94d192e2528787a",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "9f6554c4e8bcef357ae42b4edfeef6b4cb6896811be085c34eaf801f1378d334",
+        "translation_sha256": "45952fd4b404647db18e9d19559a97ac9f48205722e29db66d475e79bac1fba7",
+        "steps": 747,
+        "sketch_words": 1685,
+        "trace_sha256": "42c17bd18158a08a91c8b6fd3edcfee97ded58f32c49cf7cc3806e967f208097",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 2,
+    "source": "libraries/ESP32/examples/CI/CIBoardsTest/CIBoardsTest.ino",
+    "blob": "748deaa4e995223cefaf9e02e884257b11f617a1",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 17,
+    "words": 121,
+    "visited": 105,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "1acdc9d769891b1717801f7e0e00a91701bdf0c6b6365bdec4ca2e212c28b333",
+        "translation_sha256": "a1e308ae0518bac166b203f007df124d354c2689cd04a314dc07f98342af7b08",
+        "steps": 358,
+        "sketch_words": 121,
+        "trace_sha256": "8549c6a851a69bfa6a2f977c3db3191afd51c1b8bfc89575fa13790933dd5188",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "321749f2b72ed9daee9aa68561697f6f20f76bcd7a6d7934b89cbd777d70fdb4",
+        "translation_sha256": "8eeced7a0ea2dadfa761fd43be8aa49f14289ccd682656453781177e2408ee20",
+        "steps": 358,
+        "sketch_words": 121,
+        "trace_sha256": "04466846b46cf1125b5b7ebc31d0a82da07c5f59c2d8a647b907e14ee4f4584c",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 3,
+    "source": "libraries/ESP32/examples/RMT/RMT_EndOfTransmissionState/RMT_EndOfTransmissionState.ino",
+    "blob": "9497e07d08fcf1b31a0595e97c6a09c761e0c77f",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 8,
+    "words": 95,
+    "visited": 95,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "7a55b53636b7750d368b0650d5a29a1edefc392330c445f3a3b4e981d5333fcc",
+        "translation_sha256": "d55b83dd56a362404dc061ffcfc6dce807a9c813e9b783921f9dc1ab9dcaf02c",
+        "steps": 177,
+        "sketch_words": 95,
+        "trace_sha256": "b78ced88f4bf921803f3bde8e6aafd78116c0e6157aefc83c00bd82f5313efb2",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "ac0ba4b2348c8a9b11e366ba2cab9939e12922dabcc905a75b0e089336279bd4",
+        "translation_sha256": "8d475f27ea857bdd4bcf9ed33485b77e624355966e1fe71fa821f8d235ec9676",
+        "steps": 177,
+        "sketch_words": 95,
+        "trace_sha256": "171ce8b9dbf36af03e0ef49d82bab0fef5e4f8007df59a5d04f477151f213bd2",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 4,
+    "source": "libraries/Insights/examples/MinimalDiagnostics/MinimalDiagnostics.ino",
+    "blob": "0e13e930be8a39330c466b090e238213e9ed231e",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 10,
+    "words": 103,
+    "visited": 95,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "a970db5e48beab819ab4223855d70055596c5b56da11750ba18cb09f39d81e5a",
+        "translation_sha256": "b9b919417d63a2d907d0ecb437005bb04a711f8ef8e511b722e5244433e18b69",
+        "steps": 135,
+        "sketch_words": 103,
+        "trace_sha256": "155514ae4d9184347c7cb8e8c2612cd8d8095ae58c90c4fa8961656b3a43238b",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "e8c3812a829d72899125edff622ee8f2fe36a8ca9049d2bd4803d21e253d6dc5",
+        "translation_sha256": "391e864f0a995bfb4d70aa6c301367102745472edfdd57d7b769a181ac9001a9",
+        "steps": 172,
+        "sketch_words": 103,
+        "trace_sha256": "1a7fd3f31092c1695b8e09ea995c9126adf9e5a5f769228c6b0f350787d70838",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 5,
+    "source": "libraries/BLE/examples/Client/Client.ino",
+    "blob": "ce2eb2ff7d149a7859527a0d72d80d1b86e682d8",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 48,
+    "words": 710,
+    "visited": 117,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "da90ec791b3fad4f4b064009c793f26200588a51c75ee290377caf6bef29d62d",
+        "translation_sha256": "e2d72faf30b1d742ef56f4129100e093e60bff3d12476f5f0515e8b966db7158",
+        "steps": 267,
+        "sketch_words": 710,
+        "trace_sha256": "f23a2176a10d354f56a299fd5637e1e70898b50f8287d7ddae5ea223aaae8f1f",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "e3dcc181e99cde59c24b68a1e8a2593d145eb526a2c51f586e1626a9d9898f77",
+        "translation_sha256": "2d386bcfa7d4e07dde187d2cbf229de9549185cb0eaa904f41c8dbe4e6294b69",
+        "steps": 267,
+        "sketch_words": 710,
+        "trace_sha256": "b06fb4ddd4f554196fa6d43f0324e174fad023e5e19b582644a50f68ee37295a",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 6,
+    "source": "libraries/ESP32/examples/Touch/TouchButtonV2/TouchButtonV2.ino",
+    "blob": "df9b3f4114955b323fb6f9add05f5148dbaa3022",
+    "chip": "esp32c3",
+    "extra": [
+      "constexpr int T1=1,T2=2,T3=3;",
+      "extern \"C\" {void touchAttachInterrupt(uint8_t,void(*)(),uint32_t); bool touchInterruptGetLastStatus(uint8_t); void touchInterruptSetThresholdDirection(bool); uint32_t touchRead(uint8_t);}"
+    ],
+    "imports": 5,
+    "words": 90,
+    "visited": 54,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "b045c1b56e81bf121e36aad677f2386b0879c63dce22ea0d4c11b2ece860deb7",
+        "translation_sha256": "bec1dcbaa31584738e7d395ca304578cc12801ffd567f6b866bc89e6aec307aa",
+        "steps": 118,
+        "sketch_words": 90,
+        "trace_sha256": "5803dec81a85a59c03c8e1778f71f35fcfd24fe37468bd6491039eaf8c3a5c98",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "9497d8619bea0fa976246ee0f355bd654c34efe1257cbcb25b88358d60e6291f",
+        "translation_sha256": "d6355ba7efe93327ac14edaf5e236a7a98ebe0283e6000d24dc7ad6f242dcc40",
+        "steps": 118,
+        "sketch_words": 90,
+        "trace_sha256": "7afee053487997bc00bbbc45eef61c1780255aa3a825268428ff644f8f30b9ce",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 7,
+    "source": "libraries/SPIFFS/examples/SPIFFS_Test/SPIFFS_Test.ino",
+    "blob": "638171e359eb49e520a404e6c0539f5e586292b2",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 23,
+    "words": 753,
+    "visited": 420,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "26f9660ac6e0cbab5f63d30afe375e39f48626b1bf7df6ff9f1131e98cd6e332",
+        "translation_sha256": "4275e1e004bdd1a0ecc8901934ce965a7b623fc9d0c6adde0fde148ad77d7d65",
+        "steps": 74,
+        "sketch_words": 753,
+        "trace_sha256": "1b3b996704d219a3ad6ed3d10ba5523bf27195784bf51ef990effe47bc4f62ec",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "b0ed537b48e88f9bbb852232d9640f8283a3a990a43733ec9953e13cbbe575e3",
+        "translation_sha256": "308dbc7a00942d96c2685e2eddfeb399ae7a705bb93e0842103832fc9a6171e7",
+        "steps": 736,
+        "sketch_words": 753,
+        "trace_sha256": "db45a4ffac9ab3731eab921d80fa6ec17bfdeb75cda3e1a4c668ef5a2849877e",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 8,
+    "source": "libraries/ESP_NOW/examples/ESP_NOW_Network/ESP_NOW_Network.ino",
+    "blob": "d30d6cd40cf3edff1ef099a8325c147075100211",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 28,
+    "words": 1214,
+    "visited": 98,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "0132278ba3efd4730dc6921980b8702a1122066b1f764f95860efeacbfa3001a",
+        "translation_sha256": "90c61e2f323775ce7df036d2f091682f3560965c39bb296759626beb01d73811",
+        "steps": 1224,
+        "sketch_words": 1214,
+        "trace_sha256": "41d3106339de5051b10efb361176962f90051c1d34d01bcca6d5f2d4629eb4af",
+        "exit": "budget"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "b62e3000649227f4b016b5713ec89e2d7f8b24377d21a01537c3b013c0088a20",
+        "translation_sha256": "ff5c490a6d23cc4582df16d742727a6d4a8b72c24e1f325c83bcd3e6dbaa519f",
+        "steps": 1224,
+        "sketch_words": 1214,
+        "trace_sha256": "56ba82a724c0581ca09240bcf9acf14b6fece5a3f3af97ab7dfa45b333f1264d",
+        "exit": "budget"
+      }
+    ]
+  },
+  {
+    "index": 9,
+    "source": "libraries/ESP32/examples/Template/ExampleTemplate/ExampleTemplate.ino",
+    "blob": "6d87de556b0e84e0f09bf8129ecf1829850ec6a2",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 0,
+    "words": 2,
+    "visited": 2,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "ccd77a70239c350601b47d0c2a2a2426d62dd7f4c9713b5d5472130c69b91660",
+        "translation_sha256": "2567cf0a3399b6277bc0330ee3f61eca353f941589b6e529798ae6a2fc954c4e",
+        "steps": 19,
+        "sketch_words": 2,
+        "trace_sha256": "6770ff385fd64e6e6bb7076d3346df75292a4a6e85c6322083afcc6c856e930b",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "071cdc84db0439320f201fe7f2fded96bc34f3e3fb59b5e827e4149b17bb2c22",
+        "translation_sha256": "5fb379c5fd4c0d96321b8a985daa72caa7b18758a11698cd654e966deffe8f7b",
+        "steps": 19,
+        "sketch_words": 2,
+        "trace_sha256": "c1dc2e0b4a4a2e5f4e414948f59c36ecb38387fa7d3ed2e271db7fe66319a881",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 10,
+    "source": "libraries/PPP/examples/PPP_WIFI_BRIDGE/PPP_WIFI_BRIDGE.ino",
+    "blob": "1e3f9f9bb98c79f2d315972e1c1e4e8b9840a1b2",
+    "chip": "esp32c3",
+    "extra": [
+      "#include <Network.h>",
+      "void onEvent(arduino_event_id_t event, arduino_event_info_t info);"
+    ],
+    "imports": 40,
+    "words": 617,
+    "visited": 195,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "6f0d742764faf8d45296587fa85fa55a26d8b7114d8d1ec3e4da59c868b72d18",
+        "translation_sha256": "853cc907c1eb5a7c7cfbed724c87baf7881f8810573c8d8ae8a31b213721cf7d",
+        "steps": 340,
+        "sketch_words": 617,
+        "trace_sha256": "616e1376b6a322b19e5d7694bf1eb9697b6526c14a8ca1dbbfa41be9c67daf42",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "9621c70cf9855807b3516eb5ff293571a36a248ad39a2825228a27bd73286246",
+        "translation_sha256": "db7f02012473043e59b3a064e4de6bffbe045d5aa33139844bd441577e3af22a",
+        "steps": 340,
+        "sketch_words": 617,
+        "trace_sha256": "188294dd961bcab20a071327999f675078d2df611781334ef17f079fca1d7225",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 11,
+    "source": "libraries/SD_MMC/examples/SDMMC_time/SDMMC_time.ino",
+    "blob": "d1e933e4f4b98ff9d42213b01663b239912df5d3",
+    "chip": "esp32p4",
+    "extra": [],
+    "imports": 34,
+    "words": 804,
+    "visited": 167,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "67f7858296ffebccd0108a6b4d061a74daa22916af6a68111283619401f9bce2",
+        "translation_sha256": "ed45a883accad3215376ce1f2f83ad8764ce6e4ebacfbaab64445e28da950190",
+        "steps": 286,
+        "sketch_words": 804,
+        "trace_sha256": "712d289a6510c3c6a5ed780c93604d4acb8ceb0a1be98b150a438749bee18d0a",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "8870f726fe685dcb7337ce738a2ee604852257462035b6928948d610f34d1994",
+        "translation_sha256": "05f30a623fda5451b01ba5ce3ee6fe90f76f3420669da57d7d78e54175ac75d3",
+        "steps": 267,
+        "sketch_words": 804,
+        "trace_sha256": "7c719f76750ee1a3bae6f6dc7dd5706d3a2286c9fc2fef14027df4850620f74a",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 12,
+    "source": "libraries/Zigbee/examples/Zigbee_Thermostat/Zigbee_Thermostat.ino",
+    "blob": "6f5934f791df5a59b9a90e2f5cce11eac1eecd28",
+    "chip": "esp32c6",
+    "extra": [],
+    "imports": 28,
+    "words": 454,
+    "visited": 133,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "11e72c6537a326205f3382350bea82de11b7f16d2d27c8bf86567a4dace2dab9",
+        "translation_sha256": "2874d045aabc808df44a4e6cac309c02cbc9fed3aa4cea21a793e491394645fb",
+        "steps": 446,
+        "sketch_words": 454,
+        "trace_sha256": "66cf1fc2b4b2722e2b0e0f393c1b7d1b0c63ca22f2d903d774efc6ce34f26c7c",
+        "exit": "nonreturning import"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "86109587e2f93c9a4352fe188832f1000fda28637fe70cf36e5e68616c8de8fe",
+        "translation_sha256": "9b4a4da2aaccf4dc4b1c1a5c95ceaa04338c5d945e6c269abbc936c1980b8327",
+        "steps": 1606,
+        "sketch_words": 454,
+        "trace_sha256": "3f8c0b7ae53d695fc117233a4171b931a7681af7064f6d79dcd4c78639dc35c7",
+        "exit": "budget"
+      }
+    ]
+  },
+  {
+    "index": 13,
+    "source": "libraries/USB/examples/ConsumerControl/ConsumerControl.ino",
+    "blob": "11b4d2c6af26ac28f0e501d8048b3e639113ef4b",
+    "chip": "esp32p4",
+    "extra": [],
+    "imports": 7,
+    "words": 48,
+    "visited": 48,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "1e0cac92e374fd6f34a973cd5df6f3979de8d4eb596efa416246e0c2fd0617f5",
+        "translation_sha256": "0bf0f6f79bb8751bbaf5fe7f9ce1319ec2d1448259f49fd00984ac0b398eb9b8",
+        "steps": 128,
+        "sketch_words": 48,
+        "trace_sha256": "70ab577f61901af4277618f9686ae6a2e8f0ac2d18a7a53ebdd23ff14a966e51",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "5b47535020b45e60e8eceddd06f479903f0e3e111fd28281bf092ff05fa702c7",
+        "translation_sha256": "6506f3e7ab4a90a918d3dd65ba76af1286bfe293eaac1f8b720231227286b9c7",
+        "steps": 109,
+        "sketch_words": 48,
+        "trace_sha256": "6ca50ba095f8a735870287ac232336c84a3133561deb92bf455df5b0279b9500",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 14,
+    "source": "libraries/RainMaker/examples/RMakerSwitch/RMakerSwitch.ino",
+    "blob": "21fe9cb064b1672ec00b1024e94fc92abf5277bf",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 32,
+    "words": 328,
+    "visited": 164,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "bace9df893fe31a5773dae767119d7a64169dca8f7b7585d2ba2fb5e1816b150",
+        "translation_sha256": "f6b6b0c09d31cbb1fea83783265da12cc1340ece2b4202d24b92aa90ed29b854",
+        "steps": 1342,
+        "sketch_words": 328,
+        "trace_sha256": "e32fcae4eea62715a761fe48a31fe6866a9bfbf1d898a447e92cc30a511fbb19",
+        "exit": "budget"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "76df69fd56901a2ddc03838f621488676e1ee9006833666c31069fd20d5ac16d",
+        "translation_sha256": "7da5886a8a179215c1b092082fd499f32172295d7ca4af5e830d322bb04b9bbc",
+        "steps": 411,
+        "sketch_words": 328,
+        "trace_sha256": "b6621cc8f0dd9c3c7b9a9b6f9f80cc37d653b062e6df895066790d966eb194c6",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 15,
+    "source": "libraries/TFLiteMicro/examples/hello_world/hello_world.ino",
+    "blob": "90dc91b9383b1d7580816cc4669b057d9205e106",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 19,
+    "words": 351,
+    "visited": 226,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "2653dfb6cf9f95385c82b9f10ea506f95d4ebc0a910086c3d0a52a09fa5fe1fd",
+        "translation_sha256": "d69feb0f3a6aee376915230ae0432c07600adb8c38b0526ef13d2d01a6aa6bcb",
+        "steps": 708,
+        "sketch_words": 351,
+        "trace_sha256": "ab0a349163f53785776565dc89a674a93c4154bf6c8abb0d21722c627d02b2bd",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "035eb049f73993b92014cccf881e5cff30c1241057f9ccad5f3b8ecd889b46fb",
+        "translation_sha256": "ef8dfdbac0da788009c2fdfaa6e7c878c1ec212b813f360d0a217c13c87ef063",
+        "steps": 708,
+        "sketch_words": 351,
+        "trace_sha256": "da1c1c7649a26a0e94de602cbd02916df58ea55ed023791caac441ec10d79222",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 16,
+    "source": "libraries/ESP32/examples/ResetReason/ResetReason/ResetReason.ino",
+    "blob": "0104c6422f2600c15c4653d9c14f1ce0b907cdcf",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 6,
+    "words": 227,
+    "visited": 104,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "8b87b16991808908b6157f37e9d49a6535ee073312abc4a25f215afb8b1122e2",
+        "translation_sha256": "0802f56d8765688038635be771cf5f609f727f6f733b7dc39f33cc1d729cdae8",
+        "steps": 228,
+        "sketch_words": 227,
+        "trace_sha256": "c70e221ed75e8176cb2977c1f586ca3f0518e0e7da9ac3fa491641937e9960b3",
+        "exit": "nonreturning import"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "6f08ff617ad6ba4f543221a0531e3f10bfbb5231d2ab8abaa8526f49e45aff65",
+        "translation_sha256": "a3aed9b1a7ff92656ebea83a04803795888bb944321014ae2588ed376823eca1",
+        "steps": 228,
+        "sketch_words": 227,
+        "trace_sha256": "7af4fd45b64ed7503b589ab34f50fcb31f4745d2eeb9804d653ad946407ff970",
+        "exit": "nonreturning import"
+      }
+    ]
+  },
+  {
+    "index": 17,
+    "source": "libraries/BluetoothSerial/examples/bt_remove_paired_devices/bt_remove_paired_devices.ino",
+    "blob": "6f301bd28ba6f556fb4fd13c52a6d0af996f4f2b",
+    "chip": "esp32c3",
+    "extra": [
+      "#define CONFIG_BT_SPP_ENABLED 1"
+    ],
+    "imports": 17,
+    "words": 199,
+    "visited": 93,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "3c240cf406a4d933de5271252e91cfc0dbf3e006de8982cbc7643c2e3b07c666",
+        "translation_sha256": "0a7865f07d388c46cac6395274c2d68b71ec094ea5636876cf09d36c2ccd4592",
+        "steps": 173,
+        "sketch_words": 199,
+        "trace_sha256": "77ee819218923a2d8191e000415ad3449f4685d13d6352a651b1f4740b69874a",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "dfa101bd57bf3828232af6ef2f23bb524b3c13d6eb4b2bd782a34b98b57f696a",
+        "translation_sha256": "7bdb14f4d98be34fc123ddd24276a347b6176ca1e6208e48cf9e45b822e28603",
+        "steps": 173,
+        "sketch_words": 199,
+        "trace_sha256": "661cec69e4ba6707bb103a0e2972aca0271029208d191491740d8c7df6987755",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 18,
+    "source": "libraries/ESP32/examples/AnalogOut/LEDCGammaFade/LEDCGammaFade.ino",
+    "blob": "4ca6c136ddf6f00fe908ecc729662befd64af3a0",
+    "chip": "esp32c6",
+    "extra": [],
+    "imports": 7,
+    "words": 187,
+    "visited": 115,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "055dee7951b731dc75bdbc43d76f8da8903508367ba63d7f1f1fee96ea6ebbf2",
+        "translation_sha256": "98db566a9babe07cbc1a5c40452ba6b4fa20e7a20a2b9fc9479341f532d786b6",
+        "steps": 218,
+        "sketch_words": 187,
+        "trace_sha256": "8ebfd27a9854913b18c37e62dde9d80c549c79d9ca2487691b87a0af69e938b2",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "b0ac4b9c900cf2c5fdc7a9c2aa8d4abceb54ae447fa869010d3847e36b1d9cc2",
+        "translation_sha256": "521554e59f161bb618ba7675a1c7063acd0b38e6cf5eff33b77de1ded1ccd1d8",
+        "steps": 218,
+        "sketch_words": 187,
+        "trace_sha256": "46650937b3f8a36f165b2c20422260069982f287960ed704679e5df26912868d",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 19,
+    "source": "libraries/WiFi/examples/WiFiClient/WiFiClient.ino",
+    "blob": "b4c88244c261375b76e298bec5c86df686303d30",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 26,
+    "words": 381,
+    "visited": 344,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "be7b672c1d387b02f42a791e2c407c834faee8cfbc43cdf5b6920b64b523ebe3",
+        "translation_sha256": "a2628bf66ecee43ba4e29a60b1ba315d2521122715fe66f9111040d678cb17c1",
+        "steps": 581,
+        "sketch_words": 381,
+        "trace_sha256": "548c5ec83acf21f3e45627573a5d7c8f46d666762c07efd45af8f94a506b7591",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "000ffaa33be2fae60ef481fa1a9bef08c2c7614fdc682c48ef3401b88b47769a",
+        "translation_sha256": "3b030be070597dfcfb00be18c5bc58e8ec1b733564785efc8a1f6e0fe346697b",
+        "steps": 1349,
+        "sketch_words": 381,
+        "trace_sha256": "6aa5815da52a592fa0ffb29ecacc2f96a5910b51d587331fb72de4b59eaece40",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 20,
+    "source": "libraries/LittleFS/examples/LITTLEFS_time/LITTLEFS_time.ino",
+    "blob": "f169ac24954190f265f327a5d4eddfb249876bdf",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 32,
+    "words": 818,
+    "visited": 502,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "6f783609db43794de3afed0534b4412c2905edce91def03458ae26cf5331db5c",
+        "translation_sha256": "ee382f0ab645786f3f3026fa8d130bd54860ce5e7937db684256b59727ab6a87",
+        "steps": 256,
+        "sketch_words": 818,
+        "trace_sha256": "09a2f8de2287fc291d6d843c683c0228b66a531f6324302d26f57fcc4c8b9b16",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "5eaf08ffb2c9dbbbe94b43f8ea91a9f1028f8fe629ffff56d457d8f047d0cb29",
+        "translation_sha256": "dc01f8b8d8fc0deb49d4065202ca8806330e112ebddbad72b475ffea1e8f6d23",
+        "steps": 1135,
+        "sketch_words": 818,
+        "trace_sha256": "18005fdd5064b8c7e914b2d064cb7207de5463f6fc8c72fc5383a468c92f2b53",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 21,
+    "source": "libraries/HTTPClient/examples/Authorization/Authorization.ino",
+    "blob": "02bf9ae93c765c935179f184095fc05ee18cc735",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 20,
+    "words": 164,
+    "visited": 94,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "4934acc79d27e3de82414ec129eb7d55759dbcd599dc9e40d9c194ed5ebfe5e4",
+        "translation_sha256": "8fafb2f07794f82aa848455bc700a092fcc50ad586579efb8b7d0abd003d3b53",
+        "steps": 290,
+        "sketch_words": 164,
+        "trace_sha256": "09fe28e545aefd73bfc1000c8eebc6607c5244cb75fda7743c9d6d6e9a099c38",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "ae127c9731674045b4f4a12c9b44c376bfa726ecf90357148c911585697188f6",
+        "translation_sha256": "150c5e7fa1aab2198da72ce798e352f2292e84b82fdc3cbb2554026acfb7f143",
+        "steps": 290,
+        "sketch_words": 164,
+        "trace_sha256": "15aeb7c6804c4237a997f0ad693de96a1b2c6b52e3619ce32637ac410f0a0574",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 22,
+    "source": "libraries/Update/examples/AWS_S3_OTA_Update/AWS_S3_OTA_Update.ino",
+    "blob": "08c0a5a9ff07c74a8f1e4afc29cef3e719fd251b",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 38,
+    "words": 791,
+    "visited": 383,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "29c82eea9a026b17f9b753521ecb81e81b5b8bfa8966c508d9c50c8840cd2fed",
+        "translation_sha256": "168d4c42684c226ad788fc36d016ceecbc161be459d73eb34c78fdacd664c975",
+        "steps": 591,
+        "sketch_words": 791,
+        "trace_sha256": "e4652a276af0bdc918dc30d9309644ee6ef4ff918460e31eb28404cc26302ed8",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "3384ee43329176b2d1795c90b97d209dd20d4aad37427bd8558041b928ebcb1d",
+        "translation_sha256": "24ca485564dbdd844018e4227bf2e2f497562d303a4853e0321e4e266d61b8d2",
+        "steps": 621,
+        "sketch_words": 791,
+        "trace_sha256": "d10f94b9ef15a9cb7a510ba0cb630c074ba92a1915f6b4745c1824196245ac53",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 23,
+    "source": "libraries/ESP32/examples/FreeRTOS/Queue/Queue.ino",
+    "blob": "1ddecea30dc1f58d0110302b1d2506b3623b001f",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 11,
+    "words": 164,
+    "visited": 35,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "730a55da0e3433a831b775285b2a6e65eb74fae063d1e2349eb7234cb61669e7",
+        "translation_sha256": "14fadc547a3fecbd5a84bd8a47bdda849c42af03beea7be982237dbd8f272865",
+        "steps": 1178,
+        "sketch_words": 164,
+        "trace_sha256": "f968d4d458b6ee4a7580c10311042b0c1ef43ff8121c0405b243549f5058ff3a",
+        "exit": "budget"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "766ec4975d387ad2e475531a68bc87470e9756703fabcaffba43186a94a992b5",
+        "translation_sha256": "23b3d4af8265543dec5614362ff6d23d5b1e9dd024cc4a65c740108345cc348c",
+        "steps": 1178,
+        "sketch_words": 164,
+        "trace_sha256": "1a6f11978c40ed396fa44bf6dd3ad1449ab1a131ba804ca5f1009a72c4ed920e",
+        "exit": "budget"
+      }
+    ]
+  },
+  {
+    "index": 24,
+    "source": "libraries/ESP32/examples/Utilities/HEXBuilder/HEXBuilder.ino",
+    "blob": "f580a763b5483a2814830790bbab69bf3a77e4d6",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 13,
+    "words": 187,
+    "visited": 166,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "187a61c1cc48c6efd5384fd0d0d3a2cc537294423bc5ca8ea9c74e5080500842",
+        "translation_sha256": "62ebc9311e6bd2a43371576e7c2723c0f891287c083feb916ec9c85e799e89de",
+        "steps": 668,
+        "sketch_words": 187,
+        "trace_sha256": "e9204b6a6b79a067c3fe13fdd8c770be0392513d1832d77024f5369b2d4b15c0",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "8ab7c27068aa7b6cdb2b33275ec396468c7445a047b46259dad13f0984f49fab",
+        "translation_sha256": "e579de73e33f374da16f161c18f9553110ee893517cd4f9e082946cec89de9f3",
+        "steps": 668,
+        "sketch_words": 187,
+        "trace_sha256": "be50290e856013106b2b65f5db97fd2836f9795c2680070cc3ce28284d5141f2",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 25,
+    "source": "libraries/SD/examples/SD_time/SD_time.ino",
+    "blob": "cc65d21ae20f37ceba326c4df4d866c4f9a715cf",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 34,
+    "words": 790,
+    "visited": 153,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "2f2b0dfe57c9967f32f77f48aa49f64918879a4b5c85f68e3fb1da56f38db664",
+        "translation_sha256": "acd24f13f62d30ae2f6c5ba45c18300709d501d5d9ec71e725eba8abfdeefae7",
+        "steps": 257,
+        "sketch_words": 790,
+        "trace_sha256": "76ddbfd02d6172846d5cdb4527b3569849e871900f6bf87e2c497827fecf6e1f",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "a3532e7e9a5e2466e17d12f635c6563ad1355ffc560348b0368562bfb1f99c16",
+        "translation_sha256": "dd656eca7d9cfa019122b68e8c5f3274449820fc8e888a35dc993602983ced66",
+        "steps": 268,
+        "sketch_words": 790,
+        "trace_sha256": "63740084f643e581e12765ee946342a120f842f9c39a3640808621b3e09a37d5",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 26,
+    "source": "libraries/OpenThread/examples/CLI/SimpleNode/SimpleNode.ino",
+    "blob": "d17b692cc740cb85b9e88180fac653d4e3cc3255",
+    "chip": "esp32c6",
+    "extra": [],
+    "imports": 8,
+    "words": 52,
+    "visited": 52,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "6e28ebe62c8ac58f682f164a7e6eda96101d53a30a0c772328443780ef74a37a",
+        "translation_sha256": "8653117e886a8a99c8d41fe688824251f22c14df17a94c1a1e09f0344a1543b3",
+        "steps": 150,
+        "sketch_words": 52,
+        "trace_sha256": "8118c6ae7991f973ad529ba1fe4e414d5ff61628092cc751cc2daff104328dcf",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "cfc8bd668101da2a42f8c795762a2e7d329199a4669e9e16c6af546d6b40fd3b",
+        "translation_sha256": "7f48cf5e00fe468c1ac9dd46412a0dab861481f29c5cb8f2e6c7f50a464beeda",
+        "steps": 150,
+        "sketch_words": 52,
+        "trace_sha256": "943e70e494e5cb2967ff16cc151095db0133d374a259d43505d3ae114798ee91",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 27,
+    "source": "libraries/Matter/examples/MatterSmartButon/MatterSmartButon.ino",
+    "blob": "f8da970595da76009aed6d32e257bcc935591321",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 21,
+    "words": 278,
+    "visited": 187,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "d59ddf79836fe0ba14723c0f988b6d921f8bfff49f584c1720fcd73cd5669518",
+        "translation_sha256": "2a42a25cb42c2b2bcb254a400b14cdefa692ea3c89016aa882b300555ef7e936",
+        "steps": 1382,
+        "sketch_words": 278,
+        "trace_sha256": "685b2e96900f68211095739d2cb55606f5e497578dba6192e69bb706ee23cf8e",
+        "exit": "budget"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "2bde544dd927086ec3c3a8a2cc7b3dd057b4a26b42a1563f8e640f0e18ab63d1",
+        "translation_sha256": "14519250cd3f3d07628442e68ec84ef372b63811d838145f89b42f538a1e777b",
+        "steps": 1382,
+        "sketch_words": 278,
+        "trace_sha256": "28a9a7850de0f4ecc6b5f193ddff72279803c01ab4bd218ef3846002573d7599",
+        "exit": "budget"
+      }
+    ]
+  },
+  {
+    "index": 28,
+    "source": "libraries/ESP_SR/examples/Basic/Basic.ino",
+    "blob": "30aab69d79b6eea12e9902588744308c0363f550",
+    "chip": "esp32c3",
+    "extra": [
+      "#define CONFIG_IDF_TARGET_ESP32S3 1",
+      "#define CONFIG_USE_MULTINET 1"
+    ],
+    "imports": 13,
+    "words": 182,
+    "visited": 93,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "8d3ea1053db393ed4e5a38ef28712b0fb66c17eca6f046be54dbf20857481650",
+        "translation_sha256": "e228d7b7065eb02315cafedaa4a14b4aeff22b148a389f67cdabe321be91bb84",
+        "steps": 175,
+        "sketch_words": 182,
+        "trace_sha256": "c790cf80fc0b721e4f6ae77e860047d887e5a836437f2456599c870169446d57",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "2b80d04705fc09e36fa3c1a1a8d1890788de2a0368892c2213baf18d2ea3862f",
+        "translation_sha256": "ae989ede9c1f863c906e4d85534a52f4dc00583269529bcc31573821b4139117",
+        "steps": 175,
+        "sketch_words": 182,
+        "trace_sha256": "f8154143bf9955225981eff6cfd9229b21e15746b68d2a349db2538e6d6c0056",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 29,
+    "source": "libraries/ESP32/examples/Camera/CameraWebServer/CameraWebServer.ino",
+    "blob": "83733d4b5cffb65282a5fadec3e5ec451d74a562",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 18,
+    "words": 205,
+    "visited": 181,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "4c388318153818f8f470b4895cc01738988685b6489bccfa0bb03691177b08ba",
+        "translation_sha256": "9ccd916235faa211bfc31fda77aac94e6a4e73d72d40a7c8d190d456465181a8",
+        "steps": 311,
+        "sketch_words": 205,
+        "trace_sha256": "4741a3eee113528666f18a10657b2a132ac2ad4fb3e0e786e159cc868200f9d9",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "949eac20cfda6ac16f713d862d5e568c99fde0113c6c8a401b7a27c7377003d6",
+        "translation_sha256": "b8ad9ac5690a80ba1430243094b8c3d4e3e0440aea8e4ea9260bc19ab98d5fd2",
+        "steps": 178,
+        "sketch_words": 205,
+        "trace_sha256": "1a1b8efdc31f7eb61df823f57df90999be6a2ef205cb58f6824598508be5c94f",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 30,
+    "source": "libraries/ESP32/examples/Serial/onReceiveExample/onReceiveExample.ino",
+    "blob": "17d800b3b39b686824f04131fc1bdd66d0ca3f9c",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 16,
+    "words": 181,
+    "visited": 103,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "069c0ec121b8559cc0da85c0ca6548c2c6868a2af4fa705d455cc9db0f59f032",
+        "translation_sha256": "b350708615bcc85b0029bd9dc6f7de10738208cd521cc43f1fd859c194464682",
+        "steps": 194,
+        "sketch_words": 181,
+        "trace_sha256": "b1c1a644ed718f11f70b63c5c95a61914996735c0b453bf3a2e847791e15fa10",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "668a4564b400bf4546324c3d6a440ca417dddc5f7ac3dc0f22c0a1940e6c8392",
+        "translation_sha256": "d551a3ea48e2fefdb38227d3bd6dddf113c9d800cf90f073ac0ef86d2e3f7015",
+        "steps": 194,
+        "sketch_words": 181,
+        "trace_sha256": "d3ff75cc55049a7810556c075af3bf3187172d34cc3f62a704140badee4b98ef",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 31,
+    "source": "libraries/WebServer/examples/SimpleAuthentification/SimpleAuthentification.ino",
+    "blob": "210429225a13c5213ebc2b10d0443645e9ae5865",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 43,
+    "words": 1073,
+    "visited": 242,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "0029ce21c4f3bd747a1edc8cc3c0fa24e98604a53c47a6dcb662f61d7485a2c2",
+        "translation_sha256": "92bb239c3d87186735805de2dac7e75db0fe01422fed74b7fdd17a02dca93598",
+        "steps": 464,
+        "sketch_words": 1073,
+        "trace_sha256": "bc4a7d5d27282d1123c08ddad869ca1c841f186acd5961cb5ed9fc22f7d90417",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "919168a8ef03b44f909be0cc824d734b91c4ddca4e177fb6a99159327e06abe3",
+        "translation_sha256": "0cec30393ac6316782d97dbe4f52861d3e64e8184ab1bc693a55ec922481485e",
+        "steps": 464,
+        "sketch_words": 1073,
+        "trace_sha256": "836a37f9ff01925f19a25a4ea3f0d7a1c6cab765dceb7cede8e8005295209530",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 32,
+    "source": "libraries/ESP32/examples/RMT/RMT_LED_Blink/RMT_LED_Blink.ino",
+    "blob": "1cdd2224ea53b44e8025b373fb3102c7129130dc",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 9,
+    "words": 500,
+    "visited": 142,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "c3181b0ea46afcaf0662d609193ff7235f8081416419a788e3accbfdbc666063",
+        "translation_sha256": "038a4cbba3fa820ac0c72cfdf81f23caf2cfda7aadf4c8a5faa6a277b9c40826",
+        "steps": 1231,
+        "sketch_words": 500,
+        "trace_sha256": "337409379fb1404a697cdd982c25fc6c3f8f7a09d8c330245ae74b59251bd531",
+        "exit": "budget"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "01d0961a04aa52c51b553cf9467524ff446ee1fac19670769dee3a93e226d9fc",
+        "translation_sha256": "5b18f118fcc54b14626a60952b536fc43582b695fb61dafb5bc0d5b1f497f18b",
+        "steps": 1231,
+        "sketch_words": 500,
+        "trace_sha256": "b7f481d579e1bfb89bd58306dc4a96bffcd8cfc829951ffaac95a464ddbc9b51",
+        "exit": "budget"
+      }
+    ]
+  },
+  {
+    "index": 33,
+    "source": "libraries/Insights/examples/DiagnosticsSmokeTest/DiagnosticsSmokeTest.ino",
+    "blob": "7102dfb19af6c8d656772641e12d8d0bae8db3df",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 17,
+    "words": 192,
+    "visited": 132,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "9e93bf2e5d4585cc05e2647619cfe535fbc8685a2b134703df34a2dcb0b440da",
+        "translation_sha256": "98c4855fbad6210665f0010ad622c0829c76912ab3366d0172023f3986543cd1",
+        "steps": 161,
+        "sketch_words": 192,
+        "trace_sha256": "e952d0d2ce4e8165f3cc8c04ceb3a879e927bb4c289b1f093b1d0311ae78905d",
+        "exit": "nonreturning import"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "3ad3454f117cea0766bc49dbde27d19cd81f4e1d95a65d5f0cf50ffbc20d27c0",
+        "translation_sha256": "666dcee8e83e2f3f99e991be212f2e026317763959b9e7a32f5bf7006555592f",
+        "steps": 213,
+        "sketch_words": 192,
+        "trace_sha256": "13dc4d7968b0146d201acebfc7105d1a9068c888c1758f206e0dccf500ff4bcb",
+        "exit": "nonreturning import"
+      }
+    ]
+  },
+  {
+    "index": 34,
+    "source": "libraries/BLE/examples/BLE5_multi_advertising/BLE5_multi_advertising.ino",
+    "blob": "c4d614786b0431b0d0ac8fd393f42b107964e76f",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 14,
+    "words": 174,
+    "visited": 173,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "0e428f72977100ef6a48f259e91c3e576d2edb7154377f48d880a6f2b94a8bf9",
+        "translation_sha256": "ff2a5cebc5669f23fd265b72215d86e253493aac1d470d340968e8e24a18c09a",
+        "steps": 340,
+        "sketch_words": 174,
+        "trace_sha256": "2a52040324244fe250f7efbcab4720ff7e82763ffdf06f6c3361685c1a5e5a1a",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "02bdafa19cc0ddc4596a2632cf3620e9b347074532cf063dad214b89f018daec",
+        "translation_sha256": "760f0290ba2a379d44a940ea65565fc076c9e07b30a0afc58fca44adbdfa697a",
+        "steps": 340,
+        "sketch_words": 174,
+        "trace_sha256": "17b5c1bb242d1e2fe5ae943b4060bcb8b0c45e4b704d3c94c6fede024c40c167",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 35,
+    "source": "libraries/ESP32/examples/Touch/TouchButton/TouchButton.ino",
+    "blob": "43f3bc3659274976818f40b4ba7082fb9d1023b9",
+    "chip": "esp32c3",
+    "extra": [
+      "constexpr int T1=1,T2=2,T3=3;",
+      "extern \"C\" {void touchAttachInterrupt(uint8_t,void(*)(),uint32_t); bool touchInterruptGetLastStatus(uint8_t); void touchInterruptSetThresholdDirection(bool); uint32_t touchRead(uint8_t);}"
+    ],
+    "imports": 7,
+    "words": 87,
+    "visited": 63,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "98efe3b409351e47734d0dffc963e457b44013882e8ad57ccd2ae35c633efc05",
+        "translation_sha256": "f69494776d172c102d210155cb82d5046d629504914c0b4acb7776a3f7a399e5",
+        "steps": 158,
+        "sketch_words": 87,
+        "trace_sha256": "7036a8fe1b95f23edd7ca3d7aca9ea06a8fadd875fdf3829287f499ee1a2fb3a",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "006be6bbcc5914fb0e0d6cd8b572bcee55132834e00779509fe8396e6fe4ee9e",
+        "translation_sha256": "63f98bfaa476bb37ff4f8dc65a47312dc30a4806fe6a76d091b2613be4e4a173",
+        "steps": 158,
+        "sketch_words": 87,
+        "trace_sha256": "6455f5d3e653f9bdb45481c268d15fa258593250852d4b3074a4973766c3e6aa",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 36,
+    "source": "libraries/SPIFFS/examples/SPIFFS_time/SPIFFS_time.ino",
+    "blob": "78a66a94e75d94c1e36bde345f7a7bddb29be018",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 32,
+    "words": 742,
+    "visited": 426,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "ae4417e23602e0a24a13d10ff5e1386285fd54f159f400c15b9293e419070bff",
+        "translation_sha256": "42e03b2ac58a23a715290a82676c343e7ad01880e4c2ae188ada1b1b6f5d2806",
+        "steps": 253,
+        "sketch_words": 742,
+        "trace_sha256": "97853b1ceed9905d402dcfc4058d99178e051594e6d6f41c3b5b9178df9d4dba",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "eef69cdf714cbaf576711bf90df16809c64cc9641a43ed0b457e0e79dbde5dcc",
+        "translation_sha256": "a0652fe9cfd762f1c73bc0b57c00515db54ce45170f65fc1822251a252290f3c",
+        "steps": 736,
+        "sketch_words": 742,
+        "trace_sha256": "808968c3e438ae7bab1f11d53162d482888b0ec056b5812fb531aeb16ea58c75",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 37,
+    "source": "libraries/PPP/examples/PPP_Basic/PPP_Basic.ino",
+    "blob": "1b5776d18ed46bd5d16c79dca06ddc311cde1e55",
+    "chip": "esp32c3",
+    "extra": [
+      "#include <Network.h>",
+      "void onEvent(arduino_event_id_t event, arduino_event_info_t info);"
+    ],
+    "imports": 38,
+    "words": 463,
+    "visited": 309,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "c997984650e525fb188b3332880d46b10593bee77b3b5203f25304353d09562f",
+        "translation_sha256": "4c7f5e8939c7ceccfc31fa6dc5d68c209807dcafb6768ae20183ffc4dc437ad6",
+        "steps": 1257,
+        "sketch_words": 463,
+        "trace_sha256": "007c110bfecca709eb302579a601119c3b5cf5ae22a03df2d455f3258b010ccb",
+        "exit": "budget"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "1437b205233e35045133aef7401bda198fa5b529949166b0b2bb3bab5f39fa64",
+        "translation_sha256": "c12004822245a23496f3f76fb3f7c4426f88e48c00e1fea29c743ba4f4c2c30c",
+        "steps": 1257,
+        "sketch_words": 463,
+        "trace_sha256": "e96c3f07b037db1336c30080016c8167aba8bc24c7946294131f44c59e5af586",
+        "exit": "budget"
+      }
+    ]
+  },
+  {
+    "index": 38,
+    "source": "libraries/SD_MMC/examples/SD2USBMSC/SD2USBMSC.ino",
+    "blob": "d379e409960ec0b8242e9e28ef691957f42c5113",
+    "chip": "esp32p4",
+    "extra": [],
+    "imports": 23,
+    "words": 325,
+    "visited": 185,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "6403e334dcd0ba0e00e6938e8cf8ce1382747e73bf8372d2ed8961fea270766e",
+        "translation_sha256": "736284c3e5da9ee92c6cc91958100963053d91d6eb10720a623f227740ad1ff6",
+        "steps": 161,
+        "sketch_words": 325,
+        "trace_sha256": "b3994eed6d941249a015169fa179810d1d2d63ef65eafa69d449ea30dadabcf6",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "f9a65decc850b2d4bdbbfaed6c9b66fcccc0775b7c4e27236815310542eed5ee",
+        "translation_sha256": "0f2d2c51dc4a1b267298bc6a48f85920093472ed554260d462bbba0c729ee001",
+        "steps": 339,
+        "sketch_words": 325,
+        "trace_sha256": "e590373c0d7dee5c97d9d06c9dc2634a0785f45f47de4895183798b628e066e6",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 39,
+    "source": "libraries/Zigbee/examples/Zigbee_Color_Dimmable_Light/Zigbee_Color_Dimmable_Light.ino",
+    "blob": "e84720d4863a65ebc702927ca01bba1b57810509",
+    "chip": "esp32c6",
+    "extra": [],
+    "imports": 24,
+    "words": 292,
+    "visited": 111,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "06a846b470ac670a45f9483383d9f9512529f012d3e638d786bb94bdcc46d718",
+        "translation_sha256": "b925dedb7d400496be0320ecb2e71c1088742e1e24ed7a7c60d526036785ec03",
+        "steps": 168,
+        "sketch_words": 292,
+        "trace_sha256": "d8d9bc2c014b5ec2500eeed14cd83e506a22d22da8c5bbf885fb8445c556eb72",
+        "exit": "nonreturning import"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "6f4537ef04761f2d902b7a8cf860e891205a0bab560fa6d78584f7351e2fecb5",
+        "translation_sha256": "88975a48795a4432f93eb912c36b83e8a99623a977b8682f56c11f04a41aaf75",
+        "steps": 1387,
+        "sketch_words": 292,
+        "trace_sha256": "f7ca42ee2f3e264f42bb59e9f30b6fb6d0ded8278659865ff05606862bb0234c",
+        "exit": "budget"
+      }
+    ]
+  },
+  {
+    "index": 40,
+    "source": "libraries/USB/examples/USBVendor/USBVendor.ino",
+    "blob": "43a6a66ea37b5b9f08210af7a82803a8ef3e154f",
+    "chip": "esp32p4",
+    "extra": [],
+    "imports": 25,
+    "words": 414,
+    "visited": 124,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "b64010297a44fb66c60e5a736a35f48a9f98929b76a2758a5050633dce88be2c",
+        "translation_sha256": "2a760bf899c3465631be6a17187a8a406807e1ba403406b8461e8d5cd32dd56c",
+        "steps": 272,
+        "sketch_words": 414,
+        "trace_sha256": "c542eb4e3a1a89a6bcf84bf37b088004ae5b7fdd59f0602c3474f689c35cb7a2",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "d2db3d7ee16f1d1286f9cbc4fcba9e7de2056e2b08991a4aa165401fb5ab7f51",
+        "translation_sha256": "b166cec6709316e2981e8052d92c2f75659cce9acbe6677bbbfa9cd03d76cedb",
+        "steps": 234,
+        "sketch_words": 414,
+        "trace_sha256": "426f98f6c5ff10b51f9ffb3a018cc3408f2802f8489c77eb71924801e906d7b7",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 41,
+    "source": "libraries/RainMaker/examples/RMakerSonoffDualR3/RMakerSonoffDualR3.ino",
+    "blob": "014da25c8f6a5eed992b872fe0b82423eb17c2bd",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 33,
+    "words": 582,
+    "visited": 282,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "cdbc6fde5225d00072384f3e85f349f2f35bb26a12f07f4ff2e18b0ac492ad67",
+        "translation_sha256": "5ba5b4ea8c13f15f27a8529a5f7ddf224f87c7d355e69ede9de7b5c85a4c5e43",
+        "steps": 1525,
+        "sketch_words": 582,
+        "trace_sha256": "5ba49d1f32561a7ef1d61ada6974ba5fe2364fb151d0257be084428075a6664f",
+        "exit": "budget"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "6127b2d9113b668d4d43f885229b3f35876323660964aaf9e579365c7c00ab5a",
+        "translation_sha256": "ec4636776db75e596f9e27e1b7b7ddd517e60b2056520366ed84e0b366ce5c09",
+        "steps": 783,
+        "sketch_words": 582,
+        "trace_sha256": "82760500e3761b39473417208e5bf5919a502c184259fff109e6c9cb962019cc",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 42,
+    "source": "libraries/BluetoothSerial/examples/SerialToSerialBT_SSP/SerialToSerialBT_SSP.ino",
+    "blob": "e5d05eed14ed1aa581a897c6d1073e7cd3b06f64",
+    "chip": "esp32c3",
+    "extra": [
+      "#define CONFIG_BT_SPP_ENABLED 1"
+    ],
+    "imports": 31,
+    "words": 473,
+    "visited": 163,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "154fc8ddbd7b1a080947e62bb60b90c49a751e7c4010c53920720cc48ab4a1fd",
+        "translation_sha256": "1c5443b643094aceefca87d3a83c48c2cee680efb8c372b834390251ea2be7f4",
+        "steps": 283,
+        "sketch_words": 473,
+        "trace_sha256": "8e7280bf972bab3c0e8a407c9ee82dc401eba90f055740c4f477643036cc9f62",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "0cb494ddc86725ca1f980ad255c9bf60c089142c453305fb057fc2880488c039",
+        "translation_sha256": "a4d8058d2067dd2f524f7a245b9184dcbdc0a91173b47e4adc71e0ea9244da0c",
+        "steps": 283,
+        "sketch_words": 473,
+        "trace_sha256": "cf169ede1f95151a51f86149656379615b18783b82a8440c16e5e1f4a2d9ea38",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 43,
+    "source": "libraries/WiFi/examples/WiFiClientEvents/WiFiClientEvents.ino",
+    "blob": "41b2fd0177b53a5a62342802daf0d4032104d9ea",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 15,
+    "words": 380,
+    "visited": 127,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "9428cdd3554b9b029b16ab6df377c8e15f1404f8bce5835adc6528947a375884",
+        "translation_sha256": "f7ac0290c0f16a580dd0fcffc0d517b6058c059caaab5aba26fa02cdd8433d1b",
+        "steps": 221,
+        "sketch_words": 380,
+        "trace_sha256": "1a954b0569102b7ba6cdc328c3d29bb23f21e99a14af4945342189fea0fe81c0",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "50833e5e54c1995f88cc67d1a8a2be4d11971e1a3d2b509f0e836cc89b4a1a64",
+        "translation_sha256": "f56eda56d08012623cdb9cfd4fa51e40e2083fc03b86dd631e9297ed01682001",
+        "steps": 221,
+        "sketch_words": 380,
+        "trace_sha256": "d90793e95ec02392e9a3ec68c79db46be9ec6ed4316a3faeaa97c2d1f973e659",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 44,
+    "source": "libraries/LittleFS/examples/LITTLEFS_test/LITTLEFS_test.ino",
+    "blob": "f3d0ec60501d6e4111337790b50bca9bc597ebf3",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 30,
+    "words": 1055,
+    "visited": 634,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "c5fa6045707986fd22b5dafdee33ec2adb7804750791b6a9f8dd3b10a1550878",
+        "translation_sha256": "fa43f47400edd04d41607174bc5f78a618439cc4c08c48474ab08b5910f33ce3",
+        "steps": 77,
+        "sketch_words": 1055,
+        "trace_sha256": "b84d2cc60e8b4e349acd9c4f91893a8fbfe2a767b4439c20770bcd76dd30e8ad",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "c0fa7081ee40bef8bd0d4a4fc448797680c2daff97e92b03858e272d49b4ada5",
+        "translation_sha256": "83f838fe22a13a54f666ac674f68666265638c49fb756ee588ca6e8379eaffea",
+        "steps": 1425,
+        "sketch_words": 1055,
+        "trace_sha256": "73cd9469912d01252c4973fb738452b558c5252a1be8ff88ad2dd339cadaee3b",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 45,
+    "source": "libraries/HTTPClient/examples/HTTPClientEnterprise/HTTPClientEnterprise.ino",
+    "blob": "d8b66ac19d9bf30b7d2dad52905d9249d019e48f",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 27,
+    "words": 274,
+    "visited": 212,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "b99dc926b64411d8cda01bb2bae5c2798d50a2dd7b9521db0fe1389a84b593e3",
+        "translation_sha256": "9af851f888c65c4335a58ad6055bfaaa6a3d38428b884103d7dbd48a02a820f6",
+        "steps": 594,
+        "sketch_words": 274,
+        "trace_sha256": "d80295df12122209451a0cb024771850cdde7290fa6cad1f48d8efc72c5f8906",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "fe0328df628ab25da88a5c091a501088c152c4afc4add907d2b1e2ec2d71fb32",
+        "translation_sha256": "0cfae86d7d882c6430c50c3bda4f4043b473687caccf3f6ee900ea01bac4e1d1",
+        "steps": 594,
+        "sketch_words": 274,
+        "trace_sha256": "e839f88a9b3d355354e8af6902a2b38415d5f1a387c1a4b56d43d454cc5092f7",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 46,
+    "source": "libraries/Update/examples/SD_Update/SD_Update.ino",
+    "blob": "8b2451ae88ca109dce438383acfa3441b9743f30",
+    "chip": "esp32c3",
+    "extra": [
+      "void rebootEspWithReason(String reason);"
+    ],
+    "imports": 25,
+    "words": 366,
+    "visited": 73,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "bb55bdb7266f8f7729d41fe7f5ba20074f3cf0c5e5fba2f179a66dfe6410e22e",
+        "translation_sha256": "2255776fc75a1d34dfba5eec4f90580a3267b55a24a0505207ae8a5f4ff5b16c",
+        "steps": 107,
+        "sketch_words": 366,
+        "trace_sha256": "fbda954da1f255638748b0945213a58a8d082cc0408262d46f77bf9f6218fdcb",
+        "exit": "nonreturning import"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "4c7f988a980272177542370460e46ec146c3d42bea5a88a68233b8459e195b90",
+        "translation_sha256": "255eeb21279690f140ac0dc24e941c5fd0163dbdae50e1be8e20611f37dd04de",
+        "steps": 117,
+        "sketch_words": 366,
+        "trace_sha256": "c8b0f9fca2803767d0349c5cd747ce4977e8f2bfaa287ee3b6d10aa8a4563959",
+        "exit": "nonreturning import"
+      }
+    ]
+  },
+  {
+    "index": 47,
+    "source": "libraries/ESP32/examples/FreeRTOS/BasicMultiThreading/BasicMultiThreading.ino",
+    "blob": "8704568dbeb2326ed10fcaebd182768b0b2dc0ee",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 10,
+    "words": 127,
+    "visited": 64,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "95de3002dd61751f8aa3f39f313a20af756028339ce6c7eb52fdc4f4619d6334",
+        "translation_sha256": "59191b294270b825c83f73a18a73a0aea4347e0f86280e50ad6ffbdef895f6b9",
+        "steps": 110,
+        "sketch_words": 127,
+        "trace_sha256": "9a847b9a21321ee4c387df79ab8f9127f9397d4ed5688432298eecdfad56b8fe",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "3910470fad047952caa2102f3636e1b701f619d6bf4fe51c62134fb2b9fc8131",
+        "translation_sha256": "254e34828c681b1938566eb26e7904ab72c947515a27824c56c8c08890cbc87c",
+        "steps": 110,
+        "sketch_words": 127,
+        "trace_sha256": "a717e2fb519955e223157e08d0e6f4f3463c9a47cbf4ffbee3208767846bebe1",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 48,
+    "source": "libraries/ESP32/examples/Utilities/MD5Builder/MD5Builder.ino",
+    "blob": "cb1b350d834ad178407ef7f9895df0900ba0ebbd",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 14,
+    "words": 233,
+    "visited": 219,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "5117e04b00e72ea318388a4fb1a3da6075bf35e149f3623ee186289472f33595",
+        "translation_sha256": "09e592875a3544f68e35134a479aedda3db691ee39ba0022a8d93d878c7c7244",
+        "steps": 676,
+        "sketch_words": 233,
+        "trace_sha256": "896d2af615f81757368b11aa1766fcaef7c712584d737da408258ddf38a4b807",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "5693f03f4c32332a6f8004aa7598f1fbd7b905ae8fe4b0baafdd2cd598b0aa0c",
+        "translation_sha256": "2d2f08077e74ca8fef1f414c233a93074c065f8c8defc96cbaf7d0536b2b4c97",
+        "steps": 676,
+        "sketch_words": 233,
+        "trace_sha256": "0c5c0189cbb3a7e8658c1a14432fd89b08642b797a42d03be6e3068d0734a5b0",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 49,
+    "source": "libraries/SD/examples/SD_Test/SD_Test.ino",
+    "blob": "c22e6c3a933f75e42a0b59a8d82a82cb640a8422",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 29,
+    "words": 848,
+    "visited": 54,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "ab552ba6c8782710774d827f4f6ac9a524ddb6fb6d347d176e973d85cc275c77",
+        "translation_sha256": "8d86ded3ee4aeab1e966c64508c8257efc7630b38e810e9a61925fa091a705f6",
+        "steps": 78,
+        "sketch_words": 848,
+        "trace_sha256": "8b007a7279937919da8ea9e121ba997b2fd65f27f0708a1239baa4a331c7afb7",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "54095238acc87e950844b750680406a86ff401d4b31321f0a9d4c70191adb690",
+        "translation_sha256": "1dc311e95b5c071120bcdd7a696dff134a719250d7a2183c647763d786cf674b",
+        "steps": 89,
+        "sketch_words": 848,
+        "trace_sha256": "5c52aaa726ad448af1437bf714e3a996acef7095b0eacb3d03683f9c4ca87e58",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 50,
+    "source": "libraries/OpenThread/examples/CLI/SimpleCLI/SimpleCLI.ino",
+    "blob": "dec3aaeb2185bd4e53aa34927844f4f6ee194617",
+    "chip": "esp32c6",
+    "extra": [],
+    "imports": 5,
+    "words": 42,
+    "visited": 42,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "49f763d5b0bbf0d0b73e3281eebf024ee5dc509a663682548492ab44244b4273",
+        "translation_sha256": "472fc4ab37972eafe1806ad0b6feae02430bf8a6706f2c5f3382d1115e99daae",
+        "steps": 84,
+        "sketch_words": 42,
+        "trace_sha256": "41ecb666d44a94f842853617a4b05efda3ff98429487e795b2c73765e3adf0e9",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "8f9ee3c54ecc3626897654f288a69af996669da79e5fda126bd88a2621fc94cb",
+        "translation_sha256": "fb5235c67d9efb2b1e23de344de8b3e2be0c2bed6f0273e8cbc394d2392f4f28",
+        "steps": 84,
+        "sketch_words": 42,
+        "trace_sha256": "59c281ce8a109d3ace2b4045636822976e86d6556775d8fe0bd4197dc184fe53",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 51,
+    "source": "libraries/Matter/examples/MatterMinimum/MatterMinimum.ino",
+    "blob": "db591ee2226dc27fca6c0294149bd172ac3b6135",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 21,
+    "words": 280,
+    "visited": 249,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "8c627e282107acf4f5c6087beabd08086de3fd8c14fbce59bd5f8484e2ee25e2",
+        "translation_sha256": "38fbd10ed6224946e6b59fb6c1f164ee96c58c6ede4a352f390fcc8ead536b6a",
+        "steps": 525,
+        "sketch_words": 280,
+        "trace_sha256": "fd8881f56cfbd88ed526918d8619e271bad95449e1e0fd89c61fe341ce3a0bb9",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "796486a3eefcde0546697477a7720e6d446194123ca9019dc567506bfc309352",
+        "translation_sha256": "9f2c669e1bc503f2fb82b9a9af1f848dc1786a600321e903d78014c6d3f0893f",
+        "steps": 444,
+        "sketch_words": 280,
+        "trace_sha256": "fbbc064268a91e261177663ba69b37f27fbee3dd3b56f8677282016f8a73ca36",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 52,
+    "source": "libraries/ESP32/examples/Serial/OnReceiveError_BREAK_Demo/OnReceiveError_BREAK_Demo.ino",
+    "blob": "209cf8922be614d45b9e2cf18ec042b7c0222bd9",
+    "chip": "esp32c3",
+    "extra": [
+      "void testAndReport(uint8_t,bool);"
+    ],
+    "imports": 14,
+    "words": 367,
+    "visited": 320,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "27beec32fe74f6b80aa950a98c0285d4fb4ac45de2475a1b155172bbdafee002",
+        "translation_sha256": "86100787e11eee8e9a9778b641420b33c1ddf788744b5a50535a5d6422a88f3f",
+        "steps": 3267,
+        "sketch_words": 367,
+        "trace_sha256": "208828823b853e3919cbf32e139dd389877cb8bd8211b6e8209a03216b5a81db",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "ffddc9d2d504a1741312a254a1a2ebd0c043501b7e1cbe8ab83b177bdb6dd52f",
+        "translation_sha256": "f5bfa45c5def8ef83854a36cef94ddb52a76a87c62514b285d34728cb4ad362d",
+        "steps": 12235,
+        "sketch_words": 367,
+        "trace_sha256": "212c2220f9555ae8bad3c78d3c18e6dde98f3ea46dfa8bf9f464c32af35636aa",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 53,
+    "source": "libraries/WebServer/examples/HttpBasicAuthSHA1orBearerToken/HttpBasicAuthSHA1orBearerToken.ino",
+    "blob": "89933a4ddb2db73a6fe2e13940c5a6d377f7bd3e",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 38,
+    "words": 486,
+    "visited": 85,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "86f22edb31000f933af4285fbec767330d86f2fb2c32bbf09261e01cd6324781",
+        "translation_sha256": "702410b7f3037be7ad9fce638c1abbd85fc91956c3e0ed061581278915c98682",
+        "steps": 157,
+        "sketch_words": 486,
+        "trace_sha256": "de297d328adfa95eaf493a32f79ec07d0d8864694f833aa67a4cc24230c35a2f",
+        "exit": "nonreturning import"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "f82eb00ee40b72a304c5dc902ea92482ebdb9ac822f3e8bef1b014f052d64d55",
+        "translation_sha256": "e5ed8e4e2b84db735ec76a4cb69027c4fc1df6a35ffe0b7f3a8ef903a2cdd9ad",
+        "steps": 157,
+        "sketch_words": 486,
+        "trace_sha256": "2304061c25e11ca76cbf58485c0a20f294fdc147ef90c3ded9a5649c8d2e2ef1",
+        "exit": "nonreturning import"
+      }
+    ]
+  },
+  {
+    "index": 54,
+    "source": "libraries/ESP32/examples/RMT/RMTCallback/RMTCallback.ino",
+    "blob": "5e65a5eabcd06c30743e71115264da215d5dcd89",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 7,
+    "words": 164,
+    "visited": 121,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "7f35f133d73a84c1a2af076b20568fb3f24d60f200e8028e8419dc11836cd66e",
+        "translation_sha256": "ff50d12004896a47478c6304f3b835a2abec0a82773fcf118f65befbad3ba107",
+        "steps": 319,
+        "sketch_words": 164,
+        "trace_sha256": "ea220c1106123f65e24c3ede0c4d55c248c6aabc0d3e8678406150562507459c",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "9f5e44ea13e6e20ada680aaf626c417311037582f308961a4c29a76cea348455",
+        "translation_sha256": "2e0f9ebb3b1274b8f301efef22f3c247cf558164a09cba9909114de455f56915",
+        "steps": 319,
+        "sketch_words": 164,
+        "trace_sha256": "657c08255d465d7561ddda045dbcd8da9fd70a42df8317f73a31a956bbf3455f",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 55,
+    "source": "libraries/BLE/examples/Beacon_Scanner/Beacon_Scanner.ino",
+    "blob": "fbbf89ad274ea71468031feee028d0072b2c63d0",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 47,
+    "words": 548,
+    "visited": 110,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "c433cc1b2fea45e23206cfa447b3619033263237db9b53d6f457fbf96fd168b5",
+        "translation_sha256": "17589108ecc0ea1b487185bbd769c4772f7a8786b5b70f024f006131b696d757",
+        "steps": 299,
+        "sketch_words": 548,
+        "trace_sha256": "9800c0893299cc4b068fae6ff966750e652ccea9b742c3c2367756e682af3095",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "d15ef11fdc1b658591e3dd355441c447d208260f07ffb7b3bb7808d2dd4cd558",
+        "translation_sha256": "010e3d80a31e77e051873e3201d192486093a35447ff9b919286a720026de646",
+        "steps": 299,
+        "sketch_words": 548,
+        "trace_sha256": "04e228b9635e5d8e894867a5fb983e66a4ef147f66b3bbba29fc9f7c7798409b",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 56,
+    "source": "libraries/ESP32/examples/Touch/TouchRead/TouchRead.ino",
+    "blob": "8e93ba44691005797cce215d214fd90f65bbfe7e",
+    "chip": "esp32c3",
+    "extra": [
+      "constexpr int T1=1,T2=2,T3=3;",
+      "extern \"C\" {void touchAttachInterrupt(uint8_t,void(*)(),uint32_t); bool touchInterruptGetLastStatus(uint8_t); void touchInterruptSetThresholdDirection(bool); uint32_t touchRead(uint8_t);}"
+    ],
+    "imports": 5,
+    "words": 44,
+    "visited": 44,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "386ebcd168c0fdcb059bcbacb25226264ea02d8ffdb49bf012d03be8eae0b366",
+        "translation_sha256": "5683c03235e1d86e0a3e1d48681330123e4ad7b487dfc49e9000c5d6655d401e",
+        "steps": 121,
+        "sketch_words": 44,
+        "trace_sha256": "0043b2482d7e3207429786d8a0ac47eff9a51ab260b2a4552e47128533fa0b0d",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "bbbaf0430f2abb6fc3eb90e9aae9694fd249120f5c68d3ae6a8248b37c6c6e09",
+        "translation_sha256": "5c2879b6b7142f1b6a8c5b2558dac73ac8b97a1306fae73172b766c1efa8e31b",
+        "steps": 121,
+        "sketch_words": 44,
+        "trace_sha256": "56c5e637c234f52c3f96bf8fba07afeaaa33c0a296f8db8d50fa4b106ac96989",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 57,
+    "source": "libraries/SD_MMC/examples/SDMMC_Test/SDMMC_Test.ino",
+    "blob": "e03f5ceb25ea33d11f2290d6e7ffdebe85b07622",
+    "chip": "esp32p4",
+    "extra": [],
+    "imports": 30,
+    "words": 832,
+    "visited": 54,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "61391fed92e46bf8f58bcdaa4c31a619e73178c08eb5a0b69f6b505dbf519566",
+        "translation_sha256": "ba4e27ae720c4e9a11e52e2cff624f92afc358bd8641a3c0680f0628e772ec30",
+        "steps": 90,
+        "sketch_words": 832,
+        "trace_sha256": "992765a76d27b7ba4e6dc0c3f9baac33b144c7f0033e8a0b9b7a24dfef784850",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "5e910cc7382cc7844fe78584ee4760d4d9a708cdbdf737384700df4bf1d232b7",
+        "translation_sha256": "fecd156102fac22cc96868e6686470c73bf95dc77c431fbba34030cbfae627ca",
+        "steps": 101,
+        "sketch_words": 832,
+        "trace_sha256": "b3072b6e3bb7178cb74493d5082420d87bb9afdab4d59f15f8786991b81ad723",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 58,
+    "source": "libraries/Zigbee/examples/Zigbee_On_Off_Light/Zigbee_On_Off_Light.ino",
+    "blob": "6db8bd7b02269cbf91383d194ee65bc0cb33da8c",
+    "chip": "esp32c6",
+    "extra": [],
+    "imports": 18,
+    "words": 204,
+    "visited": 110,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "be74633c5be1121c264e1231f1895b9f9698cf5e3a87e25d2ee91f02f27d5ac9",
+        "translation_sha256": "33dad3172d2c9d5c5ae747594b0e533c7871c39e2a498615a24574ec4647f99f",
+        "steps": 172,
+        "sketch_words": 204,
+        "trace_sha256": "ab57074a128b61cec765e67228ab114dcf2a2587d998b039530b5c434660de61",
+        "exit": "nonreturning import"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "693a98bab656df7a4a7e3d5ee87453dc9c43c18ac9500b5efe219919285be465",
+        "translation_sha256": "d0503a364195869f514c9d47fadf86f4342c5a77726bb40d519c29b68e03435c",
+        "steps": 1383,
+        "sketch_words": 204,
+        "trace_sha256": "ea909046420eb50d327165b9ddbb7252595dbb83b1d5e73fd0db151a8f6683c2",
+        "exit": "budget"
+      }
+    ]
+  },
+  {
+    "index": 59,
+    "source": "libraries/USB/examples/CompositeDevice/CompositeDevice.ino",
+    "blob": "5032f5c8136df3fa3daad4792058cbdaf1f7356f",
+    "chip": "esp32p4",
+    "extra": [],
+    "imports": 51,
+    "words": 633,
+    "visited": 225,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "fed4fca02298ec3182a50ed81bf5c15a7c883dd24725250b7898597ca2d4908a",
+        "translation_sha256": "435eb445fcb8792f269e2987dd56d54a2bd5c2c2893895507de9392100eeba22",
+        "steps": 471,
+        "sketch_words": 633,
+        "trace_sha256": "4f066ddda9301953bec982434036655ec3f64f45ab77001b2aad1e2dd4dfd02f",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "ac3c132b61b74bde385f3b131de768a2bcde818b524b8c91424b4def44d91bf6",
+        "translation_sha256": "de1587bada6fe459aac0b5775e3fd326ab3fde2f1de428e1d0da8f65478ede10",
+        "steps": 477,
+        "sketch_words": 633,
+        "trace_sha256": "179a7f8839d83883cb2790da2efaf75b3b4b6a948cabae36862f733ce99a6ae6",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 60,
+    "source": "libraries/RainMaker/examples/RMakerCustomAirCooler/RMakerCustomAirCooler.ino",
+    "blob": "559d73e771c431522e6bf5c6aa4124a6e69a3432",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 40,
+    "words": 569,
+    "visited": 291,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "cfd73d0ff88a656bce10a248664e107398e52f81a7a346e3999e3db31d46194c",
+        "translation_sha256": "cf53cf847391589644b5f968f8fb8e3d8faf7e1e287a231e5ac4c27ab87b6047",
+        "steps": 1373,
+        "sketch_words": 569,
+        "trace_sha256": "2f97ae66c24e83f62c4110271eb18613cc039ef801796262eb5d2fbb3b50123c",
+        "exit": "budget"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "888bf3e66c87e54f76141cdfafd07217daa603ac138140a9f583a2095f8c8d17",
+        "translation_sha256": "8fa02c7ce2a6c0284afa1df9ebf95fb634199f1a45ae20ee884fcbb083169873",
+        "steps": 658,
+        "sketch_words": 569,
+        "trace_sha256": "5ffe6f9dadd166a470a9a38b7890415e7b08f1e83dfde5c108b5c41085d596c5",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 61,
+    "source": "libraries/BluetoothSerial/examples/SerialToSerialBT/SerialToSerialBT.ino",
+    "blob": "53579c73334724b8be47d27e809cea57d212c439",
+    "chip": "esp32c3",
+    "extra": [
+      "#define CONFIG_BT_SPP_ENABLED 1"
+    ],
+    "imports": 15,
+    "words": 113,
+    "visited": 99,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "a277970147e1bf93b1ee4d3ea62d25d668c1a3675fd84af5ad9e01db22edbfca",
+        "translation_sha256": "d9861f32951bc553863711c6f0c5a3b0f27a7e4b19bbd82cba359d9676643128",
+        "steps": 222,
+        "sketch_words": 113,
+        "trace_sha256": "c7641e02ecb05c4d2727e315272f0fde83a714843c18118bc1c8bad74a822845",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "8fc278f3e0274862975a809fe3c5f49df3df0562d214569a778cbcc18b22f436",
+        "translation_sha256": "305f3556536778412250b835d857ebc670ffe10774b390d159f8deb69e3f4a19",
+        "steps": 222,
+        "sketch_words": 113,
+        "trace_sha256": "50db6d705de537bb9456ac1ce23a2069974cd7c73aececdb6cceb9f6746157cd",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 62,
+    "source": "libraries/Update/examples/OTAWebUpdater/OTAWebUpdater.ino",
+    "blob": "39d6cbce4af2018ce7e5bf0b0cb47312843d319c",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 48,
+    "words": 911,
+    "visited": 365,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "59cd579b15c32c2e45e1e3f3a6acd249ee14068f398b1c5395556c1a6a539068",
+        "translation_sha256": "297942eda603a075b80e317a62727fd6b724ca6a4d47460bb0ad1583f1f2e35d",
+        "steps": 3687,
+        "sketch_words": 911,
+        "trace_sha256": "eb7d8b254d48e5da6a20a07c980f1b390497a45decb8371b1fa6451d4cd26e04",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "4e93d6780fe58a7011c15283032b639ee2dcc3eba7e50068cc1fb9ccfce60300",
+        "translation_sha256": "469cec371b28602863fe2bb538d0535b07eff72fda8ef42f12debbde76525600",
+        "steps": 3687,
+        "sketch_words": 911,
+        "trace_sha256": "25b2dc665e3f1b5d42400e75f5bcd0501b3f9015d0f33a75701460471299a16f",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 63,
+    "source": "libraries/ESP32/examples/Utilities/SHA1Builder/SHA1Builder.ino",
+    "blob": "251307c401652fa83eb3a5ef487f120f1a14360c",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 14,
+    "words": 233,
+    "visited": 219,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "cef0442c4f51ae429e919d97976483f485c0e6cd4f4845086426bf04bcca1bf8",
+        "translation_sha256": "0d28733c27c3741c2c7e765e565995310912f9908b547ddf8682d0cf290b6f2b",
+        "steps": 704,
+        "sketch_words": 233,
+        "trace_sha256": "0764cbb7d985b1648ba69373b333c61bc1293300872907fe4900c43d465f6443",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "b02da63c1e935d5b9315f876e90ab7e761ea8ed7cf764df3f07456b6a81039d9",
+        "translation_sha256": "b1d7b365c6760f805496783f36457d65f2bc4563ffee96f20aad7b8c250b33be",
+        "steps": 704,
+        "sketch_words": 233,
+        "trace_sha256": "ad48a414293a165ab690261894f0490d4ec664316666c2d63b5774935a91e50d",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 64,
+    "source": "libraries/OpenThread/examples/CLI/SimpleThreadNetwork/ExtendedRouterNode/ExtendedRouterNode.ino",
+    "blob": "40f046aeab53401a425b2fb3c015118476cb29c2",
+    "chip": "esp32c6",
+    "extra": [],
+    "imports": 14,
+    "words": 216,
+    "visited": 135,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "a8f40e581253ac1cc998d10016d9aa2c182cf79d63637058c94f5d0024c31607",
+        "translation_sha256": "8a5d78fc6f6da55869ce120180f6c833bdce54a512f38b9327dd976d964bfba1",
+        "steps": 253,
+        "sketch_words": 216,
+        "trace_sha256": "37708355bd8faa8ce54bcf2ce9c4c0f8af07cf84f9feae2569406b85e8641a27",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "79b498527e682e1f6e3df11370f1c9bf19052b64fd6859ac753408dfd51da6c6",
+        "translation_sha256": "3e57889d6cbba6ac1387b06cb92e80aeb0682b2ba44e6f84e8c01b5cf40ce407",
+        "steps": 253,
+        "sketch_words": 216,
+        "trace_sha256": "705d5c6fe347efe8cef30580ceaf648480aac995cc72d951984157b6c56cc070",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 65,
+    "source": "libraries/Matter/examples/MatterDimmableLight/MatterDimmableLight.ino",
+    "blob": "79751905c2040ccd5ec65fdbd4c8c6b961206610",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 33,
+    "words": 597,
+    "visited": 371,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "d9e6cba4bc92311d133e808e621d4d5a1a31388ca7bbc112887863ffeed50131",
+        "translation_sha256": "5c913d9ff2979a08c742521f718143d9d51b117da6e43a9d6848404fd031215c",
+        "steps": 1570,
+        "sketch_words": 597,
+        "trace_sha256": "08bf2716c720a3e8f0ad24dd3f1cbd0b1e4c0c939e91b595183bf3e9a1bd499e",
+        "exit": "budget"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "b746d1a0e3e7699c5da7e7ea7d25def0cb91b29ef8abab2331129b249af6123e",
+        "translation_sha256": "e01bd56c4b9bf82fbb92e6f5b049884d59ab7d959016b6049e4f91db1c2e1f33",
+        "steps": 1570,
+        "sketch_words": 597,
+        "trace_sha256": "0aafaf7872a21862a1c1875b0439a70fdc98db8ad120899320855b90d3cda816",
+        "exit": "budget"
+      }
+    ]
+  },
+  {
+    "index": 66,
+    "source": "libraries/ESP32/examples/Serial/Serial_STD_Func_OnReceive/Serial_STD_Func_OnReceive.ino",
+    "blob": "3c5ff0ba6fc62bf1dc98420df509bdad678c0c27",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 9,
+    "words": 228,
+    "visited": 133,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "b63e4a1e3d8e8c056906bf2b5ba8553b58b6118d713f98aceba47550322fc22e",
+        "translation_sha256": "c144d7ebf168d4d4d44538e41e3982a028bdbaef408cd4acb0da685ef385b3aa",
+        "steps": 301,
+        "sketch_words": 228,
+        "trace_sha256": "45ee76c0f5f8b97f78ccc97425cc818f5d9090cfc348eb6dd129668c44b901a0",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "cc2597026edc3a7172cb2b9c4a0edf456c4ba0681f3a2f56c974fcabcf722f65",
+        "translation_sha256": "aadf976140c92e6c1d5a555ea3b9f2881560b15410f735df61505a442b0267ec",
+        "steps": 301,
+        "sketch_words": 228,
+        "trace_sha256": "938f9823699234752838ff2788b889cf2b572f29ad4d095f491d0857cfa32dcc",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 67,
+    "source": "libraries/WebServer/examples/AdvancedWebServer/AdvancedWebServer.ino",
+    "blob": "eb805d273346e59b86f042b2331c1b7c37549ae9",
+    "chip": "esp32c3",
+    "extra": [
+      "void drawGraph();"
+    ],
+    "imports": 40,
+    "words": 594,
+    "visited": 258,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "ba55d29a3d05cf78deeda63f7d94780fd5f84cd0d90453d1d0a15dc29a23c03f",
+        "translation_sha256": "1eb5a96554afd2a22e264a273b4016d26dc9dda655cad83c75378321b3395f88",
+        "steps": 498,
+        "sketch_words": 594,
+        "trace_sha256": "9a63d76fc3cf403433909b5087601eadcb6a9821f631aebd87d5e4889dbf748c",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "c659aabc180de9a499b4622c074c7e46322f2d6eb49fc21575ecf24b53c87f1c",
+        "translation_sha256": "4dcecde87511526ddb352e8800f0a300c6a800a52cd998218a943698d8555ce8",
+        "steps": 508,
+        "sketch_words": 594,
+        "trace_sha256": "ef38a1af49f91571a76f53bc424dab8a6e45ef5c7adc860732ca12bce1a11434",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 68,
+    "source": "libraries/ESP32/examples/RMT/RMTReadXJT/RMTReadXJT.ino",
+    "blob": "762225bcdf5c3ee6f1445fe4ab771533e212850c",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 6,
+    "words": 318,
+    "visited": 80,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "bdd8bb28b8718d4cfe08d568e25a0ea9b26f5b8eec0fddffda460165991a7821",
+        "translation_sha256": "4259d9e49ff2d90bafa6321249e5ad6c34b619b8785f6faf8de4abc9e2fd3fdf",
+        "steps": 198,
+        "sketch_words": 318,
+        "trace_sha256": "80dbfc178b6e7a7332a0d11731d00f4a7a98b4c626047fd78a524ae3d0ccd9c8",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "a4bbfadecfd1871c9d9e46c83e6ef4a32c3b0b7f0fe709c041e0740bbc2477d1",
+        "translation_sha256": "3a0cf04ece07ec42bfb3aefab602424334381643554b6389ea8bc99bdc9b1c1a",
+        "steps": 198,
+        "sketch_words": 318,
+        "trace_sha256": "39979db42d6f72a61a529499eca27a1842fcecc3540b79ab736f25785735254b",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 69,
+    "source": "libraries/ESP32/examples/Touch/TouchInterrupt/TouchInterrupt.ino",
+    "blob": "3b4e5f0b9e958ca5b952feacc03fdfbee01def29",
+    "chip": "esp32c3",
+    "extra": [
+      "constexpr int T1=1,T2=2,T3=3;",
+      "extern \"C\" {void touchAttachInterrupt(uint8_t,void(*)(),uint32_t); bool touchInterruptGetLastStatus(uint8_t); void touchInterruptSetThresholdDirection(bool); uint32_t touchRead(uint8_t);}"
+    ],
+    "imports": 4,
+    "words": 86,
+    "visited": 48,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "ddd0e4a77b18d2b628a2d8b3269f819212303c3a8514983a2cc7671ca3118cb6",
+        "translation_sha256": "42f035a9d8659168c96b784f96d2e2e3081b65a12c4dffcd971f8cc3697c9228",
+        "steps": 96,
+        "sketch_words": 86,
+        "trace_sha256": "0c7d77dd10d8c0b44350ebf94bce6281f1acdeedaf9f3dee7ac37a6e1261ce2f",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "0404e611501098f75a3b25616573b1035804fdcf92077e37c5aa180e69445a70",
+        "translation_sha256": "ea98d6d0073e2de9fc557c27ce9a10854731fafc8fbe93616c5be3bfdcdd37d2",
+        "steps": 96,
+        "sketch_words": 86,
+        "trace_sha256": "15451b1e00047090a97bcd1180cd0a72af5b31e13b8ddf3ea698e01b329b8a1e",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 70,
+    "source": "libraries/Zigbee/examples/Zigbee_Temperature_Sensor/Zigbee_Temperature_Sensor.ino",
+    "blob": "ad007abbbaa1c913e3101b3c2aee176cc608500b",
+    "chip": "esp32c6",
+    "extra": [],
+    "imports": 33,
+    "words": 377,
+    "visited": 133,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "2dfaacea4ef53fc7909f3e1e0345cb6213a31e582a2af5955bcbf9aa62c51a8c",
+        "translation_sha256": "f7ed675e9ad249df48f010f082af153943c2e24ce664a18eacf5dfeb5da2384f",
+        "steps": 632,
+        "sketch_words": 377,
+        "trace_sha256": "b7116dcf21edb6e3036ef22f2951c1e91971c008d9f2aa8b25951795a3b3be98",
+        "exit": "nonreturning import"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "67e91a7f6462ce3d0e904b2ee4345cadf6b2fd58a423684afd7d71266dda1a8f",
+        "translation_sha256": "88ed8b98d3c3635f944eab53b881935bb149144c54a47ed7bf9ab8c9d528ac6e",
+        "steps": 1833,
+        "sketch_words": 377,
+        "trace_sha256": "3ad6ff0ff5971f9fa2b408f78b1b97b4f60ab8f45e230ccc10531ef2d973e72e",
+        "exit": "budget"
+      }
+    ]
+  },
+  {
+    "index": 71,
+    "source": "libraries/USB/examples/HIDVendor/HIDVendor.ino",
+    "blob": "f55abeb158962093e3189d0535b5b74c32a1083d",
+    "chip": "esp32p4",
+    "extra": [],
+    "imports": 15,
+    "words": 172,
+    "visited": 86,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "a0afad2f206272fc076c1b7032eb5e3810311c77636e15bc57c1ce83e0dff0eb",
+        "translation_sha256": "d3f0a777611c8d109e5270ef0cdc51d1aa8c8fc687e41620792c9238fda8c2c6",
+        "steps": 190,
+        "sketch_words": 172,
+        "trace_sha256": "542673a45084479222bdfa70cd3b623f0e521944c5b08e85fb2d99c52728c7ec",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "6deaa75cddf121adbe600ce956f930773dc3fe09c3f0e2d3a4149b339631fd5a",
+        "translation_sha256": "1af644332c1caecae93c33e907155b25935d4bc807dca8b71c891945268c9dae",
+        "steps": 178,
+        "sketch_words": 172,
+        "trace_sha256": "2047bdaa1ad51018dd93c49ef2d03ff3c67e86bff9d3ff587867a0c1d45b5c91",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 72,
+    "source": "libraries/RainMaker/examples/RMakerCustom/RMakerCustom.ino",
+    "blob": "a652f55ac34767ec656f66d6944ebb6fc7784502",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 38,
+    "words": 399,
+    "visited": 217,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "2e775949d1285d5fa15b489ba9cb11ae4d8a87b2518218ba35d1b6dda7545fd1",
+        "translation_sha256": "6357aa934bceb2c2ba033c5295f63bcec6b56ac39f0d0d5c4a7610696f94520a",
+        "steps": 1359,
+        "sketch_words": 399,
+        "trace_sha256": "e44409ff8e4ea3f7e1de7b030b3c21d4e533f4a99303b9dc68d984bf2ad755b9",
+        "exit": "budget"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "8b0b4a714684c13940bad3eff9e363b6b7146a6df8c0c0b9afd0ffd99ab5600a",
+        "translation_sha256": "f4c83fb7ada4e9fd846dbccba098b7bb9648a7b8b8b290b17f206b5ca7bc7e17",
+        "steps": 509,
+        "sketch_words": 399,
+        "trace_sha256": "3c51a04750c24f9f1fc9b702e548158043179be306ef74fa66d03c9211b9b9ee",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 73,
+    "source": "libraries/BluetoothSerial/examples/SerialToSerialBTM/SerialToSerialBTM.ino",
+    "blob": "64774d4170842f713815def99b541c9240e667e9",
+    "chip": "esp32c3",
+    "extra": [
+      "#define CONFIG_BT_SPP_ENABLED 1"
+    ],
+    "imports": 20,
+    "words": 208,
+    "visited": 175,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "a5102fb8d00f243565dfd0693279293c6fc8de71da9d3e699c28164866e430f1",
+        "translation_sha256": "469202162972d34a634d9f3e74b498609bad526509ccfbb7f671e700bd44a63e",
+        "steps": 1400,
+        "sketch_words": 208,
+        "trace_sha256": "5abeda023a3748bf6eb7c052bf2a918a7bb4dfb88edb9e4cc6ce2cd4f9b722c4",
+        "exit": "budget"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "adaef48ab483de0fe15a171706fe8b56e998cd3ba47dbbf21c08a49c922be2a9",
+        "translation_sha256": "7014dd4825c7321358c9cf1229ad4e9f80a6f7461d6ba7dfad626b661f67302b",
+        "steps": 347,
+        "sketch_words": 208,
+        "trace_sha256": "23b4a01275074b3bcaa28b1c18a2f07c2a9cf28967044db9596ac112791094ad",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 74,
+    "source": "libraries/Update/examples/HTTPS_OTA_Update/HTTPS_OTA_Update.ino",
+    "blob": "af30bf73e870f001d31011e2488a5e96042fc866",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 10,
+    "words": 160,
+    "visited": 98,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "a3de05227258cabf3ec618b7d3602ff06c3024cfe62d952aeff8edb33c823266",
+        "translation_sha256": "5f4a3917a2e336c171ff547a411f68844c3cd12889f9cc8f720b51babc638305",
+        "steps": 199,
+        "sketch_words": 160,
+        "trace_sha256": "627bed0a6d9b73fe7193f00649cb5eeb0d4eef87813677ea2c9688f9069bd90b",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "03d7407219012ca550f5ca42d27fea09c684c0864260e26343821f08d744178b",
+        "translation_sha256": "861e8888b7aca2c0d5d3ed386915d14e816ecdc82deac27b8ed573e2ec1ad71e",
+        "steps": 199,
+        "sketch_words": 160,
+        "trace_sha256": "5588789e709f7ecc192385ee59fb9c2a556e3276789ebf20f5cb34cb93d5c985",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 75,
+    "source": "libraries/OpenThread/examples/CLI/COAP/coap_switch/coap_switch.ino",
+    "blob": "bacac47ddeb50b8963f25f4d702eb92d8b5ce538",
+    "chip": "esp32c6",
+    "extra": [],
+    "imports": 22,
+    "words": 350,
+    "visited": 116,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "43c3043ff27c3d8a5ed6a99458ddb199bafb3301c40ee58b1f3013cfe2dcd895",
+        "translation_sha256": "b2b9f299461ec56949c25eeb3bd4507be260c024d1aeac1db952c455538bb8c0",
+        "steps": 2394,
+        "sketch_words": 350,
+        "trace_sha256": "cee8db25b80da6cf3c619d7c993a4dc7482a2806ce8891ef93640fbf5a196a68",
+        "exit": "budget"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "4061ac86cd325f6f18f5ff6b8bfa645cda3242fa0fffaf3f47ee827447924c0d",
+        "translation_sha256": "fefce5526e8d7aa16cd2698c4ced718189390d06031d210a724b711885b2b68b",
+        "steps": 2394,
+        "sketch_words": 350,
+        "trace_sha256": "39dc82ecdc8b1adc0644fa10c95d70569478774994f256ab07dbbc55580c132a",
+        "exit": "budget"
+      }
+    ]
+  },
+  {
+    "index": 76,
+    "source": "libraries/Matter/examples/MatterOnIdentify/MatterOnIdentify.ino",
+    "blob": "b2e77900e95d6f85dd1a3a7f82b21284f6f4f44a",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 23,
+    "words": 395,
+    "visited": 237,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "6239cd3c8a36a44c822b9b4dab44949ee56d58d3942e67f3a776e10b2d5ce3eb",
+        "translation_sha256": "95761a26d4c95d242004028bc4577cb09ad0f740678307be075e2c3217886b1a",
+        "steps": 1538,
+        "sketch_words": 395,
+        "trace_sha256": "c1828b22438968105ab6c1fbf0678213d95dc3973572cd03ac6fad70055b6989",
+        "exit": "budget"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "357aced939e5d9d06d52800155e8bc8773c17e0a2dab8ec8ff1dafc932611387",
+        "translation_sha256": "b1e164ed8590318e408544ca30b537d9ae2ec2e71185cb76263b08bcfe7f7963",
+        "steps": 1538,
+        "sketch_words": 395,
+        "trace_sha256": "88ceee0eda79cd193ed6c743e9c13c93efa68980ead330d17b0474a1d1058a4a",
+        "exit": "budget"
+      }
+    ]
+  },
+  {
+    "index": 77,
+    "source": "libraries/ESP32/examples/Serial/OnReceive_Demo/OnReceive_Demo.ino",
+    "blob": "cac59a50cd61dc46083d3cecaca0c42ae65921f7",
+    "chip": "esp32c3",
+    "extra": [
+      "void testAndReport(uint8_t,bool);"
+    ],
+    "imports": 12,
+    "words": 255,
+    "visited": 246,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "5ae650c0e32637636dc1f349a024145bc0f7a3736124d595b137d26a098502eb",
+        "translation_sha256": "215bd631134420aa7838b2260ed595a247e0dd96c8e257dfa98a7262ff6dc143",
+        "steps": 1745,
+        "sketch_words": 255,
+        "trace_sha256": "bf71704bda083e502c88c3105cbbd5d0145cec960f4eb39ad599dc222853a5a4",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "9f1257f0d394a7afccaa226e3bbe96bbd352a62da822555f36fb7be93f7a252b",
+        "translation_sha256": "75a91ff62e9f30c9bc4c86beea6e3b49baad25962a549670e43204392ea3b953",
+        "steps": 5930,
+        "sketch_words": 255,
+        "trace_sha256": "700bffbfa5dca9a33426ca9af67a97b04209f357458f244411f5122655cffbd7",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 78,
+    "source": "libraries/WebServer/examples/HttpBasicAuth/HttpBasicAuth.ino",
+    "blob": "f4d71f14a248ca1c01c2a0c789e369bb3614236c",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 26,
+    "words": 244,
+    "visited": 71,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "652234d573ef87b250b4f6404c53dea2003ee1fed305202b839ea2bcc29ccb22",
+        "translation_sha256": "feef1add0c7d201a5e23db736039921ee31653a2c051473f609b0be5223a0ebe",
+        "steps": 130,
+        "sketch_words": 244,
+        "trace_sha256": "362126b399ec5af04c7ff585625dcdbd2e4b79170c72bf50c6fd8ec76a0ab24c",
+        "exit": "nonreturning import"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "8d2edb22d31ae363c901975d0b0bfe08f6b661e8bc1ce1ceb6a5860b6d58a092",
+        "translation_sha256": "9b5f00e2838c06718bd5f433e5e70eb43f88f5d942e59e3b1cc6df518e20d0a5",
+        "steps": 130,
+        "sketch_words": 244,
+        "trace_sha256": "7fef5ff03a13ee58f9e80a87de24679f2016f9a6cc0c34fd1b8917130fe9a8b4",
+        "exit": "nonreturning import"
+      }
+    ]
+  },
+  {
+    "index": 79,
+    "source": "libraries/ESP32/examples/RMT/RMT_CPUFreq_Test/RMT_CPUFreq_Test.ino",
+    "blob": "900f0f064f3660f915cd422c76cee3cde391ae12",
+    "chip": "esp32c3",
+    "extra": [],
+    "imports": 11,
+    "words": 183,
+    "visited": 183,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "f4d26165eb769f0977f020804826b826bde97ab7ec3e0768f770afb974a2f2a1",
+        "translation_sha256": "fdf436b774e4856dfe068c845f574c73348eabe47ae0142370f5c02e7cacd53b",
+        "steps": 604,
+        "sketch_words": 183,
+        "trace_sha256": "3432359072ebf54a77c738bcc72b3dea30e27452b18e16f003dfc66f20ebd15a",
+        "exit": "returned"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "6548ea52801d52401813a886a6d15be02af1999ca66a1e7779f7546aae04dd90",
+        "translation_sha256": "b4e54ba8acacd9bf83c5372da99eda4541bf8629f9a1fb8dc6ee29db9d8cfa02",
+        "steps": 604,
+        "sketch_words": 183,
+        "trace_sha256": "c88681dbb641704c37815b07ca74f475c2fe9375512fcfe6a9a821228bd1439b",
+        "exit": "returned"
+      }
+    ]
+  },
+  {
+    "index": 80,
+    "source": "libraries/Zigbee/examples/Zigbee_Color_Dimmer_Switch/Zigbee_Color_Dimmer_Switch.ino",
+    "blob": "a313f3c05940f5faa45b6cc6fd365ede47fcebce",
+    "chip": "esp32c6",
+    "extra": [],
+    "imports": 27,
+    "words": 366,
+    "visited": 99,
+    "cases": [
+      {
+        "profile": 0,
+        "code_sha256": "3125916f611400f5a9a772b95806fe075eeba7df54d16e6849c069919b50a3c8",
+        "translation_sha256": "f99f87ae503f630746deac192e096abcded7bb995ddeacd2b2bed4f0318cb22d",
+        "steps": 152,
+        "sketch_words": 366,
+        "trace_sha256": "fd4eee2de91c7a001d3efd331043fd2f01da843aba6a8252d03eab308a3c326e",
+        "exit": "nonreturning import"
+      },
+      {
+        "profile": 1,
+        "code_sha256": "69f9c797f7b94bebe6326cef90fa885dfcc2d955cd6377a192e0ee66aa68f646",
+        "translation_sha256": "cd781f3004a1c473383a940397f2f8acb49a8bea772d84fcccf9dcfe173a6e33",
+        "steps": 1324,
+        "sketch_words": 366,
+        "trace_sha256": "552b67cfc756e55c81041876a9c5c5a2d656672355fc2fab9a75c37974198d46",
+        "exit": "budget"
+      }
+    ]
+  }
+]

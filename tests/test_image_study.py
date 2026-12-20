@@ -124,6 +124,38 @@ class ApplicationEvidence(unittest.TestCase):
             for key in ("index", "blob", "words", "imports"):
                 self.assertEqual(x[key], y[key])
 
+    def test_standalone_builds(self):
+        rows = read("image/board/standalone")
+        self.assertEqual([x["index"] for x in rows], list(range(1, 101)))
+        self.assertEqual(len({x["build_id"] for x in rows}), 100)
+        self.assertEqual([x["index"] for x in rows if x["imports_called"] == 0], [9])
+        self.assertEqual(sum(x["imports_called"] for x in rows), 3816)
+        for row in rows:
+            self.assertTrue(0 < row["application_bytes"] <= 0x3E0000)
+            for k in ("build_id", "uart_sha256"):
+                self.assertEqual(len(bytes.fromhex(row[k])), 32)
+
+    def test_binary_pairs(self):
+        apps = read("finite/pairs")
+        fixtures = read("finite/results")
+        for app, fixture in zip(apps, fixtures, strict=True):
+            self.assertEqual(app["name"], fixture["name"])
+            self.assertEqual(app["table"], fixture["table"])
+            self.assertEqual(app["cells"], fixture["edges"])
+            self.assertEqual(
+                (app["difference"], app["changed_argument"]), ("unsat", "sat")
+            )
+        self.assertEqual(sum(len(x["entries"]) for x in apps), 25)
+        self.assertEqual(sum(x["distinct"] for x in apps), 1891)
+        wakes = read("wake/binary")
+        self.assertEqual(
+            [x["name"] for x in wakes], [x["name"] for x in read("wake/states")]
+        )
+        for app in wakes:
+            self.assertEqual(
+                (app["difference"], app["changed_delay"]), ("unsat", "sat")
+            )
+
     def test_interleavings(self):
         runs = read("image/interleaved")["cases"]
         self.assertEqual(len(runs), 33)

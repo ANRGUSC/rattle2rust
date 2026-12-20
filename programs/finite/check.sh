@@ -14,6 +14,9 @@ for file in programs/Exec programs/Compile programs/Concurrent programs/Segments
 done
 python programs/finite/explore.py "$ARDUINO_CORE"
 diff -u programs/finite/results.json build/finite/results.json
+python programs/finite/build.py "$ARDUINO_CORE"
+python programs/finite/pairs.py
+diff -u programs/finite/pairs.json build/finite/pairs.json
 python programs/wake.py "$ARDUINO_CORE"
 diff -u programs/wake/states.json build/wake/states.json
 python programs/wake/controls.py

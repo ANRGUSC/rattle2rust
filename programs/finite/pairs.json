@@ -1,0 +1,312 @@
+[
+  {
+    "name": "TouchRead",
+    "image": "41795f353f63123bddd068ca44586fae5f1bb61b85946c29b345a14abaa4a032",
+    "table": "5d5946541019910aa2dc81bab99be0159f574c55487d958a69569d8f2b27be80",
+    "cells": 14,
+    "distinct": 7,
+    "difference": "unsat",
+    "changed_argument": "sat",
+    "entries": [
+      {
+        "index": 0,
+        "cpp": 1,
+        "rust": 1,
+        "cpp_words": 20,
+        "rust_words": 23,
+        "longest": 23
+      },
+      {
+        "index": 1,
+        "cpp": 1,
+        "rust": 1,
+        "cpp_words": 19,
+        "rust_words": 21,
+        "longest": 21
+      }
+    ]
+  },
+  {
+    "name": "TouchButton",
+    "image": "5cb46f608a4ccb24495e9e40f0ad204249fe0a3ed400f42ec29d94c323cddf0f",
+    "table": "a1698e28c6f9d572bf14bb60928f198b2959703a17ba88a89d526a9c6f326e6c",
+    "cells": 35,
+    "distinct": 29,
+    "difference": "unsat",
+    "changed_argument": "sat",
+    "entries": [
+      {
+        "index": 0,
+        "cpp": 1,
+        "rust": 1,
+        "cpp_words": 33,
+        "rust_words": 42,
+        "longest": 42
+      },
+      {
+        "index": 1,
+        "cpp": 3,
+        "rust": 2,
+        "cpp_words": 36,
+        "rust_words": 37,
+        "longest": 37
+      },
+      {
+        "index": 2,
+        "cpp": 2,
+        "rust": 2,
+        "cpp_words": 16,
+        "rust_words": 32,
+        "longest": 27
+      }
+    ]
+  },
+  {
+    "name": "TouchInterrupt",
+    "image": "393b1c67bfebc9455f65fa82c7aa6e38d4bf0226eeaa42605195f48d560449fd",
+    "table": "e062bc64b3447fcd121edf0d24f2a4c02960b527bb171aeb5f9f01b7fcff1e32",
+    "cells": 20,
+    "distinct": 16,
+    "difference": "unsat",
+    "changed_argument": "sat",
+    "entries": [
+      {
+        "index": 0,
+        "cpp": 1,
+        "rust": 1,
+        "cpp_words": 35,
+        "rust_words": 37,
+        "longest": 37
+      },
+      {
+        "index": 1,
+        "cpp": 4,
+        "rust": 4,
+        "cpp_words": 35,
+        "rust_words": 33,
+        "longest": 29
+      },
+      {
+        "index": 2,
+        "cpp": 1,
+        "rust": 1,
+        "cpp_words": 4,
+        "rust_words": 14,
+        "longest": 14
+      },
+      {
+        "index": 3,
+        "cpp": 1,
+        "rust": 1,
+        "cpp_words": 4,
+        "rust_words": 14,
+        "longest": 14
+      }
+    ]
+  },
+  {
+    "name": "TouchButtonV2",
+    "image": "6bbb6a8fab65e3142c13fc6d9bfc61236a1b6353a896df3613214df9bc4f58f8",
+    "table": "054db9f413f56f3812277039ed8f282d0d5ff0a29963511ceaa449e376847db4",
+    "cells": 35,
+    "distinct": 21,
+    "difference": "unsat",
+    "changed_argument": "sat",
+    "entries": [
+      {
+        "index": 0,
+        "cpp": 1,
+        "rust": 1,
+        "cpp_words": 35,
+        "rust_words": 37,
+        "longest": 37
+      },
+      {
+        "index": 1,
+        "cpp": 9,
+        "rust": 4,
+        "cpp_words": 65,
+        "rust_words": 45,
+        "longest": 45
+      },
+      {
+        "index": 2,
+        "cpp": 1,
+        "rust": 1,
+        "cpp_words": 4,
+        "rust_words": 14,
+        "longest": 14
+      },
+      {
+        "index": 3,
+        "cpp": 1,
+        "rust": 1,
+        "cpp_words": 4,
+        "rust_words": 14,
+        "longest": 14
+      }
+    ]
+  },
+  {
+    "name": "CIBoardsTest",
+    "image": "b04450235fffa4720a423cf765803fee6e724eb48d52e3e812ac84137c298cb2",
+    "table": "a288fed04cb10b0bdd53f89e39012ba758e8ba3d8b3d1fb06413361e59dc482b",
+    "cells": 2050,
+    "distinct": 1025,
+    "difference": "unsat",
+    "changed_argument": "sat",
+    "entries": [
+      {
+        "index": 0,
+        "cpp": 1,
+        "rust": 1,
+        "cpp_words": 20,
+        "rust_words": 25,
+        "longest": 25
+      },
+      {
+        "index": 1,
+        "cpp": 4,
+        "rust": 4,
+        "cpp_words": 106,
+        "rust_words": 112,
+        "longest": 116
+      }
+    ]
+  },
+  {
+    "name": "ConsumerControl",
+    "image": "249dd6c8763e81dc854d0fb75c1b55ddd83ba16cda75d6ef9db25536e321a89f",
+    "table": "ed6185609df3c4200ac19395dfdf7119424720b06c5931101d2ae7248553497f",
+    "cells": 9,
+    "distinct": 6,
+    "difference": "unsat",
+    "changed_argument": "sat",
+    "entries": [
+      {
+        "index": 0,
+        "cpp": 1,
+        "rust": 1,
+        "cpp_words": 19,
+        "rust_words": 28,
+        "longest": 28
+      },
+      {
+        "index": 1,
+        "cpp": 3,
+        "rust": 3,
+        "cpp_words": 36,
+        "rust_words": 32,
+        "longest": 32
+      }
+    ]
+  },
+  {
+    "name": "MinimalDiagnostics",
+    "image": "f686c28893ec54217ab6487fcd74e938d16d050a6d106fe9d17e7eff7615b167",
+    "table": "0fa0be01d6acc033a8fe7551bc211b4dd8f086a8c6cd07d10913a20f0d344044",
+    "cells": 18,
+    "distinct": 9,
+    "difference": "unsat",
+    "changed_argument": "sat",
+    "entries": [
+      {
+        "index": 0,
+        "cpp": 8,
+        "rust": 8,
+        "cpp_words": 80,
+        "rust_words": 88,
+        "longest": 120
+      },
+      {
+        "index": 1,
+        "cpp": 1,
+        "rust": 1,
+        "cpp_words": 5,
+        "rust_words": 13,
+        "longest": 13
+      }
+    ]
+  },
+  {
+    "name": "SerialToSerialBT",
+    "image": "64b2faf92b54703889959a433b2221f779d27ce0a036a3341f4996c15577ddc6",
+    "table": "5dee49bba4c9fa3f8ee84d9d5ec0872c3181666d1cf9acb69a15e94467968913",
+    "cells": 2050,
+    "distinct": 770,
+    "difference": "unsat",
+    "changed_argument": "sat",
+    "entries": [
+      {
+        "index": 0,
+        "cpp": 1,
+        "rust": 1,
+        "cpp_words": 23,
+        "rust_words": 23,
+        "longest": 23
+      },
+      {
+        "index": 1,
+        "cpp": 4,
+        "rust": 4,
+        "cpp_words": 54,
+        "rust_words": 43,
+        "longest": 48
+      }
+    ]
+  },
+  {
+    "name": "SimpleCLI",
+    "image": "b3a22323e571adddbda245e4b1f5a7135bfc7b4bd96ca828c692046fcd3cb7c1",
+    "table": "fba3a76db201d55a2707d3d5e200707456f0a5aab40c9b34c675f911d7a339f1",
+    "cells": 4,
+    "distinct": 2,
+    "difference": "unsat",
+    "changed_argument": "sat",
+    "entries": [
+      {
+        "index": 0,
+        "cpp": 1,
+        "rust": 1,
+        "cpp_words": 30,
+        "rust_words": 31,
+        "longest": 31
+      },
+      {
+        "index": 1,
+        "cpp": 1,
+        "rust": 1,
+        "cpp_words": 1,
+        "rust_words": 2,
+        "longest": 2
+      }
+    ]
+  },
+  {
+    "name": "SimpleNode",
+    "image": "30ecaf4fd702df2e66a193ecfd2152b0248e95d98f1db95fabcf2d332af77c63",
+    "table": "961b33d1f74fdaa2e17657da67a62a9d8db790576c6507a26820a1ccf3fefc0f",
+    "cells": 12,
+    "distinct": 6,
+    "difference": "unsat",
+    "changed_argument": "sat",
+    "entries": [
+      {
+        "index": 0,
+        "cpp": 1,
+        "rust": 1,
+        "cpp_words": 25,
+        "rust_words": 28,
+        "longest": 28
+      },
+      {
+        "index": 1,
+        "cpp": 1,
+        "rust": 1,
+        "cpp_words": 25,
+        "rust_words": 27,
+        "longest": 27
+      }
+    ]
+  }
+]

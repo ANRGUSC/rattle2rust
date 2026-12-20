@@ -1,0 +1,68 @@
+{
+  "revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "claimed_whole_app_postcondition": "result ≡ Some data.now",
+  "levels": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "whole_program_artifacts_in_zlib_tree": [],
+  "sha256": {
+    "BUILD.bazel": "8f04141a8fb3ba5d5093f24b9184bc15d3456993a62d24619f3d26ea19d2fb91",
+    "README.md": "4012cb5f55604541d8547c745186b41791cc4fcab4e8f0387937cef520af08cd",
+    "format/specs/Tables.antt": "e061a34932f39e95e2917d6f102c6b069fbf914e24bb8420fff3aed62b50812a",
+    "format/specs/Zlib.antt": "3ffd97fedb4d85b538f324bde6367b36922af195c76b35b2bdc6a4b630f75915",
+    "round_trip/BUILD.bazel": "140cf76c6727335b935dd3509563c20f260aca7aa97c43f6a4a4e16b949c89d0",
+    "round_trip/proofs/Guarantee.antt": "8ae91e5c3f212f040da7e8c00bfc573376839ec55fda011205662e2ae86171ae",
+    "round_trip/proofs/Invariants.antt": "3c70b2f0828a85ddd5145c4586f9a854f5be63ab98649583f4d799aaf2dac9c9",
+    "round_trip/proofs/Lib.antt": "25ca893ce196ffd37e76026fe9ade1c4125c31a6ee4e5ac8e5e321836c377ae5",
+    "round_trip/src/main.rt": "866f8342f04d23b17fcc88432730322cf40cf8a208bca2f59749941cfe4bcd35",
+    "zip/src/lib.rt": "240904160ca3395769cf92a626d91accc2f89e2f33adf22714228af4bcef7139"
+  },
+  "probes": {
+    "round_trip_proof": {
+      "check_exit": 1,
+      "export_exit": 1,
+      "checked_export_written": false,
+      "first_namespace_diagnostic": "src/Guarantee.antt:5:6: Scope: module `RattleGenerated`: not found: `RattleGenerated` is no child of the module that writes it and no module that a `use` line of it brings, and it is neither this library's name nor that of a library that it declares as a dependency"
+    },
+    "round_trip_official_prelude": {
+      "check_exit": 1,
+      "export_exit": 1,
+      "checked_export_written": false,
+      "first_namespace_diagnostic": "src/Guarantee.antt:7:6: Scope: module `Rattle`: not found: `Rattle` is no child of the module that writes it and no module that a `use` line of it brings, and it is neither this library's name nor that of a library that it declares as a dependency"
+    },
+    "full_zlib_spec": {
+      "check_exit": 1,
+      "export_exit": 1,
+      "checked_export_written": false,
+      "first_namespace_diagnostic": "src/format/specs/Tables.antt:8:5: Scope: module `Rattle.format` has no `types` that can be named from here. A file is a module only by a line of the module above it: if there is such a file, `Rattle.format` wants `mod types` or `pub mod types`"
+    }
+  },
+  "outcome": "blocked: compiler-generated application dependencies absent",
+  "lean_translation": "not attempted on disconnected or unchecked source",
+  "rv32_build": "not attempted on a substitute implementation",
+  "c3_emulation": "not attempted for this whole application",
+  "official_mounts": {
+    "exit": 0,
+    "count": 21,
+    "application_mounts": []
+  },
+  "official_bazel_initial": {
+    "version": "9.3.1",
+    "sha256": "7f775b54bbec487efaf0f49ccda1d2ed02cd34f582edfdd6aeeec76e39ef585c",
+    "analysis_command": "bazel --batch build --nobuild --define=variant=lean-zip //examples/zlib/format //examples/zlib/round_trip",
+    "exit": 32,
+    "first_error": "Error accessing registry https://bcr.bazel.build/: TLS error (certificate_unknown); graph not resolved",
+    "compiler_present": false,
+    "checked_archive_present": false
+  }
+}

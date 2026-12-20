@@ -51,18 +51,12 @@
   "lean_translation": "not attempted on disconnected or unchecked source",
   "rv32_build": "not attempted on a substitute implementation",
   "c3_emulation": "not attempted for this whole application",
-  "official_mounts": {
-    "exit": 0,
-    "count": 21,
-    "application_mounts": []
-  },
-  "official_bazel_initial": {
-    "version": "9.3.1",
-    "sha256": "7f775b54bbec487efaf0f49ccda1d2ed02cd34f582edfdd6aeeec76e39ef585c",
-    "analysis_command": "bazel --batch build --nobuild --define=variant=lean-zip //examples/zlib/format //examples/zlib/round_trip",
-    "exit": 32,
-    "first_error": "Error accessing registry https://bcr.bazel.build/: TLS error (certificate_unknown); graph not resolved",
-    "compiler_present": false,
-    "checked_archive_present": false
+  "official_bazel_tls_retry": {
+    "exit": 124,
+    "timeout_seconds": 150,
+    "phase": "loading examples/zlib/format and examples/zlib/round_trip",
+    "labels_loaded": 2,
+    "proof_actions": 0,
+    "tls_verification": "enabled with environment-designated CA"
   }
 }

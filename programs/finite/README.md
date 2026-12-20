@@ -1,6 +1,6 @@
-# What the 14 direct application ports establish
+# What the 14 handwritten application ports establish
 
-The [row-by-row ledger](../LEDGER.md) separates handwritten ports from the [instruction translation](../image/). All 14 ports were checked against the pinned C++ with host fixtures, then run through the shared Rattle grammar and Rust backend. The original 11 were development cases. The three wakeup programs came from the already exposed evaluation set.
+For the additional source-translated ports, see [storage](../storage/). The [row-by-row ledger](../LEDGER.md) separates handwritten ports from the [instruction translation](../image/). All 14 ports were checked against the pinned C++ with host fixtures, then run through the shared Rattle grammar and Rust backend. The original 11 were development cases. The three wakeup programs came from the already exposed evaluation set.
 
 **Scope.** The observations are ordered device operations, both arguments and prescribed responses, plus designated persistent state. Text, handles, constants and peripheral identities are normalized by the adapters. These are contracts for a specific environment. The results exclude the implementation of the SDK, real hardware effects, source-language undefined behavior outside the domain, physical timing, and arbitrary interference during a device call.
 

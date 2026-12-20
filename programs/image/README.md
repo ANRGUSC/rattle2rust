@@ -4,7 +4,7 @@
 
 **What passed.** All 100 unedited sketches compiled to RV32IM objects in the documented virtual environment. Their translated instruction tables ran through one shared Rattle interpreter. All 300 observed cases matched the C++ execution. The 100 standalone C3 images booted in Espressif QEMU, including one empty upstream template. No board was flashed.
 
-**What remains.** This route starts at the compiler output. A successful translation says nothing by itself about the accuracy of a particular SDK model or the equivalence of a separately written port. The count of application ports with direct C++ comparisons is 14. Unrestricted L4 equivalence remains open for all 100.
+**What remains.** This route starts at the compiler output. A successful translation says nothing by itself about the accuracy of a particular SDK model or the equivalence of a separately written port. See the [updated application counts](../README.md) and the [separate per-sketch compiler](../aot/). Unrestricted L4 equivalence remains open for all 100.
 
 ## Results and denominators
 

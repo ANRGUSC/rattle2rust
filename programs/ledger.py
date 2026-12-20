@@ -19,6 +19,12 @@ def render():
         for r in rows(g + "/states")
     }
     finite = {r["name"]: r["edges"] for r in rows("finite/results")}
+    for r in rows("storage/certificates"):
+        direct[r["name"]] = r["events"]
+        finite[r["name"]] = r["inputs"]
+    full = {p.stem for p in (HERE / "straight").glob("*.lean")} - {"Model"}
+    aot = rows("aot/dev-machine") + rows("aot/held-machine")
+    compressed = rows("aot/dev-compressed") + rows("aot/held-compressed")
     wake = {r["name"] for r in rows("wake/binary")}
     pairs = rows("finite/pairs") + rows("wake/binary") + [rows("finite/queue")]
     machine = {r["name"] for r in pairs if r["difference"] == "unsat"}
@@ -30,16 +36,16 @@ def render():
         "# Evidence for the second hundred",
         "",
         "Rows follow the [frozen manifest](frozen.json). The original C3 column refers to the upstream Arduino build. "
-        "The [translated C3 runs](image/board/standalone.json) use an interpreter with simulated imports. "
-        "Calls count entries into those imports in the responsive profile. Text coverage combines all three profiles and excludes the harness.",
+        "Calls count entries into virtual services under the responsive profile. Text reached combines three dynamic profiles and excludes the harness. "
+        "The [AOT column](aot/) counts statically checked guest PCs in both linked RV32IM and RV32IMC translations, including harness and virtual services.",
         "",
-        "Direct events use handwritten Rattle and the original C++ host fixture. A table entry gives the number of checked cells behind the arbitrary-sequence theorem. "
-        "Boot means the optimized C++ equations and Rattle handler agree across legal wake histories. Queue has a FIFO invariant and 33 scheduled runs. "
-        "The RV32 column covers paired symbolic checks under the [specified interfaces](finite/README.md). A dash means evidence is missing. "
+        "Direct events compare the C++ host fixture with handwritten or [source-translated](storage/) Rattle. Table sizes count checked cells. "
+        "[All replies](straight/) quantifies over 32-bit service replies. Boot covers legal wake histories. [FIFO](rtos/) includes a stall theorem and 2,050 paired runs. "
+        "The last column covers symbolic checks of [direct ports](finite/). A dash means evidence is missing. "
         "All 100 lack unrestricted source equivalence and physical measurements.",
         "",
-        "| # | Split | Sketch | Original C3 | Matched profiles | Calls | Text reached | Direct events | Lean result | RV32 pair |",
-        "|---:|---|---|---|---:|---:|---:|---:|---|---|",
+        "| # | Split | Sketch | Original C3 | Matched profiles | Calls | Text reached | AOT PCs | Direct events | Lean result | Direct RV32 pair |",
+        "|---:|---|---|---|---:|---:|---:|---:|---:|---|---|",
     ]
     for i, (src, r, b) in enumerate(
         zip(seeds, rows("image/ready"), rows("image/board/standalone"), strict=True), 1
@@ -52,9 +58,17 @@ def render():
             if name in finite
             else "boot" if name in wake else "FIFO" if name == "Queue" else "—"
         )
+        if name in full:
+            level += " + all replies"
+        m, c = aot[i - 1], compressed[i - 1]
+        if not (
+            m["index"] == c["index"] == i
+            and m["words"] == c["words"] >= r["sketch_words"]
+        ):
+            raise ValueError("inconsistent AOT records")
         profiles = sum((i, m) in seen for m in range(3))
         lines.append(
-            f'| {i} | {src["split"]} | {name} | {native[src["path"]]} | {profiles} | {b["imports_called"]} | {r["combined_visited"]}/{r["sketch_words"]} | {direct.get(name,"—")} | {level} | {"yes" if name in machine else "—"} |'
+            f'| {i} | {src["split"]} | {name} | {native[src["path"]]} | {profiles} | {b["imports_called"]} | {r["combined_visited"]}/{r["sketch_words"]} | {m["words"]} | {direct.get(name,"—")} | {level} | {"yes" if name in machine else "—"} |'
         )
     return "\n".join(lines) + "\n"
 

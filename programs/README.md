@@ -1,6 +1,6 @@
 # Stateful program verification
 
-There are two sets of 100 ESP32 sketches. The original set has complete Rattle event handlers under simulated devices, with a restricted reference for Prefs2Struct. The second set has a fixed 80/20 partition. It now has 100 control graphs, 100 instruction translations through one Rattle interpreter, and 14 separate handwritten application ports.
+There are two sets of 100 ESP32 sketches. The original set has complete Rattle event handlers under simulated devices, with a restricted reference for Prefs2Struct. The second set has a fixed 80/20 partition. It now has 100 control graphs, 100 individually compiled Rattle translations, 14 handwritten application ports and ten direct ports generated from C++. The evaluation set has already been exposed.
 
 **[Results for each of the 100 sketches](LEDGER.md)** · [Application and machine-code proofs](finite/) · [C3 execution, assumptions and reproduction](image/)
 
@@ -9,10 +9,11 @@ There are two sets of 100 ESP32 sketches. The original set has complete Rattle e
 | Question | Evidence | Limits |
 |---|---|---|
 | Can we represent control flow? | 100/100 graph projections | Abstract guard choices and opaque actions |
-| Do we have direct Rattle ports and C++ comparisons? | 14/100, 18,100 events and 199,290 calls | Eleven development and three previously evaluated examples |
-| How far do the application proofs go? | Ten finite-table sequence proofs, three optimized-IR boot proofs, one FIFO invariant | The FIFO invariant is a property of the service. None proves unrestricted C++ and SDK equivalence. |
+| Do we have direct Rattle ports and C++ comparisons? | 24/100, 18,310 events and 266,439 calls | 19 development and five previously evaluated examples |
+| How far do the application proofs go? | 20 finite tables, three optimized-IR boot proofs, one FIFO model. Three table cases also cover [all 32-bit replies](straight/). | Device interfaces and state projections are explicit assumptions. |
 | Can we compare the compiled implementations for all modeled inputs? | 14 paired RV32IM checks, one detected instruction mutation per pair | Z3 and the executable loaders are trusted. The queue proof unit is a task iteration. |
-| Can we execute translated firmware? | 100/100 separate C3 emulator images, 99 with external calls | The firmware uses a shared interpreter and virtual services. Original native builds and hardware measurements are separate. |
+| Does each compiled instruction agree with the translated machine code? | [100/100 for both IM and IMC](aot/), 57,672 PCs each, 200 rejected binary mutations | Checks one guest step for each modeled state in a user-mode ABI. Includes 19,539 harness and service PCs. |
+| Can we execute translated firmware? | 100/100 separate C3 emulator images for each of the interpreter and ahead-of-time routes, 99 with external calls | Virtual services. The empty template stays in the denominator. |
 | Has a physical board run this cohort? | 0/100 | Emulation only |
 
 The [protocol](image/PROTOCOL.md) keeps the image study separate from direct application proofs. **The unrestricted L4 score remains 0/100.** Closing it requires a source model that accounts for all admitted inputs and effects, full state and callback correspondence, and justified environment contracts. A successful emulator run or graph theorem cannot fill a missing proof.
@@ -26,6 +27,9 @@ The [protocol](image/PROTOCOL.md) keeps the image study separate from direct app
 | [New 20 evaluation](held.json) | 76 function entries, 794 nodes, 1,588 outgoing choices | 24 opaque nodes, 6 files with parser errors |
 | [Four touch ports](touch/states.json) and [seven other ports](apps/states.json) | 16,930 events and 187,590 calls from original C++ under simulated devices | Development examples only. No inference of held-out application equivalence. |
 | [Wakeup examples](wake/states.json) | 1,170 boots and 11,700 operations from unmodified C++ | EXT0, timer and default touch profiles under the retained-counter model |
+| [Storage](storage/) | 210 events, 67,149 calls. Ten C3 boots including remount checks. | Seven boot scenarios per program on host. Fresh LittleFS volume on emulated flash. |
+| [FreeRTOS Queue](rtos/) | 2,050 paired trials and 11,438 messages. A 256-byte backlog can stall indefinitely. | Actual RTOS in C3 emulation with a modeled serial source. |
+| [Ahead-of-time translations](aot/) | 38,133 static sketch PCs checked per target. 63,018 steps compared per target. | Responsive profile, external solver, virtual ABI. The separate C3 runs check 3,816 import calls. |
 | [Compiled images](image/) | 300/300 trace agreements, 100/100 individual C3 emulator boots | 18,881 of 38,133 sketch text words reached. First evaluation attempt compiled 17/20. |
 | [Earlier compositional checks](segments.json) | 22,973 distinct transitions across 211 artifacts | Adjacent states must match and each event must supply the checked device responses. |
 

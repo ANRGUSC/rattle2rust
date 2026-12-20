@@ -1,0 +1,195 @@
+fn listDir0(dirname: u32, io: fn(u32,u32,u32) -> u32) {
+    let arg0 = dirname;
+    io(904,548624912,1);
+    io(905,arg0,0);
+    let mut root = io(942,dirname,0);
+    if root == 0 {
+        io(903,3295367140,0);
+        return;
+    }
+    if io(930,root,0) == 0 {
+        io(903,727061902,0);
+        return;
+    }
+    let mut file = io(931,root,0);
+    while file != 0 {
+        if io(930,file,0) != 0 {
+            io(902,146368510,0);
+            io(902,io(932,file,0),0);
+            let mut t = io(935,file,0);
+            let year = io(917,t,0);
+            let arg0 = ((year) + 1900);
+            let arg1 = ((0) + 1);
+            let arg2 = 1;
+            let arg3 = 0;
+            let arg4 = 0;
+            let arg5 = 0;
+            io(904,3865431852,6);
+            io(905,arg0,0);
+            io(905,arg1,0);
+            io(905,arg2,0);
+            io(905,arg3,0);
+            io(905,arg4,0);
+            io(905,arg5,0);
+        } else {
+            io(902,2108682265,0);
+            io(902,io(932,file,0),0);
+            io(902,3530697870,0);
+            io(902,io(934,file,0),0);
+            let mut t = io(935,file,0);
+            let year = io(917,t,0);
+            let arg0 = ((year) + 1900);
+            let arg1 = ((0) + 1);
+            let arg2 = 1;
+            let arg3 = 0;
+            let arg4 = 0;
+            let arg5 = 0;
+            io(904,3865431852,6);
+            io(905,arg0,0);
+            io(905,arg1,0);
+            io(905,arg2,0);
+            io(905,arg3,0);
+            io(905,arg4,0);
+            io(905,arg5,0);
+        }
+        file = io(931,root,0);
+    }
+}
+fn createDir(path: u32, io: fn(u32,u32,u32) -> u32) {
+    let arg0 = path;
+    io(904,8643875,1);
+    io(905,arg0,0);
+    if io(943,path,0) != 0 {
+        io(903,453342372,0);
+    } else {
+        io(903,1946994461,0);
+    }
+}
+fn removeDir(path: u32, io: fn(u32,u32,u32) -> u32) {
+    let arg0 = path;
+    io(904,1549741123,1);
+    io(905,arg0,0);
+    if io(944,path,0) != 0 {
+        io(903,793790456,0);
+    } else {
+        io(903,2644110204,0);
+    }
+}
+fn readFile(path: u32, io: fn(u32,u32,u32) -> u32) {
+    let arg0 = path;
+    io(904,551396761,1);
+    io(905,arg0,0);
+    let mut file = io(942,path,0);
+    if file == 0 {
+        io(903,1495607692,0);
+        return;
+    }
+    io(902,2046870077,0);
+    while io(937,file,0) != 0 {
+        io(906,io(938,file,0),0);
+    }
+    io(936,file,0);
+}
+fn writeFile(path: u32, message: u32, io: fn(u32,u32,u32) -> u32) {
+    let arg0 = path;
+    io(904,1476050509,1);
+    io(905,arg0,0);
+    let mut file = io(942,path,1);
+    if file == 0 {
+        io(903,3207174672,0);
+        return;
+    }
+    if io(939,file,message) != 0 {
+        io(903,3418041396,0);
+    } else {
+        io(903,578934633,0);
+    }
+    io(936,file,0);
+}
+fn appendFile(path: u32, message: u32, io: fn(u32,u32,u32) -> u32) {
+    let arg0 = path;
+    io(904,1620620898,1);
+    io(905,arg0,0);
+    let mut file = io(942,path,2);
+    if file == 0 {
+        io(903,1788107720,0);
+        return;
+    }
+    if io(939,file,message) != 0 {
+        io(903,2553698221,0);
+    } else {
+        io(903,2464283726,0);
+    }
+    io(936,file,0);
+}
+fn renameFile(path1: u32, path2: u32, io: fn(u32,u32,u32) -> u32) {
+    let arg0 = path1;
+    let arg1 = path2;
+    io(904,774952233,2);
+    io(905,arg0,0);
+    io(905,arg1,0);
+    if io(946,path1,path2) != 0 {
+        io(903,476702665,0);
+    } else {
+        io(903,3231312872,0);
+    }
+}
+fn deleteFile(path: u32, io: fn(u32,u32,u32) -> u32) {
+    let arg0 = path;
+    io(904,1112706819,1);
+    io(905,arg0,0);
+    if io(945,path,0) != 0 {
+        io(903,438529198,0);
+    } else {
+        io(903,2229883935,0);
+    }
+}
+pub fn program(s: &mut [u32], event: u32, arg: u32, io: fn(u32,u32,u32) -> u32) {
+    if event == 0 {
+        io(901,115200,0);
+        io(903,2166136261,0);
+        io(903,2166136261,0);
+        io(902,2973191852,0);
+        io(903,1880490222,0);
+        io(910,1880490222,1648515544);
+        while (io(911,0,0) != 3) {
+            io(909,500,0);
+            io(902,722245873,0);
+        }
+        io(903,2558613967,0);
+        io(903,2153871486,0);
+        io(903,io(912,0,0),0);
+        io(903,3752684301,0);
+        io(913,(3600 * 1),(1 * 3600));
+        io(914,2141528158,3861504669);
+        io(915,694647892,0);
+        io(909,2000,0);
+        let year = io(916,5000,0);
+        let arg0 = ((year) + 1900);
+        let arg1 = ((0) + 1);
+        let arg2 = 1;
+        let arg3 = 0;
+        let arg4 = 0;
+        let arg5 = 0;
+        io(904,184212569,6);
+        io(905,arg0,0);
+        io(905,arg1,0);
+        io(905,arg2,0);
+        io(905,arg3,0);
+        io(905,arg4,0);
+        io(905,arg5,0);
+        io(903,2166136261,0);
+        if io(920,5,1) == 0 {
+            io(903,1454819474,0);
+            return;
+        }
+        listDir0(705468254,io);
+        removeDir(1014237287,io);
+        createDir(1014237287,io);
+        deleteFile(708503512,io);
+        writeFile(708503512,2871118705,io);
+        appendFile(708503512,2313148884,io);
+        listDir0(705468254,io);
+    } else if event == 1 {
+    }
+}

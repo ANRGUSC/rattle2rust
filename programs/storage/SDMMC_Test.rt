@@ -1,0 +1,268 @@
+fn listDir0(dirname: u32, io: fn(u32,u32,u32) -> u32) {
+    let arg0 = dirname;
+    io(904,548624912,1);
+    io(905,arg0,0);
+    let mut root = io(942,dirname,0);
+    if root == 0 {
+        io(903,3295367140,0);
+        return;
+    }
+    if io(930,root,0) == 0 {
+        io(903,727061902,0);
+        return;
+    }
+    let mut file = io(931,root,0);
+    while file != 0 {
+        if io(930,file,0) != 0 {
+            io(902,146368510,0);
+            io(903,io(932,file,0),0);
+        } else {
+            io(902,2108682265,0);
+            io(902,io(932,file,0),0);
+            io(902,3530697870,0);
+            io(903,io(934,file,0),0);
+        }
+        file = io(931,root,0);
+    }
+}
+fn listDir1(dirname: u32, io: fn(u32,u32,u32) -> u32) {
+    let arg0 = dirname;
+    io(904,548624912,1);
+    io(905,arg0,0);
+    let mut root = io(942,dirname,0);
+    if root == 0 {
+        io(903,3295367140,0);
+        return;
+    }
+    if io(930,root,0) == 0 {
+        io(903,727061902,0);
+        return;
+    }
+    let mut file = io(931,root,0);
+    while file != 0 {
+        if io(930,file,0) != 0 {
+            io(902,146368510,0);
+            io(903,io(932,file,0),0);
+            listDir0(io(933,file,0),io);
+        } else {
+            io(902,2108682265,0);
+            io(902,io(932,file,0),0);
+            io(902,3530697870,0);
+            io(903,io(934,file,0),0);
+        }
+        file = io(931,root,0);
+    }
+}
+fn listDir2(dirname: u32, io: fn(u32,u32,u32) -> u32) {
+    let arg0 = dirname;
+    io(904,548624912,1);
+    io(905,arg0,0);
+    let mut root = io(942,dirname,0);
+    if root == 0 {
+        io(903,3295367140,0);
+        return;
+    }
+    if io(930,root,0) == 0 {
+        io(903,727061902,0);
+        return;
+    }
+    let mut file = io(931,root,0);
+    while file != 0 {
+        if io(930,file,0) != 0 {
+            io(902,146368510,0);
+            io(903,io(932,file,0),0);
+            listDir1(io(933,file,0),io);
+        } else {
+            io(902,2108682265,0);
+            io(902,io(932,file,0),0);
+            io(902,3530697870,0);
+            io(903,io(934,file,0),0);
+        }
+        file = io(931,root,0);
+    }
+}
+fn createDir(path: u32, io: fn(u32,u32,u32) -> u32) {
+    let arg0 = path;
+    io(904,8643875,1);
+    io(905,arg0,0);
+    if io(943,path,0) != 0 {
+        io(903,453342372,0);
+    } else {
+        io(903,1946994461,0);
+    }
+}
+fn removeDir(path: u32, io: fn(u32,u32,u32) -> u32) {
+    let arg0 = path;
+    io(904,1549741123,1);
+    io(905,arg0,0);
+    if io(944,path,0) != 0 {
+        io(903,793790456,0);
+    } else {
+        io(903,2644110204,0);
+    }
+}
+fn readFile(path: u32, io: fn(u32,u32,u32) -> u32) {
+    let arg0 = path;
+    io(904,551396761,1);
+    io(905,arg0,0);
+    let mut file = io(942,path,0);
+    if file == 0 {
+        io(903,1495607692,0);
+        return;
+    }
+    io(902,2046870077,0);
+    while io(937,file,0) != 0 {
+        io(906,io(938,file,0),0);
+    }
+}
+fn writeFile(path: u32, message: u32, io: fn(u32,u32,u32) -> u32) {
+    let arg0 = path;
+    io(904,1476050509,1);
+    io(905,arg0,0);
+    let mut file = io(942,path,1);
+    if file == 0 {
+        io(903,3207174672,0);
+        return;
+    }
+    if io(939,file,message) != 0 {
+        io(903,3418041396,0);
+    } else {
+        io(903,578934633,0);
+    }
+}
+fn appendFile(path: u32, message: u32, io: fn(u32,u32,u32) -> u32) {
+    let arg0 = path;
+    io(904,1620620898,1);
+    io(905,arg0,0);
+    let mut file = io(942,path,2);
+    if file == 0 {
+        io(903,1788107720,0);
+        return;
+    }
+    if io(939,file,message) != 0 {
+        io(903,2553698221,0);
+    } else {
+        io(903,2464283726,0);
+    }
+}
+fn renameFile(path1: u32, path2: u32, io: fn(u32,u32,u32) -> u32) {
+    let arg0 = path1;
+    let arg1 = path2;
+    io(904,774952233,2);
+    io(905,arg0,0);
+    io(905,arg1,0);
+    if io(946,path1,path2) != 0 {
+        io(903,476702665,0);
+    } else {
+        io(903,3231312872,0);
+    }
+}
+fn deleteFile(path: u32, io: fn(u32,u32,u32) -> u32) {
+    let arg0 = path;
+    io(904,1112706819,1);
+    io(905,arg0,0);
+    if io(945,path,0) != 0 {
+        io(903,438529198,0);
+    } else {
+        io(903,2229883935,0);
+    }
+}
+fn testFileIO(path: u32, io: fn(u32,u32,u32) -> u32) {
+    let mut file = io(942,path,0);
+    let mut len = 0;
+    let mut start = io(908,0,0);
+    let mut end = start;
+    if file != 0 {
+        len = io(934,file,0);
+        let mut flen = len;
+        start = io(908,0,0);
+        while len != 0 {
+            let mut toRead = len;
+            if (toRead > 512) {
+                toRead = 512;
+            }
+            io(940,file,toRead);
+            len -= toRead;
+        }
+        end = io(908,0,0).wrapping_sub(start);
+        let arg0 = flen;
+        let arg1 = end;
+        io(904,1121194005,2);
+        io(905,arg0,0);
+        io(905,arg1,0);
+        io(936,file,0);
+    } else {
+        io(903,1495607692,0);
+    }
+    file = io(942,path,1);
+    if file == 0 {
+        io(903,3207174672,0);
+        return;
+    }
+    let mut i = 0u32;
+    start = io(908,0,0);
+    i = 0;
+    while i < 2048 {
+        io(941,file,512);
+        i += 1;
+    }
+    end = io(908,0,0).wrapping_sub(start);
+    let arg0 = (2048 * 512);
+    let arg1 = end;
+    io(904,778624106,2);
+    io(905,arg0,0);
+    io(905,arg1,0);
+    io(936,file,0);
+}
+pub fn program(s: &mut [u32], event: u32, arg: u32, io: fn(u32,u32,u32) -> u32) {
+    if event == 0 {
+        io(901,115200,0);
+        if io(920,4,0) == 0 {
+            io(903,510750247,0);
+            return;
+        }
+        let mut cardType = io(922,4,0);
+        if (cardType == 0) {
+            io(903,2841272099,0);
+            return;
+        }
+        io(902,2100056098,0);
+        if (cardType == 1) {
+            io(903,424607844,0);
+        } else {
+            if (cardType == 2) {
+                io(903,3281072,0);
+            } else {
+                if (cardType == 3) {
+                    io(903,946917783,0);
+                } else {
+                    io(903,1773669273,0);
+                }
+            }
+        }
+        let mut cardSize = (io(923,4,0) / ((1024 * 1024)));
+        let arg0 = cardSize;
+        io(904,3171113404,1);
+        io(905,arg0,0);
+        listDir0(705468254,io);
+        createDir(1014237287,io);
+        listDir0(705468254,io);
+        removeDir(1014237287,io);
+        listDir2(705468254,io);
+        writeFile(708503512,2871118705,io);
+        appendFile(708503512,2313148884,io);
+        readFile(708503512,io);
+        deleteFile(855724696,io);
+        renameFile(708503512,855724696,io);
+        readFile(855724696,io);
+        testFileIO(2519954784,io);
+        let arg0 = (io(924,4,0) / ((1024 * 1024)));
+        io(904,811162070,1);
+        io(905,arg0,0);
+        let arg0 = (io(925,4,0) / ((1024 * 1024)));
+        io(904,4173229597,1);
+        io(905,arg0,0);
+    } else if event == 1 {
+        io(909,10,0);
+    }
+}

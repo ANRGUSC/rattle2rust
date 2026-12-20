@@ -80,7 +80,7 @@ def build(d, i):
     return calls
 
 
-def boot(d):
+def boot(d, *, marker=b"APP done ", timeout=25):
     # QEMU writes only to a disposable copy of the locally generated flash.
     (d / "emulation.bin").write_bytes((d / "flash.bin").read_bytes())
     cmd = [
@@ -102,7 +102,7 @@ def boot(d):
         try:
             with selectors.DefaultSelector() as sel:
                 sel.register(child.stdout, selectors.EVENT_READ)
-                until = time.monotonic() + 25
+                until = time.monotonic() + timeout
                 while time.monotonic() < until and len(log) < 4_000_000:
                     if not sel.select(timeout=1):
                         continue
@@ -110,7 +110,7 @@ def boot(d):
                     if not block:
                         break
                     log.extend(block)
-                    if b"APP done " in log and log.endswith(b"\n"):
+                    if marker in log and log.endswith(b"\n"):
                         break
         finally:
             child.terminate()

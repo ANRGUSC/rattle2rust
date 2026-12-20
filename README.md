@@ -18,7 +18,9 @@ The [ESP32 program benchmark](espbench/) contains 100 manual Rattle ports from o
 
 Our [ESP32-C3 firmware study](c3/) covers 13 of those ports using Arduino-ESP32 bindings. Ten ordinary images met their QEMU checks, including five with liveness evidence only. Lean proves model-level properties for five programs, including preemptible interrupt delivery and persistent restarts. Physical validation remains open.
 
-[Executable Lean and 100 additional sketches](programs/) brings the ESP32 study to **200 programs**. On the original 100 traces, both RV32 targets agreed with Lean on all 128 words after every event. Five earlier models now connect directly to extracted commands. For the new 100, Lean checked the Rattle control projections for arbitrary sequences of branch decisions. Eleven also have application ports compared against upstream C++ with simulated devices. Full source-to-binary equivalence remains open.
+[Executable Lean and 100 additional sketches](programs/) brings the ESP32 study to **200 programs**. On the original 100 traces, both RV32 targets agreed with Lean on all 128 words after every event. Five earlier models now connect directly to extracted commands.
+
+For the [second hundred](programs/LEDGER.md), all 100 independently bootable [C3 interpreter images](programs/image/) matched their compiled C++ reference in emulation with simulated services. One source is an empty template. Three profiles together reached 49.5% of sketch text. [Fourteen direct Rattle ports](programs/finite/) have host comparisons and paired symbolic RV32IM checks under explicit device models. Three have Lean correspondence proofs from extracted C++ equations across repeated boots. Unrestricted whole-program L4 equivalence and physical execution remain open.
 
 ## Embedded study
 

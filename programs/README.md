@@ -1,6 +1,21 @@
 # Stateful program verification
 
-There are two sets of 100 ESP32 sketches. The original set has complete Rattle event handlers under simulated devices, with a restricted reference for Prefs2Struct. The new set adds 100 C++ control graphs, Rattle control programs and 11 application ports. The 11 are part of the new 100. They are counted separately from their graph projections.
+There are two sets of 100 ESP32 sketches. The original set has complete Rattle event handlers under simulated devices, with a restricted reference for Prefs2Struct. The second set has a fixed 80/20 partition. It now has 100 control graphs, 100 instruction translations through one Rattle interpreter, and 14 separate handwritten application ports.
+
+**[Results for each of the 100 sketches](LEDGER.md)** · [Application and machine-code proofs](finite/) · [C3 execution, assumptions and reproduction](image/)
+
+## Where the second hundred stand
+
+| Question | Evidence | Limits |
+|---|---|---|
+| Can we represent control flow? | 100/100 graph projections | Abstract guard choices and opaque actions |
+| Do we have direct Rattle ports and C++ comparisons? | 14/100, 18,100 events and 199,290 calls | Eleven development and three previously evaluated examples |
+| How far do the application proofs go? | Ten finite-table sequence proofs, three optimized-IR boot proofs, one FIFO invariant | The FIFO invariant is a property of the service. None proves unrestricted C++ and SDK equivalence. |
+| Can we compare the compiled implementations for all modeled inputs? | 14 paired RV32IM checks, one detected instruction mutation per pair | Z3 and the executable loaders are trusted. The queue proof unit is a task iteration. |
+| Can we execute translated firmware? | 100/100 separate C3 emulator images, 99 with external calls | The firmware uses a shared interpreter and virtual services. Original native builds and hardware measurements are separate. |
+| Has a physical board run this cohort? | 0/100 | Emulation only |
+
+The [protocol](image/PROTOCOL.md) keeps the image study separate from direct application proofs. **The unrestricted L4 score remains 0/100.** Closing it requires a source model that accounts for all admitted inputs and effects, full state and callback correspondence, and justified environment contracts. A successful emulator run or graph theorem cannot fill a missing proof.
 
 ## Evidence by set
 
@@ -10,9 +25,11 @@ There are two sets of 100 ESP32 sketches. The original set has complete Rattle e
 | [New 80 development](dev.json) | 354 function entries, 3,814 graph nodes, 7,628 outgoing choices | 68 opaque nodes, 10 files with parser errors |
 | [New 20 evaluation](held.json) | 76 function entries, 794 nodes, 1,588 outgoing choices | 24 opaque nodes, 6 files with parser errors |
 | [Four touch ports](touch/states.json) and [seven other ports](apps/states.json) | 16,930 events and 187,590 calls from original C++ under simulated devices | Development examples only. No inference of held-out application equivalence. |
-| [Compositional checks](segments.json) | 22,973 distinct transitions across 211 artifacts | Adjacent states must match and each event must supply the checked device responses. |
+| [Wakeup examples](wake/states.json) | 1,170 boots and 11,700 operations from unmodified C++ | EXT0, timer and default touch profiles under the retained-counter model |
+| [Compiled images](image/) | 300/300 trace agreements, 100/100 individual C3 emulator boots | 18,881 of 38,133 sketch text words reached. First evaluation attempt compiled 17/20. |
+| [Earlier compositional checks](segments.json) | 22,973 distinct transitions across 211 artifacts | Adjacent states must match and each event must supply the checked device responses. |
 
-**There is no 100% whole-program equivalence result.** The proofs are about a specified execution language, finite observations and the model connections below. They do not certify the C++ parser, C++ memory model, Rattle elaboration, LLVM, executable instruction semantics, device implementations or physical timing.
+**There is no 100% whole-program equivalence result.** The results below rely on the stated execution models. They do not certify the C++ parser, C++ memory model, Rattle elaboration, LLVM, complete processor semantics, device implementations or physical timing.
 
 ## What runs in Lean
 
@@ -50,7 +67,7 @@ The general compilation, serialization, progress, button and restart proofs use 
 
 [Closure.lean](Closure.lean) and [certify.py](certify.py) establish that, starting at any valid PC with other words zero, execution matches the extracted graph for every finite Boolean decision sequence. The check covers 9,216 nonterminal choices plus the halted state. It does not prove that the external decisions match C++ expressions. Calls, declarations and side effects are labels. Switches, preprocessing regions and unsupported statements may be opaque. A parse-error flag records syntax uncertainty. Functions are separate, with no automatic call graph or SDK linking.
 
-The [touch](touch/) and [other](apps/) application ports replace opaque decisions with program logic and device operations identified by numeric codes. Numeric identifiers represent fixed strings, SDK constants and device handles. Tests simulate all combinations of touch status bits and selected readings, UART and Bluetooth byte values, I²C availability, SPI transfers, USB button state, Thread roles, and Wi-Fi connection progress. These fixtures do not configure a radio or contact a service.
+The original [touch](touch/) and [other](apps/) application ports replace opaque decisions with program logic and device operations identified by numeric codes. Numeric identifiers represent fixed strings, SDK constants and device handles. Tests simulate all combinations of touch status bits and selected readings, UART and Bluetooth byte values, I²C availability, SPI transfers, USB button state, Thread roles, and Wi-Fi connection progress. These fixtures do not configure a radio or contact a service.
 
 The Queue harness runs the original FreeRTOS task bodies one iteration at a time. The ten-entry FIFO is external state. A blocked receive yields. The driver checks message bytes, lengths, NUL termination and visible echo bytes. The port preserves the original uint8_t narrowing of available bytes. Inputs include 0, 1, 62, 63, 64, 65, 127, 255, 256 and 257 buffered bytes, saturation and embedded zeroes. Task creation succeeds in the fixture. No real scheduler, allocation failure, or concurrent modification of the FIFO during one task iteration is modeled.
 
@@ -68,6 +85,8 @@ The Queue harness runs the original FreeRTOS task bodies one iteration at a time
 Failures include missing touch, Bluetooth Classic, Zigbee, OpenThread, SD_MMC and camera APIs or configuration. These are results for a particular SDK and board target. ESP32-family sketches can require a different chip. The modeled tests can still run for such programs. In particular ConsumerControl exercises its OTG code in the host fixture, while its C3 build selects empty fallback code. A successful build alone does not establish functional peripheral support.
 
 ## Reproduction
+
+The [direct proof and image study instructions](image/README.md#reproduction) cover the new runs. The following commands reproduce the earlier graph, host and trace studies.
 
 Use Linux, the project setup with pinned Rattle and AnTT, Python 3.11+, g++ with UBSan, Rust 1.90.0 with both RV32 targets, qemu-riscv32 and Lean 4.19.0. Set SDK to the Arduino-ESP32 3.2.1 core directory containing libraries/. Run without Python optimization so assertions remain active. The Lean interpreter needs a large stack for long device traces.
 

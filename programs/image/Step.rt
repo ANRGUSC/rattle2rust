@@ -1,6 +1,6 @@
 // One lowered instruction. s[0..32] holds x0..x31, then PC, then memory.
 // The loader validates the opcode, immediate form and register indices.
-pub fn program(s: &mut [u32], event: u32, arg: u32, io: Device) {
+pub fn program(s: &mut [u32], event: u32, arg: u32, io: fn(u32,u32,u32) -> u32) {
     let d = (event & 31) as usize;
     let a = s[((event >> 5) & 31) as usize];
     let b = if event >= 2097152 { arg } else { s[((event >> 10) & 31) as usize] };

@@ -57,6 +57,33 @@ def build(i):
             "constexpr int T1=1,T2=2,T3=3;",
             'extern "C" {void touchAttachInterrupt(uint8_t,void(*)(),uint32_t); bool touchInterruptGetLastStatus(uint8_t); void touchInterruptSetThresholdDirection(bool); uint32_t touchRead(uint8_t);}',
         ]
+    # Added after the first evaluation. These names describe a virtual RTC bank.
+    if b"esp_sleep_enable_ext0_wakeup(" in b:
+        extra += [
+            "constexpr gpio_num_t GPIO_NUM_33 = (gpio_num_t)33;",
+            'extern "C" {esp_err_t esp_sleep_enable_ext0_wakeup(gpio_num_t,int); esp_err_t rtc_gpio_pullup_dis(gpio_num_t); esp_err_t rtc_gpio_pulldown_en(gpio_num_t);}',
+        ]
+    if b"touchSleepWakeUpEnable(" in b:
+        extra += [
+            "constexpr int T3=3,T7=7;",
+            'extern "C" {touch_pad_t esp_sleep_get_touchpad_wakeup_status(); void touchSleepWakeUpEnable(uint8_t,uint32_t);}',
+        ]
+    if b"esp32/ulp.h" in b:
+        root = LIBS / "esp32/include"
+        flags += [
+            "-I" + str(root / k)
+            for k in ("ulp/ulp_common/include", "ulp/ulp_fsm/include")
+        ] + ["-idirafter", str(root / "soc/esp32/register")]
+        extra += [
+            "#define DR_REG_RTCIO_BASE 0x3ff48400",
+            "#define DR_REG_SENS_BASE 0x3ff48800",
+            '#include "esp32/ulp.h"',
+            "#undef RTC_SLOW_MEM",
+            "extern uint32_t virtual_rtc[256];",
+            "#define RTC_SLOW_MEM virtual_rtc",
+            'extern "C" {esp_err_t rtc_gpio_init(gpio_num_t); esp_err_t rtc_gpio_set_direction(gpio_num_t,int); esp_err_t rtc_gpio_set_level(gpio_num_t,int); int rtc_io_number_get(gpio_num_t);}',
+            "#define ESP_PD_DOMAIN_RTC_PERIPH ((esp_sleep_pd_domain_t)0)",
+        ]
     if r["family"] == "BluetoothSerial":
         extra += ["#define CONFIG_BT_SPP_ENABLED 1"]
     if r["family"] == "ESP_SR":

@@ -166,3 +166,28 @@ class TypedApplicationTests(unittest.TestCase):
         ):
             with self.assertRaises(ValueError):
                 reader(broken, row, result, "p")
+
+    def test_volatile_trials(self):
+        survey = rows("uart")
+        self.assertEqual(survey["physical_boards"], 0)
+        runs = survey["results"]
+        self.assertEqual([r["profile"] for r in runs], list(range(4)))
+        self.assertEqual([r["prefixes"] for r in runs], [[], [73], [], []])
+        self.assertEqual(
+            [
+                sum(r[k] for r in runs)
+                for k in (
+                    "pairs",
+                    "uploads",
+                    "successes_on_first_attempt",
+                    "startup_retries",
+                    "calls",
+                )
+            ],
+            [400, 800, 631, 209, 18320],
+        )
+        for j, r in enumerate(runs):
+            self.assertEqual(
+                r["calls"],
+                sum(x["results"][j]["calls"] for x in rows("dev-c3") + rows("held-c3")),
+            )

@@ -95,4 +95,11 @@ theorem schedules {State : Type} (book : List Edge) (h : book.all valid = true)
         have ok := List.all_eq_true.mp h e (List.mem_of_getElem? atIndex)
         simp [edge_agreement e ok, ih]
 
+-- A swap reads both incoming values before either register changes.
+private def swap : Edge := ⟨2,2,[(0,0,1),(1,0,0)],[(7,0,1),(9,0,0)],[(0,7),(1,9)]⟩
+example : valid swap = true := by decide +kernel
+example : valid {swap with target := 3} = false := by decide +kernel
+example : valid {swap with writes := [(0,9),(1,7)]} = false := by decide +kernel
+example : valid {swap with reads := [(7,0,1)]} = false := by decide +kernel
+
 end SSA

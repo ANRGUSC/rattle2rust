@@ -1,6 +1,6 @@
 # Stateful program verification
 
-There are two sets of 100 ESP32 sketches. The original set has complete Rattle event handlers under simulated devices, with a restricted reference for Prefs2Struct. The second set has a fixed 80/20 partition. It now has 100 control graphs, 100 individually compiled Rattle translations, 14 handwritten application ports, 13 generated from C++ and four [event-driven ports](events/) including the empty control. The evaluation set has already been exposed.
+There are two sets of 100 ESP32 sketches. The original set has complete Rattle event handlers under simulated devices, with a restricted reference for Prefs2Struct. The second set has a fixed 80/20 partition. It now has 100 control graphs, 100 individually compiled RV32 translations, 100 [typed application translations](ssa/), 14 handwritten application ports, 13 generated from C++ and four [event-driven ports](events/) including the empty control. The evaluation set has already been exposed.
 
 **[Results for each of the 100 sketches](LEDGER.md)** · [Application and machine-code proofs](finite/) · [C3 execution, assumptions and reproduction](image/)
 
@@ -9,6 +9,8 @@ There are two sets of 100 ESP32 sketches. The original set has complete Rattle e
 | Question | Evidence | Limits |
 |---|---|---|
 | Can we represent control flow? | 100/100 graph projections | Abstract guard choices and opaque actions |
+| Can we translate application logic before RV32 instruction selection? | [100/100 via typed LLVM](ssa/), checked on RV32IM and RV32IMC. All 400 paired C3 emulator observations matched. | 399 complete modeled outcomes, one Bluetooth prefix. One sketch is empty. Shared virtual services. |
+| What holds for unexecuted blocks? | Symbolic checks on 3,060 blocks. Lean checks successor and parallel assignments for 3,781 normal edges over arbitrary finite schedules. | The Lean theorem assumes equal block effects. Its concrete inputs come from the checker. |
 | Do we have direct Rattle ports and C++ comparisons? | 31/100, 20,536 events and 306,455 calls | 26 development and five previously evaluated examples. One is the empty control. |
 | How far do the application proofs go? | 20 finite tables, three optimized-IR boot proofs, one FIFO model. Three table cases also cover [all 32-bit replies](straight/). | Device interfaces and state projections are explicit assumptions. |
 | Can we compare the compiled implementations for all modeled inputs? | 14 paired RV32IM checks, one detected instruction mutation per pair | Z3 and the executable loaders are trusted. The queue proof unit is a task iteration. |

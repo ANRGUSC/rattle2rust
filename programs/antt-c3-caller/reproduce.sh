@@ -78,3 +78,12 @@ if seen != goals:
     raise ValueError(f"missing or unexpected kernel verdicts: {seen ^ goals}")
 PY
 python3 "$here/replay.py" firmware.elf Caller.lean "$QEMU" | tee emulator.log
+
+# Optional independent source kernel replay and checked proof-term composition.
+if [[ -n ${ANTT2LEAN_DIR:-} ]]; then
+    bridge=$(realpath "$ANTT2LEAN_DIR")
+    expected=a8226ccf33b75f8d422d927c6a7514460afdd1bd
+    [[ $(git -C "$bridge" rev-parse HEAD) == "$expected" ]]
+    [[ -z $(git -C "$bridge" status --porcelain) ]]
+    PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$bridge" python3 "$here/contract_replay.py" "$output"
+fi

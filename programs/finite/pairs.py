@@ -45,6 +45,8 @@ def known(v):
 
 
 def sat(guard):
+    if z.is_true(guard) or z.is_false(guard):
+        return z.is_true(guard)
     s = z.SolverFor("QF_BV")
     s.set(timeout=10000)
     s.add(guard)
@@ -176,10 +178,72 @@ def service(name, symbols, pc, r, m, log, rust):
     return log + [(code, a, b, ret)], ret
 
 
+def concrete_under(value, guard):
+    v = z.simplify(value)
+    if z.is_bv_value(v):
+        return v.as_long()
+    solver = z.SolverFor("QF_BV")
+    solver.set(timeout=10000)
+    solver.add(guard)
+    if solver.check() != z.sat:
+        raise ValueError("infeasible access")
+    choice = solver.model().eval(v, model_completion=True).as_long()
+    if sat(z.And(guard, v != choice)):
+        raise ValueError("non-unique address")
+    return choice
+
+
+def queue_service(symbols, pc, r, m, log, rust):
+    if pc == symbols["attach"]:
+        if rust:
+            raise ValueError("invalid callback")
+        what = known(r[10])
+        if what == 0:
+            names = {2: "_Z17TaskWriteToSerialPv", 1: "_Z18TaskReadFromSerialPv"}
+            if known(r[11]) != symbols[names[known(r[12])]]:
+                raise ValueError("task binding")
+        elif what == 1:
+            dest = known(r[11])
+            if not STACK - 2048 <= dest <= STACK - 65:
+                raise ValueError("copy address")
+            # Valid messages have n bytes, a NUL and length at offset 64.
+            n = r[12]
+            for i in range(64):
+                put(m, dest + i, z.If(z.ULT(lit(i), n), small(f"rx{i}", 8), lit(0)), 1)
+            put(m, dest + 64, n, 1)
+        else:
+            raise ValueError("unknown queue operation")
+        return log, lit(0)
+    op = known(r[10])
+    if op == 822:
+        ret = small("uart_available", 31)
+    elif op == 863:
+        ret = small("space", 4)
+        ret = z.If(z.UGT(ret, 10), lit(10), ret)
+    elif op == 823:
+        ret = small(f"tx{sum(c[0]==823 for c in log)}", 8)
+    elif op == 866:
+        ret = small("length", 6)
+    elif op == 868:
+        ret = small(f"rx{known(r[11])}", 8)
+    elif op in (860, 865):
+        ret = lit(1)
+    elif op in (1, 2, 861, 862, 864, 867, 869):
+        ret = lit(0)
+    else:
+        raise ValueError(("unexpected service", op))
+    return log + [(op, r[11], r[12], ret)], ret
+
+
 def paths(name, image, index, rust):
+    queue = name == "Queue"
     symbols, code, memory, _ = image
     flags = FLAGS.get(name, [])
-    interrupts = IRQ.get(name, [])
+    interrupts = (
+        ["_Z18TaskReadFromSerialPv", "_Z17TaskWriteToSerialPv"]
+        if queue
+        else IRQ.get(name, [])
+    )
     address = [symbols[k] for k in flags]
     width = 4 if name == "ConsumerControl" else 1
     mode = "rt" if rust else "cc"
@@ -193,6 +257,11 @@ def paths(name, image, index, rust):
             put(m, STATE + 4 * j, lit(0))
     else:
         start = symbols[(["_Z5setupv", "_Z4loopv"] + interrupts)[index]]
+    if queue:
+        if rust:
+            regs[11:13] = [lit(index), lit(0)]
+        elif index:
+            put(m, symbols["QueueHandle"], lit(1))
     if index != 0:
         for j, addr in enumerate(address):
             put(
@@ -207,8 +276,25 @@ def paths(name, image, index, rust):
     while work:
         pc, r, m, log, guard, count = work.pop()
         while True:
-            if pc == 0:
-                if sat(
+            stopped = pc == 0
+            if queue and not rust and index >= 2 and pc == symbols["operation"]:
+                op = known(r[10])
+                stopped = op in (822, 866) and any(c[0] == op for c in log)
+            if queue and not rust and index == 3 and pc == symbols["attach"]:
+                # A zero-length response models the blocking xQueueReceive.
+                empty = z.And(guard, r[12] == 0)
+                if sat(empty):
+                    finished.append((empty, [lit(0)] * 128, log, count))
+                guard = z.simplify(z.And(guard, r[12] != 0))
+                if not sat(guard):
+                    break
+            if stopped:
+                if queue and not rust:
+                    if (pc == 0) != (index < 2) or known(
+                        get(m, symbols["QueueHandle"])
+                    ) != 1:
+                        raise ValueError("queue invariant")
+                if pc == 0 and sat(
                     z.And(
                         guard,
                         z.Or(
@@ -229,13 +315,16 @@ def paths(name, image, index, rust):
                     raise ValueError("not closed over Boolean state")
                 finished.append((guard, output, log, count))
                 break
-            if count >= 640 or len(log) > 100:
+            if count >= (4096 if queue else 640) or len(log) > (256 if queue else 100):
                 raise ValueError("incomplete exploration")
             if pc in (symbols["operation"], symbols["attach"]):
-                log, ret = service(name, symbols, pc, r, m, log, rust)
+                if queue:
+                    log, ret = queue_service(symbols, pc, r, m, log, rust)
+                else:
+                    log, ret = service(name, symbols, pc, r, m, log, rust)
                 pc = known(r[1])
                 for j in (1, 5, 6, 7, *range(10, 18), *range(28, 32)):
-                    r[j] = z.BitVec(f"{mode}_clobber_{len(log)}_{j}", 32)
+                    r[j] = z.BitVec(f"{mode}_clobber_{count}_{len(log)}_{j}", 32)
                 r[10] = ret
                 continue
             if pc == symbols["unexpected"] or pc not in code:
@@ -265,7 +354,9 @@ def paths(name, image, index, rust):
                 val = a + b if w >> 25 == 0 else a - b
             elif (op == 3 and f in (2, 4)) or (op == 35 and f in (0, 2)):
                 length = 4 if f == 2 else 1
-                addr = known(a + (sx((w >> 25) * 32 + rd, 12) if op == 35 else imm))
+                addr = concrete_under(
+                    a + (sx((w >> 25) * 32 + rd, 12) if op == 35 else imm), guard
+                )
                 if addr % length:
                     raise ValueError("alignment")
                 if op == 3:
@@ -277,6 +368,8 @@ def paths(name, image, index, rust):
                         if rust
                         else addr in address and length == width
                     )
+                    if queue and not rust and index == 0:
+                        valid = addr == symbols["QueueHandle"] and length == 4
                     if not (stack or valid):
                         raise ValueError(("invalid write", hex(addr)))
                     put(m, addr, b, length)
@@ -292,8 +385,10 @@ def paths(name, image, index, rust):
                     | (((w >> 21) & 1023) << 1)
                 )
                 nxt = pc + sx(disp, 21)
-            elif op == 99 and f in (0, 1, 6, 7):
-                take = {0: a == b, 1: a != b, 6: z.ULT(a, b), 7: z.UGE(a, b)}[f]
+            elif op == 99 and f in (0, 1, 4, 6, 7):
+                take = {0: a == b, 1: a != b, 4: a < b, 6: z.ULT(a, b), 7: z.UGE(a, b)}[
+                    f
+                ]
                 disp = (
                     ((w >> 31) << 12)
                     | (((w >> 7) & 1) << 11)

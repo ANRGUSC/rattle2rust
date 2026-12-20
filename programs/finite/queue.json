@@ -1,0 +1,40 @@
+{
+  "name": "Queue",
+  "image": "5367f450ed513628315d9ad2d1229aa199d1ddde37126266572b516f07ce81b3",
+  "difference": "unsat",
+  "changed_delay": "sat",
+  "entries": [
+    {
+      "name": "setup",
+      "cpp": 1,
+      "rust": 1,
+      "cpp_words": 47,
+      "rust_words": 45,
+      "longest": 47
+    },
+    {
+      "name": "loop",
+      "cpp": 1,
+      "rust": 1,
+      "cpp_words": 5,
+      "rust_words": 23,
+      "longest": 23
+    },
+    {
+      "name": "producer",
+      "cpp": 66,
+      "rust": 65,
+      "cpp_words": 74,
+      "rust_words": 73,
+      "longest": 1178
+    },
+    {
+      "name": "consumer",
+      "cpp": 127,
+      "rust": 127,
+      "cpp_words": 50,
+      "rust_words": 48,
+      "longest": 1048
+    }
+  ]
+}

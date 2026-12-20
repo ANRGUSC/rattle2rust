@@ -156,6 +156,21 @@ class ApplicationEvidence(unittest.TestCase):
                 (app["difference"], app["changed_delay"]), ("unsat", "sat")
             )
 
+    def test_queue_and_ledger(self):
+        queue = read("finite/queue")
+        self.assertEqual(
+            (queue["difference"], queue["changed_delay"]), ("unsat", "sat")
+        )
+        self.assertEqual(
+            [x["name"] for x in queue["entries"]],
+            ["setup", "loop", "producer", "consumer"],
+        )
+        self.assertEqual(sum(x["cpp"] for x in queue["entries"]), 195)
+        self.assertEqual(sum(x["rust"] for x in queue["entries"]), 194)
+        render = runpy.run_path(str(PROGRAMS / "ledger.py"))["render"]
+        self.assertEqual(render(), (PROGRAMS / "LEDGER.md").read_text())
+        self.assertEqual(render().count("| yes |"), 14)
+
     def test_interleavings(self):
         runs = read("image/interleaved")["cases"]
         self.assertEqual(len(runs), 33)

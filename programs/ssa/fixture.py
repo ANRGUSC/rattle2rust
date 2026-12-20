@@ -13,6 +13,8 @@ def behavior(k, wallclock):
             "asctime": "date",
             "configTime": "sync",
         }[k]
+    if k == "_ZN12WiFiSTAClass10macAddressEPh":
+        return "mac"
     if k == "getLocalTime":
         return "clock"
     if k == "_ZN14HardwareSerial9availableEv":
@@ -130,6 +132,8 @@ def fixture(i, d, m):
         "{%d,%d}" % (m["symbols"].index(k), n) for k, n in m["observed"].items() if n
     )
     features = ""
+    if "_ZN12WiFiSTAClass10macAddressEPh" in m["services"]:
+        features += "#define STATION_MAC 1\n"
     if "time" in m["services"]:
         features += "#define WALLCLOCK 1\n"
     if "_Z17onReceiveFunctionv" in m["symbols"]:

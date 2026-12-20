@@ -14,7 +14,7 @@ extern void *memcpy(void *,const void *,u),*memmove(void *,const void *,u),*mems
 extern u strlen(const char *);
 enum Kind {dev_zero,dev_yes,dev_ready,dev_wifi,dev_role,dev_heap,dev_time,dev_queue,
  dev_client,dev_camera,dev_string,dev_endpoint,dev_zigbee,dev_hook,dev_tensor,
- dev_clock,dev_available,dev_read,dev_stop,dev_multi,dev_get,dev_uart,dev_pulse,dev_epoch,dev_utc,dev_date,dev_sync};
+ dev_clock,dev_available,dev_read,dev_stop,dev_multi,dev_get,dev_uart,dev_pulse,dev_epoch,dev_utc,dev_date,dev_sync,dev_mac};
 struct Decl {u valid,n,behavior,output;byte widths[16];};
 struct View {u id,n;};
 #include "devices.h"
@@ -22,10 +22,17 @@ static u port_mode,remaining,reading,callback_state[128];
 #ifdef LOOPBACK
 extern void _Z17onReceiveFunctionv(void);
 #endif
-static u profile,calls,local_top,hi,used,params[16],out[170000],state[128],allocs;
+static u profile,calls,local_top,hi,used,params[16],
+#ifndef R2R_C3
+    out[170000],
+#endif
+    state[128],allocs;
 static u fake[256],storage[256],pool[128][256];
 static byte zeros[2048];
 
+#ifdef R2R_C3
+#include "c3/serial.h"
+#else
 __attribute__((noreturn)) static void finish(u status){
     u sent=0;
     while(sent<used*4){
@@ -46,6 +53,7 @@ static void emit(u x){
     if(used>=sizeof out/4)finish(95);
     out[used++]=x;
 }
+#endif
 static void require(int ok,u err){
     if(!ok)finish(err);
 }
@@ -84,6 +92,13 @@ static u model(u k,u *a){
         u *t=(u*)a[1];memset(t,0,36);t[3]=1;t[5]=124;t[6]=1;
         return a[1];}
     case dev_date:return (u)"Mon Jan  1 00:00:00 2024\n";
+#endif
+#ifdef STATION_MAC
+    case dev_mac:{
+        byte *mac=(byte*)a[1];
+        mac[0]=2;mac[1]=0;mac[2]=0;
+        mac[3]=0x12;mac[4]=0x34;mac[5]=0x50+profile;
+        return a[1];}
 #endif
     case dev_zero:return 0;
     case dev_yes:return 1;
@@ -151,6 +166,12 @@ wide service(u id,const u *args){
     if(p->output)memset((void*)data[0],0,p->output);
     u result=model(p->behavior,data);
     emit(4);emit(id);
+#ifdef STATION_MAC
+    if(p->behavior==dev_mac){
+        require(result==data[1],59);
+        emit(normalize(result));
+    }else
+#endif
 #ifdef WALLCLOCK
     if(p->behavior==dev_utc){
         require(result==data[1],58);
@@ -185,6 +206,9 @@ static wide fp(u op,u type){
 }
 static void access_ok(u x,u n,u lo){
     require(n==1||n==2||n==4,41);
+#ifdef R2R_C3
+    require(x>=0x3fc90000,49);
+#endif
     require(x>=lo && (x<=(u)ram_end-n || (x>=(u)scratch && x<=local_top-n)),40);
 }
 u operation(u cmd,u x,u y){
@@ -229,6 +253,9 @@ u operation(u cmd,u x,u y){
     hi=result>>32;return (u)result;
 }
 void run(const char *mode){
+#ifdef R2R_C3
+    begin();
+#endif
     port_mode=mode[0]=='p';
 #ifdef SERIAL_ONE
     *(u *)r2r_symbols[SERIAL_ONE]=(u)empty_vtable;

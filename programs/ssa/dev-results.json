@@ -675,9 +675,9 @@
     "rv32im": {
       "cpp_bytes": 5068,
       "text": {
-        ".cpp": "ec5d7df0a325b77d64a50a33c5e53b07ff84082445b7aa1b16b22f2aa4aa7ebe",
-        ".translated": "20eca6445d0b33e45aac8fe7b0c7900603d7b6f7c4fbdb8a63bc913119a0860d",
-        ".text": "de2bcd666acdbcfa485e14687aa62c02285708669af701732d9253e96e48aca1"
+        ".cpp": "9fad40703bfb28bf00bc1cf74fc64770568aa2a9bd09bdec0826f80c87193484",
+        ".translated": "c5cef466e6343a2025931aac1439023b5e725714d3245e215bf0f4801366b6bc",
+        ".text": "924ddd23abd644c78109e89d18eed8862d75fdf19aca0f7c1221f9c2b6891cd3"
       },
       "mutant_rejected": true,
       "results": [
@@ -686,37 +686,37 @@
           "calls": 31,
           "states": 4,
           "terminal": "return",
-          "trace": "7fbf9c6e4b0a39ebe596393e1db4c71d4e51c3327dae08f6e1601b6842d54bec"
+          "trace": "170e09e3b12c9246fd264792a050d02be3e7bc2d637b6ca0119db665e8b4c430"
         },
         {
           "profile": 1,
           "calls": 25,
           "states": 2,
           "terminal": "_ZN8EspClass7restartEv",
-          "trace": "71ace65fbb4e75f3a0be1f2d00434005da20d6cb8bfda73df6182fa7ce792ce7"
+          "trace": "1d2d3b6037d6103cb1ffc8d0ebb63c6a1fcc9f29520b9a66a50852f6f5d9c726"
         },
         {
           "profile": 2,
           "calls": 31,
           "states": 4,
           "terminal": "return",
-          "trace": "7fbf9c6e4b0a39ebe596393e1db4c71d4e51c3327dae08f6e1601b6842d54bec"
+          "trace": "69e76363b41c7e100a818541014530453b730a7b3643cfb5ce15a6e2b6419408"
         },
         {
           "profile": 3,
           "calls": 31,
           "states": 4,
           "terminal": "return",
-          "trace": "7fd1833da9432209a4a1ab785624ce6d26107bb0d54b176b9bb9c017e03bf979"
+          "trace": "f6863d4058e2a41abcc97beea9fdfd08234065715e49044f6a2bd77c4a1dbe67"
         }
       ]
     },
     "rv32imc": {
       "cpp_bytes": 5068,
       "text": {
-        ".cpp": "224da9bc0595cbf9314fdd1b1a1c48ff5a5582ad61d8ffaa13e36c344b7788b9",
-        ".translated": "7b81d1ac6bfe452223d2d52c5b1fc38c7c895e7ee8ca4560b54303a266daec3f",
-        ".text": "9a053c51f07eded84739f15fa12817fc1b2fa7bab63dbb77e61bf40e51fd7163"
+        ".cpp": "88bf3e899d87851d024a47cc5bb22af7635101a21235804fc4dc6c8d569a7518",
+        ".translated": "d32573143e29b53992126deca181746ed779a69de1ce1521f6fac5d88fc15dd0",
+        ".text": "d6c7b31c836da9f09fa99897e834eccacd17e184792bdc621aa916497a8e58e5"
       },
       "mutant_rejected": true,
       "results": [
@@ -725,28 +725,28 @@
           "calls": 31,
           "states": 4,
           "terminal": "return",
-          "trace": "86981ab6280e76df9b44575cbad2736c2a8a6e2532abf77150a16105be7ab008"
+          "trace": "5947a652f3791498e90f7775896e284ddd0c939625766cc918028764e8067097"
         },
         {
           "profile": 1,
           "calls": 25,
           "states": 2,
           "terminal": "_ZN8EspClass7restartEv",
-          "trace": "f0a85bcd66ac23cf198cc77bce7af07c6295ca65904f6b90d8d3eb61856a592e"
+          "trace": "649977a1dd01059a0d2cb27447d89f8ae05d091758539b669be00c84f7b87257"
         },
         {
           "profile": 2,
           "calls": 31,
           "states": 4,
           "terminal": "return",
-          "trace": "86981ab6280e76df9b44575cbad2736c2a8a6e2532abf77150a16105be7ab008"
+          "trace": "c58b0d95b8aa18f856a28dd655eb3eaa99ef0dddb549b3069147588e5f7f8952"
         },
         {
           "profile": 3,
           "calls": 31,
           "states": 4,
           "terminal": "return",
-          "trace": "c9c56b836d1f0bd294a0d7d7cb5e7a585794b64e43f4130cd18be2783beefc1b"
+          "trace": "135c085666976777edec9f7465d93a6a75a416ad2612c9df5f29fcc15d4eb5ac"
         }
       ]
     }

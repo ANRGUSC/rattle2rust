@@ -135,6 +135,15 @@ def summarize(records, info):
     return total, terminal
 
 
+def check_priority(records, info, profile):
+    # In ESP_NOW_Network the first priority print follows macAddress.
+    # Check the arithmetic independently of agreement between both runs.
+    key = info["symbols"].index("r2r_var_2")
+    actual = [r[2][-1] for r in records if r[:2] == ("call", key)]
+    if actual != [0x123450 + profile]:
+        raise ValueError(("MAC address priority", actual))
+
+
 def unpack(raw):
     ws = iter(struct.unpack("<%dI" % (len(raw) // 4), raw))
 
@@ -191,6 +200,8 @@ def run(i, archs=("rv32im", "rv32imc"), profiles=(0,)):
                     (arch, profile, "difference", pos, len(ref), len(port))
                 )
             n, terminal = summarize(records, info)
+            if i == 8:
+                check_priority(records, info, profile)
             if profile == 0 and terminal == "prefix":
                 raise ValueError("incomplete ready case")
             if arch == "rv32im":

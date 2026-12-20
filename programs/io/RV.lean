@@ -76,6 +76,11 @@ def instruction (b : Binary) (rust : Bool) (s : CPU) : Option CPU := do
   let p := s.pc
   guard (p ≥ 65536 && p % 4 == 0)
   let w ← b.text[(p-65536)/4]?
+  -- Compilers use MULHU for division by constant 6 in the frequency cycle.
+  if w &&& 0xfe00707f == 0x02003033 then
+    let x := s.regs[bits w 15 5]!
+    let y := s.regs[bits w 20 5]!
+    return jump s (bits w 7 5) (p+4) ((x*y) >>> 32)
   let act ← decode w
   let d := bits act.event 0 5
   let x := s.regs[bits act.event 5 5]!
@@ -150,6 +155,11 @@ def projected (b : Binary) (rust : Bool) (s : CPU) : Option Nat := do
 
 def alphabet (code : Nat) : Option (List Nat) :=
   match code with
+  | 970 | 974 | 975 | 976 | 977 => some [0,1]
+  | 980 => some [10,20,40,80,160,240]
+  | 981 => some [26,40]
+  | 982 => some [10000000,20000000,40000000,80000000]
+  | 960 | 961 | 962 | 963 | 964 | 965 | 971 | 972 | 973 | 983 | 984 => some [0]
   | 812 => some [0,1,39,40,41,65535,4294967295]
   | 814 | 822 | 829 | 838 | 844 => some [0,1]
   | 823 | 830 | 833 => some (List.range 256)

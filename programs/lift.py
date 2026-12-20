@@ -135,7 +135,14 @@ def cmd(n):
             or text(args.named_children[-1]) != "io"
         ):
             raise ValueError(text(n))
-        values = list(map(expr, args.named_children[:-1]))
+        actual = args.named_children[:-1]
+        # The state slice is the same store throughout a helper call.
+        # Only allow direct forwarding in the first argument.
+        if actual and text(actual[0]) == "s":
+            if text(params[0]).replace(" ", "") != "s:&mut[u32]" or "s" in env:
+                raise ValueError(text(n))
+            params, actual = params[1:], actual[1:]
+        values = list(map(expr, actual))
         saved = env
         env = {}
         init = [bind(text(field(p, "pattern")), v) for p, v in zip(params, values)]

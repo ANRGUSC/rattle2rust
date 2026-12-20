@@ -55,11 +55,11 @@ def extract(path, name, expected=None):
     )
 
 
-def verify(row):
+def verify(row, directory=ROOT / "build/finite", output=OUT):
     name = row["name"]
-    path = ROOT / "build/finite" / name / "pair.elf"
+    path = directory / name / "pair.elf"
     obj = extract(path, name, row["image"])
-    d = OUT / name
+    d = output / name
     d.mkdir(parents=True, exist_ok=True)
     lifted = d / "binary.json"
     lifted.write_text(json.dumps(obj, separators=(",", ":")))

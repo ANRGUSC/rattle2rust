@@ -18,6 +18,7 @@ mapping = "OrigBridge.exact_predicate"
 target = "OrigBridge.exported_caller_bound"
 strong = "OrigBridge.strengthened_disagrees"
 semantics = "OrigBridge.selected_math"
+standalone = "OrigBridge.exported_lower_bound"
 
 def run():
     out = Path(sys.argv[1]).resolve()
@@ -96,6 +97,15 @@ theorem selected_math (high : Bool) (row : W) :
       rw [picked, BitVec.toNat_sub_of_le one]
       rfl
 
+-- The same modular source proof is used by the larger shape runner's
+-- lower_row symbol after its ten bytes are matched to Caller.code[24:].
+theorem exported_lower_bound (high : Bool) (row result : W) (others : R)
+  (h : evaluate code 6 24 (initHelper high row others) = some result) :
+  {symbol} row.toNat high result.toNat := by
+  rw [execute_lower] at h
+  rw [← Option.some.inj h, selected_math]
+  exact {proof_symbol} row.toNat high
+
 theorem exported_caller_bound (same high : Bool) (row result : W) (others : R)
   (h : evaluate code 16 0 (init same high row others) = some result)
   (live : result ≠ 0xffffffff) :
@@ -119,6 +129,7 @@ theorem strengthened_disagrees : {symbol} 1 false 1 ∧ ¬ (1 < (1 : Nat)) := by
 #print axioms {mapping}
 #print axioms {semantics}
 #print axioms {target}
+#print axioms {standalone}
 #print axioms {strong}
 end OrigBridge
 """)
@@ -140,7 +151,7 @@ end OrigBridge
             closed=re.fullmatch(r"'(OrigBridge\.\w+)' does not depend on any axioms", line)
             if closed:
                 seen[closed[1]]=set()
-    if set(seen) != {mapping,semantics,target,strong} or any(s-allowed for s in seen.values()):
+    if set(seen) != {mapping,semantics,standalone,target,strong} or any(s-allowed for s in seen.values()):
         raise ValueError(f"cross-language audit incomplete: {audit}")
     summary={"antt_both":True,"antt_export_sha256":export.digest,
              "original_clause_sha256":hashlib.sha256(clause.encode()).hexdigest(),

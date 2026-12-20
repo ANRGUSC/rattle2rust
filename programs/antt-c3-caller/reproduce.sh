@@ -17,7 +17,7 @@ fi
 "$QEMU" --version | grep -q '9.0.0'
 output=$(mktemp -d "${TMPDIR:-/tmp}/rattle-antt-c3.XXXXXX")
 printf 'Pilot artifacts: %s\n' "$output"
-cp "$here/"{firmware.rs,layout.ld,Caller.lean} "$output"
+cp "$here/"{firmware.rs,shape.rs,layout.ld,Caller.lean} "$output"
 cd "$output"
 python3 - <<'PY'
 from hashlib import sha256
@@ -66,7 +66,7 @@ done
 python3 - <<'PY'
 from pathlib import Path
 import re
-goals={"strict_is_not_original", "changed_shift_changes_result", "decode_exact", "execute", "guarded_index"}
+goals={"strict_is_not_original", "changed_shift_changes_result", "decode_exact", "execute", "execute_lower", "guarded_index"}
 seen=set()
 allowed={"propext","Classical.choice","Quot.sound"}
 for name, body in re.findall(r"'RattleCaller\.(\w+)' depends on axioms: \[([^\]]*)\]", Path("kernel.audit").read_text()):
@@ -78,6 +78,14 @@ if seen != goals:
     raise ValueError(f"missing or unexpected kernel verdicts: {seen ^ goals}")
 PY
 python3 "$here/replay.py" firmware.elf Caller.lean "$QEMU" | tee emulator.log
+
+# Broader actual source slice and authentic upstream shape-fixture inputs.
+python3 "$here/shape_extract.py" "$RATTLE_DIR" "$output"
+"$RUSTC" "${sysroot[@]}" --target riscv32imc-unknown-none-elf --edition 2024 \
+    --crate-type bin -C opt-level=2 -C target-feature=-c -C panic=abort \
+    -C linker="$LLD" -C link-arg=-Tlayout.ld -C link-arg=--no-relax -C link-arg=lower.o \
+    shape.rs -o shape.elf
+python3 "$here/shape_replay.py" shape.elf Caller.lean "$QEMU" | tee shape-emulator.log
 
 # Optional independent source kernel replay and checked proof-term composition.
 if [[ -n ${ANTT2LEAN_DIR:-} ]]; then

@@ -35,3 +35,32 @@ The script builds in a fresh temporary folder, retains the ELF and mutated contr
 ### Recheck the source proof and use it in Lean
 
 Build `antt`, `antt-core`, and `antt-export` at the pinned Rattle revision before running the same command with `ANTT2LEAN_DIR=/path/to/pinned/antt2lean`. Pin public antt2lean to `a8226ccf33b75f8d422d927c6a7514460afdd1bd` in a clean checkout. For a low-memory build use the documented [Rust compiler wrapper](../../scripts/rustc-antt.sh) with the upstream AnTT toolchain. Our local replay also passed with Rust 1.97.0 (`RUSTC_BOOTSTRAP=1`, `-Zno-parallel-backend` on `antt-elab`, `-j1`, no LTO). The source replay retains `OriginalBound.antt`, `Exported.lean`, `Join.lean`, `join.audit`, and `antt-replay.json` in the fresh output folder. No whole-crate source proof object is claimed.
+
+## Expanded optimizer case: real `is_parted` and table lookup
+
+The broader firmware runs the original source bodies for `is_parted`, `was_loaded_alone`, `is_pair`, its copied-word scan, address comparisons and the load-only value-table lookup, including bucket chains, version restrictions, exact key equality and dominator checks. It builds input Mid using the original `copy_after_key` fixture from Rattle's `simplify/tests/shapes` suite. The generator reads the pinned Git objects, records their hashes, erases only Rattle contract annotations for the compiled bodies, and verifies the source test-case parameters. The runtime substitutes small arrays for the optimizer's multi-million-row allocations and records an explicit projection of the prefix state: one retained load, its writer and version, and two small dominator intervals. This is not a capture from a running full optimizer.
+
+| Case | Expected local decision mask (bit 0: re-load low, bit 1: re-load high) |
+|---|---|
+| Packed copy, no lane instructions | 0 |
+| Packed copy, previously loaded low word | 1 |
+| Packed copy, previously loaded high word | 2 |
+| Destination gap of 16 bytes, or low word read before/after its stores | 0 each |
+| Source displacement zero | 1 in the isolated rule |
+| Missing writer, stale version, non-dominating entry, or mismatched defining address | 0 each |
+
+The from-zero case is a deliberate projection boundary. The original full simplify fixture reports **no final vector pair** there; the local rule returns a reload decision under the explicit prefix used here. Neither observation implies the other. No full optimizer output is asserted.
+
+The runner checks all **11 UART masks** and reads the emulator's real program-counter/register trace. It sees **12 direct calls and returns** at the exact linked `lower_row` symbol, six each from `was_loaded_alone` and `is_parted`. For the high-word fixture these are `(0, true) → 0` and `(3, true) → 2`. The larger ELF's ten callee bytes are identical to the literal verified by `execute_lower` for **all** 32-bit rows, both Boolean arguments, and arbitrary other registers. The source replay's `exported_lower_bound` directly uses the emitted checked AnTT term to certify that modular return. The rest of the larger compiled caller is exercised, not universally proved. Flipping the helper's compressed conditional branch made the three accepted shape masks disappear in the actual emulator. `shape.json` records the byte, trace, input/output and mutant evidence.
+
+The full upstream compiler targets x86-64, uses huge static tables for whole-program passes, and the official self-hosting sequence calls for 32 GiB on x86-64. This C3 pilot preserves just the original rule bodies and exercised load-table behaviors, and does not claim a full compiler port or a mechanically extracted whole-crate source proof. Both the broad and narrow checks use QEMU only.
+
+### Pinned Linux bootstrap
+
+With `git`, `curl`, `rustup`, `elan`, Python 3, a C toolchain and Espressif QEMU's host libraries installed (e.g. `libslirp0`), run:
+
+```sh
+PILOT_DEPS=/path/to/scratch bash programs/antt-c3-caller/bootstrap-linux.sh
+```
+
+The wrapper pins both Git inputs, Rust and target libraries, Lean and the checksum-verified Espressif emulator, builds the AnTT checkers serially if necessary, and reproduces both firmware runs. Already installed matching toolchains may be supplied with the variables above. The wrapper's full replay was tested using installed pinned binaries; dependency acquisition used the same pins in the scratch experiments. The wrapper doesn't require sudo, change the default compiler, open board device files, or flash hardware.

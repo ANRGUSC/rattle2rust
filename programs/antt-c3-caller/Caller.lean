@@ -153,6 +153,21 @@ theorem execute (same high : Bool) (row : W) (others : R) :
     by_cases z : row = 0#32 <;>
     simp [s0,s2,s6,s8,s10,s12,s16,s20,s22,s24,s26,s30,s32, init, flag, upd, selected, shift_guard, zero_lt_guard, h, z]
 
+def initHelper (high : Bool) (row : W) (others : R) : R :=
+  fun i => if i == 10 then row else if i == 11 then flag high else
+           if i == 0 then 0 else others i
+
+-- Standalone modular certificate for the exact ten callee bytes. Its
+-- starting PC is 24 in the checked window, where the helper begins.
+theorem execute_lower (high : Bool) (row : W) (others : R) :
+    evaluate code 6 24 (initHelper high row others) = some (selected high row) := by
+  have zero_lt_guard : 0#32 < row ↔ row ≠ 0#32 := by
+    rw [BitVec.lt_def, ne_eq, BitVec.toNat_eq]
+    change 0 < row.toNat ↔ ¬ row.toNat = 0
+    omega
+  cases high <;> by_cases h : row = 0#32 <;>
+    simp [s24, s26, s30, s32, initHelper, flag, upd, selected, zero_lt_guard, h]
+
 theorem lower_bound (high : Bool) (row : W) : selected high row ≤ row := by
   cases high
   · simp [selected]
@@ -208,5 +223,6 @@ theorem changed_shift_changes_result :
 #print axioms changed_shift_changes_result
 #print axioms decode_exact
 #print axioms execute
+#print axioms execute_lower
 #print axioms guarded_index
 end RattleCaller

@@ -1,6 +1,6 @@
 # Stateful program verification
 
-There are two sets of 100 ESP32 sketches. The original set has complete Rattle event handlers under simulated devices, with a restricted reference for Prefs2Struct. The second set has a fixed 80/20 partition. It now has 100 control graphs, 100 individually compiled Rattle translations, 14 handwritten application ports and ten direct ports generated from C++. The evaluation set has already been exposed.
+There are two sets of 100 ESP32 sketches. The original set has complete Rattle event handlers under simulated devices, with a restricted reference for Prefs2Struct. The second set has a fixed 80/20 partition. It now has 100 control graphs, 100 individually compiled Rattle translations, 14 handwritten application ports and 13 direct ports generated from C++. The evaluation set has already been exposed.
 
 **[Results for each of the 100 sketches](LEDGER.md)** · [Application and machine-code proofs](finite/) · [C3 execution, assumptions and reproduction](image/)
 
@@ -9,9 +9,10 @@ There are two sets of 100 ESP32 sketches. The original set has complete Rattle e
 | Question | Evidence | Limits |
 |---|---|---|
 | Can we represent control flow? | 100/100 graph projections | Abstract guard choices and opaque actions |
-| Do we have direct Rattle ports and C++ comparisons? | 24/100, 18,310 events and 266,439 calls | 19 development and five previously evaluated examples |
+| Do we have direct Rattle ports and C++ comparisons? | 27/100, 18,478 events and 289,629 calls | 22 development and five previously evaluated examples |
 | How far do the application proofs go? | 20 finite tables, three optimized-IR boot proofs, one FIFO model. Three table cases also cover [all 32-bit replies](straight/). | Device interfaces and state projections are explicit assumptions. |
 | Can we compare the compiled implementations for all modeled inputs? | 14 paired RV32IM checks, one detected instruction mutation per pair | Z3 and the executable loaders are trusted. The queue proof unit is a task iteration. |
+| Can we prove agreement across arbitrarily long device interactions? | [13 paired RV32IM Lean checks](io/), including ten of the 14 symbolic pairs and [three RMT examples](pulses/) | Finite service alphabets, callbacks between handlers, fixed register convention |
 | Does each compiled instruction agree with the translated machine code? | [100/100 for both IM and IMC](aot/), 57,672 PCs each, 200 rejected binary mutations | Checks one guest step for each modeled state in a user-mode ABI. Includes 19,539 harness and service PCs. |
 | Can we execute translated firmware? | 100/100 separate C3 emulator images for each of the interpreter and ahead-of-time routes, 99 with external calls | Virtual services. The empty template stays in the denominator. |
 | Has a physical board run this cohort? | 0/100 | Emulation only |

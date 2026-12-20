@@ -22,6 +22,10 @@ def render():
     for r in rows("storage/certificates"):
         direct[r["name"]] = r["events"]
         finite[r["name"]] = r["inputs"]
+    interactive = {r["name"] for r in rows("io/results")}
+    for r in rows("pulses/results"):
+        direct[r["name"]] = r["events"]
+        interactive.add(r["name"])
     full = {p.stem for p in (HERE / "straight").glob("*.lean")} - {"Model"}
     aot = rows("aot/dev-machine") + rows("aot/held-machine")
     compressed = rows("aot/dev-compressed") + rows("aot/held-compressed")
@@ -39,9 +43,9 @@ def render():
         "Calls count entries into virtual services under the responsive profile. Text reached combines three dynamic profiles and excludes the harness. "
         "The [AOT column](aot/) counts statically checked guest PCs in both linked RV32IM and RV32IMC translations, including harness and virtual services.",
         "",
-        "Direct events compare the C++ host fixture with handwritten or [source-translated](storage/) Rattle. Table sizes count checked cells. "
+        "Direct events compare the C++ host fixture with handwritten or source-translated Rattle ([storage](storage/), [RMT](pulses/)). Table sizes count checked cells. "
         "[All replies](straight/) quantifies over 32-bit service replies. Boot covers legal wake histories. [FIFO](rtos/) includes a stall theorem and 2,050 paired runs. "
-        "The last column covers symbolic checks of [direct ports](finite/). A dash means evidence is missing. "
+        "The last column distinguishes [symbolic pairs](finite/) from [interactive Lean pairs](io/). A dash means evidence is missing. "
         "All 100 lack unrestricted source equivalence and physical measurements.",
         "",
         "| # | Split | Sketch | Original C3 | Matched profiles | Calls | Text reached | AOT PCs | Direct events | Lean result | Direct RV32 pair |",
@@ -60,6 +64,9 @@ def render():
         )
         if name in full:
             level += " + all replies"
+        if name in interactive:
+            level = "interactions" if level == "—" else level + " + interactions"
+        pair = "yes" if name in machine else "Lean" if name in interactive else "—"
         m, c = aot[i - 1], compressed[i - 1]
         if not (
             m["index"] == c["index"] == i
@@ -68,7 +75,7 @@ def render():
             raise ValueError("inconsistent AOT records")
         profiles = sum((i, m) in seen for m in range(3))
         lines.append(
-            f'| {i} | {src["split"]} | {name} | {native[src["path"]]} | {profiles} | {b["imports_called"]} | {r["combined_visited"]}/{r["sketch_words"]} | {m["words"]} | {direct.get(name,"—")} | {level} | {"yes" if name in machine else "—"} |'
+            f'| {i} | {src["split"]} | {name} | {native[src["path"]]} | {profiles} | {b["imports_called"]} | {r["combined_visited"]}/{r["sketch_words"]} | {m["words"]} | {direct.get(name,"—")} | {level} | {pair} |'
         )
     return "\n".join(lines) + "\n"
 

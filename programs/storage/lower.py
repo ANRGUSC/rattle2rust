@@ -312,6 +312,20 @@ class Frontend:
     def body(self, label):
         ps, n = self.funcs[label]
         self.vars = set(ps)
+        # The regular stream in these helpers is the sole owner. The only
+        # early exit allowed here is an unsuccessful open (no owner).
+        if label in (
+            "readFile",
+            "writeFile",
+            "appendFile",
+        ) and "file.close();" not in txt(n):
+            if (
+                txt(n).count("return;") != 1
+                or "if (!file) {" not in txt(n)
+                or txt(n).count("fs.open(") != 1
+            ):
+                raise ValueError("unhandled File lifetime")
+            return self.block(n) + "\nio(948,file,0);"
         if label not in ("writeFile2", "deleteFile2"):
             return self.block(n)
         # Both helpers receive the same literal. Specialize the strchr/strrchr

@@ -8,6 +8,7 @@
 #include <cstring>
 #include <ctime>
 #include <map>
+#include <memory>
 #include <string>
 #include <vector>
 using byte = unsigned char;
@@ -70,7 +71,14 @@ static string parent(const string &path){
   auto n=path.rfind('/');
   return n==string::npos?"":(n?path.substr(0,n):"/");
 }
+// Copies share the same last-close event. Only regular streams own a lease.
+struct Lease {
+  u id;
+  ~Lease(){if(id)op(948,id);}
+};
 struct File {
+  std::shared_ptr<Lease> lease;
+
   u h=0;
   string key;
   vector<string> contents;
@@ -93,7 +101,7 @@ struct File {
   const char *path(){op(933,h,0,tag(key.c_str()));return key.c_str();}
   u size(){return op(934,h,0,number(node().data.size()));}
   time_t getLastWrite(){return op(935,h,0,1000+h);}
-  void close(){op(936,h);h=0;}
+  void close(){op(936,h);if(lease)lease->id=0;h=0;}
   u available(){return op(937,h,0,number(node().data.size()-pos));}
   byte read(){return op(938,h,0,byte(node().data.at(pos++)));}
   u print(const char *msg) {
@@ -138,6 +146,10 @@ struct FS {
       }
       if(nodes.count(k))f=File(k);
     }
+    if(f.h && !f.node().dir) {
+      f.lease=std::make_shared<Lease>();
+      f.lease->id=f.h;
+    }
     op(942,tag(path),how,f.h);
     return f;
   }
@@ -171,13 +183,26 @@ fs::FS SPIFFS{1},LittleFS{2},SD{3},SD_MMC{4},FFat{5};
 #define localtime fixtureTime
 #include "source.ino"
 int main(){
+#ifdef EMPTY_VOLUME
+ for(mode=7;mode<8;++mode){
+   nodes={{"/",{true,""}}};
+#else
  for(mode=0;mode<7;++mode){
    nodes={{"/",{true,""}},{"/data",{true,""}},{"/data/bin",{true,""}},
           {"/data/bin/sample",{false,"x"}},{"/seed",{false,"demo"}},
           {"/test.txt",{false,string(1025,'\0')}}};
+#endif
    tick=mode==5?UINT_MAX-23:0;nextHandle=0;waits=0;blocks=0;
    setup(); puts("");
    loop(); puts("");
    loop(); puts("");
+#ifdef EMPTY_VOLUME
+   for(const auto &[p,x]:nodes){
+     if(p=="/")continue;
+     u hash=2166136261U;
+     for(unsigned char c:x.data)hash=(hash^c)*16777619U;
+     std::fprintf(stderr,"FILE %s %u %u %u\n",p.c_str(),unsigned(x.dir),number(x.data.size()),hash);
+   }
+#endif
  }
 }

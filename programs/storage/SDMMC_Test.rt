@@ -114,6 +114,7 @@ fn readFile(path: u32, io: fn(u32,u32,u32) -> u32) {
     while io(937,file,0) != 0 {
         io(906,io(938,file,0),0);
     }
+    io(948,file,0);
 }
 fn writeFile(path: u32, message: u32, io: fn(u32,u32,u32) -> u32) {
     let arg0 = path;
@@ -129,6 +130,7 @@ fn writeFile(path: u32, message: u32, io: fn(u32,u32,u32) -> u32) {
     } else {
         io(903,578934633,0);
     }
+    io(948,file,0);
 }
 fn appendFile(path: u32, message: u32, io: fn(u32,u32,u32) -> u32) {
     let arg0 = path;
@@ -144,6 +146,7 @@ fn appendFile(path: u32, message: u32, io: fn(u32,u32,u32) -> u32) {
     } else {
         io(903,2464283726,0);
     }
+    io(948,file,0);
 }
 fn renameFile(path1: u32, path2: u32, io: fn(u32,u32,u32) -> u32) {
     let arg0 = path1;

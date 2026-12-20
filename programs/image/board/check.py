@@ -4,22 +4,7 @@ from pack import HERE, OUT, pack
 import json, hashlib, os, subprocess, tempfile
 from pathlib import Path
 
-
-def verify(log, negative=False, n=200):
-    if any(
-        x in log
-        for x in ("panic", "assert failed", "Guru Meditation", "abort()", "ERROR")
-    ):
-        raise ValueError(log[-500:])
-    expected = [f"R2R begin {n}"] + (
-        ["R2R image 0 3"]
-        if negative
-        else [f"R2R image {i} 0" for i in range(n)] + [f"R2R pass {n}"]
-    )
-    rows = [l for l in log.splitlines() if l.startswith("R2R ")]
-    if rows != expected:
-        raise ValueError((len(rows), log[-500:]))
-    return rows
+from monitor import verify
 
 
 def test(negative, ready):
@@ -60,9 +45,11 @@ def test(negative, ready):
                 data, _ = child.communicate(timeout=5)
     text = data.decode(errors="replace")
     Path("uart.log").write_text(text)
-    rows = verify(text, negative, 100 if ready else 200)
+    identity = Path("build.id").read_text().strip()
+    rows = verify(text, identity, negative, 100 if ready else 200)
     return dict(
         mutated=negative,
+        build_id=identity,
         bank_sha256=hashlib.sha256(Path("bank.bin").read_bytes()).hexdigest(),
         flash_sha256=hashlib.sha256(flash).hexdigest(),
         app_bytes=Path("app.bin").stat().st_size,

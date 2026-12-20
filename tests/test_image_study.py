@@ -2,6 +2,7 @@
 
 from collections import Counter
 import hashlib
+import runpy
 import json
 from pathlib import Path
 import unittest
@@ -30,12 +31,21 @@ class ApplicationEvidence(unittest.TestCase):
             self.assertEqual((src["path"], src["blob"]), (row["source"], row["blob"]))
             cases = row["cases"] + [extra]
             self.assertEqual([case["profile"] for case in cases], [0, 1, 2])
-            self.assertTrue(0 < row["visited"] <= extra["combined_visited"] <= row["words"])
+            self.assertTrue(
+                0 < row["visited"] <= extra["combined_visited"] <= row["words"]
+            )
             self.assertTrue(0 < extra["visited"] <= extra["combined_visited"])
             self.assertIn(extra["exit"], ("returned", "nonreturning import"))
             if extra["exit"] != "returned":
-                self.assertIn(extra["terminal"], ["esp_deep_sleep_start", "esp_deep_sleep",
-                                                 "_ZN8EspClass7restartEv", "abort"])
+                self.assertIn(
+                    extra["terminal"],
+                    [
+                        "esp_deep_sleep_start",
+                        "esp_deep_sleep",
+                        "_ZN8EspClass7restartEv",
+                        "abort",
+                    ],
+                )
                 self.assertEqual(extra["terminal"] == "abort", i == 33)
             for case in cases:
                 self.assertEqual(case["sketch_words"], row["words"])
@@ -45,27 +55,74 @@ class ApplicationEvidence(unittest.TestCase):
                 totals[case["exit"]] += 1
             totals["words"] += row["words"]
             totals["covered"] += extra["combined_visited"]
-        self.assertEqual((totals["steps"], totals["words"], totals["covered"]),
-                         (194135, 38133, 18881))
+        self.assertEqual(
+            (totals["steps"], totals["words"], totals["covered"]),
+            (194135, 38133, 18881),
+        )
         self.assertEqual(totals["budget"], 32)
         self.assertEqual(sum(x["exit"] == "returned" for x in ready), 93)
 
     def test_lean_and_board_reports(self):
         step = read("image/all-observed")["step"]
-        for profile, modes, file in (("all", (0, 1), "results"), ("ready", (2,), "ready")):
+        for profile, modes, file in (
+            ("all", (0, 1), "results"),
+            ("ready", (2,), "ready"),
+        ):
             obj = read("image/" + profile + "-observed")
             self.assertEqual(obj["step"], step)
-            self.assertEqual([(i, m) for i, m, _ in obj["evidence"]],
-                             [(i, m) for i in range(1, 101) for m in modes])
-            self.assertTrue(all(len(bytes.fromhex(d)) == 32 for _, _, d in obj["evidence"]))
+            self.assertEqual(
+                [(i, m) for i, m, _ in obj["evidence"]],
+                [(i, m) for i in range(1, 101) for m in modes],
+            )
+            self.assertTrue(
+                all(len(bytes.fromhex(d)) == 32 for _, _, d in obj["evidence"])
+            )
             negative, base = read("image/board/" + file)
             n = 100 * len(modes)
             self.assertTrue(negative["mutated"])
             self.assertFalse(base["mutated"])
             self.assertNotEqual(negative["bank_sha256"], base["bank_sha256"])
-            self.assertEqual(negative["uart"], [f"R2R begin {n}", "R2R image 0 3"])
-            self.assertEqual(base["uart"], [f"R2R begin {n}"] +
-                             [f"R2R image {i} 0" for i in range(n)] + [f"R2R pass {n}"])
+            self.assertNotEqual(negative["build_id"], base["build_id"])
+            self.assertEqual(
+                negative["uart"],
+                [
+                    f"R2R build {negative['build_id']}",
+                    f"R2R begin {n}",
+                    "R2R image 0 3",
+                ],
+            )
+            self.assertEqual(
+                base["uart"],
+                [f"R2R build {base['build_id']}", f"R2R begin {n}"]
+                + [f"R2R image {i} 0" for i in range(n)]
+                + [f"R2R pass {n}"],
+            )
+
+    def test_uart_rejects_partial_or_unrelated_logs(self):
+        verify = runpy.run_path(str(PROGRAMS / "image/board/monitor.py"))["verify"]
+        negative, base = read("image/board/ready")
+        good = "\r\n".join(base["uart"])
+        key = base["build_id"]
+        self.assertEqual(verify(good, key, n=100), base["uart"])
+        for log in [
+            good[:-3],
+            good.replace(key, negative["build_id"]),
+            good.replace("image 71 0", "image 71 3"),
+            good + "\n" + good,
+            good + "\nGuru Meditation",
+            "ESP-ROM:\nESP-ROM:\n" + good,
+        ]:
+            with self.assertRaises(ValueError):
+                verify(log, key, n=100)
+
+    def test_open_images(self):
+        files = read("image/open")
+        self.assertEqual(len(files), 100)
+        self.assertEqual(sum(x["imports"] for x in files), 2245)
+        self.assertEqual(sum(x["functions"] for x in files), 762)
+        for x, y in zip(files, read("image/dev") + read("image/held"), strict=True):
+            for key in ("index", "blob", "words", "imports"):
+                self.assertEqual(x[key], y[key])
 
     def test_direct_port_tables(self):
         tables = read("finite/results")
@@ -73,11 +130,15 @@ class ApplicationEvidence(unittest.TestCase):
         self.assertEqual(sum(t["edges"] for t in tables), 4247)
         for t in tables:
             self.assertEqual(t["states_including_cold"] * t["inputs"], t["edges"])
-            (src,) = [p for folder in ("touch", "apps")
-                      if (p := PROGRAMS / folder / (t["name"] + ".rt")).exists()]
+            (src,) = [
+                p
+                for folder in ("touch", "apps")
+                if (p := PROGRAMS / folder / (t["name"] + ".rt")).exists()
+            ]
             self.assertEqual(hashlib.sha256(src.read_bytes()).hexdigest(), t["port"])
         wakes = read("wake/states")
-        self.assertEqual({w["name"] for w in wakes},
-                         {"TouchWakeUp", "TimerWakeUp", "ExternalWakeUp"})
+        self.assertEqual(
+            {w["name"] for w in wakes}, {"TouchWakeUp", "TimerWakeUp", "ExternalWakeUp"}
+        )
         self.assertEqual(sum(w["events"] for w in wakes), 1170)
         self.assertTrue(all(w["calls"] == w["events"] * 10 for w in wakes))

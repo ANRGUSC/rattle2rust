@@ -7,6 +7,7 @@ extern uint32_t cases(void);
 static uint32_t arena[32768];
 void app_main(void) {
     uint32_t n = cases();
+    printf("R2R build %s\n", R2R_ID);
     printf("R2R begin %lu\n",(unsigned long)n);
     for (uint32_t i=0;i<n;i++) {
         uint32_t status=evaluate(i,arena);

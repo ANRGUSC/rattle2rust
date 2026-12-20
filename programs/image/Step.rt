@@ -1,0 +1,74 @@
+// One lowered instruction. s[0..32] holds x0..x31, then PC, then memory.
+// The loader validates the opcode, immediate form and register indices.
+pub fn program(s: &mut [u32], event: u32, arg: u32, io: Device) {
+    let d = (event & 31) as usize;
+    let a = s[((event >> 5) & 31) as usize];
+    let b = if event >= 2097152 { arg } else { s[((event >> 10) & 31) as usize] };
+    let op = (event >> 15) & 63;
+    let pc = s[32];
+    let mut next = pc.wrapping_add(4);
+    let mut v = 0u32;
+    let signed_a = a.wrapping_add(2147483648);
+    let signed_b = b.wrapping_add(2147483648);
+    let shift = b & 31;
+    if op == 0 { v = a.wrapping_add(b); }
+    if op == 1 { v = a.wrapping_sub(b); }
+    if op == 2 { v = a << shift; }
+    if op == 3 && a < b { v = 1; }
+    if op == 4 && signed_a < signed_b { v = 1; }
+    if op == 5 { v = (a | b) - (a & b); }
+    if op == 6 { v = a >> shift; }
+    if op == 7 {
+        v = a >> shift;
+        if a >= 2147483648 { v = v | (4294967295 - (4294967295 >> shift)); }
+    }
+    if op == 8 { v = a | b; }
+    if op == 9 { v = a & b; }
+    if op == 10 { v = a.wrapping_mul(b); }
+    if op >= 11 && op <= 14 {
+        let signed = op == 11 || op == 13;
+        let neg_a = signed && a >= 2147483648;
+        let neg_b = signed && b >= 2147483648;
+        let x = if neg_a { 0u32.wrapping_sub(a) } else { a };
+        let y = if neg_b { 0u32.wrapping_sub(b) } else { b };
+        if op <= 12 {
+            v = 4294967295;
+            if y != 0 {
+                v = x / y;
+                if neg_a != neg_b { v = 0u32.wrapping_sub(v); }
+            }
+        } else {
+            v = a;
+            if y != 0 {
+                v = x % y;
+                if neg_a { v = 0u32.wrapping_sub(v); }
+            }
+        }
+    }
+    if op == 16 { v = pc.wrapping_add(arg); }
+    if op == 17 { v = next; next = pc.wrapping_add(arg); }
+    if op == 18 { v = next; next = a.wrapping_add(arg) & 4294967294; }
+    if (op == 19 && a == b) || (op == 20 && a != b) || (op == 21 && signed_a < signed_b) || (op == 22 && signed_a >= signed_b) || (op == 23 && a < b) || (op == 24 && a >= b) {
+        next = pc.wrapping_add(arg);
+    }
+    if op >= 25 && op <= 32 {
+        let addr = a.wrapping_add(arg);
+        let word = (addr >> 2) as usize + 33;
+        let k = (addr & 3) * 8;
+        let mut mask = 4294967295u32;
+        if op == 25 || op == 28 || op == 30 { mask = 255; }
+        if op == 26 || op == 29 || op == 31 { mask = 65535; }
+        if addr < 65536 || addr >= 524288 || (op >= 30 && addr < 131072) || (mask == 65535 && (addr & 1) != 0) || (mask == 4294967295 && k != 0) {
+            s[32] = 0;
+            return;
+        }
+        if op >= 30 {
+            s[word] = (s[word] & (4294967295 - (mask << k))) | ((b & mask) << k);
+        } else {
+            v = (s[word] >> k) & mask;
+            if op <= 26 && v > (mask >> 1) { v = v | (4294967295 - mask); }
+        }
+    }
+    if d != 0 { s[d] = v; }
+    s[32] = next;
+}

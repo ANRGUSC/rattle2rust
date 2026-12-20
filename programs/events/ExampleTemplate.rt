@@ -1,0 +1,2 @@
+pub fn program(s: &mut [u32], event: u32, arg: u32, io: fn(u32,u32,u32) -> u32) {
+}

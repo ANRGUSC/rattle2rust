@@ -68,6 +68,9 @@ def verify(row, directory=ROOT / "build/finite", output=OUT):
     ).strip()
     states, edges, codes = report.split(" ", 2)
     print(name, states, edges, flush=True)
+    # An empty template returns immediately already. Inject an illegal
+    # instruction there, and an early return for each nonempty application.
+    change = "0" if name == "ExampleTemplate" else "0x8067"
     test = d / "Check.lean"
     test.write_text(f"""import RV
 open IOProof
@@ -76,8 +79,8 @@ theorem valid : verify binary {states} = true := by native_decide
 theorem everyPrefix (n : Nat) : Agree (observe binary false) (observe binary true) n (start binary) :=
   allInteractions binary {states} valid n
 
--- Replace translated() with an immediate return, with no change to C++.
-def mutant := {{ binary with text := binary.text.set! ((binary.translated-65536)/4) 0x8067 }}
+-- Change the entry of translated(), with no change to C++.
+def mutant := {{ binary with text := binary.text.set! ((binary.translated-65536)/4) {change} }}
 theorem rejected : successors (observe mutant false) (observe mutant true) (start mutant) = none := by native_decide
 #print axioms everyPrefix
 """)

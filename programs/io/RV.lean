@@ -155,6 +155,9 @@ def projected (b : Binary) (rust : Bool) (s : CPU) : Option Nat := do
 
 def alphabet (code : Nat) : Option (List Nat) :=
   match code with
+  | 1000 => some (List.range 32 ++ [4294967295])
+  | 1001 | 1002 | 1003 | 1004 | 1005 | 1006 | 1007 | 1008 | 1010 | 1011 | 1012 |
+    1013 | 1014 | 1015 | 1016 | 1017 | 1018 | 1019 | 1020 => some [0]
   | 970 | 974 | 975 | 976 | 977 => some [0,1]
   | 980 => some [10,20,40,80,160,240]
   | 981 => some [26,40]
@@ -186,6 +189,14 @@ def observe (b : Binary) (rust : Bool) (initial : CPU) : Option (Stop CPU) := do
     let dest ← b.callbacks[s.attached]?
     guard ((rust && !attach) || (!rust && attach && s.regs[12]! == dest))
     return ⟨⟨813,x,y,[0]⟩,reply { s with attached := s.attached+1 }⟩
+  -- Device 1002 models nonreturning deep sleep followed by a fresh boot.
+  if code == 1002 then
+    return ⟨⟨code,x,y,[0]⟩,fun _ => enter b rust 0 default⟩
+  -- The two adapters check the C++ function pointer before issuing the
+  -- registration. A repeated fade registration enables the same ISR.
+  if code == 1008 || code == 1015 then
+    guard (b.callbacks.size == (if code == 1008 then 1 else 42))
+    return ⟨⟨code,x,y,[0]⟩,reply {s with attached := b.callbacks.size}⟩
   let bt := !rust && (code == 853 || code == 854)
   if bt then
     let str := "ESP32-BT-Slave".toUTF8.data.push 0

@@ -1,0 +1,97 @@
+[
+  {
+    "index": 9,
+    "name": "ExampleTemplate",
+    "events": 6,
+    "calls": 0,
+    "state_sha256": "e80232b4d18d0bb7e794be263ba937626f383f9917d4b8a737ba893a8f752293",
+    "port": "66d15ff3dee347d5fa76268e3960dc9182fc5b16e6abfc8c6922fa036b1f4d1a",
+    "image": "9bc3ff0372c5b1fd61dc2f5aacdc84c4586d4de9b6f6856b1fc9afc8563723bd",
+    "lifted": "5bfaa4eb3e6431c085f8269a4385266adfe37c06b6ae8cb99af1e4cd5462a027",
+    "states": 2,
+    "edges": 2,
+    "codes": [
+      0
+    ],
+    "mutation_rejected": true
+  },
+  {
+    "index": 16,
+    "name": "ResetReason",
+    "events": 1089,
+    "calls": 16335,
+    "state_sha256": "6fa15acbb96ac80aa40b41e9d34382226e26af64e77e929aa73ce80580ae6c0a",
+    "port": "dd6e8c26aeedb3c2d643fc295be1f59479b9d2d17085e104becd6996c11e2d8d",
+    "image": "3edb50e7e4e1032c4305cc34299798366d7dde7bc79f49c2dbd39921b652df56",
+    "lifted": "8fb8885598a7de8c65b56bbbc533c63abf30df7b634d604114ba954c9b06ae63",
+    "states": 713,
+    "edges": 1321,
+    "codes": [
+      1,
+      2,
+      960,
+      1000,
+      1001,
+      1002
+    ],
+    "mutation_rejected": true
+  },
+  {
+    "index": 18,
+    "name": "LEDCGammaFade",
+    "events": 794,
+    "calls": 161,
+    "state_sha256": "e8e86a4b0ab008e21c745949d8a5a24ac24a68eb2d94324fbbd0848dc93371e3",
+    "port": "b5e33a49519b83397427ee5c0053db330e1f36219801ccaf2de47b1a5a553bd7",
+    "image": "3e7c07e9514407b8200d70c26f073110e0e5930f2471fde9843f88f80436c0f9",
+    "lifted": "b1e6952ade46944beaf28a6fb9f5e791ddc71524b2af8cb1744df8f41f08deeb",
+    "states": 1688,
+    "edges": 3231,
+    "codes": [
+      0,
+      1,
+      2,
+      960,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008
+    ],
+    "mutation_rejected": true
+  },
+  {
+    "index": 28,
+    "name": "Basic",
+    "events": 169,
+    "calls": 330,
+    "state_sha256": "b333cd3229d1535c49129cf0e276c03d4216fdd2937b10842dfcd6d5335caa1a",
+    "port": "3090afce987e3c9f108d6c0ddbc540ecd8ddba74ebe8aee5c2bb52a5dc02b87b",
+    "image": "ee279993d8d0037ddb71160048e3c8828a3d6cc8633c706e60f80e68959b27f5",
+    "lifted": "8bf2e52d5d8e44c191c89a1ac8a3ab6b55d88bae5a37edfb3c485124e774a3fe",
+    "states": 182,
+    "edges": 350,
+    "codes": [
+      0,
+      1,
+      841,
+      960,
+      962,
+      963,
+      964,
+      1010,
+      1011,
+      1012,
+      1013,
+      1014,
+      1015,
+      1016,
+      1017,
+      1018,
+      1019,
+      1020
+    ],
+    "mutation_rejected": true
+  }
+]

@@ -1,0 +1,51 @@
+fn print_reset_reason(r: u32, io: fn(u32,u32,u32) -> u32) {
+    if r == 1 { io(960,3083763615,0); return; }
+    if r == 3 { io(960,226204335,0); return; }
+    if r == 4 { io(960,3960132779,0); return; }
+    if r == 5 { io(960,2974347254,0); return; }
+    if r == 6 { io(960,160763806,0); return; }
+    if r == 7 { io(960,1751112887,0); return; }
+    if r == 8 { io(960,1170462714,0); return; }
+    if r == 9 { io(960,1965784971,0); return; }
+    if r == 10 { io(960,2648518810,0); return; }
+    if r == 11 { io(960,1136915988,0); return; }
+    if r == 12 { io(960,4256220350,0); return; }
+    if r == 13 { io(960,2892646376,0); return; }
+    if r == 14 { io(960,1493818977,0); return; }
+    if r == 15 { io(960,1146786877,0); return; }
+    if r == 16 { io(960,147234821,0); return; }
+    io(960,4229008162,0);
+}
+fn verbose_print_reset_reason(r: u32, io: fn(u32,u32,u32) -> u32) {
+    if r == 1 { io(960,2878869305,0); return; }
+    if r == 3 { io(960,1224128370,0); return; }
+    if r == 4 { io(960,1645113187,0); return; }
+    if r == 5 { io(960,1065107778,0); return; }
+    if r == 6 { io(960,786746605,0); return; }
+    if r == 7 { io(960,2083140220,0); return; }
+    if r == 8 { io(960,2367923481,0); return; }
+    if r == 9 { io(960,3393424225,0); return; }
+    if r == 10 { io(960,1557405126,0); return; }
+    if r == 11 { io(960,2128536754,0); return; }
+    if r == 12 { io(960,4243914257,0); return; }
+    if r == 13 { io(960,1726327276,0); return; }
+    if r == 14 { io(960,34278880,0); return; }
+    if r == 15 { io(960,1507757443,0); return; }
+    if r == 16 { io(960,214951625,0); return; }
+    io(960,4229008162,0);
+}
+pub fn program(s: &mut [u32], event: u32, arg: u32, io: fn(u32,u32,u32) -> u32) {
+    if event == 0 {
+        io(1,115200,0);
+        io(2,2000,0);
+        io(960,1436647494,0);
+        print_reset_reason(io(1000,0,0),io);
+        verbose_print_reset_reason(io(1000,0,0),io);
+        io(960,2243896537,0);
+        print_reset_reason(io(1000,1,0),io);
+        verbose_print_reset_reason(io(1000,1,0),io);
+        io(1001,1,0);
+        io(960,1253154889,0);
+        io(1002,5000000,0);
+    }
+}

@@ -1,0 +1,26 @@
+{
+  "build_id": "e33955e46d87de6d537dd68c570671b5f13fcc344d55fdf99058fd2b3bfc6784",
+  "cases": 1026,
+  "messages": 2615,
+  "bytes_consumed": 132605,
+  "echo_bytes": 117348,
+  "bytes_left": 393216,
+  "empty_receives": 3621,
+  "saturation": [
+    {
+      "input": 945,
+      "burst": 63,
+      "messages": 15,
+      "peak": 10,
+      "full": 1
+    },
+    {
+      "input": 1100,
+      "burst": 55,
+      "messages": 20,
+      "peak": 10,
+      "full": 1
+    }
+  ],
+  "uart_sha256": "06c92c05b9d2f31aa801110526581c68732851f8d7055d28cd84f26024280b7f"
+}

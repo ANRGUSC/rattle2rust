@@ -138,7 +138,10 @@ def build(i):
         "-o",
         "sketch.o",
     ]
-    p = subprocess.run(cmd, cwd=d, capture_output=True, text=True)
+    # Sketch 93 embeds __DATE__ and __TIME__ in a read-only string.
+    # Reproduce the original compiler's Dec 19 2026 20:10:25 timestamp in UTC.
+    env = dict(os.environ, SOURCE_DATE_EPOCH="1797711025", TZ="UTC")
+    p = subprocess.run(cmd, cwd=d, capture_output=True, text=True, env=env)
     (d / "log").write_text(p.stderr)
     (d / "profile").write_text(chip)
     print(

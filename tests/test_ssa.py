@@ -125,3 +125,44 @@ class TypedApplicationTests(unittest.TestCase):
                 phi=63,
             ),
         )
+
+    def test_rom_images(self):
+        ports = rows("dev-results") + rows("held-results")
+        images = rows("dev-c3") + rows("held-c3")
+        unique = set()
+        n = 0
+        for p, b in zip(ports, images, strict=True):
+            self.assertEqual((p["index"], p["source"]), (b["index"], b["source"]))
+            for x, y in zip(p["rv32imc"]["results"], b["results"], strict=True):
+                for k in ("profile", "calls", "terminal"):
+                    self.assertEqual(x[k], y[k])
+                self.assertTrue(11232 <= y["bytes"] <= 53536)
+                n += y["calls"]
+                for k in ("reference", "translated", "trace"):
+                    self.assertEqual(len(bytes.fromhex(y[k])), 32)
+                unique.update((y["reference"], y["translated"]))
+        self.assertEqual((len(unique), n), (800, 18320))
+
+    def test_serial_reader(self):
+        import runpy
+        import struct
+
+        reader = runpy.run_path(str(P / "ssa/c3/trial.py"))["decode"]
+        row = dict(index=9, source="a" * 64)
+        data = struct.pack("<II", 3, 0)
+        result = dict(profile=0, trace=hashlib.sha256(data).hexdigest())
+        record = (
+            "R2R begin 009 "
+            + row["source"]
+            + " p0\n0000000300000000\nR2R end 00000000\n"
+        ).encode()
+        self.assertEqual(reader(record, row, result, "p"), data)
+        for broken in (
+            record[:-1],
+            record + record,
+            record.replace(b"p0", b"c0"),
+            record.replace(b"0030", b"0040"),
+            record.replace(b"end 0", b"end 1"),
+        ):
+            with self.assertRaises(ValueError):
+                reader(broken, row, result, "p")

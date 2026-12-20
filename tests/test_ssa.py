@@ -93,3 +93,35 @@ class TypedApplicationTests(unittest.TestCase):
                         )
             self.assertEqual(prefixes, [(73, 1, 2048)])
             self.assertEqual(calls, [3817, 7079, 3831, 3593])
+
+    def test_symbolic_validation(self):
+        from collections import Counter
+
+        ports = rows("dev-results") + rows("held-results")
+        checks = rows("dev-static") + rows("held-static")
+        for p, c in zip(ports, checks, strict=True):
+            for key in ("index", "ir", "source"):
+                self.assertEqual(p[key], c[key])
+            self.assertEqual(p["blocks"], c["terms"])
+            self.assertEqual(len(bytes.fromhex(c["graph"])), 32)
+            self.assertEqual(len(c["rejected"]), len(set(c["rejected"])))
+            self.assertIn("handler", c["rejected"])
+        self.assertEqual(
+            [
+                sum(c[k] for c in checks)
+                for k in ("ops", "terms", "edges", "phi_writes", "queries", "solver")
+            ],
+            [13094, 3060, 3781, 728, 55506, 508],
+        )
+        self.assertEqual(
+            Counter(m for c in checks for m in c["rejected"]),
+            dict(
+                handler=100,
+                service=99,
+                argument=99,
+                arithmetic=87,
+                condition=90,
+                target=94,
+                phi=63,
+            ),
+        )

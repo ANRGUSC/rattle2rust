@@ -9,4 +9,6 @@ for split in "${@:-dev}"; do
     python programs/ssa/compile.py "$split"
     python programs/ssa/run.py "$split"
     diff -u "programs/ssa/$split-results.json" "build/ssa/$split-results.json"
+    python programs/ssa/validate.py "$split"
+    diff -u "programs/ssa/$split-static.json" "build/ssa/$split-static.json"
 done

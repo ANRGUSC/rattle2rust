@@ -54,6 +54,10 @@ def compile_ir(i):
         "-fno-jump-tables",
         "-fno-vectorize",
         "-fno-slp-vectorize",
+        # Clang 15 ignores SOURCE_DATE_EPOCH for these macros. Reproduce
+        # the original compilation of WiFiClientShowPeerCredentials.
+        '-D__DATE__="Dec 20 2026"',
+        '-D__TIME__="06:23:18"',
         "-DCHIP_HAVE_CONFIG_H",
         gcc[2],
         *["-I" + str(p) for p in paths],

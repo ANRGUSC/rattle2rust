@@ -14,9 +14,9 @@ ROWS = json.loads((HERE.parent / "frozen.json").read_text())["programs"]
 P = "riscv32-esp-elf-"
 
 
-def build(i):
+def compile_input(i, out=OUT):
     r = ROWS[i - 1]
-    d = OUT / f"{i:03}"
+    d = out / f"{i:03}"
     d.mkdir(parents=True, exist_ok=True)
     (d / "sketch.o").unlink(missing_ok=True)
     f = SDK / r["path"]
@@ -141,6 +141,11 @@ def build(i):
     # Sketch 93 embeds __DATE__ and __TIME__ in a read-only string.
     # Reproduce the original compiler's Dec 19 2026 20:10:25 timestamp in UTC.
     env = dict(os.environ, SOURCE_DATE_EPOCH="1797711025", TZ="UTC")
+    return f, chip, cmd, d, env
+
+
+def build(i):
+    f, chip, cmd, d, env = compile_input(i, OUT)
     p = subprocess.run(cmd, cwd=d, capture_output=True, text=True, env=env)
     (d / "log").write_text(p.stderr)
     (d / "profile").write_text(chip)

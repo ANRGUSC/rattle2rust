@@ -1,0 +1,562 @@
+[
+  {
+    "index": 1,
+    "name": "WebServer",
+    "blob": "809a95ce1f3b5c254fd9c95ffeeb789ef57133e5",
+    "chip": "esp32c3",
+    "ir": "62d55b2320453c26f176f92b80c8bd51e6e9c697721ef666d2ef878d80394b2b"
+  },
+  {
+    "index": 2,
+    "name": "CIBoardsTest",
+    "blob": "748deaa4e995223cefaf9e02e884257b11f617a1",
+    "chip": "esp32c3",
+    "ir": "1414bf086523665285948587fe729974db32a7d532b930f7d433b386504d6e6f"
+  },
+  {
+    "index": 3,
+    "name": "RMT_EndOfTransmissionState",
+    "blob": "9497e07d08fcf1b31a0595e97c6a09c761e0c77f",
+    "chip": "esp32c3",
+    "ir": "d33c5cbb20899e746721f912f78b16d6ee4585471b6b6f40d4788ba4dbd312fd"
+  },
+  {
+    "index": 4,
+    "name": "MinimalDiagnostics",
+    "blob": "0e13e930be8a39330c466b090e238213e9ed231e",
+    "chip": "esp32c3",
+    "ir": "8df534b94d1df40c868045e8e7cc1b4c361ae6fc7061c16c90b9912530d0fb6d"
+  },
+  {
+    "index": 5,
+    "name": "Client",
+    "blob": "ce2eb2ff7d149a7859527a0d72d80d1b86e682d8",
+    "chip": "esp32c3",
+    "ir": "300f0683a7970df0010d56c2fe93e1315eadf3659196d8fa324b1662065ab992"
+  },
+  {
+    "index": 6,
+    "name": "TouchButtonV2",
+    "blob": "df9b3f4114955b323fb6f9add05f5148dbaa3022",
+    "chip": "esp32c3",
+    "ir": "1206991431be72fd11a10fc713667fe649c42cf17b85579bcc830bcc4c2bcb8c"
+  },
+  {
+    "index": 7,
+    "name": "SPIFFS_Test",
+    "blob": "638171e359eb49e520a404e6c0539f5e586292b2",
+    "chip": "esp32c3",
+    "ir": "f56411d3ccaf4bc72cc19e30f40221821570f8cb790ae843610bac6fa39e4aad"
+  },
+  {
+    "index": 8,
+    "name": "ESP_NOW_Network",
+    "blob": "d30d6cd40cf3edff1ef099a8325c147075100211",
+    "chip": "esp32c3",
+    "ir": "8910db672b4f86f21af3daccdb75a4c1660533a0149af02fa00f89b7a1f7323c"
+  },
+  {
+    "index": 9,
+    "name": "ExampleTemplate",
+    "blob": "6d87de556b0e84e0f09bf8129ecf1829850ec6a2",
+    "chip": "esp32c3",
+    "ir": "fc3326f91c5c51b56d0295195f9422f7fe0769f1102112a52d2e77c56b4c7c21"
+  },
+  {
+    "index": 10,
+    "name": "PPP_WIFI_BRIDGE",
+    "blob": "1e3f9f9bb98c79f2d315972e1c1e4e8b9840a1b2",
+    "chip": "esp32c3",
+    "ir": "8634cfa55b2f6a92056f9ccaf5b546bcf8d8be51fe0c4be1ee5a3487997df601"
+  },
+  {
+    "index": 11,
+    "name": "SDMMC_time",
+    "blob": "d1e933e4f4b98ff9d42213b01663b239912df5d3",
+    "chip": "esp32p4",
+    "ir": "e35fe75bd0a0795e04c1945dafbab07121b796e83d50972e7b0d25c5ca4de01e"
+  },
+  {
+    "index": 12,
+    "name": "Zigbee_Thermostat",
+    "blob": "6f5934f791df5a59b9a90e2f5cce11eac1eecd28",
+    "chip": "esp32c6",
+    "ir": "17dde8a592e654b16be61510d0facd7785be1ebe156117e18376e8d8c3020d44"
+  },
+  {
+    "index": 13,
+    "name": "ConsumerControl",
+    "blob": "11b4d2c6af26ac28f0e501d8048b3e639113ef4b",
+    "chip": "esp32p4",
+    "ir": "1018fa3c0fb1a205ac7938ed2bec9f2bcd73609810a5ef8572b5ca3dba38b107"
+  },
+  {
+    "index": 14,
+    "name": "RMakerSwitch",
+    "blob": "21fe9cb064b1672ec00b1024e94fc92abf5277bf",
+    "chip": "esp32c3",
+    "ir": "9214aa23a27d7238967a8a1df0665fb2b195941775d2e742fac5399b2d1e1a80"
+  },
+  {
+    "index": 15,
+    "name": "hello_world",
+    "blob": "90dc91b9383b1d7580816cc4669b057d9205e106",
+    "chip": "esp32c3",
+    "ir": "2fedc6ba90fd36d55f3deabd8e596b6c1ef69339be0d3201967e16108b1804c3"
+  },
+  {
+    "index": 16,
+    "name": "ResetReason",
+    "blob": "0104c6422f2600c15c4653d9c14f1ce0b907cdcf",
+    "chip": "esp32c3",
+    "ir": "e63786b422518331746788b0f3fecf76cd351addc17634414a78d241686170df"
+  },
+  {
+    "index": 17,
+    "name": "bt_remove_paired_devices",
+    "blob": "6f301bd28ba6f556fb4fd13c52a6d0af996f4f2b",
+    "chip": "esp32c3",
+    "ir": "caa259f19de1a00e9217344d62fbe1da8abe3856abc6fb6d0157d8fed36f7e52"
+  },
+  {
+    "index": 18,
+    "name": "LEDCGammaFade",
+    "blob": "4ca6c136ddf6f00fe908ecc729662befd64af3a0",
+    "chip": "esp32c6",
+    "ir": "eb696ac185ebf0a38353cc500fc99a06ed4d42742dd105bf921037f847d4b56f"
+  },
+  {
+    "index": 19,
+    "name": "WiFiClient",
+    "blob": "b4c88244c261375b76e298bec5c86df686303d30",
+    "chip": "esp32c3",
+    "ir": "3f78cec72d25486dab6f173432b5f98944556626d3f9c53756d25bc854e872ca"
+  },
+  {
+    "index": 20,
+    "name": "LITTLEFS_time",
+    "blob": "f169ac24954190f265f327a5d4eddfb249876bdf",
+    "chip": "esp32c3",
+    "ir": "22f74a74fc245548246c7fd7e59c2f02b7293e8bc6d0027fd59bce62bd8da4ce"
+  },
+  {
+    "index": 21,
+    "name": "Authorization",
+    "blob": "02bf9ae93c765c935179f184095fc05ee18cc735",
+    "chip": "esp32c3",
+    "ir": "3dc67af94d914ec0fa7c49d4f94f24b281c8fded643781b7fd67646b00dd683e"
+  },
+  {
+    "index": 22,
+    "name": "AWS_S3_OTA_Update",
+    "blob": "08c0a5a9ff07c74a8f1e4afc29cef3e719fd251b",
+    "chip": "esp32c3",
+    "ir": "99169469f3ac095f616c65ea8697ff838e6a8230b16444630184fb949d5ad327"
+  },
+  {
+    "index": 23,
+    "name": "Queue",
+    "blob": "1ddecea30dc1f58d0110302b1d2506b3623b001f",
+    "chip": "esp32c3",
+    "ir": "9bd3cd25592ef5aae9c3a08a6258f6bff4dbb28f8a675625f3278ef5240542d8"
+  },
+  {
+    "index": 24,
+    "name": "HEXBuilder",
+    "blob": "f580a763b5483a2814830790bbab69bf3a77e4d6",
+    "chip": "esp32c3",
+    "ir": "272bc065f4c2b639a4bf3fdfdf85d6339e828702fff10caf9f48c9c4e1b4c477"
+  },
+  {
+    "index": 25,
+    "name": "SD_time",
+    "blob": "cc65d21ae20f37ceba326c4df4d866c4f9a715cf",
+    "chip": "esp32c3",
+    "ir": "d28041d6bdf492867bafc09cd1a576436a4db8111d7bed1029c6923d4a6d3f19"
+  },
+  {
+    "index": 26,
+    "name": "SimpleNode",
+    "blob": "d17b692cc740cb85b9e88180fac653d4e3cc3255",
+    "chip": "esp32c6",
+    "ir": "256e1ad17692ce827f814f67bb9ed5a4f396f09ae56efdd60f02eaff5e94c08c"
+  },
+  {
+    "index": 27,
+    "name": "MatterSmartButon",
+    "blob": "f8da970595da76009aed6d32e257bcc935591321",
+    "chip": "esp32c3",
+    "ir": "95b33ba646054969efae9f5ddd65f885f919985298bc4b9a4b7cfc0ebe58583c"
+  },
+  {
+    "index": 28,
+    "name": "Basic",
+    "blob": "30aab69d79b6eea12e9902588744308c0363f550",
+    "chip": "esp32c3",
+    "ir": "c0cfa50025d720cbbdda74405599bce4987842df4732b299eebbf4cef6a62594"
+  },
+  {
+    "index": 29,
+    "name": "CameraWebServer",
+    "blob": "83733d4b5cffb65282a5fadec3e5ec451d74a562",
+    "chip": "esp32c3",
+    "ir": "ac41a521639f2427fae88a58127d8cd42ee297f59c71ad7a5a858224652215a5"
+  },
+  {
+    "index": 30,
+    "name": "onReceiveExample",
+    "blob": "17d800b3b39b686824f04131fc1bdd66d0ca3f9c",
+    "chip": "esp32c3",
+    "ir": "3928ac293729d0150a60b76576e1f3a237ebbc80cf876c8180a5243fb2375ca8"
+  },
+  {
+    "index": 31,
+    "name": "SimpleAuthentification",
+    "blob": "210429225a13c5213ebc2b10d0443645e9ae5865",
+    "chip": "esp32c3",
+    "ir": "1334edd4960492a725ad6077a34d15e8e2ba66eb51522f5222272034d65a4d7a"
+  },
+  {
+    "index": 32,
+    "name": "RMT_LED_Blink",
+    "blob": "1cdd2224ea53b44e8025b373fb3102c7129130dc",
+    "chip": "esp32c3",
+    "ir": "1c1a43362bd33a9f52e3cd1b47bb3f7c2e74f8b333839b1a88ea3abf229a38ba"
+  },
+  {
+    "index": 33,
+    "name": "DiagnosticsSmokeTest",
+    "blob": "7102dfb19af6c8d656772641e12d8d0bae8db3df",
+    "chip": "esp32c3",
+    "ir": "57e961b28ed41b1b9a6a3da3f4db5d5e6f3a0fdfae1e400d74ec85353033ee22"
+  },
+  {
+    "index": 34,
+    "name": "BLE5_multi_advertising",
+    "blob": "c4d614786b0431b0d0ac8fd393f42b107964e76f",
+    "chip": "esp32c3",
+    "ir": "b25edf84a110db502fcdc43deb48ca90a252fdffef5c3f42854e7c7aa22f5b7d"
+  },
+  {
+    "index": 35,
+    "name": "TouchButton",
+    "blob": "43f3bc3659274976818f40b4ba7082fb9d1023b9",
+    "chip": "esp32c3",
+    "ir": "3e699606a2750b9e30b294768964d8ed17ea7e3af39d627013c23538ce45c62e"
+  },
+  {
+    "index": 36,
+    "name": "SPIFFS_time",
+    "blob": "78a66a94e75d94c1e36bde345f7a7bddb29be018",
+    "chip": "esp32c3",
+    "ir": "eadd214bc6e537d789ef1da723a35b6f5c698c73684aa70fc8ce3facbb90b6a8"
+  },
+  {
+    "index": 37,
+    "name": "PPP_Basic",
+    "blob": "1b5776d18ed46bd5d16c79dca06ddc311cde1e55",
+    "chip": "esp32c3",
+    "ir": "1462ce9088358e9829ed789d6c76b0b9e248febfd637fa60323b33fe94a44063"
+  },
+  {
+    "index": 38,
+    "name": "SD2USBMSC",
+    "blob": "d379e409960ec0b8242e9e28ef691957f42c5113",
+    "chip": "esp32p4",
+    "ir": "db6417eb11285c9bac20ffb84991992e3f605e0b6c3a2a523d99ffdab67e4276"
+  },
+  {
+    "index": 39,
+    "name": "Zigbee_Color_Dimmable_Light",
+    "blob": "e84720d4863a65ebc702927ca01bba1b57810509",
+    "chip": "esp32c6",
+    "ir": "869ce3795078263b81da38fde12dc4efe606d22cff0c20ee2067bfd963487f0c"
+  },
+  {
+    "index": 40,
+    "name": "USBVendor",
+    "blob": "43a6a66ea37b5b9f08210af7a82803a8ef3e154f",
+    "chip": "esp32p4",
+    "ir": "1e5fd4856711b9050b688e1162583e4e0df3680be7b7743a3b4d2dd3e8578d11"
+  },
+  {
+    "index": 41,
+    "name": "RMakerSonoffDualR3",
+    "blob": "014da25c8f6a5eed992b872fe0b82423eb17c2bd",
+    "chip": "esp32c3",
+    "ir": "25d405a000dcf0b434b4c9f31a1a742fe52eb12c2b9bc4bcd1b1f9c3f9c3ec22"
+  },
+  {
+    "index": 42,
+    "name": "SerialToSerialBT_SSP",
+    "blob": "e5d05eed14ed1aa581a897c6d1073e7cd3b06f64",
+    "chip": "esp32c3",
+    "ir": "50904d80725a9d42d18a5966e5effb95807a252b87696474c23b21ee98492e73"
+  },
+  {
+    "index": 43,
+    "name": "WiFiClientEvents",
+    "blob": "41b2fd0177b53a5a62342802daf0d4032104d9ea",
+    "chip": "esp32c3",
+    "ir": "ff0625091ffd9fc9341d47610db58c3639895fc94eaef03c9e37f6530e0f2312"
+  },
+  {
+    "index": 44,
+    "name": "LITTLEFS_test",
+    "blob": "f3d0ec60501d6e4111337790b50bca9bc597ebf3",
+    "chip": "esp32c3",
+    "ir": "1b2e0de4a869f3624d73eeec6517b09a64be1b866a0a0b0f98e9acf0f259458d"
+  },
+  {
+    "index": 45,
+    "name": "HTTPClientEnterprise",
+    "blob": "d8b66ac19d9bf30b7d2dad52905d9249d019e48f",
+    "chip": "esp32c3",
+    "ir": "0d88a81daec8415f2f4b48c540ef6ca10e1ea8b3ecaeb77206a9c78385260190"
+  },
+  {
+    "index": 46,
+    "name": "SD_Update",
+    "blob": "8b2451ae88ca109dce438383acfa3441b9743f30",
+    "chip": "esp32c3",
+    "ir": "b378d43beaa6539dbeab73a0f509072821984c400572c185ad3204ec604ebd3b"
+  },
+  {
+    "index": 47,
+    "name": "BasicMultiThreading",
+    "blob": "8704568dbeb2326ed10fcaebd182768b0b2dc0ee",
+    "chip": "esp32c3",
+    "ir": "87c37e11e22e98ecafb4fa94e4ae1723448271b6529d60f56c59ed7f479c5191"
+  },
+  {
+    "index": 48,
+    "name": "MD5Builder",
+    "blob": "cb1b350d834ad178407ef7f9895df0900ba0ebbd",
+    "chip": "esp32c3",
+    "ir": "e0d3d64a9eb3857c2876fb789e646589f9632f076c5e16cd4fac6db2e112551f"
+  },
+  {
+    "index": 49,
+    "name": "SD_Test",
+    "blob": "c22e6c3a933f75e42a0b59a8d82a82cb640a8422",
+    "chip": "esp32c3",
+    "ir": "1c7f3b6d6b03a1c8eadef39f936e4790e3b18cdeab84e41e69825e736c16293a"
+  },
+  {
+    "index": 50,
+    "name": "SimpleCLI",
+    "blob": "dec3aaeb2185bd4e53aa34927844f4f6ee194617",
+    "chip": "esp32c6",
+    "ir": "465fb86ffe585aabeab7dbd2ed76b5f0c7a9f6d83aa1f089c8a570903849e44c"
+  },
+  {
+    "index": 51,
+    "name": "MatterMinimum",
+    "blob": "db591ee2226dc27fca6c0294149bd172ac3b6135",
+    "chip": "esp32c3",
+    "ir": "8a115d00f886156230b8eb7f79a63a28639d8a463511b483e9a90353ddc50501"
+  },
+  {
+    "index": 52,
+    "name": "OnReceiveError_BREAK_Demo",
+    "blob": "209cf8922be614d45b9e2cf18ec042b7c0222bd9",
+    "chip": "esp32c3",
+    "ir": "fb94a4831811f03ce7e1a1a0e444ecfab51c827aef4a7e0f9d08dc057f37bf5e"
+  },
+  {
+    "index": 53,
+    "name": "HttpBasicAuthSHA1orBearerToken",
+    "blob": "89933a4ddb2db73a6fe2e13940c5a6d377f7bd3e",
+    "chip": "esp32c3",
+    "ir": "f7d0a425d419a8fb359f02f679b84c0061db8ff3f73bbefa3a176cf37eb91673"
+  },
+  {
+    "index": 54,
+    "name": "RMTCallback",
+    "blob": "5e65a5eabcd06c30743e71115264da215d5dcd89",
+    "chip": "esp32c3",
+    "ir": "e3925afcad0b6338bf0a81c6d817b645350566f9cfac21c7532b7101d3bcb19d"
+  },
+  {
+    "index": 55,
+    "name": "Beacon_Scanner",
+    "blob": "fbbf89ad274ea71468031feee028d0072b2c63d0",
+    "chip": "esp32c3",
+    "ir": "5d20fc9149b36d9947cdd88c10734a9f90a3fa4368215ab750f823b07e5f9044"
+  },
+  {
+    "index": 56,
+    "name": "TouchRead",
+    "blob": "8e93ba44691005797cce215d214fd90f65bbfe7e",
+    "chip": "esp32c3",
+    "ir": "ffea94ae7b06b43203a138dcee9c0f1dfa423abcdc4bc94fe598e41707dc71dd"
+  },
+  {
+    "index": 57,
+    "name": "SDMMC_Test",
+    "blob": "e03f5ceb25ea33d11f2290d6e7ffdebe85b07622",
+    "chip": "esp32p4",
+    "ir": "68f7fe00eda59c8c3fe17af3e63ae74e103ee66f7e71aa7f30b3846ca596610e"
+  },
+  {
+    "index": 58,
+    "name": "Zigbee_On_Off_Light",
+    "blob": "6db8bd7b02269cbf91383d194ee65bc0cb33da8c",
+    "chip": "esp32c6",
+    "ir": "c800b5c8bd9ed3c5fda9cac79cc2966b2c64240620abc3de65ed5f9e5fe6c0ac"
+  },
+  {
+    "index": 59,
+    "name": "CompositeDevice",
+    "blob": "5032f5c8136df3fa3daad4792058cbdaf1f7356f",
+    "chip": "esp32p4",
+    "ir": "fb73ebe5ae6e15e5183bac9c9c703862298420000aca505635ca7db35a407c2b"
+  },
+  {
+    "index": 60,
+    "name": "RMakerCustomAirCooler",
+    "blob": "559d73e771c431522e6bf5c6aa4124a6e69a3432",
+    "chip": "esp32c3",
+    "ir": "bf6747ff845262196730989cdcef94313a31b50efb0fc60263062a5b59cbe6dd"
+  },
+  {
+    "index": 61,
+    "name": "SerialToSerialBT",
+    "blob": "53579c73334724b8be47d27e809cea57d212c439",
+    "chip": "esp32c3",
+    "ir": "b8bc6b39e468e284cd474351943aaa272b6826cd02d0d59c791001db8ca2f74b"
+  },
+  {
+    "index": 62,
+    "name": "OTAWebUpdater",
+    "blob": "39d6cbce4af2018ce7e5bf0b0cb47312843d319c",
+    "chip": "esp32c3",
+    "ir": "661865f2e24917598a34b21f5cd5f8a6a2115eb0d2533a29e6067b467aede44b"
+  },
+  {
+    "index": 63,
+    "name": "SHA1Builder",
+    "blob": "251307c401652fa83eb3a5ef487f120f1a14360c",
+    "chip": "esp32c3",
+    "ir": "a5d514be5ecdd1b6b89821feafbaa20aa3c12215103ba21ce77da136d3f67e64"
+  },
+  {
+    "index": 64,
+    "name": "ExtendedRouterNode",
+    "blob": "40f046aeab53401a425b2fb3c015118476cb29c2",
+    "chip": "esp32c6",
+    "ir": "1f1a97cc8e44125ebc2d3794234126121668fe46e3fad0db2820246d3a0ff314"
+  },
+  {
+    "index": 65,
+    "name": "MatterDimmableLight",
+    "blob": "79751905c2040ccd5ec65fdbd4c8c6b961206610",
+    "chip": "esp32c3",
+    "ir": "45e3942e97a1d97cb942af93516b128fa56189a5779869916f459f9427b29c00"
+  },
+  {
+    "index": 66,
+    "name": "Serial_STD_Func_OnReceive",
+    "blob": "3c5ff0ba6fc62bf1dc98420df509bdad678c0c27",
+    "chip": "esp32c3",
+    "ir": "db12452b28d1885231bc795f59228877fdbfa604b8c36d8e9cf216916b55ccbb"
+  },
+  {
+    "index": 67,
+    "name": "AdvancedWebServer",
+    "blob": "eb805d273346e59b86f042b2331c1b7c37549ae9",
+    "chip": "esp32c3",
+    "ir": "0dcf9c99d4bd11621fc787306886bfcaf6baaaf68e6c055340458ea957ae56f4"
+  },
+  {
+    "index": 68,
+    "name": "RMTReadXJT",
+    "blob": "762225bcdf5c3ee6f1445fe4ab771533e212850c",
+    "chip": "esp32c3",
+    "ir": "5835479cd32524ade8f4da222f1a196f559f3cc70ad8b053f553343a933ea7ae"
+  },
+  {
+    "index": 69,
+    "name": "TouchInterrupt",
+    "blob": "3b4e5f0b9e958ca5b952feacc03fdfbee01def29",
+    "chip": "esp32c3",
+    "ir": "4720ba4913749f650510fb204b38f9518980e709d92eb839700fccdfe893c948"
+  },
+  {
+    "index": 70,
+    "name": "Zigbee_Temperature_Sensor",
+    "blob": "ad007abbbaa1c913e3101b3c2aee176cc608500b",
+    "chip": "esp32c6",
+    "ir": "d6ef7f16bf43f32412a1210d3cf70ce14db6cc31f5c20f1e233600776fc32a4a"
+  },
+  {
+    "index": 71,
+    "name": "HIDVendor",
+    "blob": "f55abeb158962093e3189d0535b5b74c32a1083d",
+    "chip": "esp32p4",
+    "ir": "5e0f536e803b4634b6e0daa73599fa297a29463b1e42fd72be8a3657aa28d57d"
+  },
+  {
+    "index": 72,
+    "name": "RMakerCustom",
+    "blob": "a652f55ac34767ec656f66d6944ebb6fc7784502",
+    "chip": "esp32c3",
+    "ir": "4958721456eacf6c99e0b512c46abd326a09698c66a86d457f2274362a805c2c"
+  },
+  {
+    "index": 73,
+    "name": "SerialToSerialBTM",
+    "blob": "64774d4170842f713815def99b541c9240e667e9",
+    "chip": "esp32c3",
+    "ir": "78bffe82a507bb57b248ab2a50d37d7e81a47b4c14381224a6fdd6c73ca586b0"
+  },
+  {
+    "index": 74,
+    "name": "HTTPS_OTA_Update",
+    "blob": "af30bf73e870f001d31011e2488a5e96042fc866",
+    "chip": "esp32c3",
+    "ir": "4c0646897ba719331e557615f9011ff0f6b6ccea5f8f9b4a859a7311bdb2c160"
+  },
+  {
+    "index": 75,
+    "name": "coap_switch",
+    "blob": "bacac47ddeb50b8963f25f4d702eb92d8b5ce538",
+    "chip": "esp32c6",
+    "ir": "412be0ad9789d8ef0f8343b5655e0d71e3e5aaae1a347ccfb67771c898409072"
+  },
+  {
+    "index": 76,
+    "name": "MatterOnIdentify",
+    "blob": "b2e77900e95d6f85dd1a3a7f82b21284f6f4f44a",
+    "chip": "esp32c3",
+    "ir": "caf7615f2f517444854ed1a8de01e0ee73d558c20c210582c856de3f46dc87ec"
+  },
+  {
+    "index": 77,
+    "name": "OnReceive_Demo",
+    "blob": "cac59a50cd61dc46083d3cecaca0c42ae65921f7",
+    "chip": "esp32c3",
+    "ir": "7316b0f450560c5ab591db73699e0277e0c7a3b3b751e20b6b29843930fe90c0"
+  },
+  {
+    "index": 78,
+    "name": "HttpBasicAuth",
+    "blob": "f4d71f14a248ca1c01c2a0c789e369bb3614236c",
+    "chip": "esp32c3",
+    "ir": "6ba92b53eea8f3ec3ab669dd39ddf7a4d268bbe03385de92df1fbc9145085d90"
+  },
+  {
+    "index": 79,
+    "name": "RMT_CPUFreq_Test",
+    "blob": "900f0f064f3660f915cd422c76cee3cde391ae12",
+    "chip": "esp32c3",
+    "ir": "65dba5e638975e59fd4bbed7d6470e4032eb47e6f00db1101917da0c90d5e421"
+  },
+  {
+    "index": 80,
+    "name": "Zigbee_Color_Dimmer_Switch",
+    "blob": "a313f3c05940f5faa45b6cc6fd365ede47fcebce",
+    "chip": "esp32c6",
+    "ir": "74f33ef36aa8ea8dbd38e66783b849f9db6658a252451df6664d82e7240012a4"
+  }
+]

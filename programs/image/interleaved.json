@@ -1,0 +1,335 @@
+{
+  "inputs": "5d46dbd4e5653b8752b0dfa5768196e6a2c6326ad12d7c8461393b2d18ce56d4",
+  "cases": [
+    {
+      "bytes": 0,
+      "seed": 0,
+      "quantum": 1,
+      "ticks": 116,
+      "switches": 50,
+      "peak": 0,
+      "blocked": 7,
+      "messages": 0
+    },
+    {
+      "bytes": 0,
+      "seed": 0,
+      "quantum": 17,
+      "ticks": 125,
+      "switches": 4,
+      "peak": 0,
+      "blocked": 16,
+      "messages": 0
+    },
+    {
+      "bytes": 0,
+      "seed": 0,
+      "quantum": 127,
+      "ticks": 218,
+      "switches": 2,
+      "peak": 0,
+      "blocked": 109,
+      "messages": 0
+    },
+    {
+      "bytes": 1,
+      "seed": 65,
+      "quantum": 1,
+      "ticks": 194,
+      "switches": 128,
+      "peak": 1,
+      "blocked": 34,
+      "messages": 1
+    },
+    {
+      "bytes": 1,
+      "seed": 65,
+      "quantum": 17,
+      "ticks": 211,
+      "switches": 9,
+      "peak": 1,
+      "blocked": 50,
+      "messages": 1
+    },
+    {
+      "bytes": 1,
+      "seed": 65,
+      "quantum": 127,
+      "ticks": 329,
+      "switches": 3,
+      "peak": 1,
+      "blocked": 109,
+      "messages": 1
+    },
+    {
+      "bytes": 3,
+      "seed": 255,
+      "quantum": 1,
+      "ticks": 230,
+      "switches": 164,
+      "peak": 1,
+      "blocked": 52,
+      "messages": 1
+    },
+    {
+      "bytes": 3,
+      "seed": 255,
+      "quantum": 17,
+      "ticks": 245,
+      "switches": 11,
+      "peak": 1,
+      "blocked": 67,
+      "messages": 1
+    },
+    {
+      "bytes": 3,
+      "seed": 255,
+      "quantum": 127,
+      "ticks": 329,
+      "switches": 3,
+      "peak": 1,
+      "blocked": 109,
+      "messages": 1
+    },
+    {
+      "bytes": 62,
+      "seed": 10,
+      "quantum": 1,
+      "ticks": 1292,
+      "switches": 1226,
+      "peak": 1,
+      "blocked": 583,
+      "messages": 1
+    },
+    {
+      "bytes": 62,
+      "seed": 10,
+      "quantum": 17,
+      "ticks": 1308,
+      "switches": 74,
+      "peak": 1,
+      "blocked": 595,
+      "messages": 1
+    },
+    {
+      "bytes": 62,
+      "seed": 10,
+      "quantum": 127,
+      "ticks": 1345,
+      "switches": 11,
+      "peak": 1,
+      "blocked": 617,
+      "messages": 1
+    },
+    {
+      "bytes": 63,
+      "seed": 0,
+      "quantum": 1,
+      "ticks": 1310,
+      "switches": 1244,
+      "peak": 1,
+      "blocked": 592,
+      "messages": 1
+    },
+    {
+      "bytes": 63,
+      "seed": 0,
+      "quantum": 17,
+      "ticks": 1317,
+      "switches": 74,
+      "peak": 1,
+      "blocked": 595,
+      "messages": 1
+    },
+    {
+      "bytes": 63,
+      "seed": 0,
+      "quantum": 127,
+      "ticks": 1345,
+      "switches": 11,
+      "peak": 1,
+      "blocked": 617,
+      "messages": 1
+    },
+    {
+      "bytes": 64,
+      "seed": 222,
+      "quantum": 1,
+      "ticks": 1390,
+      "switches": 1324,
+      "peak": 1,
+      "blocked": 616,
+      "messages": 2
+    },
+    {
+      "bytes": 64,
+      "seed": 222,
+      "quantum": 17,
+      "ticks": 1401,
+      "switches": 79,
+      "peak": 1,
+      "blocked": 629,
+      "messages": 2
+    },
+    {
+      "bytes": 64,
+      "seed": 222,
+      "quantum": 127,
+      "ticks": 1599,
+      "switches": 13,
+      "peak": 1,
+      "blocked": 728,
+      "messages": 2
+    },
+    {
+      "bytes": 65,
+      "seed": 123,
+      "quantum": 1,
+      "ticks": 1408,
+      "switches": 1342,
+      "peak": 1,
+      "blocked": 625,
+      "messages": 2
+    },
+    {
+      "bytes": 65,
+      "seed": 123,
+      "quantum": 17,
+      "ticks": 1417,
+      "switches": 80,
+      "peak": 1,
+      "blocked": 630,
+      "messages": 2
+    },
+    {
+      "bytes": 65,
+      "seed": 123,
+      "quantum": 127,
+      "ticks": 1599,
+      "switches": 13,
+      "peak": 1,
+      "blocked": 728,
+      "messages": 2
+    },
+    {
+      "bytes": 127,
+      "seed": 201,
+      "quantum": 1,
+      "ticks": 2586,
+      "switches": 2520,
+      "peak": 1,
+      "blocked": 1198,
+      "messages": 3
+    },
+    {
+      "bytes": 127,
+      "seed": 201,
+      "quantum": 17,
+      "ticks": 2601,
+      "switches": 150,
+      "peak": 1,
+      "blocked": 1209,
+      "messages": 3
+    },
+    {
+      "bytes": 127,
+      "seed": 201,
+      "quantum": 127,
+      "ticks": 2631,
+      "switches": 21,
+      "peak": 2,
+      "blocked": 1236,
+      "messages": 3
+    },
+    {
+      "bytes": 255,
+      "seed": 240,
+      "quantum": 1,
+      "ticks": 5014,
+      "switches": 4948,
+      "peak": 1,
+      "blocked": 2380,
+      "messages": 5
+    },
+    {
+      "bytes": 255,
+      "seed": 240,
+      "quantum": 17,
+      "ticks": 5022,
+      "switches": 292,
+      "peak": 1,
+      "blocked": 2384,
+      "messages": 5
+    },
+    {
+      "bytes": 255,
+      "seed": 240,
+      "quantum": 127,
+      "ticks": 5155,
+      "switches": 41,
+      "peak": 1,
+      "blocked": 2458,
+      "messages": 5
+    },
+    {
+      "bytes": 256,
+      "seed": 5,
+      "quantum": 1,
+      "ticks": 116,
+      "switches": 50,
+      "peak": 0,
+      "blocked": 7,
+      "messages": 0
+    },
+    {
+      "bytes": 256,
+      "seed": 5,
+      "quantum": 17,
+      "ticks": 125,
+      "switches": 4,
+      "peak": 0,
+      "blocked": 16,
+      "messages": 0
+    },
+    {
+      "bytes": 256,
+      "seed": 5,
+      "quantum": 127,
+      "ticks": 218,
+      "switches": 2,
+      "peak": 0,
+      "blocked": 109,
+      "messages": 0
+    },
+    {
+      "bytes": 257,
+      "seed": 6,
+      "quantum": 1,
+      "ticks": 194,
+      "switches": 128,
+      "peak": 1,
+      "blocked": 34,
+      "messages": 1
+    },
+    {
+      "bytes": 257,
+      "seed": 6,
+      "quantum": 17,
+      "ticks": 211,
+      "switches": 9,
+      "peak": 1,
+      "blocked": 50,
+      "messages": 1
+    },
+    {
+      "bytes": 257,
+      "seed": 6,
+      "quantum": 127,
+      "ticks": 329,
+      "switches": 3,
+      "peak": 1,
+      "blocked": 109,
+      "messages": 1
+    }
+  ]
+}

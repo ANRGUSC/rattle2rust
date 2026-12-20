@@ -124,6 +124,23 @@ class ApplicationEvidence(unittest.TestCase):
             for key in ("index", "blob", "words", "imports"):
                 self.assertEqual(x[key], y[key])
 
+    def test_interleavings(self):
+        runs = read("image/interleaved")["cases"]
+        self.assertEqual(len(runs), 33)
+        self.assertEqual(
+            {(r["bytes"], r["quantum"]) for r in runs},
+            {
+                (n, q)
+                for n in [0, 1, 3, 62, 63, 64, 65, 127, 255, 256, 257]
+                for q in [1, 17, 127]
+            },
+        )
+        self.assertTrue(all(r["blocked"] > 0 and r["peak"] <= 10 for r in runs))
+        for r in runs:
+            self.assertEqual(r["messages"], ((r["bytes"] % 256) + 62) // 63)
+        self.assertEqual(sum(r["ticks"] for r in runs), 42930)
+        self.assertEqual(sum(r["switches"] for r in runs), 14033)
+
     def test_direct_port_tables(self):
         tables = read("finite/results")
         self.assertEqual(len({t["name"] for t in tables}), 10)

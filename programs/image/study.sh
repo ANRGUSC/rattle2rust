@@ -7,7 +7,7 @@ export LEAN_PATH="$PWD/build/imgproof"
 mkdir -p "$LEAN_PATH"
 echo "e4fc79129e3f0390a569f4313e9434e30729733c3c89f01f75f6dc3be8a4ba76  programs/frozen.json" | sha256sum -c -
 python programs/freeze.py "$ARDUINO_CORE" | diff - programs/frozen.json
-for file in programs/Exec programs/Compile programs/image/Image programs/image/Observed programs/image/Open; do
+for file in programs/Exec programs/Compile programs/image/Image programs/image/Observed programs/image/Open programs/image/Fifo programs/image/Queue; do
     lean -o "$LEAN_PATH/${file##*/}.olean" "$file.lean"
 done
 python programs/image/build.py
@@ -29,3 +29,5 @@ for profile in all ready; do
 done
 python programs/image/open_apps.py
 diff -u programs/image/open.json build/images/open.json
+python programs/image/queue_test.py
+diff -u programs/image/interleaved.json build/images/interleaved.json

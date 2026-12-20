@@ -46,3 +46,22 @@ class InteractionCertificates(unittest.TestCase):
             )
         self.assertIn(977, pulses[1]["codes"])
         self.assertIn(983, pulses[2]["codes"])
+
+    def test_event_ports_and_composition(self):
+        events = rows("events/results")
+        self.assertEqual([e["index"] for e in events], [9, 16, 18, 28])
+        self.assertEqual([e["index"] for e in events if not e["calls"]], [9])
+        for e in events:
+            src = P / "events" / (e["name"] + ".rt")
+            self.assertTrue(e["mutation_rejected"])
+            self.assertEqual(hashlib.sha256(src.read_bytes()).hexdigest(), e["port"])
+        all_pairs = rows("io/results") + rows("pulses/results") + events
+        self.assertEqual(len({p["image"] for p in all_pairs}), 17)
+        self.assertEqual(sum(p["states"] for p in all_pairs), 5769)
+        self.assertEqual(sum(p["edges"] for p in all_pairs), 10495)
+        direct = rows("storage/certificates") + rows("pulses/results") + events
+        for folder in ["touch", "apps", "wake"]:
+            direct.extend(rows(folder + "/states"))
+        self.assertEqual(len({p["name"] for p in direct}), 31)
+        self.assertEqual(sum(p["events"] for p in direct), 20536)
+        self.assertEqual(sum(p["calls"] for p in direct), 306455)

@@ -23,7 +23,7 @@ def render():
         direct[r["name"]] = r["events"]
         finite[r["name"]] = r["inputs"]
     interactive = {r["name"] for r in rows("io/results")}
-    for r in rows("pulses/results"):
+    for r in rows("pulses/results") + rows("events/results"):
         direct[r["name"]] = r["events"]
         interactive.add(r["name"])
     full = {p.stem for p in (HERE / "straight").glob("*.lean")} - {"Model"}
@@ -45,7 +45,7 @@ def render():
         "",
         "Direct events compare the C++ host fixture with handwritten or source-translated Rattle ([storage](storage/), [RMT](pulses/)). Table sizes count checked cells. "
         "[All replies](straight/) quantifies over 32-bit service replies. Boot covers legal wake histories. [FIFO](rtos/) includes a stall theorem and 2,050 paired runs. "
-        "The last column distinguishes [symbolic pairs](finite/) from [interactive Lean pairs](io/). A dash means evidence is missing. "
+        "In the last column yes denotes the [symbolic study](finite/), Lean denotes additional [interactive pairs](io/). Ten symbolic pairs also have interactive proofs. Index 9 is the empty template. A dash means evidence is missing. "
         "All 100 lack unrestricted source equivalence and physical measurements.",
         "",
         "| # | Split | Sketch | Original C3 | Matched profiles | Calls | Text reached | AOT PCs | Direct events | Lean result | Direct RV32 pair |",

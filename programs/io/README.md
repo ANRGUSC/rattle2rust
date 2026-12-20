@@ -18,3 +18,19 @@ bash programs/io/check.sh
 ```
 
 Each input must match the earlier loadable-section digest. The generated build/io directories contain the extracted executable text, data sections, symbols and Lean instance for each application.
+
+## Composing programs
+
+[Schedule.lean](Schedule.lean) proves a single interaction theorem for any family of certified applications. [compose.py](compose.py) instantiates it with all 17 distinct binary pairs, including the ten above, the [RMT applications](../pulses/) and the [four event examples](../events/). This checks a combined 5,769 reachable pairs and 10,495 transitions. The empty template contributes two pairs and two transitions.
+
+An arbitrary scheduler can select any application instance after each request or return. The scheduler and shared environment may use the full history to select the next instance and any admitted reply. Each instance owns its memory. Every finite prefix gives the same complete observations, replies, order and final environment state on the two sides. No fairness or fixed time bound is assumed. A callback can begin at a handler return. Shared-memory races and preemption inside an instruction or an atomic service are outside this theorem.
+
+After the three individual suites run the following commands.
+
+```sh
+export LEAN_PATH=$PWD/build/io
+lean -o build/io/Schedule.olean programs/io/Schedule.lean
+python programs/io/compose.py
+```
+
+The generated Campaign.lean binds each result to its extracted ELF model. It recomputes the entire closure check for every member of the 17-element family, then applies the general scheduler theorem to any selection including repeated instances.

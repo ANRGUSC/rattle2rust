@@ -2,7 +2,7 @@
 
 Rows follow the [frozen manifest](frozen.json). The original C3 column refers to the upstream Arduino build. Calls count entries into virtual services under the responsive profile. Text reached combines three dynamic profiles and excludes the harness. The [AOT column](aot/) counts statically checked guest PCs in both linked RV32IM and RV32IMC translations, including harness and virtual services.
 
-Direct events compare the C++ host fixture with handwritten or source-translated Rattle ([storage](storage/), [RMT](pulses/)). Table sizes count checked cells. [All replies](straight/) quantifies over 32-bit service replies. Boot covers legal wake histories. [FIFO](rtos/) includes a stall theorem and 2,050 paired runs. The last column distinguishes [symbolic pairs](finite/) from [interactive Lean pairs](io/). A dash means evidence is missing. All 100 lack unrestricted source equivalence and physical measurements.
+Direct events compare the C++ host fixture with handwritten or source-translated Rattle ([storage](storage/), [RMT](pulses/)). Table sizes count checked cells. [All replies](straight/) quantifies over 32-bit service replies. Boot covers legal wake histories. [FIFO](rtos/) includes a stall theorem and 2,050 paired runs. In the last column yes denotes the [symbolic study](finite/), Lean denotes additional [interactive pairs](io/). Ten symbolic pairs also have interactive proofs. Index 9 is the empty template. A dash means evidence is missing. All 100 lack unrestricted source equivalence and physical measurements.
 
 | # | Split | Sketch | Original C3 | Matched profiles | Calls | Text reached | AOT PCs | Direct events | Lean result | Direct RV32 pair |
 |---:|---|---|---|---:|---:|---:|---:|---:|---|---|
@@ -14,16 +14,16 @@ Direct events compare the C++ host fixture with handwritten or source-translated
 | 6 | dev | TouchButtonV2 | build failed | 3 | 7 | 54/90 | 175 | 72 | table 35 + interactions | yes |
 | 7 | dev | SPIFFS_Test | default | 3 | 37 | 420/753 | 948 | 21 | table 8 | — |
 | 8 | dev | ESP_NOW_Network | default | 3 | 33 | 258/1214 | 1443 | — | — | — |
-| 9 | dev | ExampleTemplate | empty | 3 | 0 | 2/2 | 57 | — | — | — |
+| 9 | dev | ExampleTemplate | empty | 3 | 0 | 2/2 | 57 | 6 | interactions | Lean |
 | 10 | dev | PPP_WIFI_BRIDGE | default | 3 | 24 | 195/617 | 914 | — | — | — |
 | 11 | dev | SDMMC_time | build failed | 3 | 20 | 167/804 | 1063 | 21 | table 8 | — |
 | 12 | dev | Zigbee_Thermostat | build failed | 3 | 40 | 286/454 | 702 | — | — | — |
 | 13 | dev | ConsumerControl | empty | 3 | 6 | 48/48 | 145 | 40 | table 9 + interactions | yes |
 | 14 | dev | RMakerSwitch | large | 3 | 24 | 164/328 | 579 | — | — | — |
 | 15 | dev | hello_world | default | 3 | 36 | 226/351 | 533 | — | — | — |
-| 16 | dev | ResetReason | default | 3 | 15 | 104/227 | 319 | — | — | — |
+| 16 | dev | ResetReason | default | 3 | 15 | 104/227 | 319 | 1089 | interactions | Lean |
 | 17 | dev | bt_remove_paired_devices | build failed | 3 | 11 | 93/199 | 359 | — | — | — |
-| 18 | dev | LEDCGammaFade | build failed | 3 | 14 | 115/187 | 284 | — | — | — |
+| 18 | dev | LEDCGammaFade | build failed | 3 | 14 | 115/187 | 284 | 794 | interactions | Lean |
 | 19 | dev | WiFiClient | default | 3 | 124 | 344/381 | 608 | — | — | — |
 | 20 | dev | LITTLEFS_time | default | 3 | 70 | 502/818 | 1065 | 21 | table 8 | — |
 | 21 | dev | Authorization | default | 3 | 23 | 94/164 | 342 | — | — | — |
@@ -33,7 +33,7 @@ Direct events compare the C++ host fixture with handwritten or source-translated
 | 25 | dev | SD_time | default | 3 | 20 | 153/790 | 1049 | 21 | table 8 | — |
 | 26 | dev | SimpleNode | build failed | 3 | 12 | 52/52 | 155 | 40 | table 12 + all replies + interactions | yes |
 | 27 | dev | MatterSmartButon | large | 3 | 23 | 215/278 | 464 | — | — | — |
-| 28 | dev | Basic | build failed | 3 | 12 | 93/182 | 315 | — | — | — |
+| 28 | dev | Basic | build failed | 3 | 12 | 93/182 | 315 | 169 | interactions | Lean |
 | 29 | dev | CameraWebServer | build failed | 3 | 10 | 181/205 | 371 | — | — | — |
 | 30 | dev | onReceiveExample | default | 3 | 9 | 103/181 | 335 | — | — | — |
 | 31 | dev | SimpleAuthentification | default | 3 | 30 | 242/1073 | 1397 | — | — | — |

@@ -1,0 +1,343 @@
+fn add(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    let x = s[a as usize];
+    let y = s[b as usize];
+    if d != 0 { s[d as usize] = x.wrapping_add(y); }
+    s[32] = pc.wrapping_add(4);
+}
+fn sub(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    let x = s[a as usize];
+    let y = s[b as usize];
+    if d != 0 { s[d as usize] = x.wrapping_sub(y); }
+    s[32] = pc.wrapping_add(4);
+}
+fn sll(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    let x = s[a as usize];
+    let y = s[b as usize];
+    if d != 0 { s[d as usize] = x << (y & 31); }
+    s[32] = pc.wrapping_add(4);
+}
+fn sltu(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    let x = s[a as usize];
+    let y = s[b as usize];
+    if d != 0 { s[d as usize] = if x < y { 1u32 } else { 0u32 }; }
+    s[32] = pc.wrapping_add(4);
+}
+fn slt(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    let x = s[a as usize];
+    let y = s[b as usize];
+    let left = x.wrapping_add(2147483648);
+    let right = y.wrapping_add(2147483648);
+    if d != 0 { s[d as usize] = if left < right { 1u32 } else { 0u32 }; }
+    s[32] = pc.wrapping_add(4);
+}
+fn xor(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    let x = s[a as usize];
+    let y = s[b as usize];
+    if d != 0 { s[d as usize] = (x | y) - (x & y); }
+    s[32] = pc.wrapping_add(4);
+}
+fn srl(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    let x = s[a as usize];
+    let y = s[b as usize];
+    if d != 0 { s[d as usize] = x >> (y & 31); }
+    s[32] = pc.wrapping_add(4);
+}
+fn sra(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    let x = s[a as usize];
+    let y = s[b as usize];
+    let sh = y & 31;
+    let fill = if x < 2147483648 { 0u32 } else { 4294967295 - (4294967295u32 >> sh) };
+    if d != 0 { s[d as usize] = (x >> sh) | fill; }
+    s[32] = pc.wrapping_add(4);
+}
+fn or(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    let x = s[a as usize];
+    let y = s[b as usize];
+    if d != 0 { s[d as usize] = x | y; }
+    s[32] = pc.wrapping_add(4);
+}
+fn and(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    let x = s[a as usize];
+    let y = s[b as usize];
+    if d != 0 { s[d as usize] = x & y; }
+    s[32] = pc.wrapping_add(4);
+}
+fn mul(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    let x = s[a as usize];
+    let y = s[b as usize];
+    if d != 0 { s[d as usize] = x.wrapping_mul(y); }
+    s[32] = pc.wrapping_add(4);
+}
+fn div(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    let x = s[a as usize];
+    let y = s[b as usize];
+    let mut v = 4294967295u32;
+    if y != 0 {
+        let u = if x < 2147483648 { x } else { 0u32.wrapping_sub(x) };
+        let w = if y < 2147483648 { y } else { 0u32.wrapping_sub(y) };
+        v = u / w;
+        if (x < 2147483648) != (y < 2147483648) { v = 0u32.wrapping_sub(v); }
+    }
+    if d != 0 { s[d as usize] = v; }
+    s[32] = pc.wrapping_add(4);
+}
+fn divu(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    let x = s[a as usize];
+    let y = s[b as usize];
+    let mut v = 4294967295u32;
+    if y != 0 {
+        v = x / y;
+    }
+    if d != 0 { s[d as usize] = v; }
+    s[32] = pc.wrapping_add(4);
+}
+fn rem(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    let x = s[a as usize];
+    let y = s[b as usize];
+    let mut v = x;
+    if y != 0 {
+        let u = if x < 2147483648 { x } else { 0u32.wrapping_sub(x) };
+        let w = if y < 2147483648 { y } else { 0u32.wrapping_sub(y) };
+        v = u % w;
+        if x >= 2147483648 { v = 0u32.wrapping_sub(v); }
+    }
+    if d != 0 { s[d as usize] = v; }
+    s[32] = pc.wrapping_add(4);
+}
+fn remu(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    let x = s[a as usize];
+    let y = s[b as usize];
+    let mut v = x;
+    if y != 0 {
+        v = x % y;
+    }
+    if d != 0 { s[d as usize] = v; }
+    s[32] = pc.wrapping_add(4);
+}
+fn auipc(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    if d != 0 { s[d as usize] = pc.wrapping_add(k); }
+    s[32] = pc.wrapping_add(4);
+}
+fn jal(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    if d != 0 { s[d as usize] = pc.wrapping_add(4); }
+    s[32] = pc.wrapping_add(k);
+}
+fn jalr(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    let x = s[a as usize];
+    if d != 0 { s[d as usize] = pc.wrapping_add(4); }
+    s[32] = x.wrapping_add(k) & 4294967294;
+}
+fn beq(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    let x = s[a as usize];
+    let y = s[b as usize];
+    s[32] = if x == y { pc.wrapping_add(k) } else { pc.wrapping_add(4) };
+}
+fn bne(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    let x = s[a as usize];
+    let y = s[b as usize];
+    s[32] = if x != y { pc.wrapping_add(k) } else { pc.wrapping_add(4) };
+}
+fn blt(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    let x = s[a as usize];
+    let y = s[b as usize];
+    let left = x.wrapping_add(2147483648);
+    let right = y.wrapping_add(2147483648);
+    s[32] = if left < right { pc.wrapping_add(k) } else { pc.wrapping_add(4) };
+}
+fn bge(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    let x = s[a as usize];
+    let y = s[b as usize];
+    let left = x.wrapping_add(2147483648);
+    let right = y.wrapping_add(2147483648);
+    s[32] = if left >= right { pc.wrapping_add(k) } else { pc.wrapping_add(4) };
+}
+fn bltu(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    let x = s[a as usize];
+    let y = s[b as usize];
+    s[32] = if x < y { pc.wrapping_add(k) } else { pc.wrapping_add(4) };
+}
+fn bgeu(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    let x = s[a as usize];
+    let y = s[b as usize];
+    s[32] = if x >= y { pc.wrapping_add(k) } else { pc.wrapping_add(4) };
+}
+fn lb(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    let x = s[a as usize];
+    let addr = x.wrapping_add(k);
+    if addr < 65536 || addr >= 524288 { s[32] = 0; return; }
+    let j = (addr >> 2) as usize + 33;
+    let sh = (addr & 3) * 8;
+    let bits = (s[j] >> sh) & 255;
+    if d != 0 { s[d as usize] = if bits > 127 { bits | 4294967040 } else { bits }; }
+    s[32] = pc.wrapping_add(4);
+}
+fn lh(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    let x = s[a as usize];
+    let addr = x.wrapping_add(k);
+    if addr < 65536 || addr >= 524288 || (addr & 1) != 0 { s[32] = 0; return; }
+    let j = (addr >> 2) as usize + 33;
+    let sh = (addr & 3) * 8;
+    let bits = (s[j] >> sh) & 65535;
+    if d != 0 { s[d as usize] = if bits > 32767 { bits | 4294901760 } else { bits }; }
+    s[32] = pc.wrapping_add(4);
+}
+fn lw(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    let x = s[a as usize];
+    let addr = x.wrapping_add(k);
+    if addr < 65536 || addr >= 524288 || (addr & 3) != 0 { s[32] = 0; return; }
+    let j = (addr >> 2) as usize + 33;
+    if d != 0 { s[d as usize] = s[j]; }
+    s[32] = pc.wrapping_add(4);
+}
+fn lbu(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    let x = s[a as usize];
+    let addr = x.wrapping_add(k);
+    if addr < 65536 || addr >= 524288 { s[32] = 0; return; }
+    let j = (addr >> 2) as usize + 33;
+    let sh = (addr & 3) * 8;
+    let bits = (s[j] >> sh) & 255;
+    if d != 0 { s[d as usize] = bits; }
+    s[32] = pc.wrapping_add(4);
+}
+fn lhu(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    let x = s[a as usize];
+    let addr = x.wrapping_add(k);
+    if addr < 65536 || addr >= 524288 || (addr & 1) != 0 { s[32] = 0; return; }
+    let j = (addr >> 2) as usize + 33;
+    let sh = (addr & 3) * 8;
+    let bits = (s[j] >> sh) & 65535;
+    if d != 0 { s[d as usize] = bits; }
+    s[32] = pc.wrapping_add(4);
+}
+fn sb(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    let x = s[a as usize];
+    let y = s[b as usize];
+    let addr = x.wrapping_add(k);
+    if addr < 131072 || addr >= 524288 { s[32] = 0; return; }
+    let j = (addr >> 2) as usize + 33;
+    let sh = (addr & 3) * 8;
+    s[j] = (s[j] & (4294967295 - (255u32 << sh))) | ((y & 255) << sh);
+    s[32] = pc.wrapping_add(4);
+}
+fn sh(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    let x = s[a as usize];
+    let y = s[b as usize];
+    let addr = x.wrapping_add(k);
+    if addr < 131072 || addr >= 524288 || (addr & 1) != 0 { s[32] = 0; return; }
+    let j = (addr >> 2) as usize + 33;
+    let sh = (addr & 3) * 8;
+    s[j] = (s[j] & (4294967295 - (65535u32 << sh))) | ((y & 65535) << sh);
+    s[32] = pc.wrapping_add(4);
+}
+fn sw(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    let x = s[a as usize];
+    let y = s[b as usize];
+    let addr = x.wrapping_add(k);
+    if addr < 131072 || addr >= 524288 || (addr & 3) != 0 { s[32] = 0; return; }
+    let j = (addr >> 2) as usize + 33;
+    s[j] = y;
+    s[32] = pc.wrapping_add(4);
+}
+fn fence(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    s[32] = pc.wrapping_add(4);
+}
+fn addi(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    let x = s[a as usize];
+    let y = k;
+    if d != 0 { s[d as usize] = x.wrapping_add(y); }
+    s[32] = pc.wrapping_add(4);
+}
+fn slli(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    let x = s[a as usize];
+    let y = k;
+    if d != 0 { s[d as usize] = x << (y & 31); }
+    s[32] = pc.wrapping_add(4);
+}
+fn sltui(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    let x = s[a as usize];
+    let y = k;
+    if d != 0 { s[d as usize] = if x < y { 1u32 } else { 0u32 }; }
+    s[32] = pc.wrapping_add(4);
+}
+fn slti(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    let x = s[a as usize];
+    let y = k;
+    let left = x.wrapping_add(2147483648);
+    let right = y.wrapping_add(2147483648);
+    if d != 0 { s[d as usize] = if left < right { 1u32 } else { 0u32 }; }
+    s[32] = pc.wrapping_add(4);
+}
+fn xori(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    let x = s[a as usize];
+    let y = k;
+    if d != 0 { s[d as usize] = (x | y) - (x & y); }
+    s[32] = pc.wrapping_add(4);
+}
+fn srli(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    let x = s[a as usize];
+    let y = k;
+    if d != 0 { s[d as usize] = x >> (y & 31); }
+    s[32] = pc.wrapping_add(4);
+}
+fn srai(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    let x = s[a as usize];
+    let y = k;
+    let sh = y & 31;
+    let fill = if x < 2147483648 { 0u32 } else { 4294967295 - (4294967295u32 >> sh) };
+    if d != 0 { s[d as usize] = (x >> sh) | fill; }
+    s[32] = pc.wrapping_add(4);
+}
+fn ori(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    let x = s[a as usize];
+    let y = k;
+    if d != 0 { s[d as usize] = x | y; }
+    s[32] = pc.wrapping_add(4);
+}
+fn andi(s: &mut [u32], d: u32, a: u32, b: u32, k: u32) {
+    let pc = s[32];
+    let x = s[a as usize];
+    let y = k;
+    if d != 0 { s[d as usize] = x & y; }
+    s[32] = pc.wrapping_add(4);
+}

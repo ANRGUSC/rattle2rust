@@ -86,12 +86,13 @@ python3 "$here/shape_extract.py" "$RATTLE_DIR" "$output"
     -C linker="$LLD" -C link-arg=-Tlayout.ld -C link-arg=--no-relax -C link-arg=lower.o \
     shape.rs -o shape.elf
 python3 "$here/shape_replay.py" shape.elf Caller.lean "$QEMU" | tee shape-emulator.log
+python3 -B "$here/verify_edges.py" shape.elf "$LEAN"
 bash "$here/matrix.sh"
 
 # Optional independent source kernel replay and checked proof-term composition.
 if [[ -n ${ANTT2LEAN_DIR:-} ]]; then
     bridge=$(realpath "$ANTT2LEAN_DIR")
-    expected=a8226ccf33b75f8d422d927c6a7514460afdd1bd
+    expected=4e886329bc6fa8b12995ca95701a005fadca3a4c
     [[ $(git -C "$bridge" rev-parse HEAD) == "$expected" ]]
     [[ -z $(git -C "$bridge" status --porcelain) ]]
     PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$bridge" python3 "$here/contract_replay.py" "$output"

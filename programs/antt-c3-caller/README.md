@@ -16,9 +16,22 @@ The reproducer checks the upstream revision, the exact source-file SHA, the orig
 
 The matched ELF SHA-256 is `ff1c4096fd099849b733a44fc0224b9663ae516cb3b90d2e0ebcb078d8fa36fe`. The scoped executable window SHA-256 is `a74949bc605a63418fda4886c5fa3cebdbd896c0f1ab5f3243958e57105a22a2`. The script checks the exact code window against the checked literal in Lean and records the full ELF digest. The certificate is not a proof about the UART harness or every byte of the ELF. In the small interpreter a return terminates the modeled call with the value in a0; the relative-PC model represents the verified tail-call target inside the adjacent symbols. Out-of-scope opcodes are rejected. The Lean audit admits only `propext`, `Classical.choice`, and `Quot.sound`.
 
-The optional source replay checks a fresh, explicit AnTT proof of the exact source clause for the extracted arithmetic with **both AnTT kernels**, exports its resolved proof term, and translates it with two named lemma interpretations (`native.Nat.le_refl` and `native.Nat.sub-le` to the corresponding proven Lean lemmas). Lean checks the emitted term, the BitVec-to-Nat arithmetic correspondence, and the final caller theorem **using the translated term directly**. The term differs from a newly guessed Lean proof: the emitted Boolean elimination applies both mapped lemmas, and the replay rejects a missing or fallback proof body. The selected index satisfies the translated original proposition, not a substituted stronger one.
+The [source replay](SOURCE.md) uses the original recursive AnTT proof
+of `std.Nat.sub-le`, checked by both upstream kernels. It translates
+all 17 declarations in the proof's dependency closure and the isolated
+Rattle relation with no library mappings, replacement proofs or Lean
+axioms. Lean checks the connection to machine arithmetic and inspects
+the actual proof references. A negative control replaces the imported
+argument with a valid independent Lean proof. The type still checks,
+but the proof reference audit rejects it.
 
-The source term used here is a **newly checked isolated proof of the original contract**, not a compiler-exported whole-crate Rattle MIR proof object. The two lemma interpretations are specific to this experiment; this is not a general soundness proof for the translator. The [existing scalar contract study](../../docs/Rattle2Rust-Contracts.md) separately checks the elaborated header. Neither procedure establishes full-application translation equivalence. The C3 emulator loads the ELF directly and no physical board is involved. Peripheral behavior beyond the UART observations, interrupts, compiler correctness, and whole-crate elaboration are outside scope.
+The [linked caller proofs](EDGES.md) check 144 distinct bytes (53
+instructions) of the larger image. They establish how both callers
+transfer the computed index to `is_pair`. The earlier capacity check
+uses two explicit call summaries that require normal ABI returns.
+The [scalar contract study](../../docs/Rattle2Rust-Contracts.md)
+separately checks elaborated headers. These proofs leave the full
+optimizer, whole-crate Rattle elaboration and physical execution open.
 
 ## Reproduce
 
@@ -34,7 +47,7 @@ The script builds in a fresh temporary folder, retains the ELF and mutated contr
 
 ### Recheck the source proof and use it in Lean
 
-Build `antt`, `antt-core`, and `antt-export` at the pinned Rattle revision before running the same command with `ANTT2LEAN_DIR=/path/to/pinned/antt2lean`. Pin public antt2lean to `a8226ccf33b75f8d422d927c6a7514460afdd1bd` in a clean checkout. For a low-memory build use the documented [Rust compiler wrapper](../../scripts/rustc-antt.sh) with the upstream AnTT toolchain. Our local replay also passed with Rust 1.97.0 (`RUSTC_BOOTSTRAP=1`, `-Zno-parallel-backend` on `antt-elab`, `-j1`, no LTO). The source replay retains `OriginalBound.antt`, `Exported.lean`, `Join.lean`, `join.audit`, and `antt-replay.json` in the fresh output folder. No whole-crate source proof object is claimed.
+Build `antt`, `antt-core`, and `antt-export` at the pinned Rattle revision before running the same command with `ANTT2LEAN_DIR=/path/to/pinned/antt2lean`. Pin public antt2lean to `4e886329bc6fa8b12995ca95701a005fadca3a4c` in a clean checkout. For a low-memory build use the documented [Rust compiler wrapper](../../scripts/rustc-antt.sh) with the upstream AnTT toolchain. Our local replay also passed with Rust 1.97.0 (`RUSTC_BOOTSTRAP=1`, `-Zno-parallel-backend` on `antt-elab`, `-j1`, no LTO). The source replay retains `OriginalBound.antt`, `Exported.lean`, `Join.lean`, `join.audit`, and `antt-replay.json` in the fresh output folder. No whole-crate source proof object is claimed.
 
 ## Expanded optimizer case: real `is_parted` and table lookup
 
@@ -51,7 +64,7 @@ The broader firmware runs the original source bodies for `is_parted`, `was_loade
 
 The from-zero case is a deliberate projection boundary. The original full simplify fixture reports **no final vector pair** there; the local rule returns a reload decision under the explicit prefix used here. Neither observation implies the other. No full optimizer output is asserted.
 
-The runner checks all **11 UART masks** and reads the emulator's real program-counter/register trace. It sees **12 direct calls and returns** at the exact linked `lower_row` symbol, six each from `was_loaded_alone` and `is_parted`. For the high-word fixture these are `(0, true) → 0` and `(3, true) → 2`. The larger ELF's ten callee bytes are identical to the literal verified by `execute_lower` for **all** 32-bit rows, both Boolean arguments, and arbitrary other registers. The source replay's `exported_lower_bound` directly uses the emitted checked AnTT term to certify that modular return. The rest of the larger compiled caller is exercised, not universally proved. Flipping the helper's compressed conditional branch made the three accepted shape masks disappear in the actual emulator. `shape.json` records the byte, trace, input/output and mutant evidence.
+The runner checks all **11 UART masks** and reads the emulator's real program-counter/register trace. It sees **12 direct calls and returns** at the exact linked `lower_row` symbol, six each from `was_loaded_alone` and `is_parted`. For the high-word fixture these are `(0, true) → 0` and `(3, true) → 2`. The larger ELF's ten callee bytes are identical to the literal verified by `execute_lower` for **all** 32-bit rows, both Boolean arguments, and arbitrary other registers. The source replay's `exported_lower_bound` directly uses the emitted checked AnTT term to certify that modular return. The two caller windows and their assumptions are described in [EDGES.md](EDGES.md). The complete caller bodies receive emulator tests. Flipping the helper's compressed conditional branch made the three accepted shape masks disappear in the actual emulator. `shape.json` records the byte, trace, input/output and mutant evidence.
 
 The full upstream compiler targets x86-64, uses huge static tables for whole-program passes, and the official self-hosting sequence calls for 32 GiB on x86-64. This C3 pilot preserves just the original rule bodies and exercised load-table behaviors, and does not claim a full compiler port or a mechanically extracted whole-crate source proof. Both the broad and narrow checks use QEMU only.
 
@@ -62,6 +75,9 @@ With `git`, `curl`, `rustup`, `elan`, Python 3, a C toolchain and Espressif QEMU
 ```sh
 PILOT_DEPS=/path/to/scratch bash programs/antt-c3-caller/bootstrap-linux.sh
 ```
+
+To run the [sample integrator](../antt-c3-example/) in the same environment,
+install the repository's Python dependencies and set `C3_EXAMPLE=1`.
 
 The wrapper pins both Git inputs, Rust and target libraries, Lean and the checksum-verified Espressif emulator, builds the AnTT checkers serially if necessary, and reproduces both firmware runs. Already installed matching toolchains may be supplied with the variables above. The wrapper's full replay was tested using installed pinned binaries; dependency acquisition used the same pins in the scratch experiments. The wrapper doesn't require sudo, change the default compiler, open board device files, or flash hardware.
 

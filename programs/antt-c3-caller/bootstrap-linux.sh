@@ -11,7 +11,7 @@ mkdir -p "$TMPDIR"
 
 fetch_pinned() {
     local dir=$1 url=$2 pin=$3
-    if [[ ! -d "$dir/.git" ]]; then
+    if [[ ! -e "$dir/.git" ]]; then
         git init -q "$dir"
         git -C "$dir" remote add origin "$url"
     fi
@@ -25,7 +25,7 @@ fetch_pinned() {
     [[ -z $(git -C "$dir" status --porcelain) ]] || { echo "Dirty checkout: $dir" >&2; exit 1; }
 }
 rattle_pin=3237c1496bb7566637d2bacf51c67d8c984d4e56
-bridge_pin=a8226ccf33b75f8d422d927c6a7514460afdd1bd
+bridge_pin=4e886329bc6fa8b12995ca95701a005fadca3a4c
 export RATTLE_DIR="${RATTLE_DIR:-$PILOT_DEPS/rattle}" ANTT2LEAN_DIR="${ANTT2LEAN_DIR:-$PILOT_DEPS/antt2lean}"
 fetch_pinned "$RATTLE_DIR" https://github.com/anthropics/rattle.git "$rattle_pin"
 fetch_pinned "$ANTT2LEAN_DIR" https://github.com/ANRGUSC/antt2lean.git "$bridge_pin"
@@ -84,3 +84,6 @@ RUSTC_WRAPPER
     )
 fi
 bash "$here/reproduce.sh"
+if [[ ${C3_EXAMPLE:-0} == 1 ]]; then
+    python3 -B "$here/../antt-c3-example/check.py"
+fi

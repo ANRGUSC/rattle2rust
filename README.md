@@ -8,6 +8,23 @@ Run a scalar subset of Rattle on **32-bit RISC-V**. Rattle2Rust translates funct
 
 [Research report](REPORT.md) · [Coverage and refusals](docs/coverage.md) · [Architecture and trust](docs/architecture.md) · [ESP32-C3](esp32c3/README.md) · [Proof index](evidence/index.json)
 
+## Reproduce the C3 proofs
+
+The [sample integrator](programs/antt-c3-example/) uses original AnTT
+arithmetic proofs to check two translated RV32 functions. Lean proves
+the modular sum for every finite stream of readings, including overflow.
+The [optimizer study](programs/antt-c3-caller/) starts from a different
+obligation. Its proof connects the upstream subtraction bound to selected
+machine instructions in two callers. Both studies include changed binaries
+and Espressif QEMU runs.
+
+On Linux with the [bootstrap prerequisites](programs/antt-c3-caller/#pinned-linux-bootstrap)
+and repository Python dependencies installed, run both studies with
+
+```sh
+C3_EXAMPLE=1 PILOT_DEPS="$PWD/.deps/c3" bash programs/antt-c3-caller/bootstrap-linux.sh
+```
+
 ## Source comparisons, AnTT and ESP32 programs
 
 [100 bounded embedded ports](diverse/) passed on both targets. [Source comparisons](diverse/upstream/) compile the pinned C-family and Rust bodies in adapters and check optimized LLVM return values against Rattle. All 100 pass under the documented domains and environment models. This leaves source-level undefined behavior, omitted effects and compiler correctness outside the proof.

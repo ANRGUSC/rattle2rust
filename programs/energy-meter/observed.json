@@ -1,0 +1,333 @@
+[
+  {
+    "rejected_mutations": 3,
+    "elf_sha256": "39a439761a52a5604a7bab7869e22b70dcabc0d9d42ea42d01947f6b240e4ac6",
+    "code_sha256": "a12f6a740f702b3e65a617d0697dd92ea09a7335cd4c9e068b991a0e632faf8c",
+    "address": "0x40380228",
+    "steps": 1166,
+    "uart_writes": 244,
+    "source_sha256": "a7323d51013d68f077aae5f998d2ba16f9ba32d3b9b2a79e6561f576bd004255",
+    "audits": {
+      "Energy.parsed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.exact_source": [],
+      "Energy.bounded_amount": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.guard_correct": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.halves_correct": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.source_correct": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.monotonic": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.stream": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.exact_until_limit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.runs_unique": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.execute_code": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.machine_source": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.loaded": [],
+      "Energy.linked_step": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.linked_energy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.run_stream": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.stream_unique": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.stream_energy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.Boot.loadedImage": [],
+      "Energy.Boot.path": [
+        "Classical.choice",
+        "propext"
+      ],
+      "Energy.Boot.boot": [
+        "Classical.choice",
+        "propext"
+      ],
+      "Energy.Boot.certified": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  {
+    "rejected_mutations": 3,
+    "elf_sha256": "bc017035d01c811b6c100c95bfb69a9ece2692392df2566ae1e15d6b80040a35",
+    "code_sha256": "a12f6a740f702b3e65a617d0697dd92ea09a7335cd4c9e068b991a0e632faf8c",
+    "address": "0x40382400",
+    "steps": 559,
+    "uart_writes": 100,
+    "source_sha256": "a7323d51013d68f077aae5f998d2ba16f9ba32d3b9b2a79e6561f576bd004255",
+    "audits": {
+      "Energy.parsed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.exact_source": [],
+      "Energy.bounded_amount": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.guard_correct": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.halves_correct": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.source_correct": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.monotonic": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.stream": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.exact_until_limit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.runs_unique": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.execute_code": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.machine_source": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.loaded": [],
+      "Energy.linked_step": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.linked_energy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.run_stream": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.stream_unique": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.stream_energy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.Boot.loadedImage": [],
+      "Energy.Boot.path": [
+        "Classical.choice",
+        "propext"
+      ],
+      "Energy.Boot.boot": [
+        "Classical.choice",
+        "propext"
+      ],
+      "Energy.Boot.certified": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  {
+    "rejected_mutations": 3,
+    "elf_sha256": "a80151c9d053c28be1d6671d8fd5b735ca5514bed018acc3ca1982a57fecd10f",
+    "code_sha256": "a12f6a740f702b3e65a617d0697dd92ea09a7335cd4c9e068b991a0e632faf8c",
+    "address": "0x4038031a",
+    "protocol": {
+      "valid": 203,
+      "invalid": 25,
+      "malformed": 6,
+      "total_uj": 6372871369,
+      "uart_sha256": "b19f98495d4915c5972b90022290da4b2590983a8d5977d834ee7624c88269b6"
+    },
+    "interaction": {
+      "steps": 1859,
+      "device_reads": 166,
+      "uart_writes": 58
+    },
+    "source_sha256": "a7323d51013d68f077aae5f998d2ba16f9ba32d3b9b2a79e6561f576bd004255",
+    "audits": {
+      "Energy.parsed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.exact_source": [],
+      "Energy.bounded_amount": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.guard_correct": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.halves_correct": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.source_correct": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.monotonic": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.stream": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.exact_until_limit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.runs_unique": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.execute_code": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.machine_source": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.loaded": [],
+      "Energy.linked_step": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.linked_energy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.run_stream": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.stream_unique": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.stream_energy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.LivePath.loadedImage": [],
+      "Energy.LivePath.path": [
+        "Classical.choice",
+        "propext"
+      ],
+      "Energy.LivePath.live_path": [
+        "Classical.choice",
+        "propext"
+      ],
+      "Energy.LivePath.certified": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+]

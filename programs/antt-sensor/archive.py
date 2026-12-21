@@ -69,7 +69,7 @@ def controls(root):
     return outcomes
 
 
-def verify_archive(path):
+def verify_archive(path, inspect_build=None):
     with TemporaryDirectory() as tmp:
         root = Path(tmp).resolve()
         restore(path, root)
@@ -78,7 +78,7 @@ def verify_archive(path):
         require(record == json.loads((HERE / "observed/combined.json").read_bytes()),
                 "different combined evidence")
         rejected = controls(root)
-        rejected["detached_proof"] = replay(machine)
+        rejected["detached_proof"] = replay(machine, inspect_build)
         require(record == combine(root / "production/producer", machine),
                 "unexpected side effect during verification")
         return dict(schema="rattle2rust.sensor.replay/1", archive_sha256=ARCHIVE,

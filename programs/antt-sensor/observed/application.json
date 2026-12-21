@@ -1,0 +1,279 @@
+{
+  "schema": "rattle2rust.integrator/2",
+  "source_sha256": "541b23be5fd08734978d2f4688302e49ff5a60972d0f2df193e205dabfce51f4",
+  "theorem": "Weighted.Loop.Application.certified",
+  "layouts": [
+    {
+      "elf_sha256": "19b6bf04076e476fa3c29f10849e5740ec0bd8f556fb9c1bdc024f1335e80757",
+      "audits": {
+        "Weighted.Loop.Rattle.roundtrip": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.Rattle.parsed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.Rattle.eval_asFormula": [
+          "propext"
+        ],
+        "Weighted.Loop.Rattle.contract_iff": [
+          "propext"
+        ],
+        "Weighted.Loop.Rattle.checked": [
+          "propext"
+        ],
+        "Weighted.Loop.Rattle.weighted_post": [
+          "propext"
+        ],
+        "Weighted.Loop.Rattle.advance_post": [
+          "propext"
+        ],
+        "Weighted.Loop.Rattle.weighted_correct": [
+          "propext"
+        ],
+        "Weighted.Loop.Rattle.advance_correct": [
+          "propext"
+        ],
+        "Weighted.Loop.Rattle.weighted_eq": [
+          "propext"
+        ],
+        "Weighted.Loop.Rattle.advance_eq": [
+          "propext"
+        ],
+        "Weighted.Loop.Rattle.step_eq": [
+          "propext"
+        ],
+        "Weighted.Loop.Rattle.run_eq": [
+          "propext"
+        ],
+        "Weighted.Loop.Rattle.source_agreement": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.Rattle.rattle_loop": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.Rattle.rattle_boot": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.elf_loaded": [],
+        "Weighted.Loop.elf_boot": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.Application.checked_source": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.Application.simulation": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.Application.checked_bytes": [
+          "propext"
+        ],
+        "Weighted.Loop.Application.prefix_line": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.Application.refines": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.Application.live": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.Application.boot": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.Application.source_to_firmware": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.Steps.path": [],
+        "Weighted.Loop.Steps.boot": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.Application.certified": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "rejected_elf_changes": 4,
+      "rejected_register_changes": 1,
+      "instructions": 815
+    },
+    {
+      "elf_sha256": "cba0d6975dfb7c66a8f20283d01fe181bdec5943e182757f9515c1994d1fba6b",
+      "audits": {
+        "Weighted.Loop.Rattle.roundtrip": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.Rattle.parsed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.Rattle.eval_asFormula": [
+          "propext"
+        ],
+        "Weighted.Loop.Rattle.contract_iff": [
+          "propext"
+        ],
+        "Weighted.Loop.Rattle.checked": [
+          "propext"
+        ],
+        "Weighted.Loop.Rattle.weighted_post": [
+          "propext"
+        ],
+        "Weighted.Loop.Rattle.advance_post": [
+          "propext"
+        ],
+        "Weighted.Loop.Rattle.weighted_correct": [
+          "propext"
+        ],
+        "Weighted.Loop.Rattle.advance_correct": [
+          "propext"
+        ],
+        "Weighted.Loop.Rattle.weighted_eq": [
+          "propext"
+        ],
+        "Weighted.Loop.Rattle.advance_eq": [
+          "propext"
+        ],
+        "Weighted.Loop.Rattle.step_eq": [
+          "propext"
+        ],
+        "Weighted.Loop.Rattle.run_eq": [
+          "propext"
+        ],
+        "Weighted.Loop.Rattle.source_agreement": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.Rattle.rattle_loop": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.Rattle.rattle_boot": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.elf_loaded": [],
+        "Weighted.Loop.elf_boot": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.Application.checked_source": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.Application.simulation": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.Application.checked_bytes": [
+          "propext"
+        ],
+        "Weighted.Loop.Application.prefix_line": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.Application.refines": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.Application.live": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.Application.boot": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.Application.source_to_firmware": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.Steps.path": [],
+        "Weighted.Loop.Steps.boot": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.Application.certified": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "rejected_elf_changes": 4,
+      "rejected_register_changes": 1,
+      "instructions": 815
+    }
+  ],
+  "rejected_source_changes": 4,
+  "scalar_producer_archive": {
+    "schema": "rattle2rust.sensor.replay/1",
+    "archive_sha256": "0639e809be922ae53d5bfad4ef89ef688274737604a32c976b78b3ed00ede7fa",
+    "shared_source": "7717a2575263173f63bf72ba2a6faa278bef7dbb4e891b5d9efcabe3add8afa5",
+    "compiler_proof_identity": true,
+    "compiler_rerun": false,
+    "physical": false,
+    "rejected": {
+      "changed_channel": "source mismatch original",
+      "wrong_theorem": "different upstream proof file theorem",
+      "swapped_image": "unexpected ELF digest",
+      "changed_image": "wrong image",
+      "dropped_byte": "unexpected QEMU UART",
+      "different_trace": "stale C3 receipt",
+      "detached_proof": "missing dependency Weighted.Loop.update_eq -> Weighted.Loop.weighted_iff"
+    },
+    "layouts": [
+      {
+        "elf": "19b6bf04076e476fa3c29f10849e5740ec0bd8f556fb9c1bdc024f1335e80757",
+        "loaded": "451e6055c0278e3d4810e2c07918752f23b67e670d30eabd37bbba9949c97921",
+        "transitions": 815,
+        "mutant_transitions": 822,
+        "proofs": 34
+      },
+      {
+        "elf": "cba0d6975dfb7c66a8f20283d01fe181bdec5943e182757f9515c1994d1fba6b",
+        "loaded": "396fff0401a2d0aea81ec92cdac2171df6639086952fc7ea482b221388d3bd44",
+        "transitions": 815,
+        "mutant_transitions": 822,
+        "proofs": 34
+      }
+    ],
+    "scope": "Common pinned source, two independent proof paths. No general Rattle semantics theorem."
+  },
+  "scope": "Static RV32IMC ELF, modeled loop and 815 instructions through arrival at first WFI. No physical execution."
+}

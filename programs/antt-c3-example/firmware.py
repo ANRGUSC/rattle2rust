@@ -5,7 +5,6 @@ import os
 from pathlib import Path
 import re
 import selectors
-import shutil
 import struct
 import subprocess
 import time
@@ -54,7 +53,8 @@ def translate():
 
 def build(relocated=False):
     translate()
-    shutil.copy(HERE / "firmware.rs", ".")
+    from stream_lower import emit
+    Path("firmware.rs").write_text(emit((HERE / "firmware.rs").read_text()))
     Path("readings.rs").write_text(
         f"const START: u32 = {START};\n"
         f"const READINGS: &[(u32,u32,u32)] = &{READINGS};\n"

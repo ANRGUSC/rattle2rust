@@ -1,0 +1,32 @@
+name: Original integrator application
+on:
+  push:
+    branches: [main, campaign/certified-integrator]
+    paths: ['.github/workflows/integrator-source.yml', 'programs/antt-sensor/src/**', 'programs/antt-sensor/proofs/**', 'programs/antt-sensor/application/**']
+  workflow_dispatch:
+concurrency:
+  group: app-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  prove:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: CS21B043/setup-rattle@243b80176b64ddf5616130a495b682075519e625
+        with:
+          cache-proofs: 'false'
+          swap-gb: '8'
+      - name: Check the complete stream loop in the original Rattle compiler
+        env:
+          STREAM_OUT: ${{ runner.temp }}/sensor
+        run: bash programs/antt-sensor/application/prove.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-integrator
+          path: ${{ runner.temp }}/sensor

@@ -1,0 +1,16 @@
+
+pub struct Reading {
+    pub left: u32,
+    pub right: u32,
+    pub ticks: u32,
+}
+
+#[total]
+pub fn integrate(start: u32, readings: &[Reading]) -> u32 {
+    let mut total = start;
+    for sample in readings {
+        let amount = weighted(sample.left, sample.right, sample.ticks);
+        total = advance(total, amount);
+    }
+    total
+}

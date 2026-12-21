@@ -101,6 +101,7 @@ if [[ ${C3_EXAMPLE:-0} == 1 ]]; then
             python3 -B "$here/../pulses/eot/check.py" --source "$RMT_SOURCE" --out "$TMPDIR/eot"
         fi
         python3 -B "$here/../antt-c3-board/paced/check.py" "$TMPDIR/uart-paced"
+        python3 -B "$here/../antt-sensor/runtime_probe.py" "$TMPDIR"/weighted-c3-* | tee "$TMPDIR/runtime-probe.json"
         python3 -B "$here/../antt-c3-board/selftest.py" "$TMPDIR"/weighted-c3-*
         python3 -B "$here/../antt-c3-board/qemu_probe.py" "$TMPDIR"/weighted-c3-* | tee "$TMPDIR/qemu-probe.json"
     fi

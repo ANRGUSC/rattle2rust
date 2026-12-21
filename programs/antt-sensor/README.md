@@ -5,6 +5,8 @@ weighted readings into a 32-bit word. Every input is a u32, including the
 starting total. A reading with a zero duration contributes zero. Each sum or
 product may wrap. The linked program prints the running totals and an END line.
 
+See [the application certificate](CERTIFICATE.md) for source-to-ELF replay and proof scope.
+
 ## Run
 
 Start in a clean Rattle2Rust checkout on Linux x86-64. Install the project in
@@ -47,7 +49,7 @@ All emulator results are software observations. See the
 
 The trusted boundary includes the pinned source importer, ABI, memory and
 instruction models. UART stores do not imply physical delivery. The firmware
-loop is a Rust harness. The whole-stream specification lives in Lean. No
+loop is generated from the Rattle fold inside a Rust UART harness. The whole-stream specification lives in Lean. No
 general equivalence theorem between the Rattle compiler's elaborated
 contract language and Lean, or between arbitrary Rust and RV32, is claimed.
 

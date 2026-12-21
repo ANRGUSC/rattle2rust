@@ -1,0 +1,45 @@
+{
+  "seed": 801399,
+  "placements": [
+    {
+      "main": "0x40380012",
+      "elf_sha256": "19b6bf04076e476fa3c29f10849e5740ec0bd8f556fb9c1bdc024f1335e80757",
+      "runs": 21,
+      "stores": 3048,
+      "transitions": 15032,
+      "lengths": [
+        1,
+        3,
+        2,
+        2,
+        7,
+        11,
+        12,
+        13,
+        17,
+        31
+      ],
+      "prefix_sha256": "64160aafca59c41e9f6cad4e2710b68dc7ee296dcda3c398e403482fcc9fd462"
+    },
+    {
+      "main": "0x40382040",
+      "elf_sha256": "cba0d6975dfb7c66a8f20283d01fe181bdec5943e182757f9515c1994d1fba6b",
+      "runs": 21,
+      "stores": 3048,
+      "transitions": 15032,
+      "lengths": [
+        1,
+        3,
+        2,
+        2,
+        7,
+        11,
+        12,
+        13,
+        17,
+        31
+      ],
+      "prefix_sha256": "64160aafca59c41e9f6cad4e2710b68dc7ee296dcda3c398e403482fcc9fd462"
+    }
+  ]
+}

@@ -59,9 +59,11 @@ def binary(path, needed=NEEDED):
         raise ValueError("missing analysis symbols")
     return data,names
 
-def run_c3(qemu,path,trace=None):
+def run_c3(qemu,path,trace=None,intervals=None):
     argv=[qemu,"-M","esp32c3","-nographic","-nic","none",
           "-device",f"loader,file={path.resolve()},cpu-num=0"]
+    if intervals is not None:
+        argv+=["-accel","tcg,one-insn-per-tb=on","-dfilter",intervals]
     if trace is not None:
         argv+=["-d","cpu,exec,nochain","-D",str(trace.resolve())]
     data=bytearray()

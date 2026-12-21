@@ -10,9 +10,10 @@ import sys
 sys.dont_write_bytecode = True
 from shape_replay import NEEDED, binary, digest
 from call_image import CALLEES, extract_calls
+from call_cases import replay
 
 HERE = Path(__file__).resolve().parent
-GOALS = {"words_bounds_panic", "alone_key_panic", "guarded_execution", "guarded_edge",
+GOALS = {"closed_guards", "closed_calls", "words_bounds_panic", "alone_key_panic", "guarded_execution", "guarded_edge",
          "loaded_execution", "parted_execution", "loaded_edge", "parted_edge"}
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -74,13 +75,16 @@ def audit(text):
         if name in seen or found - ALLOWED:
             raise ValueError(f"unexpected kernel audit for {name}: {found}")
         seen.add(name)
+    if "Checked guard agreement references" not in text:
+        raise ValueError("missing guard agreement audit")
     if seen != GOALS:
         raise ValueError(f"missing or unexpected kernel verdicts: {seen ^ GOALS}")
 
 
 def main(elf, lean):
     out = elf.resolve().parent
-    for file in ("edges.json", "edges.audit", "Edges.olean", "Guard.olean", "CallImage.olean", "Calls.olean"):
+    for file in ("edges.json", "edges.audit", "Edges.olean", "Guard.olean", "CallImage.olean",
+                 "Calls.olean", "CallCases.olean", "Closed.olean", "Agreement.olean"):
         (out / file).unlink(missing_ok=True)
     caller = (HERE / "Caller.lean").read_text()
     edges = (HERE / "Edges.lean").read_text()
@@ -90,7 +94,7 @@ def main(elf, lean):
     if any(symbols[k][0] != pc for k, pc in panic.items()):
         raise ValueError("panic entry moved")
     image, callees = extract_calls(data, symbols)
-    # Exercise both callee gates independently of the existing caller windows.
+    # Exercise the whole-function gates independently of the caller windows.
     for name in CALLEES:
         _, _, start = symbols[name]
         variant = bytearray(data)
@@ -126,10 +130,13 @@ def main(elf, lean):
             raise
     else:
         raise ValueError("altered capacity guard passed")
+    cases, checked_calls = replay(data, symbols, elf, os.environ.get("QEMU", "qemu-system-riscv32"))
     verdicts = []
     env = {**os.environ, "LEAN_PATH": str(out)}
     for name, src in (("Caller", caller), ("Edges", edges), ("Guard", guard),
-                      ("CallImage", image), ("Calls", (HERE / "Calls.lean").read_text())):
+                      ("CallImage", image), ("Calls", (HERE / "Calls.lean").read_text()),
+                      ("CallCases", cases), ("Closed", (HERE / "Closed.lean").read_text()),
+                      ("Agreement", (HERE / "Agreement.lean").read_text())):
         (out / f"{name}.lean").write_text(src)
         checked = subprocess.run(
             [lean, "-j1", "-s", "65536", "-o", f"{name}.olean", f"{name}.lean"], cwd=out, env=env,
@@ -142,13 +149,13 @@ def main(elf, lean):
     (out / "edges.audit").write_text("".join(verdicts))
     audit("".join(verdicts))
     summary = dict(elf_sha256=digest(data), windows=windows, goals=sorted(GOALS),
-                   callee_bodies=callees, callee_mutants_rejected=len(CALLEES),
+                   checked_calls=checked_calls, callee_bodies=callees, callee_mutants_rejected=len(CALLEES),
                    panic_entries={k: hex(v) for k, v in panic.items()},
                    pair_entry=hex(symbols["is_pair"][0]), caller_mutants_rejected=3,
                    abstract_calls={n: hex(symbols[n][0]) for n in ("words_below", "was_loaded_alone")})
     (out / "edges.json").write_text(json.dumps(summary, indent=2) + "\n")
     print("ShapeEdges: 144 linked bytes across two callers and lower_row, "
-          "two callee panic witnesses, two ABI call summaries, five rejected mutations.")
+          "two callee panic witnesses, 20 closed guard traversals and 10 rejected mutations.")
 
 
 if __name__ == "__main__":

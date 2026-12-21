@@ -43,14 +43,32 @@ The second return value controls the branch to the tail call. Whenever execution
 
 The checker locates the two panic symbols, checks the full callee bodies against their digests, and extracts little-endian instruction data directly from the ELF. It rejects a one-bit change at each callee entry. The panic theorems stop at the function entries. They make no assumption about the behavior of the handlers.
 
+## Executing the two calls on the shape fixtures
+
+[Closed.lean](Closed.lean) starts at the capacity guard and executes the linked caller, both callees, any nested calls on the path, and the remaining caller instructions up to the rejection boundary or the tail call to `is_pair`. All instructions use one register file and one memory that changes at stores. The instruction interpreter in [Calls.lean](Calls.lean) fetches from the five executable symbols. It has no special return rule for any callee. The script uses the full symbols to fetch instructions. Execution covers only the reached paths.
+
+The command checks all 20 traversals of the guard in the eleven shape cases. Case 0 bypasses the guard. Cases 1 through 10 each reach it twice. The two call results are the count from `words_below` and the Boolean from `was_loaded_alone`, respectively.
+
+| Cases | First traversal | Second traversal |
+| --- | --- | --- |
+| 1, 3, 4, 5, 6 | (0, 1) | (1, 0) |
+| 2 | (0, 0) | (1, 1) |
+| 7–10 | (0, 0) | (1, 0) |
+
+The theorem checks both sets of arguments, both links, both return PCs, both results, and preservation of `sp` and `s0` through `s11` across each call. Fourteen traversals finish at the rejection boundary and six reach the tail call. For each tail call Lean checks the function argument, selected index, restored link and stack pointer. [Agreement.lean](Agreement.lean) uses the concrete result and `guarded_execution` to show that the two models give the same boundaries on these entries.
+
+[call_cases.py](call_cases.py) requests one instruction per QEMU translation block. It extracts initial registers and the lengths of the callees and caller tail from the trace. It recovers memory bytes from load destinations and checks consistency with repeated reads and earlier stack stores. Untouched bytes default to zero. These are concrete memory witnesses consistent with the observed loads. They are not full hardware RAM snapshots. The generated inputs contain no theorem bodies. The Lean interpreter derives the observations independently from the loaded instructions and those inputs. The checker also alters `s11` at each return and requires both failures.
+
+The 5,326 instructions across those traversals establish normal return for 40 calls from the guard, including successful and unsuccessful table lookups. Other inputs retain the explicit ABI assumptions of `guarded_execution`. No well-formedness theorem for arbitrary upstream `Walk` values, guarantee of termination for all inputs or general theorem for the rest of `is_pair` follows from this finite check.
+
 ## Replay and scope
 
 Run [reproduce.sh](reproduce.sh) with the tools listed in the [pilot guide](README.md). To repeat just this check on the resulting image, run the following from this directory with Lean 4.37.1.
 
 ```sh
-python3 verify_edges.py /path/to/shape.elf /path/to/lean
+QEMU=/path/to/qemu-system-riscv32 python3 verify_edges.py /path/to/shape.elf /path/to/lean
 ```
 
-The verifier uses the symbol table and executable segment mapping, checks both caller windows and the helper against the Lean literals, and rejects three independent one-bit mutations, one in each caller window and one in the earlier capacity shift, while keeping the helper intact. It rebuilds the Lean modules beside the ELF and writes `edges.audit` and `edges.json`. The audit permits only `propext`, `Classical.choice` and `Quot.sound`. A layout or code-generation change requires checking the new address and byte correspondence.
+The verifier uses the symbol table and executable segment mapping, checks both caller windows and the helper against the Lean literals, and rejects three independent one-bit mutations, one in each caller window and one in the earlier capacity shift, while keeping the helper intact. It rebuilds the Lean modules beside the ELF, retains `shape.calls.trace`, `CallImage.lean` and `CallCases.lean`, and writes `edges.audit` and `edges.json`. The `checked_calls` field records the per-traversal results and counts. The audit permits only `propext`, `Classical.choice` and `Quot.sound`. A layout or code-generation change requires checking the new address and byte correspondence.
 
-The proof uses a small RV32/RVC interpreter. It models successful word reads through total memory functions, with 32-bit address arithmetic, stable code and no asynchronous events. The decoded windows contain no stores. Abstract calls can change memory. The model leaves address permissions, alignment faults and interrupts outside scope. It does not establish how the earlier optimizer code computed the entry registers or stack words, the behavior inside `is_pair`, or the remainder of either caller. The ELF mapping and literal extraction are Python checks. The instruction semantics and their correspondence with the ISA remain trusted modeling choices.
+The proof uses a small RV32/RVC interpreter. It models successful word reads through total memory functions, with 32-bit address arithmetic, stable code and no asynchronous events. The original caller windows contain no stores. The concrete callee executions add aligned stack accesses and little-endian byte loads. Abstract calls can change memory. The model leaves address permissions, alignment faults and interrupts outside scope. It does not establish how the earlier optimizer code computed the entry registers or stack words, the behavior inside `is_pair`, or the remainder of either caller. The ELF mapping and literal extraction are Python checks. The instruction semantics and their correspondence with the ISA remain trusted modeling choices.

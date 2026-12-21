@@ -50,3 +50,19 @@ instruction models. UART stores do not imply physical delivery. The firmware
 loop is a Rust harness. The whole-stream specification lives in Lean. No
 general equivalence theorem between the Rattle compiler's elaborated
 contract language and Lean, or between arbitrary Rust and RV32, is claimed.
+
+## Recheck a downloaded machine run
+
+With the same source revision, installed Python project and Lean 4.37.1, run
+
+```sh
+LEAN=/path/to/lean python3 -B programs/antt-sensor/offline.py /path/to/weighted-c3-run
+```
+
+The directory must include the relocated subdirectory, both ELF pairs and
+the original reports. This rebuilds the machine proof modules in an empty
+directory. It ignores shipped compiled Lean modules and never runs a binary
+from the archive. It uses the pinned arithmetic Lean source and regenerates the
+predicates, typed expressions, sample tables and code bytes. It rechecks the
+primary emulator trace. Rebuilding the upstream proof objects and measuring
+a board require the separate procedures above.

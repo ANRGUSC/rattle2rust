@@ -15,8 +15,8 @@ choose an output directory that does not yet exist.
 python3 -B programs/antt-c3-board/paced/check.py ./uart-paced
 ```
 
-A successful run writes `paced.json`, `Backpressure.audit`, three ELFs and
-three emulator UART logs. The checker communicates only with QEMU children
+A successful run writes `paced.json`, the generated `LinkedData.lean`,
+axiom audits, three ELFs and three emulator UART logs. The checker communicates only with QEMU children
 over pipes. No board connection is needed.
 
 ## What the probe measures
@@ -61,6 +61,18 @@ transition whenever work remains, the entire payload is eventually
 delivered in order. A disabled UART, permanently asserted flow control,
 another producer or clocks stopping at WFI can violate the assumptions.
 
-The host checks linked bytes and selected executions. Lean proves the
-bit-vector guard and abstract queue model. A full instruction-level
-refinement for this variant and physical, unpaced wire capture remain open.
+[Linked.lean](Linked.lean) fetches little-endian instructions from the
+generated loadable segment. It checks 17 AUIPC/JALR caller pairs and the
+ten 32-bit instructions of the transmit routine. For any such call with
+`n` full readings followed by space, `Paced.transmit` proves that execution
+returns to the instruction after the pair in exactly `12 + 4n` instructions.
+It consumes those readings, writes the argument to UART0 once and preserves
+all registers apart from the link register and three temporaries.
+`Paced.refines` connects that result to the queue invariant for a byte
+argument and a final count that still bounds occupancy at the store.
+
+The ELF extractor supplies the segment and call-site list. The instruction
+model assumes stable code, ordered I/O and uninterrupted execution. It
+treats fences as preserving this order. The proof starts at individual
+calls. The formatting logic between calls, complete startup-to-WFI proof
+for this variant and physical wire capture remain open.

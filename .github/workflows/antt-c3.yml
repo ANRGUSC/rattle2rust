@@ -44,6 +44,10 @@ jobs:
           PILOT_DEPS: ${{ runner.temp }}/c3-tools
           TMPDIR: ${{ runner.temp }}/c3-runs
         run: bash programs/antt-c3-caller/bootstrap-linux.sh
+      - name: Replay both firmware proofs from the archived inputs
+        env:
+          ELAN_TOOLCHAIN: leanprover/lean4:v4.37.1
+        run: python3 -B programs/antt-sensor/offline.py "$RUNNER_TEMP"/c3-runs/weighted-c3-*
       - name: Verify the queue under arbitrary schedules and fair rounds
         env:
           ELAN_TOOLCHAIN: leanprover/lean4:v4.37.1

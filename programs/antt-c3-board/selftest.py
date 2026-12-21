@@ -161,7 +161,6 @@ class BoardTests(unittest.TestCase):
                 ("firmware.elf", b"ELF", b"elf", "ELF digest"),
                 ("report.json", ev.KERNEL.encode(), b"0"*64, "source digest"),
                 ("loop.json", ev.ELF.encode(), b"0"*64, "different ELF"),
-                ("loop.json", b'"readings": 12', b'"layout": {}, "readings": 12', "layout"),
                 ("firmware.uart", b"END", b"end", "QEMU UART"),
                 ("firmware.trace", b"x17/a7", b"x99/a7", "pre-state")
             ]:

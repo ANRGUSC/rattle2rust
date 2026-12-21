@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import struct
 import subprocess
 import sys
@@ -58,19 +59,58 @@ def build():
                 control=digest(mutant), uart_send=hex(start), wfi=hex(main + len(body)-6)), oracle(primary)[1]
 
 
+def linked_data():
+    """Generate data only. Lean decodes the actual little-endian bytes."""
+    image = Path("paced.elf").read_bytes()
+    phoff = struct.unpack_from("<I", image, 28)[0]
+    _, offset, base, _, size, *_ = struct.unpack_from("<8I", image, phoff)
+    segment = image[offset:offset+size]
+    addr, _, _ = firmware.window(image, "uart_send")
+    main, _, code = firmware.window(image, "firmware_main")
+    sites = []
+    i = 0
+    while i < len(code):
+        width = 4 if code[i] & 3 == 3 else 2
+        # Select AUIPC ra,0 / JALR ra,imm(ra) pairs targeting the transmitter.
+        if code[i:i+4] == bytes.fromhex("97000000"):
+            jalr, = struct.unpack_from("<i", code, i+4)
+            check(jalr & 0xfffff == 0x80e7, "unexpected call sequence")
+            if main+i+(jalr >> 20) == addr:
+                sites.append(main+i)
+        i += width
+    check(i == len(code) and base == BASE and len(sites) == 17, "unexpected caller layout")
+    Path("LinkedData.lean").write_text(
+        f"def imageBase : Nat := {base:#x}\ndef uartAddr : Nat := {addr:#x}\n"
+        f"def linkedImage : List Nat := {list(segment)}\ndef callSites : List Nat := {sites}\n")
+    return dict(image_sha256=digest(segment), call_sites=[hex(x) for x in sites])
+
+
 def audit():
     goals = {"extract", "decode", "fallthrough", "store", "safe", "decreases", "all_steps", "eventual"}
     lean = os.environ.get("LEAN", "lean")
     version = subprocess.check_output([lean, "--version"], text=True).strip()
     check("version 4.37.1," in version, "expected Lean 4.37.1")
-    out = subprocess.check_output([lean, "-j1", str(HERE / "Backpressure.lean")], text=True)
-    Path("Backpressure.audit").write_text(out)
-    matches = re.findall(r"'Backpressure\.(\w+)' depends on axioms: \[([^\]]*)\]", out)
-    check(len(matches) == len(goals) and {n for n, _ in matches} == goals, "incomplete Lean audit")
-    deps = {n: ax.split(", ") for n, ax in matches}
-    check(all(set(xs) <= {"propext", "Classical.choice", "Quot.sound"} for xs in deps.values()),
-          "unexpected dependency")
-    return dict(lean=version, axioms=deps)
+    reports = {}
+    for module, expected in [("Backpressure", goals), ("LinkedData", set()),
+                             ("Linked", {"links", "sample", "send", "transmit", "refines"})]:
+        src = module + ".lean"
+        if module != "LinkedData":
+            shutil.copyfile(HERE / src, src)
+        result = subprocess.run([lean, "-j1", "-s", "65536", "-o", module + ".olean", src],
+                                env={**os.environ, "LEAN_PATH": str(Path.cwd())},
+                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        Path(module + ".audit").write_text(result.stdout)
+        check(result.returncode == 0, result.stdout)
+        matches = re.findall(
+            r"'(?:Backpressure|Paced)\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])",
+            result.stdout)
+        check(len(matches) == len(expected) and {n for n, _ in matches} == expected,
+              f"incomplete Lean audit: {module}")
+        deps = {n: ax.split(", ") if ax else [] for n, ax in matches}
+        check(all(set(xs) <= {"propext", "Classical.choice", "Quot.sound"} for xs in deps.values()),
+              "unexpected dependency")
+        reports.update(deps)
+    return dict(lean=version, axioms=reports)
 
 
 @contextmanager
@@ -164,7 +204,7 @@ def main():
                   image=target, unpaced_uart_sha256=digest(expected),
                   pressure=stress(qemu, send, stop, expected),
                   mutant=stress(qemu, send, stop, expected, control=True),
-                  model=audit())
+                  linked=linked_data(), model=audit())
     Path("paced.json").write_text(json.dumps(report, indent=2) + "\n")
     print("FIFO model and QEMU passed:", report["pressure"], report["mutant"])
 

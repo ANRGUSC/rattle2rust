@@ -192,3 +192,89 @@ theorem late_return (m : Model) (base : Nat)
 #print axioms periodic
 #print axioms late_return
 end Retry
+
+namespace Retry
+open IOProof
+set_option maxRecDepth 4096
+
+-- Service 26 advertises reply one on the native side. Matching requests
+-- force the same reply alphabet on the translated side.
+theorem callQuery (m : Model) (s : State) (id : Nat) (args : List Nat) (o : Stop State)
+    (h : observeCall m false s id args = some o) (code : o.request.code = 26) :
+    o.request.replies.contains 1 = true := by
+  simp only [observeCall, Bind.bind, Option.bind_eq_some_iff, Pure.pure] at h
+  obtain ⟨_,_,_,_,_,_,_,_,out⟩ := h
+  cases Option.some.inj out
+  change id = 26 at code
+  subst id
+  rfl
+
+theorem nativeQuery (m : Model) (s : State) (o : Stop State)
+    (h : observe m false s = some o) (code : o.request.code = 26) :
+    o.request.replies.contains 1 = true := by
+  unfold observe at h
+  rw [step] at h
+  simp only [Bool.not_false, ite_true, Bool.false_eq_true, ite_false,
+    Bind.bind, Option.bind_eq_some_iff, Pure.pure] at h
+  obtain ⟨cpu,_,out⟩ := h
+  split at out
+  · simp only [Option.bind_eq_some_iff] at out
+    obtain ⟨_,_,_,_,e⟩ := out
+    cases Option.some.inj e
+    contradiction
+  · simp only [Option.bind_eq_some_iff] at out
+    obtain ⟨_,_,_,_,e⟩ := out
+    exact callQuery m _ _ _ o e code
+
+theorem answerExists (m : Model) (p : Pair State) (r : Request) (q : Pair State)
+    (z : zero m p = some (r,q)) (c : r.code = 26) :
+    ∃ t, answer m p 1 = some (r,t) := by
+  simp only [zero, Bind.bind, Option.bind_eq_some_iff, Pure.pure] at z
+  obtain ⟨a,ha,b,hb,_,guarded,eq⟩ := z
+  have eqR : a.request = r := congrArg Prod.fst (Option.some.inj eq)
+  have cc : a.request.code = 26 := by rw [eqR,c]
+  have valid := nativeQuery m p.1 a ha cc
+  have same : (a.request == b.request) = true := by
+    apply Classical.byContradiction
+    intro no
+    simp [no,guard] at guarded
+  refine ⟨(a.resume 1,b.resume 1),?_⟩
+  simp only [answer, Bind.bind, Option.bind_eq_some_iff, Pure.pure]
+  refine ⟨a,ha,b,hb,(),?_,?_⟩
+  · rw [same,cc,valid]
+    rfl
+  · rw [eqR]
+
+theorem printAnswer (m : Model) (p : Pair State) (r : Request) (q : Pair State)
+    (z : zero m p = some (r,q)) (c : r.code = 25) :
+    answer m p 0 = some (r,q) := by
+  have h := z
+  simp only [zero, Bind.bind, Option.bind_eq_some_iff, Pure.pure] at h
+  obtain ⟨a,ha,b,hb,_,_,eq⟩ := h
+  have eqR : a.request = r := congrArg Prod.fst (Option.some.inj eq)
+  have cc : a.request.code = 25 := by rw [eqR,c]
+  simpa [zero,answer,ha,hb,cc] using z
+
+theorem connectExists (m : Model) (p : Option (Pair State))
+    (h : recurring m p = true) : ∃ t, connect m p = some t := by
+  cases p with
+  | none => simp [recurring] at h
+  | some p =>
+    cases hu : zero m p with
+    | none => simp [recurring,hu] at h
+    | some u =>
+      cases hv : zero m u.2 with
+      | none => simp [recurring,hu,hv] at h
+      | some v =>
+        simp [recurring,hu,hv] at h
+        have hp := printAnswer m p u.1 u.2 hu h.1.1.1.1
+        obtain ⟨t,ht⟩ := answerExists m u.2 v.1 v.2 hv h.1.1.1.2
+        exact ⟨t,by simp [connect,hp,ht,h.1.1.1.1,h.1.1.1.2,h.1.1.2,h.1.2,guard]⟩
+
+theorem delayedConnection (m : Model) (base : Nat) (h : recurring m (offline m base) = true) :
+    ∃ t, ∀ n : Nat, connect m (offline m (base+2*n)) = some t := by
+  obtain ⟨t,ht⟩ := connectExists m _ h
+  exact ⟨t,fun n => (late_connect m base h n).trans ht⟩
+
+#print axioms delayedConnection
+end Retry

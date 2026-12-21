@@ -28,7 +28,11 @@ but the proof reference audit rejects it.
 The [linked caller proofs](EDGES.md) check 144 distinct bytes (53
 instructions) of the larger image. They establish how both callers
 transfer the computed index to `is_pair`. The earlier capacity check
-uses two explicit call summaries that require normal ABI returns.
+uses two explicit call summaries for arbitrary inputs. Lean separately
+executes those calls from the linked bytes on all 20 guarded traversals
+in the shape fixtures. It checks the 40 returns, callee-saved registers
+and subsequent branches. Two malformed input examples instead reach
+Rust panic entries.
 The [scalar contract study](../../docs/Rattle2Rust-Contracts.md)
 separately checks elaborated headers. These proofs leave the full
 optimizer, whole-crate Rattle elaboration and physical execution open.

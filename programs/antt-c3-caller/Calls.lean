@@ -55,15 +55,44 @@ def step (s : State) : Option State := do
         bits w 2 1 * 32 + bits w 6 1 * 16
       guard (off != 0)
       wr 2 (s.r 2 + BitVec.ofInt 32 (signed off 10))
+    else if q == 2 && f == 0 && d != 0 && bits w 12 1 == 0 then wr d (s.r d <<< rs)
+    else if q == 1 && f == 4 && bits w 10 2 == 2 then wr ra (s.r ra &&& i)
+    else if q == 1 && f == 4 && bits w 12 1 == 0 then
+      match bits w 10 2 with
+      | 0 => wr ra (s.r ra >>> rs)
+      | 1 => wr ra (BitVec.sshiftRight (s.r ra) rs)
+      | 3 =>
+        match bits w 5 2 with
+        | 0 => wr ra (s.r ra - s.r rd)
+        | 1 => wr ra (s.r ra ^^^ s.r rd)
+        | 2 => wr ra (s.r ra ||| s.r rd)
+        | _ => wr ra (s.r ra &&& s.r rd)
+      | _ => none
+    else if q == 1 && f == 5 then
+      let off := bits w 12 1 * 2048 + bits w 8 1 * 1024 + bits w 9 2 * 256 +
+        bits w 6 1 * 128 + bits w 7 1 * 64 + bits w 2 1 * 32 + bits w 11 1 * 16 +
+        bits w 3 3 * 2
+      go (rel s.pc (signed off 12)).toNat
     else if q == 1 && (f == 6 || f == 7) then
       go (if (s.r ra == 0) == (f == 6) then (rel s.pc (cBranch w)).toNat else next)
     else none
   else if op == 0x03 && k == 2 then wr d (s.m (x + imm))
+  else if op == 0x03 && k == 4 then
+    let p := x + imm
+    wr d ((s.m (p &&& 0xfffffffc) >>> ((p.toNat % 4) * 8)) &&& 255)
+  else if op == 0x13 && k == 4 then wr d (x ^^^ imm)
+  else if op == 0x13 && k == 7 then wr d (x &&& imm)
+  else if op == 0x13 && k == 5 && bits w 25 7 == 32 then wr d (BitVec.sshiftRight x b)
   else if op == 0x13 && k == 0 then wr d (x + imm)
   else if op == 0x13 && k == 1 && bits w 25 7 == 0 then wr d (x <<< b)
   else if op == 0x13 && k == 5 && bits w 25 7 == 0 then wr d (x >>> b)
   else if op == 0x33 && k == 0 && bits w 25 7 == 0 then wr d (x + y)
   else if op == 0x33 && k == 3 && bits w 25 7 == 0 then wr d (if x < y then 1 else 0)
+  else if op == 0x33 && k == 4 && bits w 25 7 == 0 then wr d (x ^^^ y)
+  else if op == 0x33 && k == 7 && bits w 25 7 == 0 then wr d (x &&& y)
+  else if op == 0x33 && k == 0 && bits w 25 7 == 1 then wr d (x * y)
+  else if op == 0x33 && k == 3 && bits w 25 7 == 1 then
+    wr d (BitVec.ofNat 32 (x.toNat * y.toNat / 4294967296))
   else if op == 0x37 then wr d (BitVec.ofNat 32 (w &&& 0xfffff000))
   else if op == 0x17 then wr d (BitVec.ofNat 32 (s.pc + (w &&& 0xfffff000)))
   else if op == 0x67 && k == 0 then

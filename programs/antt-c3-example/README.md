@@ -1,6 +1,6 @@
 # A verified two-channel sample integrator
 
-Each reading gives the current draw of two channels and the number of ticks for which both readings hold. A monitor needs the sum of the two channel integrals. [Two Rattle functions](kernel.rt) add the channels **before** multiplying to save one multiply per reading. Does this transformation still work if the intermediate addition overflows?
+Each reading gives the current draw of two channels and the number of ticks for which both readings hold. A monitor needs the sum of the two channel integrals. [Two Rattle functions](../antt-sensor/src/lib.rt) add the channels **before** multiplying to save one multiply per reading. Does this transformation still work if the intermediate addition overflows?
 
 Yes, for the **32-bit modular integral**. Lean checks that the result for any finite input stream equals
 
@@ -45,6 +45,15 @@ The only new AnTT input is an import. Both upstream kernels check it against [th
 2. `Source.lean` supplies the arithmetic used by the machine and stream proofs. This check includes all five original path definitions and both distributivity unfoldings, bringing the total to **20 translated declarations**. With the path definitions present, the translator classifies the nine laws as definitions. Lean independently checks that their types are propositions and that the proof bodies use the imported path definitions.
 
 The [second check](original_paths.py) accounts for every item in the 22-item dependency closure of `std.Nat.add-mul`. Two sealing symbols (`std.Nat.@{mul-add}` and `std.Nat.@{add-mul}`) have no ordinary definition. Their source metadata and links to the sealed laws are checked. They remain unsupported and introduce no Lean declarations. Fourteen other items use one of six explicit core interpretations for equality and path operations. Consequently AnTT2Lean’s strict `--original-closure` gate fails on 16 items. The report keeps the complete list under `strict_closure_failures`, the individual rows under `full_path_replay`, and the first check under `original_terms` and `named_path_audit`.
+
+## Source contract
+
+The [sensor proof](../antt-sensor/) checks that each Rattle postcondition
+characterizes exactly the corresponding bit-vector result. Both builds use
+the clause-bearing source. The [older kernel](kernel.rt) is a reference for
+the typed bodies. The importer refuses a different domain or altered body.
+The arithmetic path still pins the original translator. A second checker
+validates both opened sealing equations without changing the strict count.
 
 ## What the firmware checks cover
 

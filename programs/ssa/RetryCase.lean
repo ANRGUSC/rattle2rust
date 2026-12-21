@@ -15,6 +15,12 @@ theorem forever_offline (n : Nat) :
     recurring radio (offline radio (12+2*n)) = true :=
   repeat_cycle radio 12 (by native_decide) n
 
+-- The continuation exists, even if the first successful query follows
+-- arbitrarily many failed pairs. No new native evaluation is required.
+theorem connected_after_delay :
+    ∃ t, ∀ n : Nat, connect radio (offline radio (12+2*n)) = some t :=
+  delayedConnection radio 12 (forever_offline 0)
+
 -- The equality includes rejected suffixes. A successful check at the first
 -- retry therefore witnesses the same complete setup trace for every delay.
 theorem after_retries (n : Nat) :
@@ -38,6 +44,7 @@ theorem detected :
 
 #print axioms all_replies
 #print axioms forever_offline
+#print axioms connected_after_delay
 #print axioms after_retries
 #print axioms later_connection
 #print axioms detected

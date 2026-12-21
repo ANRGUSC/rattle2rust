@@ -89,7 +89,6 @@ def run (p : Program) (t : Word) : List Reading → Word × Writes
     let later := run p v ss
     (later.1, (uartLine v).map (fun w => (0x60000000, w)) ++ later.2)
 
-
 /- The grammar deliberately accepts only the layout and signatures used here.
    Each formula is an atom or a binary operation on two atoms. Parentheses
    nest formulas. The only modulus in the grammar is the power 2 ^ 32.
@@ -175,13 +174,60 @@ def program : Parser Program := do
 
 end Syntax
 
+/- Canonical printing lets the certificate demand byte-for-byte agreement
+   even when a different parenthesization would produce the same tree. -/
+def Body.render (names : Fin n → String) : Body n → String
+  | .arg i => names i
+  | .wrappingAdd x y => x.render names ++ ".wrapping_add(" ++ y.render names ++ ")"
+  | .wrappingMul x y => x.render names ++ ".wrapping_mul(" ++ y.render names ++ ")"
+
+private def group (nested : Bool) (s : String) : String :=
+  if nested then "(" ++ s ++ ")" else s
+
+def Formula.render (names : Fin n → String) (nested : Bool) : Formula n → String
+  | .arg i => names i
+  | .lit k => toString k
+  | .add x y => group nested (x.render names true ++ " + " ++ y.render names true)
+  | .mul x y => group nested (x.render names true ++ " * " ++ y.render names true)
+  | .mod x y => group nested (x.render names true ++ " % " ++ y.render names true)
+  | .pow x y => x.render names true ++ " ^ " ++ y.render names true
+
+def FunctionDecl.render (name : String) (args : List String)
+    (f : FunctionDecl args.length) : String :=
+  "#[total]\npub fn " ++ name ++ "(" ++
+  String.intercalate ", " (args.map fun id => id ++ ": u32") ++
+  ") -> u32\n    ensures { result ≡ " ++ f.ensures.render args.get false ++
+  " }\n{\n    " ++ f.body.render args.get ++ "\n}\n"
+
+def Program.render (p : Program) : String :=
+  p.weightFn.render "weighted" ["left", "right", "count"] ++ "\n" ++
+  p.advanceFn.render "advance" ["total", "amount"]
+
 def parse (s : String) : Option Program := do
   let (p, []) ← Syntax.program.run s.toList | none
+  guard (s == p.render)
   return p
 
-theorem parsed : parse text = some sensor := by rfl
-#print axioms parsed
+theorem roundtrip (s : String) (p : Program) (h : parse s = some p) :
+    s.toUTF8 = p.render.toUTF8 := by
+  unfold parse at h
+  cases res : Syntax.program.run s.toList with
+  | none => simp [res] at h
+  | some result =>
+    obtain ⟨q, rest⟩ := result
+    cases rest with
+    | cons => simp [res] at h
+    | nil =>
+      rw [res] at h
+      by_cases eq : s = q.render
+      · have e : q = p := by simpa [guard, eq] using h
+        rw [← e, eq]
+      · simp [guard, eq] at h
+        cases h
 
+theorem parsed : parse text = some sensor := by rfl
+#print axioms roundtrip
+#print axioms parsed
 
 /-- Generate the value after *each* wrapping call. -/
 def Body.asFormula : Body n → Formula n
@@ -293,3 +339,24 @@ theorem rattle_boot (r : Registers) :
 #print axioms rattle_boot
 
 end Weighted.Loop.Rattle
+
+open Lean Weighted.Loop Weighted.Loop.Rattle in
+run_cmd do
+  let env ← getEnv
+  for (name, required) in [
+      (``rattle_boot, ``source_boot), (``rattle_boot, ``source_agreement),
+      (``rattle_loop, ``source_loop), (``rattle_loop, ``source_agreement),
+      (``source_agreement, ``parsed), (``source_agreement, ``weighted_eq),
+      (``source_agreement, ``advance_eq), (``source_agreement, ``run_eq),
+      (``weighted_eq, ``weighted_iff), (``weighted_eq, ``weighted_correct),
+      (``advance_eq, ``advance_iff), (``advance_eq, ``advance_correct),
+      (``run_eq, ``step_eq), (``step_eq, ``weighted_correct), (``step_eq, ``advance_correct),
+      (``weighted_correct, ``weighted_post), (``advance_correct, ``advance_post),
+      (``weighted_correct, ``checked), (``advance_correct, ``checked),
+      (``weighted_correct, ``contract_iff), (``advance_correct, ``contract_iff),
+      (``contract_iff, ``eval_asFormula)] do
+    let some d := env.find? name | throwError "missing {name}"
+    let some body := d.value? true | throwError "missing proof {name}"
+    unless body.getUsedConstants.contains required do
+      throwError "missing dependency {name} -> {required}"
+  logInfo "Verified Rattle source dependencies"

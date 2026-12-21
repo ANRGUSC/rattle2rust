@@ -49,6 +49,19 @@ def app : Parser App := do
   return ⟨p, x, y, z⟩
 end Grammar
 
+def Field.spelling : Field → String
+  | .left => "sample.left"
+  | .right => "sample.right"
+  | .ticks => "sample.ticks"
+
+def App.render (a : App) : String :=
+  a.functions.render ++
+  "\npub struct Reading {\n    pub left: u32,\n    pub right: u32,\n    pub ticks: u32,\n}\n" ++
+  "\n#[total]\npub fn integrate(start: u32, readings: &[Reading]) -> u32 {\n" ++
+  "    let mut total = start;\n    for sample in readings {\n" ++
+  "        let amount = weighted(" ++ a.x.spelling ++ ", " ++ a.y.spelling ++ ", " ++
+  a.z.spelling ++ ");\n        total = advance(total, amount);\n    }\n    total\n}\n"
+
 def parseApp (s : String) : Option App := do
   let (a, []) ← Grammar.app.run s.toList | none
   return a
@@ -56,6 +69,8 @@ def parseApp (s : String) : Option App := do
 def integrator : App := ⟨sensor, .left, .right, .ticks⟩
 
 theorem checked_source : parseApp source = some integrator := by rfl
+
+theorem checked_bytes : source.toUTF8 = integrator.render.toUTF8 := by rfl
 
 def App.iteration (a : App) (t : Word) (s : Reading) : Word :=
   let amount := a.functions.weighted (Field.read s a.x) (Field.read s a.y) (Field.read s a.z)
@@ -113,12 +128,31 @@ theorem boot (r : Registers) :
   rw [elf_boot, show specification (BitVec.ofNat 32 0xfffffffa) fixture =
         (integrator.result initial fixture, integrator.trace initial fixture) from h.symm]
 
+/-- Each nonempty prefix is an independent invocation of the source slice
+    function. Its last sum appears as the last full line for that prefix. -/
+theorem prefix_line (t : Word) (xs : List Reading) (x : Reading) :
+    integrator.trace t (xs ++ [x]) = integrator.trace t xs ++
+      (uartLine (integrator.result t (xs ++ [x]))).map (fun w => (0x60000000, w)) := by
+  induction xs generalizing t with
+  | nil => rfl
+  | cons y ys ih =>
+    have unfoldOne (v : Word) (s : Reading) (ss : List Reading) :
+        integrator.trace v (s :: ss) =
+        (uartLine (integrator.iteration v s)).map (fun w => (0x60000000, w)) ++
+          integrator.trace (integrator.iteration v s) ss := by
+      cases ss <;> simp [App.trace, List.scanl_cons]
+    rw [List.cons_append, unfoldOne, ih, unfoldOne, List.append_assoc]
+    rfl
+
 def meets (a : App) : Prop :=
   (∀ ρ out, a.functions.weightFn.accepts ρ out ↔ out = a.functions.weightFn.body.eval ρ) ∧
   (∀ ρ out, a.functions.advanceFn.accepts ρ out ↔ out = a.functions.advanceFn.body.eval ρ)
 
 def correct (a : App) (file : List Nat) : Prop :=
+  source.toUTF8 = a.render.toUTF8 ∧
   meets a ∧
+  (∀ t xs x, a.trace t (xs ++ [x]) = a.trace t xs ++
+    (uartLine (a.result t (xs ++ [x]))).map (fun w => (0x60000000, w))) ∧
   (∀ t ss, (a.result t ss, a.trace t ss) = specification t ss) ∧
   (∀ (t : Word) (ss : List Reading),
     (a.result t ss).toNat = t.toNat + (ss.map contribution).sum ↔
@@ -132,13 +166,15 @@ def correct (a : App) (file : List Nat) : Prop :=
 /-- No assumptions that parsing, loading, execution or the contracts succeed. -/
 theorem source_to_firmware :
     ∃ a, parseApp source = some a ∧ correct a firmwareBytes := by
-  refine ⟨integrator, checked_source, ⟨contract_iff _ checked.1, contract_iff _ checked.2⟩,
-          refines, ?_, live, boot⟩
+  refine ⟨integrator, checked_source, checked_bytes, ⟨contract_iff _ checked.1, contract_iff _ checked.2⟩,
+          prefix_line, refines, ?_, live, boot⟩
   intro t ss
   have h := exact_input t ss
   rw [← refines] at h
   exact h
 
+#print axioms checked_bytes
+#print axioms prefix_line
 #print axioms refines
 #print axioms live
 #print axioms boot
@@ -149,6 +185,7 @@ open Lean Weighted.Loop Weighted.Loop.Application in
 run_cmd do
   let env ← getEnv
   for (n, d) in [
+    (``source_to_firmware, ``checked_bytes), (``source_to_firmware, ``prefix_line),
     (``source_to_firmware, ``checked_source), (``source_to_firmware, ``Rattle.contract_iff),
     (``source_to_firmware, ``refines), (``source_to_firmware, ``exact_input),
     (``source_to_firmware, ``live), (``source_to_firmware, ``boot),

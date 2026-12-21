@@ -71,7 +71,7 @@ def stage(run, root):
                 "source mismatch for " + file)
 
 
-def replay(run):
+def replay(run, inspect_build=None):
     original = Path.cwd()
     with TemporaryDirectory() as tmp:
         root = Path(tmp).resolve()
@@ -95,6 +95,8 @@ def replay(run):
             failure = detached(root)
             require(failure == json.loads((run / "receipt.json").read_bytes())["detachment_rejected"],
                     "different detachment verdict")
+            if inspect_build is not None:
+                inspect_build(root)
         finally:
             os.chdir(original)
     print("Replayed both linked machine proofs offline. Original producer and hardware are separate.")

@@ -158,3 +158,26 @@ run_cmd do
     unless body.getUsedConstants.contains dependency do
       throwError "missing reference {name} to {dependency}"
   logInfo "Verified weighted stream references"
+
+-- With original Path definitions, the translator labels laws "definition".
+-- Check the propositions and their references under the actual Lean environment.
+open Lean Meta in
+run_meta do
+  let env ← getEnv
+  let paths := [``Antt.dstd_2e_Path_2e__25cc__2261__25cc_, ``Antt.dstd_2e_Path_2e_refl,
+                ``Antt.dstd_2e_Path_2e_sym, ``Antt.dstd_2e_Path_2e__25cc__2219__25cc_,
+                ``Antt.dstd_2e_Path_2e_ap]
+  let mut missing := paths
+  for n in [``Antt.dstd_2e_Nat_2e_zero_2d_add, ``Antt.dstd_2e_Nat_2e_suc_2d_add,
+            ``Antt.dstd_2e_Nat_2e_add_5f_assoc, ``Antt.dstd_2e_Nat_2e_add_5f_comm,
+            ``Antt.dstd_2e_Nat_2e_zero_2d_mul, ``Antt.dstd_2e_Nat_2e_suc_2d_mul,
+            ``Antt.dstd_2e_Nat_2e_mul_5f_comm, ``Antt.dstd_2e_Nat_2e_mul_2d_add,
+            ``Antt.dstd_2e_Nat_2e_add_2d_mul] do
+    let some info := env.find? n | throwError "missing law {n}"
+    unless ← isProp info.type do throwError "not a proposition {n}"
+    let some body := info.value? true | throwError "missing proof {n}"
+    unless paths.any body.getUsedConstants.contains do
+      throwError "no original path reference in {n}"
+    missing := missing.filter fun path => !body.getUsedConstants.contains path
+  unless missing.isEmpty do throwError "unused path definitions {missing}"
+  logInfo "Checked nine arithmetic law types"

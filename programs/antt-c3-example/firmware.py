@@ -11,6 +11,8 @@ import subprocess
 import time
 import sys
 
+from step_trace import cross_check, frames
+
 HERE = Path(__file__).resolve().parent
 MAX = 2**32 - 1
 START = 0xfffffffa
@@ -107,7 +109,7 @@ def window(data, name):
 
 def boot(path):
     qemu = os.environ.get("QEMU", "qemu-system-riscv32")
-    cmd = [qemu, "-M", "esp32c3", "-nographic", "-nic", "none", "-device",
+    cmd = [qemu, "-M", "esp32c3", "-accel", "tcg,one-insn-per-tb=on", "-nographic", "-nic", "none", "-device",
            f"loader,file={path.resolve()},cpu-num=0",
            "-d", "cpu,exec,nochain", "-D", str(path.with_suffix(".trace"))]
     data = bytearray()
@@ -125,6 +127,15 @@ def boot(path):
                         break
                     data.extend(chunk)
                     if data.endswith(b"END\n"):
+                        # The final character precedes WFI. Allow the final CPU dump
+                        # to reach the trace before requesting emulator shutdown.
+                        trace = path.with_suffix(".trace")
+                        stop = min(deadline, time.monotonic() + 2)
+                        while time.monotonic() < stop:
+                            tail = trace.read_bytes()[-2048:]
+                            if b"40380172/" in tail and b"x31/t6" in tail.split(b"40380172/")[-1]:
+                                break
+                            time.sleep(0.01)
                         break
         finally:
             if proc.poll() is None:
@@ -155,21 +166,17 @@ def calls(path, mutant=False):
     first = window(data, "r2r_weighted")[0]
     second = window(data, "r2r_advance")[0]
     main, _, body = window(data, "firmware_main")
-    blocks = []
-    for line in path.with_suffix(".trace").read_text().splitlines():
-        if m := re.match(r"Trace \d+: .*?\[[^/]+/([0-9a-f]+)/", line):
-            blocks.append((int(m[1], 16), {}))
-        elif line.startswith(" x"):
-            blocks[-1][1].update((int(k), int(v, 16)) for k, v in
-                                 re.findall(r"x(\d+)/\w+\s+([0-9a-f]{8})\b", line))
+    blocks = frames(path.with_suffix(".trace").read_text())
     trace = []
     for i, (pc, regs) in enumerate(blocks):
         if pc not in (first, second):
             continue
-        ret, after = blocks[i + 1]
+        # weighted executes C.ADD (or C.MV), MUL, C.JR. advance executes C.ADD, C.JR.
+        length = 3 if pc == first else 2
+        ret, after = blocks[i + length]
         if not main <= ret == regs[1] < main + len(body):
             raise ValueError("wrong return to firmware_main")
-        if regs.keys() != set(range(32)) or any(regs[j] != after[j] for j in regs if j != 10):
+        if any(regs[j] != after[j] for j in range(32) if j != 10):
             raise ValueError("register frame mismatch")
         args = [regs[10], regs[11]] + ([regs[12]] if pc == first else [])
         trace.append((pc, args, after[10]))
@@ -204,7 +211,11 @@ def exercise():
     altered = boot(changed)
     if altered == rows or altered != oracle(mutant=True):
         raise ValueError("mutated firmware missed its predicted behavior")
-    return dict(rustc=version, weighted=[hex(pc), code.hex()],
+    steps = cross_check(path, rows)
+    changed_steps = cross_check(changed, altered)
+    print("QEMU register transitions to WFI:", steps["transitions"], changed_steps["transitions"])
+    return dict(steps=steps, mutation_steps=changed_steps,
+                rustc=version, weighted=[hex(pc), code.hex()],
                 advance=[hex(other_pc), other.hex()],
                 source_sha256=hashlib.sha256((HERE / "kernel.rt").read_bytes()).hexdigest(),
                 rust_sha256=hashlib.sha256(Path("kernel.rs").read_bytes()).hexdigest(),

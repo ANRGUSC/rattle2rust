@@ -43,3 +43,6 @@ jobs:
             ${{ runner.temp }}/c3-runs/rattle-antt-c3.*/matrix/original.json
             ${{ runner.temp }}/c3-runs/weighted-c3-*/*.json
             ${{ runner.temp }}/c3-runs/weighted-c3-*/*.audit
+            ${{ runner.temp }}/c3-runs/weighted-c3-*/*.lean
+            ${{ runner.temp }}/c3-runs/weighted-c3-*/*.trace
+            ${{ runner.temp }}/c3-runs/weighted-c3-*/*.uart

@@ -12,6 +12,7 @@ import sys
 import tempfile
 
 from check_loop import verify
+from original_paths import check_family, original_paths
 from firmware import HERE, exercise, window
 
 RATTLE_PIN = "3237c1496bb7566637d2bacf51c67d8c984d4e56"
@@ -53,20 +54,20 @@ def export(rattle, bridge):
         expected = "definition" if name in OPERATIONS else "proof_term"
         if name == FAMILY:
             expected = "inductive"
-            beta = row.get("iota_rules", [])
-            if (row.get("eliminator_status") != "definition" or
-                    row.get("eliminator_axioms") != [] or len(beta) != 2 or
-                    any(b["status"] != "proof_term" or b.get("axioms") != [] for b in beta)):
-                raise ValueError(f"missing natural eliminator or computation rule: {row}")
-        if row["name"] != name or row["status"] != expected or row.get("axioms") != []:
+            check_family(row)
+        if (row["name"] != name or row["status"] != expected or row.get("axioms") != []
+                or row["digests"] != e.items[name].digests()):
             raise ValueError(f"original declaration did not replay axiom-free: {row}")
         interpretations.update(row.get("set_level_interpretations", []))
     if interpretations != INTERPRETATIONS:
         raise ValueError(f"unexpected interpretation ledger: {interpretations}")
-    Path("Source.lean").write_text(source)
+    Path("NamedPaths.lean").write_text(source)
+    original, full, failures = original_paths(e, names, LEAN)
+    Path("Source.lean").write_text(original)
     return dict(antt_revision=RATTLE_PIN, nat_sha256=NAT_SHA, export_sha256=e.digest,
-                antt2lean_revision=revision(bridge), original_terms=rows,
-                interpreted=sorted(interpretations), both=True, reprove=False)
+                antt2lean_revision=revision(bridge), original_terms=rows, full_path_replay=full,
+                strict_closure_failures=failures, interpreted=sorted(interpretations),
+                both=True, reprove=False)
 
 
 def compile_lean(name, required):
@@ -77,7 +78,8 @@ def compile_lean(name, required):
     Path(name + ".audit").write_text(output)
     if process.returncode:
         raise RuntimeError(output)
-    if name == "Stream" and "Verified weighted stream references" not in output:
+    if name == "Stream" and any(mark not in output for mark in (
+            "Verified weighted stream references", "Checked nine arithmetic law types")):
         raise ValueError("missing stream proof dependency audit")
     seen = {}
     for symbol, deps in re.findall(
@@ -86,7 +88,7 @@ def compile_lean(name, required):
         if symbol in seen:
             raise ValueError(f"duplicate verdict: {symbol}")
         seen[symbol] = sorted(x.strip() for x in deps.split(",") if x.strip())
-    allowed = set() if name == "Source" else {"propext", "Classical.choice", "Quot.sound"}
+    allowed = set() if name in {"Source", "NamedPaths"} else {"propext", "Classical.choice", "Quot.sound"}
     if set(seen) != required or any(set(x) - allowed for x in seen.values()):
         raise ValueError(f"unexpected Lean audit: {seen}")
     return seen
@@ -122,7 +124,9 @@ def main():
     source_goals.add("Antt." + terms[0]["eliminator"])
     source_goals.update("Antt." + row["lean"] for row in terms[0]["iota_rules"])
     for file, goals in [
-        ("Source", source_goals),
+        ("NamedPaths", source_goals),
+        ("Source", source_goals | {"Antt." + row["lean"] for row in summary["full_path_replay"]
+                                  if row["status"] == "definition"}),
         ("Image", set()),
         ("Parsed", set()),
         ("Machine", {"Weighted.decoded", "Weighted.execute", "Weighted.lost_channel"}),
@@ -135,10 +139,15 @@ def main():
             "worst_sum", "safe_iff", "tight", "first_overflow", "adc12",
         )}),
     ]:
-        summary["audits"].update(compile_lean(file, goals))
+        audits = compile_lean(file, goals)
+        if file == "NamedPaths":
+            summary["named_path_audit"] = audits
+        else:
+            summary["audits"].update(audits)
     Path("report.json").write_text(json.dumps(summary, indent=2) + "\n")
     verify(Path.cwd())
     print("Replayed the original natural type,", len(OPERATIONS), "definitions and", len(LAWS), "original proof terms.")
+    print("Checked 20 original declarations including 5 path definitions, 2 sealing tokens unsupported.")
     print("Verified all finite streams in the ABI model.")
     print("Verified tight ADC window and first overflow for arbitrary peak and ticks.")
     print("C3 sample count per image:", len(summary["firmware"]["observations"]))

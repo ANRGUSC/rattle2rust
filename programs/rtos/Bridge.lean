@@ -12,7 +12,7 @@ theorem lowByte (n : Nat) : n &&& 255 = n % 256 := Nat.and_two_pow_sub_one_eq_mo
 theorem cppWidth (n : Nat) : payload n = width 0 n := by simp [payload,width,Nat.min_comm]
 
 theorem cppIdle (n : Nat) : idle n = true ↔ width 0 n = 0 := by
-  simp [idle,width,lowByte]; omega
+  simp [idle,width,lowByte] <;> omega
 
 def waitEvent (n : Nat) : Event :=
   ⟨2, 0, #[#[822,0,0,n],#[2,delayMs,0,0]]⟩

@@ -1,0 +1,10 @@
+#[total]
+pub fn energy_step(total: u64, left: u32, right: u32, millis: u32) -> u64
+{
+    if left > 25000 || right > 25000 || millis == 0 || millis > 1000 {
+        total
+    } else {
+        let amount = (left + right) * millis;
+        total.saturating_add(amount as u64)
+    }
+}

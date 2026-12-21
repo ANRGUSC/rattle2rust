@@ -36,6 +36,7 @@ done
 if [[ $available == true ]]; then
     build_module ssa/RetryCase
     "${LEAN:-lean}" -j1 -s 65536 programs/ssa/RetryCompletion.lean
+    build_module ssa/RetryPhases
     check_model
     echo "Sketch 73 verified through paired setup return after arbitrary retry delays."
 else

@@ -34,9 +34,21 @@ The state equality in `periodic` covers both complete modeled CPUs and both fram
 
 [RetrySearch.lean](RetrySearch.lean) searches the paired transition graph for a suffix of legal replies after the successful connection. It uses the existing checked relation size as a search budget. A candidate must pass a fresh `connectedTrace` replay on both RV32 interpreters, ending with a simultaneous return (request code zero). `completeAfterDelay` transfers that verified suffix to every retry delay. The result is existential in the replies after connection. It does not impose a completion deadline or claim that every device response sequence returns.
 
-This result concerns setup under an abstract service boundary, before the recorder cutoff is applied. It assumes the post-constructor state, fixed stack layout, a zeroed caller-saved register convention, returning services and no asynchronous writes. A setup return becomes a terminal observation. The proof uses native_decide for the concrete relation and reports Lean.ofReduceBool. It does not model the physical radio or the entire SDK.
+### Two independent waits on the original image
 
-For a Lean-only check of the protocol, run `bash programs/ssa/replay-retry.sh`. It builds the RV32 observer and generic retry proofs, then runs [RetryFixture.lean](RetryFixture.lean). This small pair of test programs uses direct and staged arguments respectively. Native evaluation checks a closed six-state relation, successful return after an arbitrary number of disconnected retry pairs, and rejection of a one-unit timeout mutation. These hand-encoded programs test the observer independently of the sketch 73 binary. If `build/ssa/073/retry.json` exists, the same command also checks its SHA-256 against the digest from [retry.py](retry.py), compiles the original image case, and runs [RetryCompletion.lean](RetryCompletion.lean). Otherwise it reports a skipped image proof.
+The pinned model returned the witness `[0, 0, 1]` after the first successful connection. Both routines requested disconnect (27), reconnect (28), then a second connection query (26), followed by setup return (0). A positive disconnect reply adds a print (25). The reconnect reply itself does not determine whether setup ends.
+
+[RetryPhases.lean](RetryPhases.lean) proves a stronger result without relying on that search. Starting after the same twelve zero replies, `twoWaits` covers any finite number of misses before the first positive query and an independently chosen number before the second. Every print, disconnect and reconnect may return either allowed bit. Both interpreters accept the full sequence with matching service arguments and the theorem gives its exact request codes through simultaneous setup return.
+
+`firstOffline` and `secondDisconnection` cover continued disconnection at either wait. For every finite prefix of the corresponding retry pairs, the two interpreters reach an accepted pair of states with no setup return at that boundary. The second result includes an arbitrary finite first wait and a successful first query. This gives unbounded prefix evidence even beyond the recorder cutoff. There is no deadline or guarantee that the device eventually answers positively.
+
+The proofs assume the extracted post-constructor state, fixed stack layout, zeroed caller-saved registers, returning services and no asynchronous writes. They concern RV32IM setup under the modeled service interface. They do not cover the physical radio, the SDK internals or the subsequent event loop. Each observer step retains the original 50-step private-operation fuel and 500-instruction fuel per request search. These limits bound each individual check, while the number of retry pairs is unrestricted.
+
+The concrete state checks use `native_decide`, which trusts Lean's native evaluator. The two finite edge certificates `firstEdges` and `secondEdges` cover the actual paired instruction paths, including the transient after the second wait's first miss. Lean checks the composition and induction over arbitrary delays. The replay prints the axioms of these results so the two native dependencies can be audited separately from the generic composition lemma `splice`.
+
+### Replay
+
+For a Lean-only check of the protocol, run `bash programs/ssa/replay-retry.sh`. It builds the RV32 observer and generic retry proofs, then runs [RetryFixture.lean](RetryFixture.lean). This small pair of test programs uses direct and staged arguments respectively. Native evaluation checks a closed six-state relation, successful return after an arbitrary number of disconnected retry pairs, and rejection of a one-unit timeout mutation. These hand-encoded programs test the observer independently of the sketch 73 binary. If `build/ssa/073/retry.json` exists, the same command also checks its SHA-256 against the digest from [retry.py](retry.py), compiles the original image case, and runs [RetryCompletion.lean](RetryCompletion.lean) and [RetryPhases.lean](RetryPhases.lean). Otherwise it reports a skipped image proof.
 
 For a required image check, first build the sketch 73 artifacts as described under Reproduction, then run
 
@@ -45,7 +57,7 @@ python3 programs/ssa/retry.py
 bash programs/ssa/replay-retry.sh --require-model
 ```
 
-The second command fails if the model is absent or mismatched, if search finds no return, or if either interpreter rejects the witness. A successful run prints the actual reply suffix and the axioms of `radioReturns`. Only this image-specific check establishes the witness for sketch 73.
+The second command fails if the model is absent or mismatched, if search finds no return, or if either interpreter rejects the witness. A successful run prints the actual reply suffix and the axioms of `radioReturns`, `twoWaits`, `firstOffline` and `secondDisconnection`. Only this image-specific check establishes the witness for sketch 73.
 
 ## What each check establishes
 

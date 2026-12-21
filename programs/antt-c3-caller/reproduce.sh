@@ -86,6 +86,7 @@ python3 "$here/shape_extract.py" "$RATTLE_DIR" "$output"
     -C linker="$LLD" -C link-arg=-Tlayout.ld -C link-arg=--no-relax -C link-arg=lower.o \
     shape.rs -o shape.elf
 python3 "$here/shape_replay.py" shape.elf Caller.lean "$QEMU" | tee shape-emulator.log
+bash "$here/matrix.sh"
 
 # Optional independent source kernel replay and checked proof-term composition.
 if [[ -n ${ANTT2LEAN_DIR:-} ]]; then

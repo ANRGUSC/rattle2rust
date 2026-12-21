@@ -64,3 +64,31 @@ PILOT_DEPS=/path/to/scratch bash programs/antt-c3-caller/bootstrap-linux.sh
 ```
 
 The wrapper pins both Git inputs, Rust and target libraries, Lean and the checksum-verified Espressif emulator, builds the AnTT checkers serially if necessary, and reproduces both firmware runs. Already installed matching toolchains may be supplied with the variables above. The wrapper's full replay was tested using installed pinned binaries; dependency acquisition used the same pins in the scratch experiments. The wrapper doesn't require sudo, change the default compiler, open board device files, or flash hardware.
+
+### Lookup collisions and the bounded decision matrix
+
+The same command builds two additional C3 images in a separate `matrix/`
+directory. The first runs the extracted decision logic across a Cartesian
+product. The second changes only the temporary lookup loop so that it stops
+after the first bucket entry. Both images report every decision over UART.
+The test compares each decision against an independent Python policy, checks
+the sequence numbers, and requires the precise set of changes in the second
+image. The original shape image used for byte proofs stays separate.
+
+| Input | Values |
+| --- | --- |
+| Source displacement | −2147483632, 0, 32, 2147483615 |
+| Earlier load offset | −8, 0, 8, 16 |
+| Store gap | 0, 8, 16 |
+| Extra read | Never, before stores, after stores |
+| Six independent flags | Lanes enabled, missing writer, stale version, non-dominating block, address mismatch, bucket collision |
+
+With this projected prefix, adjacent stores and no extra read allow reuse
+when the lane and lookup guards pass. The earlier load must match the low
+or high address. A newer 32-bit entry has the same hash as the matching
+64-bit entry and must be skipped. This gives 9,200 zero decisions, eight
+low and eight high. Stopping at the collision suppresses exactly eight
+of the sixteen positive decisions. The checker records both ELF digests,
+the decision digest and the changed indices in `matrix/original.json`.
+These 9,216 cases exhaust the listed product only. The matrix is separate
+from the stock simplify suite and the universal proofs.

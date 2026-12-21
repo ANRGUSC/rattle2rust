@@ -35,6 +35,8 @@ jobs:
       - name: Fetch pinned SDK inputs
         working-directory: ${{ runner.temp }}
         run: |
+          mkdir paired-sdk
+          cd paired-sdk
           git init -q sdk
           git -C sdk fetch --depth=1 https://github.com/espressif/arduino-esp32.git ac961f671abd5ae1da0a15fd4bee71ed807c2cf3
           git -C sdk checkout -q --detach ac961f671abd5ae1da0a15fd4bee71ed807c2cf3
@@ -44,13 +46,14 @@ jobs:
           curl -fLsS --retry 3 -o gcc.tar.gz https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20241119/riscv32-esp-elf-14.2.0_20241119-x86_64-linux-gnu.tar.gz
           echo 'a16942465d33c7f0334c16e83bc6feb62e06eeb79cf19099293480bb8d48c0cd  gcc.tar.gz' | sha256sum --check -
           tar xzf gcc.tar.gz
+          rm libs.zip gcc.tar.gz
           echo "$PWD/riscv32-esp-elf/bin" >> "$GITHUB_PATH"
           echo "ARDUINO_CORE=$PWD/sdk" >> "$GITHUB_ENV"
           echo "IDF_LIBS=$PWD/esp32-arduino-libs" >> "$GITHUB_ENV"
       - name: Build original syntax checker
         run: |
           source pins.env
-          dir="$RUNNER_TEMP/rattle"
+          dir="$RUNNER_TEMP/paired-sdk/rattle"
           git init -q "$dir"
           git -C "$dir" fetch --depth=1 https://github.com/anthropics/rattle.git "$RATTLE"
           git -C "$dir" checkout -q --detach "$RATTLE"
@@ -64,6 +67,14 @@ jobs:
           qemu-riscv32 --version
           python programs/ssa/rebuild_retry.py
           python programs/ssa/retry.py
+      - name: Release compiler inputs before installing the proof toolchain
+        run: |
+          # The proof reads the digest-checked model in build/ssa/073.
+          # Clang came from Lean 4.19. The proofs need a second toolchain.
+          test -s build/ssa/073/retry.json
+          rm -rf -- "${RUNNER_TEMP:?}/paired-sdk"
+          elan toolchain uninstall leanprover/lean4:v4.19.0
+          df -h "$RUNNER_TEMP"
       - name: Require proof of the actual positive path after arbitrary delays
         env:
           ELAN_TOOLCHAIN: leanprover/lean4:v4.37.1

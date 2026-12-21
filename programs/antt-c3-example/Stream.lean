@@ -5,27 +5,47 @@ import Source
 
 namespace Weighted
 
--- Correspondence of the recursive AnTT operations with modular arithmetic
--- uses only their defining equations. The two algebraic laws below are the
--- original translated proofs, carried across this correspondence.
-theorem add_value (a b : Nat) : Antt.dstd_2e_Nat_2e__25cc__2b__25cc_ a b = a + b := by
-  induction b with
-  | zero => rfl
-  | succ b ih => exact congrArg Nat.succ ih
+-- The exported natural number type and its recursive operations are
+-- generated from std.Nat. Relate them to the arithmetic used for the result.
+abbrev N := Antt.dstd_2e_Nat_2e__2115_
+noncomputable abbrev antPlus := Antt.dstd_2e_Nat_2e__25cc__2b__25cc_
+noncomputable abbrev antTimes := Antt.dstd_2e_Nat_2e__25cc__2a__25cc_
 
-theorem mul_value (a b : Nat) : Antt.dstd_2e_Nat_2e__25cc__2a__25cc_ a b = a * b := by
+def encode : Nat → N
+  | 0 => .dstd_2e_Nat_2e_zero
+  | n+1 => .dstd_2e_Nat_2e_suc (encode n)
+
+def value : N → Nat
+  | .dstd_2e_Nat_2e_zero => 0
+  | .dstd_2e_Nat_2e_suc n => value n + 1
+
+theorem encode_value (n : N) : encode (value n) = n := by
+  induction n <;> simp_all [encode, value]
+
+theorem value_encode (n : Nat) : value (encode n) = n := by
+  induction n <;> simp_all [encode, value]
+
+theorem add_value (a b : N) : value (antPlus a b) = value a + value b := by
   induction b with
-  | zero => rfl
-  | succ b ih =>
-    change Antt.dstd_2e_Nat_2e__25cc__2b__25cc_
-        (Antt.dstd_2e_Nat_2e__25cc__2a__25cc_ a b) a = a * b + a
+  | dstd_2e_Nat_2e_zero => rfl
+  | dstd_2e_Nat_2e_suc b ih => exact congrArg Nat.succ ih
+
+theorem mul_value (a b : N) : value (antTimes a b) = value a * value b := by
+  induction b with
+  | dstd_2e_Nat_2e_zero => rfl
+  | dstd_2e_Nat_2e_suc b ih =>
+    change value (antPlus (antTimes a b) a) = value a * value b + value a
     rw [add_value, ih]
 
 theorem distribute (a b c : Nat) : (a + b) * c = a * c + b * c := by
-  simpa only [add_value, mul_value] using Antt.dstd_2e_Nat_2e_add_2d_mul a b c
+  have h := congrArg value (Antt.dstd_2e_Nat_2e_add_2d_mul (encode a) (encode b) (encode c))
+  change value (antTimes (antPlus _ _) _) = value (antPlus (antTimes _ _) (antTimes _ _)) at h
+  simpa only [add_value, mul_value, value_encode] using h
 
 theorem regroup (a b c : Nat) : a + b + c = a + (b + c) := by
-  simpa only [add_value] using Antt.dstd_2e_Nat_2e_add_5f_assoc a b c
+  have h := congrArg value (Antt.dstd_2e_Nat_2e_add_5f_assoc (encode a) (encode b) (encode c))
+  change value (antPlus (antPlus _ _) _) = value (antPlus _ (antPlus _ _)) at h
+  simpa only [add_value, value_encode] using h
 
 structure Reading where
   left : Word
@@ -105,6 +125,8 @@ theorem split_stream (r₁ r₂ r₃ : Nat → Registers) (xs ys : List Reading)
 
 #print axioms exact_iff
 #print axioms split_stream
+#print axioms encode_value
+#print axioms value_encode
 #print axioms add_value
 #print axioms mul_value
 #print axioms distribute

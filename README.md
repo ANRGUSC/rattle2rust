@@ -10,13 +10,21 @@ Run a scalar subset of Rattle on **32-bit RISC-V**. Rattle2Rust translates funct
 
 ## Reproduce the C3 proofs
 
-The [sample integrator](programs/antt-c3-example/) uses original AnTT
-arithmetic proofs to check two translated RV32 functions. Lean proves
-the modular sum for every finite stream of readings, including overflow.
-The [optimizer study](programs/antt-c3-caller/) starts from a different
-obligation. Its proof connects the upstream subtraction bound to selected
-machine instructions in two callers. Both studies include changed binaries
-and Espressif QEMU runs.
+The [sample integrator](programs/antt-c3-example/) connects original
+AnTT arithmetic proofs to two Rattle functions compiled to RV32IMC.
+Lean proves the modular sum for every finite stream and the exact limit
+before overflow. For two 12-bit channels with one tick per reading and a
+zero initial total, the guaranteed limit is **524,416 readings**.
+The [linked firmware proof](programs/antt-c3-example/LOOP.md) covers
+the twelve-reading image from ELF entry to its first wait instruction,
+including 160 ordered UART stores. This uses a small instruction model
+with uninterrupted execution and successful memory accesses.
+
+The [optimizer study](programs/antt-c3-caller/) connects an upstream
+subtraction bound to machine instructions in two callers. A separate
+9,216-case experiment checks bounded lookup behavior. Both studies run
+original and deliberately changed programs in Espressif QEMU. Physical
+board behavior and general compiler correctness remain open.
 
 On Linux with the [bootstrap prerequisites](programs/antt-c3-caller/#pinned-linux-bootstrap)
 and repository Python dependencies installed, run both studies with

@@ -21,7 +21,7 @@ jobs:
       - name: Install host libraries and Python frontend
         run: |
           sudo apt-get update
-          sudo apt-get install -y libslirp0
+          sudo apt-get install -y libslirp0 libsdl2-2.0-0 libgcrypt20
           python3 -m venv .venv
           .venv/bin/python -m pip install -e .
           echo "$PWD/.venv/bin" >> "$GITHUB_PATH"

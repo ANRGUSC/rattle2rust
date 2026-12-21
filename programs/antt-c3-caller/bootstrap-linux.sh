@@ -25,7 +25,7 @@ fetch_pinned() {
     [[ -z $(git -C "$dir" status --porcelain) ]] || { echo "Dirty checkout: $dir" >&2; exit 1; }
 }
 rattle_pin=3237c1496bb7566637d2bacf51c67d8c984d4e56
-bridge_pin=4e886329bc6fa8b12995ca95701a005fadca3a4c
+bridge_pin=76cfea5638109289ebdcaa2f68c9a9a379dcc4dd
 export RATTLE_DIR="${RATTLE_DIR:-$PILOT_DEPS/rattle}" ANTT2LEAN_DIR="${ANTT2LEAN_DIR:-$PILOT_DEPS/antt2lean}"
 fetch_pinned "$RATTLE_DIR" https://github.com/anthropics/rattle.git "$rattle_pin"
 fetch_pinned "$ANTT2LEAN_DIR" https://github.com/ANRGUSC/antt2lean.git "$bridge_pin"
@@ -57,7 +57,7 @@ if [[ -z ${QEMU:-} ]]; then
     tar -xf "$archive" -C "$edir"
     export QEMU="$edir/qemu/bin/qemu-system-riscv32"
 fi
-"$QEMU" --version >/dev/null || { echo "Install the QEMU host libraries (e.g. libslirp0)" >&2; exit 1; }
+"$QEMU" --version >/dev/null || { echo "Install the QEMU host libraries (e.g. libslirp0 libsdl2-2.0-0 libgcrypt20)" >&2; exit 1; }
 
 if [[ ! -x "$RATTLE_DIR/antt/target/release/antt" || ! -x "$RATTLE_DIR/antt/target/release/antt-core" ||
       ! -x "$RATTLE_DIR/antt/target/release/antt-export" ]]; then

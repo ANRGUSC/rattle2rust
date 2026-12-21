@@ -47,7 +47,7 @@ The script builds in a fresh temporary folder, retains the ELF and mutated contr
 
 ### Recheck the source proof and use it in Lean
 
-Build `antt`, `antt-core`, and `antt-export` at the pinned Rattle revision before running the same command with `ANTT2LEAN_DIR=/path/to/pinned/antt2lean`. Pin public antt2lean to `4e886329bc6fa8b12995ca95701a005fadca3a4c` in a clean checkout. For a low-memory build use the documented [Rust compiler wrapper](../../scripts/rustc-antt.sh) with the upstream AnTT toolchain. Our local replay also passed with Rust 1.97.0 (`RUSTC_BOOTSTRAP=1`, `-Zno-parallel-backend` on `antt-elab`, `-j1`, no LTO). The source replay retains `OriginalBound.antt`, `Exported.lean`, `Join.lean`, `join.audit`, and `antt-replay.json` in the fresh output folder. No whole-crate source proof object is claimed.
+Build `antt`, `antt-core`, and `antt-export` at the pinned Rattle revision before running the same command with `ANTT2LEAN_DIR=/path/to/pinned/antt2lean`. Pin public antt2lean to `76cfea5638109289ebdcaa2f68c9a9a379dcc4dd` in a clean checkout. For a low-memory build use the documented [Rust compiler wrapper](../../scripts/rustc-antt.sh) with the upstream AnTT toolchain. Our local replay also passed with Rust 1.97.0 (`RUSTC_BOOTSTRAP=1`, `-Zno-parallel-backend` on `antt-elab`, `-j1`, no LTO). The source replay retains `OriginalBound.antt`, `Exported.lean`, `Join.lean`, `join.audit`, and `antt-replay.json` in the fresh output folder. No whole-crate source proof object is claimed.
 
 ## Expanded optimizer case: real `is_parted` and table lookup
 
@@ -70,7 +70,7 @@ The full upstream compiler targets x86-64, uses huge static tables for whole-pro
 
 ### Pinned Linux bootstrap
 
-With `git`, `curl`, `rustup`, `elan`, Python 3, a C toolchain and Espressif QEMU's host libraries installed (e.g. `libslirp0`), run:
+With `git`, `curl`, `rustup`, `elan`, Python 3, a C toolchain and Espressif QEMU's host libraries installed (on Ubuntu 24.04 install `libslirp0 libsdl2-2.0-0 libgcrypt20`), run:
 
 ```sh
 PILOT_DEPS=/path/to/scratch bash programs/antt-c3-caller/bootstrap-linux.sh

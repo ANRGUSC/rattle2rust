@@ -92,7 +92,7 @@ bash "$here/matrix.sh"
 # Optional independent source kernel replay and checked proof-term composition.
 if [[ -n ${ANTT2LEAN_DIR:-} ]]; then
     bridge=$(realpath "$ANTT2LEAN_DIR")
-    expected=4e886329bc6fa8b12995ca95701a005fadca3a4c
+    expected=76cfea5638109289ebdcaa2f68c9a9a379dcc4dd
     [[ $(git -C "$bridge" rev-parse HEAD) == "$expected" ]]
     [[ -z $(git -C "$bridge" status --porcelain) ]]
     PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$bridge" python3 "$here/contract_replay.py" "$output"

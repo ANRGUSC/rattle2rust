@@ -11,12 +11,14 @@ import subprocess
 import sys
 import tempfile
 
+from check_loop import verify
 from firmware import HERE, exercise, window
 
 RATTLE_PIN = "3237c1496bb7566637d2bacf51c67d8c984d4e56"
 NAT_SHA = "872ceecbc549e5d691422f8f6f9dd95e5f30c3d42d39f1dcaa2042e3500b38e4"
 OPERATIONS = ["std.Nat.◌+◌", "std.Nat.mul_f", "std.Nat.◌*◌"]
-INTERPRETATIONS = {"std.Nat.ℕ", "std.Path.ap", "std.Path.refl",
+FAMILY = "std.Nat.ℕ"
+INTERPRETATIONS = {"core:prop-valued-path-motive", "std.Path.ap", "std.Path.refl",
                    "std.Path.sym", "std.Path.◌∙◌", "std.Path.◌≡◌"}
 LAWS = ["std.Nat." + n for n in (
     "zero-add", "suc-add", "add_assoc", "add_comm", "zero-mul", "suc-mul",
@@ -42,13 +44,20 @@ def export(rattle, bridge):
     imports = "from std.Nat use add-mul, mul-add, add_assoc\n"
     Path("Imports.antt").write_text(imports)
     e = module(imports, rattle / "antt", both=True, extensions=())
-    names = OPERATIONS + LAWS
+    names = [FAMILY] + OPERATIONS + LAWS
     if any(e.assumptions[name] for name in names):
         raise ValueError("assumptions in the AnTT proof chain")
     source, rows = translate(e, names, lean=LEAN, reprove=False, original_names=names)
     interpretations = set()
     for name, row in zip(names, rows, strict=True):
         expected = "definition" if name in OPERATIONS else "proof_term"
+        if name == FAMILY:
+            expected = "inductive"
+            beta = row.get("iota_rules", [])
+            if (row.get("eliminator_status") != "definition" or
+                    row.get("eliminator_axioms") != [] or len(beta) != 2 or
+                    any(b["status"] != "proof_term" or b.get("axioms") != [] for b in beta)):
+                raise ValueError(f"missing natural eliminator or computation rule: {row}")
         if row["name"] != name or row["status"] != expected or row.get("axioms") != []:
             raise ValueError(f"original declaration did not replay axiom-free: {row}")
         interpretations.update(row.get("set_level_interpretations", []))
@@ -95,7 +104,7 @@ def main():
     os.chdir(out)
     summary = export(rattle, bridge)
     summary["firmware"] = exercise()
-    for item in ("Machine.lean", "Stream.lean"):
+    for item in ("Machine.lean", "Stream.lean", "Window.lean"):
         shutil.copy(HERE / item, ".")
     data = Path("firmware.elf").read_bytes()
     mutant = Path("lost-left.elf").read_bytes()
@@ -108,20 +117,30 @@ def main():
         f"def {key} : List Nat := {list(value)}\n" for key, value in images.items()))
     summary["lean"] = version
     summary["audits"] = {}
+    terms = summary["original_terms"]
+    source_goals = {"Antt." + row["lean"] for row in terms}
+    source_goals.add("Antt." + terms[0]["eliminator"])
+    source_goals.update("Antt." + row["lean"] for row in terms[0]["iota_rules"])
     for file, goals in [
-        ("Source", {"Antt." + row["lean"] for row in summary["original_terms"]}),
+        ("Source", source_goals),
         ("Image", set()),
         ("Parsed", set()),
         ("Machine", {"Weighted.decoded", "Weighted.execute", "Weighted.lost_channel"}),
         ("Stream", {"Weighted." + n for n in (
-            "add_value", "mul_value", "distribute", "regroup", "matches_parsed",
+            "encode_value", "value_encode", "add_value", "mul_value", "distribute", "regroup", "matches_parsed",
             "one_reading", "all_streams", "no_wrap", "exact_iff", "split_stream",
+        )}),
+        ("Window", {"Weighted.Window." + n for n in (
+            "exact_budget", "max_contribution", "bound_contribution", "bound_sum",
+            "worst_sum", "safe_iff", "tight", "first_overflow", "adc12",
         )}),
     ]:
         summary["audits"].update(compile_lean(file, goals))
     Path("report.json").write_text(json.dumps(summary, indent=2) + "\n")
-    print("Replayed", len(OPERATIONS), "definitions and", len(LAWS), "original proof terms.")
+    verify(Path.cwd())
+    print("Replayed the original natural type,", len(OPERATIONS), "definitions and", len(LAWS), "original proof terms.")
     print("Verified all finite streams in the ABI model.")
+    print("Verified tight ADC window and first overflow for arbitrary peak and ticks.")
     print("C3 sample count per image:", len(summary["firmware"]["observations"]))
 
 

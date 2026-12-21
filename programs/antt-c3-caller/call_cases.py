@@ -114,6 +114,33 @@ def check_returns(states):
     return a, b
 
 
+def check_lookup(states, start, end, mem):
+    """Cross-check the fresh lookup theorem against the fixture's nonaliasing RAM."""
+    walk = states[start][1][10]
+    table = mem[walk + 20]
+    requested = mem[walk] | mem[walk + 4] << 32
+    newest = mem[table + 1408] | mem[table + 1412] << 32
+    count = mem[table + 1416]
+    if requested > newest or not 1 <= count <= 64:
+        raise ValueError("fixture left the fresh lookup domain")
+    at = start + (72 if requested >> 32 == newest >> 32 else 73)
+    if at + 14 >= end or states[at][0] != 0x4038158A:
+        raise ValueError("lookup did not reach the proved bucket selection")
+    selected = states[at][1]
+    index = selected[13]
+    if selected[25] != table or selected[21] != count-1 or index >= count:
+        raise ValueError("wrong table, bucket mask or index")
+    head = mem[table + 1152 + 4*index] & 0x1FFFFF
+    cutoff = mem[table + 1424] if requested == newest else 0
+    pc, branch = states[at+14]
+    stop = head <= cutoff
+    if (branch[15], branch[13], pc) != (head, cutoff, 0x40381714 if stop else 0x403815B8):
+        raise ValueError("bucket head, cutoff or successor changed")
+    if stop and (end != at+31 or states[end][1][10] != 0):
+        raise ValueError("cutoff did not take the proved false return")
+    return dict(index=index, head=head, cutoff=cutoff, stopped=stop)
+
+
 def render(data, symbols, captures):
     lines = ["import Calls", "namespace ShapeEdges", "open CPU",
              "structure Input where", "  initial : State", "  words : Nat",
@@ -151,7 +178,7 @@ def render(data, symbols, captures):
         lines.append(f"  | _ => 0⟩, {a-10}, {b-a-6}, {len(states)-1-b}⟩")
         details.append(dict(case=case, steps=len(states)-1, initial_words=len(mem),
                             words_below=states[a][1][10], was_loaded_alone=states[b][1][10],
-                            boundary=hex(states[-1][0])))
+                            boundary=hex(states[-1][0]), lookup=check_lookup(states, a+6, b, mem)))
     lines.append("def inputs : List Input := [" + ", ".join(names) + "]")
     lines.append("end ShapeEdges")
     return "\n".join(lines) + "\n", details
@@ -169,6 +196,9 @@ def replay(data, symbols, elf, qemu):
         raise ValueError("optimizer UART mismatch in single-step mode")
     captures = captured(trace, dispatcher)
     source, details = render(data, symbols, captures)
+    stopped = sum(row["lookup"]["stopped"] for row in details)
+    if stopped != 11:
+        raise ValueError("unexpected number of first bucket rejections")
     # A change to a saved register on return must fail even with unchanged UART.
     for pc in (FIRST_RETURN, SECOND_RETURN):
         altered = captures[0][1].copy()
@@ -183,6 +213,23 @@ def replay(data, symbols, elf, qemu):
                 raise
         else:
             raise ValueError("changed return register passed")
-    return source, dict(windows=details, return_mutants_rejected=2,
+    # Corrupt the head at the decision while leaving both returns untouched.
+    altered = captures[0][1].copy()
+    a, b = check_returns(altered)
+    mem = initial_memory(data, symbols, altered)
+    i = next(i for i, (p, _) in enumerate(altered) if p == 0x4038158A) + 14
+    pc, regs = altered[i]
+    changed = regs.copy()
+    changed[15] ^= 1
+    altered[i] = (pc, changed)
+    try:
+        check_lookup(altered, a+6, b, mem)
+    except ValueError as exc:
+        if str(exc) != "bucket head, cutoff or successor changed":
+            raise
+    else:
+        raise ValueError("changed bucket head passed")
+    return source, dict(windows=details, return_mutants_rejected=2, first_bucket_rejections=stopped,
+                        bucket_mutants_rejected=1,
                         total_steps=sum(case["steps"] for case in details),
                         call_inputs_sha256=digest(source.encode()), trace_sha256=digest(trace.read_bytes()))

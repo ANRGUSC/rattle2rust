@@ -63,11 +63,27 @@ The `words_abi` theorem produces a finite execution and its final register and m
 
 ## From the capacity guard through the actual calls
 
-[FirstCall.lean](FirstCall.lean) starts at the linked capacity check at `0x40381282`. Its three results use the same instruction interpreter as the callee proofs.
+[FirstCall.lean](FirstCall.lean) starts at the linked capacity check at `0x40381282`. Its results use the same instruction interpreter as the callee proofs.
 
 * `capacity_reject` shows that an oversized row reaches `0x403812e0` in three instructions, with unchanged memory and `a0`.
 * `first_call` handles every admitted row under the 16-slot length condition above. It runs the first ten instructions, all of `words_below` and the next six instructions through the second JALR. At `0x40381494`, the three arguments are the original `a0`, original `a3` and the low bit of the **actual** return value at `0x403812a0`. The theorem also checks the link, stack pointer, saved row, parity and function pointer, and the exact contents of memory after the first call.
 * `stale_guard` runs both calls through the final rejection branch without assuming either return. It covers an admitted row, a function length at most 16, an address word different from the panic sentinel, and a requested version newer than the table. All these conditions refer to the **initial** state. The seven memory words used for the length and lookup must lie outside the 52 bytes below the incoming stack pointer. The proof checks that the spills preserve them even with wrapping addresses. Execution reaches `0x403812e0` with `a0 = 0`, the original stack pointer and all memory outside that interval unchanged.
+
+## Following the first table lookup
+
+[Lookup.lean](Lookup.lean) follows `was_loaded_alone` when the requested version is at most the newest table version. The address word must differ from the panic sentinel. At callee entry the hypotheses refer to memory after the thirteen register spills.
+
+The field at `table + 1416` gives the bucket count. The theorem `bucket_size` proves that the unsigned mask computed by subtracting one is at most 63 exactly when the count is between 1 and 64. For this range, `alone_selected` executes the linked hash instructions for arbitrary keys and proves the selected index lies within the active range. No assumption about the hash result or a power-of-two count is needed.
+
+| Instruction count from callee entry | Result in the machine model |
+| --- | --- |
+| 72 or 73 | Reach `0x4038158a` with the computed index in `a3` and the table pointer in `s9`. |
+| 86 or 87 | Compare the low 21 bits of the selected bucket word against the cutoff. The cutoff is the word at `table + 1424` when both halves of the versions agree and zero otherwise. |
+| 103 or 104 on rejection | If the head is at most the cutoff, return false to the incoming link with bit zero cleared. Restore the stack pointer and all twelve saved registers. |
+
+If the head exceeds the cutoff, the proof reaches the chain search at `0x403815b8`. It does not assume that the chain terminates. The first comparison is proved even if other buckets hold live entries.
+
+The theorems `alone_empty` and `alone_excluded` cover every version when all active heads are zero or at most the applicable cutoff, respectively. The caller theorems `empty_guard` and `excluded_guard` compose those cases with the full first call, using only initial-state conditions. They use the same length, capacity, sentinel and separation conditions as `stale_guard` and additionally keep the count and active bucket words outside the spill area. The latter proof also protects the cutoff word. Both prove rejection with the stack pointer restored and all memory outside the spill area unchanged.
 
 ## Executing the two calls on the shape fixtures
 
@@ -85,7 +101,9 @@ The theorem checks both sets of arguments, both links, both return PCs, both res
 
 [call_cases.py](call_cases.py) requests one instruction per QEMU translation block. It extracts initial registers and the lengths of the callees and caller tail from the trace. It recovers memory bytes from load destinations and checks consistency with repeated reads and earlier stack stores. Untouched bytes default to zero. These are concrete memory witnesses consistent with the observed loads. They are not full hardware RAM snapshots. The generated inputs contain no theorem bodies. The Lean interpreter derives the observations independently from the loaded instructions and those inputs. The checker also alters `s11` at each return and requires both failures.
 
-The 5,326 instructions across those traversals establish normal return for 40 calls from the guard, including successful and unsuccessful table lookups. The abstract `guarded_execution` theorem retains both call summaries. The separate `words_abi` theorem establishes the first for the admitted length range. For the second, inputs beyond these fixtures and the stale-version theorem still need an independent return argument. No well-formedness theorem for arbitrary upstream `Walk` values, guarantee of termination for all inputs or general theorem for the rest of `is_pair` follows from this finite check.
+For these fixtures the lookup data do not overlap the stack. The trace checker uses the recovered words to predict the index range, head, cutoff, successor PC and early return. All twenty runs reach the selection boundary after 72 instructions. Eleven reject at the first comparison and nine enter the chain search. A negative control flips the low bit of the observed head at that branch while leaving both returns untouched. The checker must reject the altered trace.
+
+The 5,326 instructions across those traversals establish normal return for 40 calls from the guard, including successful and unsuccessful table lookups. The abstract `guarded_execution` theorem retains both call summaries. The separate `words_abi` theorem establishes the first for the admitted length range. For the second, arbitrary live chains beyond the first bucket check still need a return argument. No well-formedness theorem for arbitrary upstream `Walk` values, guarantee of termination for all inputs or general theorem for the rest of `is_pair` follows from this finite check.
 
 ## Replay and scope
 
@@ -95,6 +113,6 @@ Run [reproduce.sh](reproduce.sh) with the tools listed in the [pilot guide](READ
 QEMU=/path/to/qemu-system-riscv32 python3 verify_edges.py /path/to/shape.elf /path/to/lean
 ```
 
-The verifier uses the symbol table and executable segment mapping, checks both caller windows and the helper against the Lean literals, and rejects three independent one-bit mutations, one in each caller window and one in the earlier capacity shift, while keeping the helper intact. It rebuilds the Lean modules beside the ELF, retains `shape.calls.trace`, `CallImage.lean` and `CallCases.lean`, and writes `edges.audit` and `edges.json`. The `checked_calls` field records the per-traversal results and counts. The audit permits only `propext`, `Classical.choice` and `Quot.sound`. A layout or code-generation change requires checking the new address and byte correspondence.
+The verifier uses the symbol table and executable segment mapping, checks both caller windows and the helper against the Lean literals, and rejects three independent one-bit mutations, one in each caller window and one in the earlier capacity shift, while keeping the helper intact. It rebuilds the Lean modules beside the ELF, retains `shape.calls.trace`, `CallImage.lean` and `CallCases.lean`, and writes `edges.audit` and `edges.json`. The `checked_calls` field records the per-traversal results, bucket decisions and counts. The verifier audits 24 Lean results and rejects eleven mutations across the three caller windows, five linked symbols and three trace values. The audit permits only `propext`, `Classical.choice` and `Quot.sound`. A layout or code-generation change requires checking the new address and byte correspondence.
 
 The proof uses a small RV32/RVC interpreter. It models successful word reads through total memory functions, with 32-bit address arithmetic, stable code and no asynchronous events. The original caller windows contain no stores. The concrete callee executions add aligned stack accesses and little-endian byte loads. Abstract calls can change memory. The model leaves address permissions, alignment faults and interrupts outside scope. It does not establish how the earlier optimizer code computed the entry registers or stack words, the behavior inside `is_pair`, or the remainder of either caller. The ELF mapping and literal extraction are Python checks. The instruction semantics and their correspondence with the ISA remain trusted modeling choices.

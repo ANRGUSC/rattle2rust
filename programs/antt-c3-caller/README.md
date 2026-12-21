@@ -33,9 +33,11 @@ uses two explicit call summaries for arbitrary inputs.
 and a bound on the result of every `words_below` invocation with a
 row below 2²¹ and an observed function length at most 16.
 [FirstCall.lean](FirstCall.lean) follows the linked guard through that
-call and the second JALR. For a stale table and separated input words
-it proves both calls return and the caller rejects the row. Lean also
-executes both calls from the linked bytes on all 20 guarded traversals
+call and the second JALR. [Lookup.lean](Lookup.lean) proves the first
+bucket decision for tables with 1–64 buckets. For stale tables, empty
+tables and tables whose heads all fall at or below the applicable cutoff,
+the caller proof establishes both returns and rejection under explicit
+input and stack separation conditions. Lean also executes both calls from the linked bytes on all 20 guarded traversals
 in the shape fixtures. It checks the 40 returns, callee-saved registers
 and subsequent branches. Two malformed input examples instead reach
 Rust panic entries.

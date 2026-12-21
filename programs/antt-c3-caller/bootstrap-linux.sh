@@ -96,6 +96,7 @@ if [[ ${C3_EXAMPLE:-0} == 1 ]]; then
         "$LEAN" "$zlib/Capacity.lean"
         python3 -B "$zlib/run.py" "$RATTLE_DIR/rattle" "$TMPDIR/zlib-virt"
         python3 -B "$zlib/run.py" "$RATTLE_DIR/rattle" "$TMPDIR/zlib-c3" --c3
+        python3 -B "$zlib/machine.py" "$RATTLE_DIR/rattle" "$TMPDIR/zlib-failure"
         if [[ -n ${RMT_SOURCE:-} ]]; then
             python3 -B "$here/../pulses/eot/check.py" --source "$RMT_SOURCE" --out "$TMPDIR/eot"
         fi

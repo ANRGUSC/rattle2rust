@@ -13,7 +13,8 @@ from call_image import CALLEES, extract_calls
 from call_cases import replay
 
 HERE = Path(__file__).resolve().parent
-GOALS = {"first_call", "capacity_reject", "stale_guard", "words_below_return", "words_abi",
+GOALS = {"bucket_size", "alone_selected", "alone_excluded", "alone_empty", "empty_guard", "excluded_guard",
+         "first_call", "capacity_reject", "stale_guard", "words_below_return", "words_abi",
          "words_zero", "words_outside", "alone_stale", "closed_guards", "closed_calls",
          "words_bounds_panic", "alone_key_panic", "guarded_execution", "guarded_edge",
          "loaded_execution", "parted_execution", "loaded_edge", "parted_edge"}
@@ -87,7 +88,7 @@ def main(elf, lean):
     out = elf.resolve().parent
     for file in ("edges.json", "edges.audit", "Edges.olean", "Guard.olean", "CallImage.olean",
                  "Calls.olean", "CallCases.olean", "Closed.olean", "Agreement.olean", "Returns.olean",
-                 "Words.olean", "FirstCall.olean"):
+                 "Words.olean", "Lookup.olean", "FirstCall.olean"):
         (out / file).unlink(missing_ok=True)
     caller = (HERE / "Caller.lean").read_text()
     edges = (HERE / "Edges.lean").read_text()
@@ -142,6 +143,7 @@ def main(elf, lean):
                       ("Agreement", (HERE / "Agreement.lean").read_text()),
                       ("Returns", (HERE / "Returns.lean").read_text()),
                       ("Words", (HERE / "Words.lean").read_text()),
+                      ("Lookup", (HERE / "Lookup.lean").read_text()),
                       ("FirstCall", (HERE / "FirstCall.lean").read_text())):
         (out / f"{name}.lean").write_text(src)
         checked = subprocess.run(
@@ -161,8 +163,8 @@ def main(elf, lean):
                    abstract_calls={n: hex(symbols[n][0]) for n in ("words_below", "was_loaded_alone")})
     (out / "edges.json").write_text(json.dumps(summary, indent=2) + "\n")
     print("ShapeEdges: 144 linked bytes across two callers and lower_row, "
-          "first call and stale lookup proved, two callee panic witnesses, "
-          "20 closed guard traversals and 10 rejected mutations.")
+          "first call and first bucket check proved, two callee panic witnesses, "
+          "20 closed guard traversals and 11 rejected mutations.")
 
 
 if __name__ == "__main__":

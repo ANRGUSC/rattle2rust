@@ -102,3 +102,5 @@ jobs:
             ${{ runner.temp }}/c3-runs/zlib-*/uart.txt
             ${{ runner.temp }}/c3-runs/zlib-*/firmware.elf
             ${{ runner.temp }}/c3-runs/zlib-c3/registers.log
+            ${{ runner.temp }}/c3-runs/zlib-failure/Failure.lean
+            ${{ runner.temp }}/c3-runs/zlib-failure/audit.txt

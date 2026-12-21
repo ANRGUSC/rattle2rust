@@ -6,16 +6,45 @@ import shutil
 import sys
 from tempfile import TemporaryDirectory
 
-from receipt import EXAMPLE, digest, reconstruct, require
+from receipt import EXAMPLE, detached, digest, reconstruct, require
 from check import compile_lean
 from check_loop import verify
-from firmware import translate, window
+from firmware import READINGS, calls, oracle, translate, window
+from image_layout import linked_layout
+from step_trace import cross_check
+
+
+def check_observations(run):
+    """Reconstruct the single-bit control and replay all four register traces."""
+    primary = json.loads((run / "report.json").read_bytes())["firmware"]
+    for root, report in ((run, primary), (run / "relocated", primary["relocated"])):
+        firmware = root / "firmware.elf"
+        mutant = root / "lost-left.elf"
+        data = firmware.read_bytes()
+        layout, _ = linked_layout(data, READINGS, window)
+        _, offset, _ = window(data, "r2r_weighted")
+        altered = bytearray(data)
+        altered[offset + 1] ^= 0x10
+        require(mutant.read_bytes() == altered, "different channel mutation")
+        for image, prefix in ((firmware, ""), (mutant, "mutation_")):
+            rows = oracle(mutant=bool(prefix))
+            require(rows == report[prefix + "observations"], "different readings")
+            uart = ("".join(f"SUM {v:08x}\n" for v in rows) + "END\n").encode("ascii")
+            actual = image.with_suffix(".uart").read_bytes()
+            require(actual.removeprefix(b"Not initializing SPI Flash\n") == uart,
+                    "different UART bytes")
+            require(cross_check(image, rows, layout) == report[prefix + "steps"],
+                    "different transition report")
+            observed = calls(image, mutant=bool(prefix))
+            require(json.loads(json.dumps(observed)) == report[prefix + "calls"],
+                    "different calling convention trace")
 
 
 def stage(run, root):
     # Never execute a Lean file supplied by a run except the pinned translation.
     # Generate every other module from current sources and extracted image bytes.
     reconstruct(run)
+    check_observations(run)
     for suffix in ("", "relocated"):
         dst = root / suffix
         dst.mkdir(exist_ok=True)
@@ -63,9 +92,13 @@ def replay(run):
             require(not audits, "unused audits")
             checked = verify(root)
             require(checked == json.loads((run / "loop.json").read_bytes()), "different loop audit")
+            failure = detached(root)
+            require(failure == json.loads((run / "receipt.json").read_bytes())["detachment_rejected"],
+                    "different detachment verdict")
         finally:
             os.chdir(original)
     print("Replayed both linked machine proofs offline. Original producer and hardware are separate.")
+    return failure
 
 
 if __name__ == "__main__":

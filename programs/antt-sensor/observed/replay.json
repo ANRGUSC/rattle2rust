@@ -1,0 +1,34 @@
+{
+  "schema": "rattle2rust.sensor.replay/1",
+  "archive_sha256": "0639e809be922ae53d5bfad4ef89ef688274737604a32c976b78b3ed00ede7fa",
+  "shared_source": "7717a2575263173f63bf72ba2a6faa278bef7dbb4e891b5d9efcabe3add8afa5",
+  "compiler_proof_identity": true,
+  "compiler_rerun": false,
+  "physical": false,
+  "rejected": {
+    "changed_channel": "source mismatch original",
+    "wrong_theorem": "different upstream proof file theorem",
+    "swapped_image": "unexpected ELF digest",
+    "changed_image": "wrong image",
+    "dropped_byte": "unexpected QEMU UART",
+    "different_trace": "stale C3 receipt",
+    "detached_proof": "missing dependency Weighted.Loop.update_eq -> Weighted.Loop.weighted_iff"
+  },
+  "layouts": [
+    {
+      "elf": "19b6bf04076e476fa3c29f10849e5740ec0bd8f556fb9c1bdc024f1335e80757",
+      "loaded": "451e6055c0278e3d4810e2c07918752f23b67e670d30eabd37bbba9949c97921",
+      "transitions": 815,
+      "mutant_transitions": 822,
+      "proofs": 34
+    },
+    {
+      "elf": "cba0d6975dfb7c66a8f20283d01fe181bdec5943e182757f9515c1994d1fba6b",
+      "loaded": "396fff0401a2d0aea81ec92cdac2171df6639086952fc7ea482b221388d3bd44",
+      "transitions": 815,
+      "mutant_transitions": 822,
+      "proofs": 34
+    }
+  ],
+  "scope": "Common pinned source, two independent proof paths. No general Rattle semantics theorem."
+}

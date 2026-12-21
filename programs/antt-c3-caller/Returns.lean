@@ -332,7 +332,7 @@ private theorem stale (valid : m (r 11) ≠ 0xffffffff)
     simp [upd, valid, same, low]
     exact ⟨_, rfl, rfl⟩
 
-private theorem epilogue (s : R) (sp : s 2 = r 2 + 0xffffffb0) :
+theorem table_return (s : R) (sp : s 2 = r 2 + 0xffffffb0) :
     (CPU.run 17 ⟨0x40381714, s, tableFrame r m⟩).map exitState =
       some (target (r 1) 0, 0, saved r, tableFrame r m) := by
   simp [upd, sp, exitState, saved, tableFrame, putMem]
@@ -347,8 +347,54 @@ theorem alone_stale (valid : tableFrame r m (r 11) ≠ 0xffffffff)
       some (target (r 1) 0, 0, saved r, tableFrame r m) := by
   obtain ⟨s, h, sp⟩ := stale (upd r 2 (r 2 + 0xffffffb0)) (tableFrame r m) 17 valid old
   rw [frame r m 29, h]
-  exact epilogue r m s sp
+  exact table_return r m s sp
 
 #print axioms words_zero
 #print axioms alone_stale
+
+@[local simp] private theorem at14da : CPU.run (n+1) ⟨0x403814da, r, m⟩ =
+    CPU.run n ⟨0x403814e4, r, m⟩ := by decode_step
+
+/-- Low and high halves of the requested version and newest table version. -/
+def versionRegs := (r 28, r 29, r 31, r 18)
+def versionWords (p : W) :=
+  (m p, m (m (p + 20) + 1408), m (p + 4), m (m (p + 20) + 1412))
+
+private theorem fresh (valid : m (r 11) ≠ 0xffffffff)
+    (newer : version m (r 10) ≤ version m (m (r 10 + 20) + 1408)) :
+    ∃ fuel s, (∀ k, CPU.run (k+fuel) ⟨0x403814b0, r, m⟩ =
+      CPU.run k ⟨0x403814e4, s, m⟩) ∧ s 2 = r 2 ∧ s 25 = m (r 10 + 20) ∧
+      versionRegs s = versionWords m (r 10) ∧ (fuel = 12 ∨ fuel = 13) := by
+  unfold version at newer
+  rw [BitVec.add_assoc] at newer
+  change _ ≤ (m (m (r 10 + 20) + 1412)).toNat * 4294967296 + _ at newer
+  simp at valid newer
+  by_cases same : m (r 10 + 4#32) = m (m (r 10 + 20#32) + 1412#32)
+  · have low : ¬m (m (r 10 + 20#32) + 1408#32) < m (r 10) := by
+      rw [same] at newer
+      rw [BitVec.lt_def]
+      omega
+    refine ⟨12, ?_⟩
+    simp [upd, valid, same, low, versionWords]
+    exact ⟨_, fun _ => rfl, rfl, rfl, rfl⟩
+  · have high : ¬m (m (r 10 + 20#32) + 1412#32) < m (r 10 + 4#32) := by
+      have lim := (m (m (r 10 + 20#32) + 1408#32)).isLt
+      rw [BitVec.lt_def]
+      omega
+    refine ⟨13, ?_⟩
+    simp [upd, valid, same, high]
+    exact ⟨_, fun _ => rfl, rfl, rfl, rfl⟩
+
+theorem table_lookup (valid : tableFrame r m (r 11) ≠ 0xffffffff)
+    (newer : version (tableFrame r m) (r 10) ≤
+      version (tableFrame r m) (tableFrame r m (r 10 + 20) + 1408)) :
+    ∃ fuel s, (∀ k, CPU.run (k+fuel) ⟨0x40381494, r, m⟩ =
+      CPU.run k ⟨0x403814e4, s, tableFrame r m⟩) ∧
+      s 2 = r 2 + 0xffffffb0 ∧ s 25 = tableFrame r m (r 10 + 20) ∧
+      versionRegs s = versionWords (tableFrame r m) (r 10) ∧ (fuel = 26 ∨ fuel = 27) := by
+  obtain ⟨fuel, s, ran, sp, base, versions, steps⟩ :=
+    fresh (upd r 2 (r 2 + 0xffffffb0)) (tableFrame r m) valid newer
+  refine ⟨fuel+14, s, fun k => ?_, sp, base, versions, by omega⟩
+  rw [← Nat.add_assoc, frame, ran]
+
 end ShapeEdges

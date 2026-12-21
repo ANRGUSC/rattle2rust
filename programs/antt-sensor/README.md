@@ -63,8 +63,8 @@ The directory must include the relocated subdirectory, both ELF pairs and
 the original reports. This rebuilds the machine proof modules in an empty
 directory. It ignores shipped compiled Lean modules and never runs a binary
 from the archive. It uses the pinned arithmetic Lean source and regenerates the
-predicates, typed expressions, sample tables and code bytes. It rechecks the
-primary emulator trace. Rebuilding the upstream proof objects and measuring
+predicates, typed expressions, sample tables and code bytes. It rechecks
+both original and altered emulator traces. Rebuilding the upstream proof objects and measuring
 a board require the separate procedures above.
 
 ## Replayed sensor inputs
@@ -112,3 +112,23 @@ The verifier checks the pinned ZIP digest, restores the proof objects and
 linked images in a temporary directory, recomputes the combined record,
 and invokes the offline Lean replay. It compares the compiler proof objects
 by identity. Running the compiler again requires the upstream build.
+
+Use `--json` to receive the [versioned replay report](observed/replay.json)
+on standard output. Progress goes to standard error. A failed check exits
+nonzero before producing a success report. The verifier tests each change
+in a disposable directory, requires its specific diagnostic, and recomputes
+the combined record after restoring all inputs.
+
+| Replay | What it checks |
+| --- | --- |
+| Archive and source | Pinned archive digest, original proof object inventory, shared source and proof inputs |
+| Linked execution | Two ELF layouts, the single-bit C.ADD to C.MV change in each, four register traces, ABI calls, register mutation, UART bytes |
+| Lean | Fresh kernel checks of both layouts and a fresh rejection of a detached contract dependency |
+| Separate procedures | Fresh upstream compilation, QEMU execution, physical C3 measurement |
+
+Both original traces have 815 transitions. The dropped-channel controls
+have 822 each. All four have 160 UART stores. The report counts 34 audited
+claims per layout, including helper lemmas. The seven negative controls
+are listed by diagnostic. In particular, the detachment control supplies
+another valid proof of the same equality, so passing it requires checking
+the proof dependency as well as the conclusion.

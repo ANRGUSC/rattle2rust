@@ -1,4 +1,5 @@
 import Words
+import Lookup
 
 open RattleCaller
 namespace ShapeEdges
@@ -141,20 +142,27 @@ private theorem both (t : R) (sp : t 2 = r 2) (p : W) (safe : offStack (r 2) p) 
 @[local simp] private theorem at12b2 : CPU.run (n+1) ⟨0x403812b2, r, m⟩ =
     CPU.run n ⟨if (r 10 == 0) == true then 0x403812e0 else 0x403812b4, r, m⟩ := by decode_step
 
-private theorem staleExit (link : r 1 = 0x403812b2)
+private theorem missExit (link : r 1 = 0x403812b2)
     (valid : tableFrame r m (r 11) ≠ 0xffffffff)
-    (old : version (tableFrame r m) (tableFrame r m (r 10 + 20) + 1408) <
-      version (tableFrame r m) (r 10)) :
-    (CPU.run 44 ⟨0x40381494, r, m⟩).map exitState =
+    (miss : version (tableFrame r m) (tableFrame r m (r 10 + 20) + 1408) <
+      version (tableFrame r m) (r 10) ∨
+      excluded (tableFrame r m) (r 10)) :
+    ∃ fuel, (CPU.run fuel ⟨0x40381494, r, m⟩).map exitState =
       some (0x403812e0, 0, saved r, tableFrame r m) := by
-  have exit := alone_stale r m valid old
-  cases h : CPU.run 43 ⟨0x40381494, r, m⟩ with
+  have found : ∃ k, (CPU.run k ⟨0x40381494, r, m⟩).map exitState =
+      some (target (r 1) 0, 0, saved r, tableFrame r m) := by
+    rcases miss with old | empty
+    · exact ⟨43, alone_stale r m valid old⟩
+    · exact alone_excluded r m valid empty
+  obtain ⟨k, exit⟩ := found
+  refine ⟨1+k, ?_⟩
+  cases h : CPU.run k ⟨0x40381494, r, m⟩ with
   | none => simp [h] at exit
   | some s =>
     have ret : target 0x403812b2#32 0 = 0x403812b2 := by decide
     simp [h, exitState, link, ret] at exit
     obtain ⟨pc, result, preserved, mem⟩ := exit
-    rw [run_join 43 1 h]
+    rw [run_join k 1 h]
     cases s
     simp at pc result preserved mem
     subst_vars
@@ -172,12 +180,12 @@ structure Separate : Prop where
   newestLow : offStack (r 2) (m (r 10 + 20) + 1408)
   newestHigh : offStack (r 2) (m (r 10 + 20) + 1408 + 4)
 
-/-- From the linked capacity test all the way to rejection, including
-    both actual calls. Every hypothesis is about the initial state. -/
-theorem stale_guard (cap : m (r 12 + 132) < 2097152)
+private theorem miss_guard (cap : m (r 12 + 132) < 2097152)
     (length : m (m (r 10 + 12) + 1296) ≤ 16) (sep : Separate r m)
     (valid : m (r 13) ≠ 0xffffffff)
-    (old : version m (m (r 10 + 20) + 1408) < version m (r 10)) :
+    (stable : ∀ x : Mem, (∀ p, offStack (r 2) p → x p = m p) →
+      version x (x (r 10 + 20) + 1408) < version x (r 10) ∨
+      excluded x (r 10)) :
     ∃ fuel out, CPU.run fuel ⟨0x40381282, r, m⟩ = some out ∧
       out.pc = 0x403812e0 ∧ out.r 10 = 0 ∧ out.r 2 = r 2 ∧
       ∀ p, offStack (r 2) p → out.m p = m p := by
@@ -190,19 +198,15 @@ theorem stale_guard (cap : m (r 12 + 132) < 2097152)
   have key' : tableFrame t first.m (t 11) ≠ 0xffffffff := by
     rw [key, kept _ sep.key]
     exact valid
-  have old' : version (tableFrame t first.m) (tableFrame t first.m (t 10 + 20) + 1408) <
-      version (tableFrame t first.m) (t 10) := by
-    rw [walk, kept _ sep.table]
-    unfold version
-    rw [kept _ sep.low, kept _ sep.high, kept _ sep.newestLow, kept _ sep.newestHigh]
-    exact old
-  have exit := staleExit t first.m ra key' old'
-  cases h : CPU.run 44 ⟨0x40381494, t, first.m⟩ with
+  have miss := stable _ kept
+  rw [← walk] at miss
+  obtain ⟨steps, exit⟩ := missExit t first.m ra key' miss
+  cases h : CPU.run steps ⟨0x40381494, t, first.m⟩ with
   | none => simp [h] at exit
   | some s =>
     simp only [h, Option.map_some, Option.some.injEq, exitState, Prod.mk.injEq] at exit
     obtain ⟨pc, result, preserved, mem⟩ := exit
-    refine ⟨44+(6+k+10), s, ?_, pc, result, ?_, ?_⟩
+    refine ⟨steps+(6+k+10), s, ?_, pc, result, ?_, ?_⟩
     · rw [run_join _ _ next]
       exact h
     · simp [saved] at preserved
@@ -210,5 +214,83 @@ theorem stale_guard (cap : m (r 12 + 132) < 2097152)
     · rw [mem]
       exact kept
 
+/-- From the linked capacity test all the way to rejection, including
+    both actual calls. Every hypothesis is about the initial state. -/
+theorem stale_guard (cap : m (r 12 + 132) < 2097152)
+    (length : m (m (r 10 + 12) + 1296) ≤ 16) (sep : Separate r m)
+    (valid : m (r 13) ≠ 0xffffffff)
+    (old : version m (m (r 10 + 20) + 1408) < version m (r 10)) :
+    ∃ fuel out, CPU.run fuel ⟨0x40381282, r, m⟩ = some out ∧
+      out.pc = 0x403812e0 ∧ out.r 10 = 0 ∧ out.r 2 = r 2 ∧
+      ∀ p, offStack (r 2) p → out.m p = m p := by
+  apply miss_guard r m cap length sep valid
+  intro x kept
+  left
+  rw [kept _ sep.table]
+  unfold version
+  rw [kept _ sep.low, kept _ sep.high, kept _ sep.newestLow, kept _ sep.newestHigh]
+  exact old
+
+/-- In addition to the common caller inputs, protect the bucket count
+    and all active bucket heads from overlap with either stack frame. -/
+structure BucketsSeparate (p : W) : Prop where
+  count : offStack (r 2) (p + 1416)
+  heads : ∀ i, i ≤ bucketMask m p → offStack (r 2) ((i <<< 2) + p + 1152)
+
+theorem empty_guard (cap : m (r 12 + 132) < 2097152)
+    (length : m (m (r 10 + 12) + 1296) ≤ 16) (sep : Separate r m)
+    (valid : m (r 13) ≠ 0xffffffff)
+    (buckets : BucketsSeparate r m (m (r 10 + 20)))
+    (empty : emptyTable m (m (r 10 + 20))) :
+    ∃ fuel out, CPU.run fuel ⟨0x40381282, r, m⟩ = some out ∧
+      out.pc = 0x403812e0 ∧ out.r 10 = 0 ∧ out.r 2 = r 2 ∧
+      ∀ p, offStack (r 2) p → out.m p = m p := by
+  apply miss_guard r m cap length sep valid
+  intro x kept
+  right
+  apply empty_excluded
+  rw [kept _ sep.table]
+  have mask : bucketMask x (m (r 10 + 20)) = bucketMask m (m (r 10 + 20)) := by
+    unfold bucketMask
+    rw [kept _ buckets.count]
+  unfold emptyTable
+  rw [mask]
+  refine ⟨empty.1, fun i hi => ?_⟩
+  unfold head
+  rw [kept _ (buckets.heads i hi)]
+  exact empty.2 i hi
+
+theorem excluded_guard (cap : m (r 12 + 132) < 2097152)
+    (length : m (m (r 10 + 12) + 1296) ≤ 16) (sep : Separate r m)
+    (valid : m (r 13) ≠ 0xffffffff)
+    (buckets : BucketsSeparate r m (m (r 10 + 20)))
+    (separateBound : offStack (r 2) (m (r 10 + 20) + 1424))
+    (miss : excluded m (r 10)) :
+    ∃ fuel out, CPU.run fuel ⟨0x40381282, r, m⟩ = some out ∧
+      out.pc = 0x403812e0 ∧ out.r 10 = 0 ∧ out.r 2 = r 2 ∧
+      ∀ p, offStack (r 2) p → out.m p = m p := by
+  apply miss_guard r m cap length sep valid
+  intro x kept
+  right
+  dsimp only [excluded]
+  rw [kept _ sep.table]
+  have mask : bucketMask x (m (r 10 + 20)) = bucketMask m (m (r 10 + 20)) := by
+    unfold bucketMask
+    rw [kept _ buckets.count]
+  have same : cutoff x (r 10) = cutoff m (r 10) := by
+    unfold cutoff
+    rw [kept _ sep.table]
+    dsimp only
+    unfold version
+    rw [kept _ sep.low, kept _ sep.high, kept _ sep.newestLow, kept _ sep.newestHigh,
+        kept _ separateBound]
+  rw [mask, same]
+  refine ⟨miss.1, fun i hi => ?_⟩
+  unfold head
+  rw [kept _ (buckets.heads i hi)]
+  exact miss.2 i hi
+
+#print axioms excluded_guard
 #print axioms stale_guard
+#print axioms empty_guard
 end ShapeEdges

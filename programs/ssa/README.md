@@ -34,6 +34,8 @@ The state equality in `periodic` covers both complete modeled CPUs and both fram
 
 This result concerns setup under an abstract service boundary, before the recorder cutoff is applied. It assumes the post-constructor state, fixed stack layout, a zeroed caller-saved register convention, returning services and no asynchronous writes. A setup return becomes a terminal observation. The proof uses native_decide for the concrete relation and reports Lean.ofReduceBool. It does not model the physical radio or the entire SDK.
 
+For a Lean-only check of the protocol, run `bash programs/ssa/replay-retry.sh`. It builds the RV32 observer and generic retry proofs, then runs [RetryFixture.lean](RetryFixture.lean). This small pair of test programs uses direct and staged arguments respectively. Native evaluation checks a closed six-state relation, successful return after an arbitrary number of disconnected retry pairs, and rejection of a one-unit timeout mutation. These hand-encoded programs test the observer independently of the sketch 73 binary. The image-specific study requires the generated SHA-checked model and `bash programs/ssa/retry.sh`.
+
 ## What each check establishes
 
 1. [frontend.py](frontend.py) checks the manifest SHA-256 and each original Git blob. It reuses [the pinned headers and compatibility declarations](../image/collect.py). 83 use C3 headers, 10 C6 and seven P4. Clang emits RV32 LLVM IR. Model-specific dependencies remain virtual. The build clock macros reproduce the first compile of index 93.

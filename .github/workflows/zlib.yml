@@ -36,11 +36,12 @@ jobs:
         run: |
           set -euo pipefail
           free -h
-          mkdir evidence
-          python3 -u programs/antt-zlib/export.py "$RATTLE_WORKSPACE" evidence/bundle 2>&1 | tee evidence/build.log
+          out="$RUNNER_TEMP/zlib-evidence"
+          mkdir "$out"
+          python3 -u programs/antt-zlib/export.py "$RATTLE_WORKSPACE" "$out/bundle" 2>&1 | tee "$out/build.log"
       - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: zlib-round-trip
-          path: evidence/
+          path: ${{ runner.temp }}/zlib-evidence/
           retention-days: 7

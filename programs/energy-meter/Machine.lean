@@ -16,7 +16,7 @@ structure State where
   a6 : W := 0
 deriving Inhabited
 
-def input (lo hi l r t : W) : State := ⟨lo,hi,l,r,t,0,0⟩
+def input (lo hi l r t scratch5 scratch6 : W) : State := ⟨lo,hi,l,r,t,scratch5,scratch6⟩
 def output (s : State) : D := s.a1 ++ s.a0
 def readLE (bytes : List Nat) (pc count : Nat) : Nat :=
   ((bytes.drop pc).take count).foldr (fun b tail => b+256*tail) 0
@@ -57,7 +57,7 @@ inductive Runs (bytes : List Nat) : Nat → State → State → Prop where
       Runs bytes q mid last → Runs bytes pc s last
 
 def machine (bytes : List Nat) (lo hi l r t : W) (result : D) : Prop :=
-  ∃ last, Runs bytes 0 (input lo hi l r t) last ∧ output last = result
+  ∀ a5 a6, ∃ last, Runs bytes 0 (input lo hi l r t a5 a6) last ∧ output last = result
 
 theorem runs_unique {bytes : List Nat} {pc : Nat} {s a b : State}
     (x : Runs bytes pc s a) (y : Runs bytes pc s b) : a = b := by
@@ -131,7 +131,8 @@ theorem execute_code (lo hi l r t : W) :
     machine code lo hi l r t
       (if (25000 : W) < l ∨ (25000 : W) < r ∨ (t-1001) < (-1000 : W)
             then hi ++ lo else rvHalves lo hi (amount l r t)) := by
-  let s0 := input lo hi l r t
+  intro a5 a6
+  let s0 := input lo hi l r t a5 a6
   let s1 : State := {s0 with a5 := 24576}
   let s2 : State := {s1 with a5 := s1.a5+424}
   have h0 : stepRV code 0 s0 = some (some 2,s1) := p0 s0

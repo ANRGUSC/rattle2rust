@@ -42,10 +42,11 @@ theorem linked_energy (lo hi l r t : W) (result : D) :
       result.toNat = specification (hi ++ lo).toNat l r t := by
   constructor
   · intro h
-    obtain ⟨bytes,hb,last,run,hr⟩ := h
+    obtain ⟨bytes,hb,exec⟩ := h
+    obtain ⟨last,run,hr⟩ := exec 0 0
     rw [loaded] at hb
     cases hb
-    obtain ⟨expected,run',he⟩ := machine_source lo hi l r t
+    obtain ⟨expected,run',he⟩ := machine_source lo hi l r t 0 0
     have same := runs_unique run run'
     rw [← hr, same, he, source_correct]
   · intro h

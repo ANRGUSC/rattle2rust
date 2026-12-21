@@ -9,6 +9,8 @@ import subprocess
 import sys
 from build import build
 from boot import generate
+from live_test import probe
+from negative import controls
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent/"antt-c3-example"))
@@ -30,25 +32,32 @@ def lean(out, name):
         raise ValueError("missing audit")
     return proofs
 
-def certify(out,near=False,relocated=False):
-    build(out,near,relocated)
+def certify(out,near=False,relocated=False,live=False):
+    build(out,near,relocated,live)
     data=(out/"firmware.elf").read_bytes()
-    pc,_,b=window(data,"energy_step")
+    pc,offset,b=window(data,"energy_step")
     for f in ("meter.rt","Meter.lean","Machine.lean"):
         shutil.copyfile(HERE/f,out/f)
     (out/"Elf.lean").write_text((HERE/"Elf.lean").read_text().replace("def codeAddress : Nat := 0",f"def codeAddress : Nat := {pc}"))
     proofs={}
     for name in ("Meter","Machine","Elf"):
         proofs.update(lean(out,name))
-    steps,writes=generate(out,near)
-    proofs.update(lean(out,"Boot"))
+    evidence={}
+    if live:
+        evidence["protocol"]=probe(out)
+    else:
+        steps,writes=generate(out,near)
+        proofs.update(lean(out,"Boot"))
+        evidence.update(steps=steps,uart_writes=writes)
     expected={"Energy."+n for n in ("parsed exact_source bounded_amount guard_correct halves_correct source_correct monotonic stream exact_until_limit runs_unique execute_code machine_source loaded linked_step linked_energy run_stream stream_unique stream_energy").split()}
-    expected |= {"Energy.Boot."+n for n in ("loadedImage path boot certified").split()}
+    if not live:
+        expected |= {"Energy.Boot."+n for n in ("loadedImage path boot certified").split()}
     if set(proofs)!=expected:
         raise ValueError(set(proofs)^expected)
-    return {"elf_sha256":hashlib.sha256(data).hexdigest(),"code_sha256":hashlib.sha256(b).hexdigest(),
-            "address":hex(pc),"steps":steps,"uart_writes":writes,"source_sha256":hashlib.sha256((HERE/"meter.rt").read_bytes()).hexdigest(),"audits":proofs}
+    rejections=controls(out,offset)
+    return {"rejected_mutations":rejections,"elf_sha256":hashlib.sha256(data).hexdigest(),"code_sha256":hashlib.sha256(b).hexdigest(),
+            "address":hex(pc),**evidence,"source_sha256":hashlib.sha256((HERE/"meter.rt").read_bytes()).hexdigest(),"audits":proofs}
 
 if __name__=="__main__":
     out=Path(sys.argv[1]).resolve()
-    print(json.dumps([certify(out/"normal"),certify(out/"near",True,True)],indent=2))
+    print(json.dumps([certify(out/"normal"),certify(out/"near",True,True),certify(out/"live",live=True)],indent=2))

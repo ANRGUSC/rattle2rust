@@ -12,11 +12,11 @@ NORMAL = (2**32 - 10, [(0,0,1),(1,2,5),(2000,3000,1000),
     (25000,25000,1000),(25001,1,1),(1,25001,1),(1,1,0),(1,1,1001),
     (0,0,1000),(7500,8000,997)])
 NEAR_LIMIT = (2**64 - 30, [(1,2,5),(1,3,5),(0,0,1),(25000,25000,1000)])
-def build(out, near=False, relocated=False):
+def build(out, near=False, relocated=False, live=False):
     out.mkdir(parents=True,exist_ok=True)
     start,readings = NEAR_LIMIT if near else NORMAL
     (out/"kernel.rs").write_text(lower((HERE/"meter.rt").read_bytes()))
-    (out/"firmware.rs").write_bytes((HERE/"firmware.rs").read_bytes())
+    (out/"firmware.rs").write_bytes((HERE/("live.rs" if live else "firmware.rs")).read_bytes())
     (out/"readings.rs").write_text(f"const START:u64 = {start};\nconst READINGS:&[(u32,u32,u32)] = &{readings};\n")
     rustc=os.environ.get("RUSTC","rustc")
     version=subprocess.check_output([rustc,"--version"],text=True).strip()
@@ -31,4 +31,4 @@ def build(out, near=False, relocated=False):
       "-C",f"link-arg=-T{layout}","-C","link-arg=--no-relax","-C","link-arg=kernel.o","firmware.rs","-o","firmware.elf"],cwd=out,check=True)
     return start,readings
 if __name__=="__main__":
-    build(Path(sys.argv[1]).resolve(),"--near" in sys.argv,"--relocated" in sys.argv)
+    build(Path(sys.argv[1]).resolve(),"--near" in sys.argv,"--relocated" in sys.argv,"--live" in sys.argv)

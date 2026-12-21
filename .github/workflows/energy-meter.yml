@@ -51,8 +51,10 @@ jobs:
           echo "QEMU=$RUNNER_TEMP/qemu/bin/qemu-system-riscv32" >> "$GITHUB_ENV"
       - name: Replay source, ELF and concrete boot proofs
         run: |
+          python3 -B programs/energy-meter/test_host.py
           python3 -B programs/energy-meter/replay.py "$RUNNER_TEMP/meter" > "$RUNNER_TEMP/meter.json"
           cat "$RUNNER_TEMP/meter.json"
+          diff -u programs/energy-meter/observed.json "$RUNNER_TEMP/meter.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

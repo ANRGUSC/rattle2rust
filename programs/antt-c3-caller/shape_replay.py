@@ -21,7 +21,7 @@ NEEDED = {"case_dispatch", "lower_row", "is_parted", "was_loaded_alone", "is_pai
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 
-def binary(path):
+def binary(path, needed=NEEDED):
     data=path.read_bytes()
     if data[:7] != b"\x7fELF\x01\x01\x01":
         raise ValueError("not little-endian ELF32")
@@ -39,14 +39,19 @@ def binary(path):
             k,pc,size,inf,_,section=struct.unpack_from("<IIIBBH",data,o)
             end=data.index(0,st[4]+k,st[4]+st[5])
             name=data[st[4]+k:end].decode()
-            if name not in NEEDED or inf&15!=2 or not 0<section<len(sh):
+            # The linked helper is local. Match its Rust v0 path while allowing
+            # a fresh crate disambiguator on rebuild.
+            if "words_below" in needed and re.fullmatch(
+                    r"_RNvNtCs[0-9A-Za-z]+_5shape4port11words_below", name):
+                name="words_below"
+            if name not in needed or inf&15!=2 or not 0<section<len(sh):
                 continue
             candidates=[s for s in ph if s[0]==1 and s[6]&1 and s[2]<=pc<pc+size<=s[2]+s[4]]
             if name in names or len(candidates)!=1:
                 raise ValueError(f"ambiguous file mapping: {name}")
             start=candidates[0][1]+pc-candidates[0][2]
             names[name]=(pc,size,start)
-    if names.keys()!=NEEDED:
+    if names.keys()!=needed:
         raise ValueError("missing analysis symbols")
     return data,names
 

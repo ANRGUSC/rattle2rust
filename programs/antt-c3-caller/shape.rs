@@ -108,6 +108,7 @@ fn prior_load(input:&Func, dst:Reg)->(u32,Addr) {
 #[unsafe(no_mangle)]
 pub extern "C" fn case_dispatch(id:u32)->u32 {
     // Original simplify shape suite's parameters, plus isolated lookup controls.
+    #[cfg(not(matrix))]
     let (from, key, gap, read, lanes): (i32,i32,i32,Read,bool) = match id {
         0=>(32,0,8,Read::Never,false),
         1=>(32,0,8,Read::Never,true),
@@ -119,6 +120,10 @@ pub extern "C" fn case_dispatch(id:u32)->u32 {
         7..=10=>(32,0,8,Read::Never,true),
         _=>return 0xffffffff,
     };
+    #[cfg(not(matrix))]
+    let (missing, stale, foreign, mismatch) = (id==7, id==8, id==9, id==10);
+    #[cfg(matrix)]
+    let (from, key, gap, read, lanes, missing, stale, foreign, mismatch, collision) = matrix_case(id);
     let mut f=Func::empty();
     copy_after_key(&mut f,from,key,gap,read);
     // Registers 3,4,5 are the actual fixture's seen, low and high definitions.
@@ -129,10 +134,18 @@ pub extern "C" fn case_dispatch(id:u32)->u32 {
     let block=Label{id:0};
     let mut table=Table::empty();
     table.clear(2*f.ninsts);
-    let k=key_of(if id==8 {2}else{1},Class::Int,Width::W64,seen_at);
-    table.add_by(&analyses.dom,k,k.hash(),reg(seen),Label{id:if id==9{1}else{0}});
+    let k=key_of(if stale {2}else{1},Class::Int,Width::W64,seen_at);
+    table.add_by(&analyses.dom,k,k.hash(),reg(seen),Label{id:if foreign{1}else{0}});
+    #[cfg(matrix)]
+    if collision {
+        // Width participates in key equality but not the hash. A successful
+        // lookup must skip this newest entry and follow the prior link.
+        let other = key_of(if stale {2} else {1}, Class::Int, Width::W32, seen_at);
+        assert!(other.hash() == k.hash());
+        table.add_by(&analyses.dom, other, other.hash(), reg(V), block);
+    }
     let mut writer=[Link::End;CAP];
-    if id!=7 {writer[seen.id as usize]=Link::Row{row:seen_row};}
+    if !missing {writer[seen.id as usize]=Link::Row{row:seen_row};}
     let mut loads=[None;CAP];
     for (i,x) in f.insts[..f.ninsts].iter().enumerate() {
         if let Inst::Load{dst,..}=*x {loads[dst.id as usize]=Some(i as u32);}
@@ -143,7 +156,7 @@ pub extern "C" fn case_dispatch(id:u32)->u32 {
     // prior optimization choices. The recorded table load precedes both candidates.
     let mut out=f;
     out.ninsts=usize::try_from(loads[high.id as usize].unwrap()).unwrap();
-    if id==10 {
+    if mismatch {
         seen_at.disp+=8;
         out.insts[seen_row as usize]=Inst::Load{w:Width::W64,dst:seen,addr:seen_at};
     }
@@ -151,6 +164,10 @@ pub extern "C" fn case_dispatch(id:u32)->u32 {
     (is_parted(&w,low,Width::W64,low_at) as u32)
       | ((is_parted(&w,high,Width::W64,high_at) as u32)<<1)
 }
+#[cfg(matrix)]
+include!("matrix.rs");
+
+#[cfg(not(matrix))]
 pub fn report() {
     for id in 0..=10 {
         for b in b"RSHAPE " { ch(*b); }

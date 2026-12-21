@@ -1,0 +1,48 @@
+name: AnTT and C3 proofs
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/antt-c3.yml'
+      - 'programs/antt-c3-*/**'
+      - 'r2r/**'
+      - 'pyproject.toml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: c3-proofs-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install host libraries and Python frontend
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libslirp0 libsdl2-2.0-0 libgcrypt20
+          python3 -m venv .venv
+          .venv/bin/python -m pip install -e .
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build pinned inputs and run both C3 studies
+        env:
+          C3_EXAMPLE: '1'
+          PILOT_DEPS: ${{ runner.temp }}/c3-tools
+          TMPDIR: ${{ runner.temp }}/c3-runs
+        run: bash programs/antt-c3-caller/bootstrap-linux.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c3-audits
+          path: |
+            ${{ runner.temp }}/c3-runs/rattle-antt-c3.*/*.json
+            ${{ runner.temp }}/c3-runs/rattle-antt-c3.*/*.audit
+            ${{ runner.temp }}/c3-runs/rattle-antt-c3.*/matrix/original.json
+            ${{ runner.temp }}/c3-runs/weighted-c3-*/*.json
+            ${{ runner.temp }}/c3-runs/weighted-c3-*/*.audit
+            ${{ runner.temp }}/c3-runs/weighted-c3-*/*.lean
+            ${{ runner.temp }}/c3-runs/weighted-c3-*/*.trace
+            ${{ runner.temp }}/c3-runs/weighted-c3-*/*.uart

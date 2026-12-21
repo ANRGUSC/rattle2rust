@@ -15,6 +15,7 @@ import elf_input
 from offline import replay
 from receipt import HERE, digest, require
 import test_elf_input
+import step_proof
 
 GOALS = {
     "SourceSemantics": ("Rattle", """roundtrip parsed eval_asFormula contract_iff checked
@@ -23,6 +24,8 @@ GOALS = {
     "ElfImage": ("", "elf_loaded elf_boot"),
     "Application": ("Application", """checked_source simulation checked_bytes prefix_line
         refines live boot source_to_firmware"""),
+    "StepProof": ("Steps", "path boot"),
+    "Endpoint": ("Application", "certified"),
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -83,10 +86,17 @@ def certify_layout(folder):
     compile_module(folder, "ElfBytes")
     reports = {}
     for module in GOALS:
-        shutil.copyfile(HERE / (module + ".lean"), folder / (module + ".lean"))
+        dst = folder / (module + ".lean")
+        if module == "StepProof":
+            dst.write_text(step_proof.render(folder))
+        else:
+            shutil.copyfile(HERE / dst.name, dst)
         reports.update(compile_module(folder, module))
+    require(not reports["Weighted.Loop.Steps.path"], "expected axiom-free instruction proof")
+    step_proof.reject(folder)
     test_elf_input.check(folder)
-    return dict(elf_sha256=digest(elf), audits=reports, rejected_elf_changes=4)
+    return dict(elf_sha256=digest(elf), audits=reports, rejected_elf_changes=4,
+                rejected_register_changes=1, instructions=815)
 
 
 def certify(args):
@@ -105,10 +115,10 @@ def certify(args):
     require(len(layouts) == 2 and layouts[0]["elf_sha256"] != layouts[1]["elf_sha256"]
             and layouts[0]["audits"] == layouts[1]["audits"], "inconsistent relocation")
     raw = (HERE / "src/lib.rt").read_bytes() + (HERE / "application/stream.rt").read_bytes()
-    return dict(schema="rattle2rust.integrator/1", source_sha256=sha256(raw).hexdigest(),
-                theorem="Weighted.Loop.Application.source_to_firmware", layouts=layouts,
+    return dict(schema="rattle2rust.integrator/2", source_sha256=sha256(raw).hexdigest(),
+                theorem="Weighted.Loop.Application.certified", layouts=layouts,
                 rejected_source_changes=4, scalar_producer_archive=evidence,
-                scope="Static RV32IMC ELF, modeled loop and entry through first WFI. No physical execution.")
+                scope="Static RV32IMC ELF, modeled loop and 815 instructions through arrival at first WFI. No physical execution.")
 
 
 if __name__ == "__main__":

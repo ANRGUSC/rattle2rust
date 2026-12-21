@@ -1,7 +1,7 @@
 {
-  "schema": "rattle2rust.integrator/1",
+  "schema": "rattle2rust.integrator/2",
   "source_sha256": "541b23be5fd08734978d2f4688302e49ff5a60972d0f2df193e205dabfce51f4",
-  "theorem": "Weighted.Loop.Application.source_to_firmware",
+  "theorem": "Weighted.Loop.Application.certified",
   "layouts": [
     {
       "elf_sha256": "19b6bf04076e476fa3c29f10849e5740ec0bd8f556fb9c1bdc024f1335e80757",
@@ -104,9 +104,22 @@
           "Classical.choice",
           "Quot.sound",
           "propext"
+        ],
+        "Weighted.Loop.Steps.path": [],
+        "Weighted.Loop.Steps.boot": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.Application.certified": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
         ]
       },
-      "rejected_elf_changes": 4
+      "rejected_elf_changes": 4,
+      "rejected_register_changes": 1,
+      "instructions": 815
     },
     {
       "elf_sha256": "cba0d6975dfb7c66a8f20283d01fe181bdec5943e182757f9515c1994d1fba6b",
@@ -209,9 +222,22 @@
           "Classical.choice",
           "Quot.sound",
           "propext"
+        ],
+        "Weighted.Loop.Steps.path": [],
+        "Weighted.Loop.Steps.boot": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.Application.certified": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
         ]
       },
-      "rejected_elf_changes": 4
+      "rejected_elf_changes": 4,
+      "rejected_register_changes": 1,
+      "instructions": 815
     }
   ],
   "rejected_source_changes": 4,
@@ -249,5 +275,5 @@
     ],
     "scope": "Common pinned source, two independent proof paths. No general Rattle semantics theorem."
   },
-  "scope": "Static RV32IMC ELF, modeled loop and entry through first WFI. No physical execution."
+  "scope": "Static RV32IMC ELF, modeled loop and 815 instructions through arrival at first WFI. No physical execution."
 }

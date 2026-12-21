@@ -34,7 +34,9 @@ Compare the digest of its lib.rt with source_sha256 in the application report.
 
 ## What the kernel checks
 
-Read [Application.correct and source_to_firmware](Application.lean) together.
+Start with [Application.certified](Endpoint.lean). It combines
+[the source and loop theorem](Application.lean) with an independent
+[instruction-by-instruction derivation](StepProof.lean).
 The existential witness must parse from the supplied source and render back
 to the same UTF-8 bytes. Each placement gets its own proof.
 
@@ -50,6 +52,21 @@ to the same UTF-8 bytes. Each placement gets its own proof.
 and start value. The Rust harness supplies formatting and MMIO. The build
 compares the generated loop with a frozen reference. Lean checks the resulting
 images directly. No compiler correctness hypothesis connects the endpoints.
+
+## Instruction replay
+
+The concrete path starts with zero integer registers at the ELF entry. It takes
+815 RV32IMC steps and stops before executing WFI. Lean checks each fetch,
+decode and transition against the loaded segment. The final x8 is 6,141,934
+(0x005db7ee). The path reads the 36 sample words in order and records all
+12 stack stores and 160 UART writes. This image never reads back the stack.
+Unsupported instructions and unmodeled data accesses have no successor.
+
+[The witness generator](step_proof.py) proposes intermediate states. Each
+transition needs a kernel reduction proof. The checker requires an empty axiom
+list for Steps.path and rejects a changed final register even when the displayed
+result is unchanged. The composite theorem requires both the source and
+instruction proofs and allows only standard Lean axioms.
 
 ## Scope and cross-checks
 

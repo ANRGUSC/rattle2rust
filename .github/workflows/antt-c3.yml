@@ -58,6 +58,16 @@ jobs:
         run: |
           python3 -B programs/antt-sensor/certify.py --run "$RUNNER_TEMP"/c3-runs/weighted-c3-* > "$RUNNER_TEMP/application.json"
           cat "$RUNNER_TEMP/application.json"
+          python3 - "$RUNNER_TEMP/application.json" <<'PY'
+          import json
+          from pathlib import Path
+          import sys
+          expected = json.loads(Path("programs/antt-sensor/observed/application.json").read_bytes())
+          expected["scalar_producer_archive"] = None
+          if json.loads(Path(sys.argv[1]).read_bytes()) != expected:
+              raise SystemExit("Fresh application result differs from reviewed offline replay")
+          PY
+          diff -u programs/antt-sensor/observed/runtime.json "$RUNNER_TEMP/c3-runs/runtime-probe.json"
       - name: Verify the queue under arbitrary schedules and fair rounds
         env:
           ELAN_TOOLCHAIN: leanprover/lean4:v4.37.1

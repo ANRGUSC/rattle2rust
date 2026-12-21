@@ -26,7 +26,7 @@ def sourceStep (total : D) (l r t : W) : D :=
 
 def source : String := include_str "meter.rt"
 def recognized : String :=
-  "#[total]\npub fn energy_step(total: u64, left: u32, right: u32, millis: u32) -> u64\n{\n    if left > 25000 || right > 25000 || millis == 0 || millis > 1000 {\n        total\n    } else {\n        let amount = (left + right) * millis;\n        total.saturating_add(amount as u64)\n    }\n}\n"
+  "#[total]\npub fn energy_step(total: u64, left: u32, right: u32, millis: u32) -> u64\n    ensures { total ≤ result }\n{\n    if left > 25000 || right > 25000 || millis == 0 || millis > 1000 {\n        total\n    } else {\n        let amount = left.wrapping_add(right).wrapping_mul(millis);\n        total.saturating_add(amount as u64)\n    }\n}\n"
 def parse (s : String) : Option (D → W → W → W → D) :=
   if s == recognized then some sourceStep else none
 
@@ -149,6 +149,13 @@ theorem source_correct (total : D) (l r t : W) :
   · have ht := total.isLt
     simp [sourceStep, specification, contribution, h, limit, Nat.min_eq_right (show total.toNat ≤ 2^64-1 by omega)]
 
+theorem monotonic (total : D) (l r t : W) :
+    total.toNat ≤ (sourceStep total l r t).toNat := by
+  rw [source_correct]
+  have ht := total.isLt
+  unfold specification limit
+  omega
+
 structure Reading where
   left : W
   right : W
@@ -179,6 +186,7 @@ theorem exact_until_limit (total : D) (xs : List Reading)
 #print axioms guard_correct
 #print axioms halves_correct
 #print axioms source_correct
+#print axioms monotonic
 #print axioms stream
 #print axioms exact_until_limit
 end Energy

@@ -1,0 +1,65 @@
+name: Certified energy meter
+on:
+  push:
+    paths: ['programs/energy-meter/**', '.github/workflows/energy-meter.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: meter-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: CS21B043/setup-rattle@243b80176b64ddf5616130a495b682075519e625
+        with:
+          cache-proofs: 'false'
+          swap-gb: '8'
+      - name: Original Rattle compiler
+        env:
+          METER_OUT: ${{ runner.temp }}/energy-source
+        run: bash programs/energy-meter/prove.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: energy-source
+          path: ${{ runner.temp }}/energy-source
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned compiler and emulator
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libslirp0 libsdl2-2.0-0 libgcrypt20
+          rustup toolchain install 1.97.0 --profile minimal --target riscv32imc-unknown-none-elf
+          echo "RUSTC=$(rustup which --toolchain 1.97.0 rustc)" >> "$GITHUB_ENV"
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.37.1
+          LEAN=$(ELAN_TOOLCHAIN=leanprover/lean4:v4.37.1 "$HOME/.elan/bin/elan" which lean)
+          echo "LEAN=$LEAN" >> "$GITHUB_ENV"
+          echo "LLD=$(dirname "$LEAN")/ld.lld" >> "$GITHUB_ENV"
+          curl -fLSs --retry 2 https://github.com/espressif/qemu/releases/download/esp-develop-9.0.0-20240606/qemu-riscv32-softmmu-esp_develop_9.0.0_20240606-x86_64-linux-gnu.tar.xz -o "$RUNNER_TEMP/qemu.tar.xz"
+          echo "47120e826cfec7180db8cb611a7a4aed2e9b2191c2a739194f8ce085e63cdd8d  $RUNNER_TEMP/qemu.tar.xz" | sha256sum -c -
+          tar -xf "$RUNNER_TEMP/qemu.tar.xz" -C "$RUNNER_TEMP"
+          echo "QEMU=$RUNNER_TEMP/qemu/bin/qemu-system-riscv32" >> "$GITHUB_ENV"
+      - name: Replay source, ELF and concrete boot proofs
+        run: |
+          python3 -B programs/energy-meter/replay.py "$RUNNER_TEMP/meter" > "$RUNNER_TEMP/meter.json"
+          cat "$RUNNER_TEMP/meter.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: energy-certificate
+          path: |
+            ${{ runner.temp }}/meter.json
+            ${{ runner.temp }}/meter/*/*.elf
+            ${{ runner.temp }}/meter/*/*.uart
+            ${{ runner.temp }}/meter/*/*.lean
+            ${{ runner.temp }}/meter/*/*.rt

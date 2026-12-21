@@ -72,3 +72,7 @@ The original upstream `compress` and `decompress` filters read standard input, s
 - Rattle rejected 220 truncated or checksum-corrupted streams with status 2 and no output.
 
 This is an unproved native interoperability check. Its digest for each set of eleven streams hashes their bytes in level order, each preceded by its length as an unsigned 64-bit little-endian integer.
+
+## RV32 execution
+
+The [bounded firmware replay](rv32/README.md) runs the source-derived lean-zip graph on QEMU virt and ESP32-C3, checks streams against the native producer, and isolates the first arena exhaustion with a register trace and a Lean capacity theorem.

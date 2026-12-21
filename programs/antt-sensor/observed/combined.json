@@ -1,0 +1,600 @@
+{
+  "schema": 1,
+  "producer_sha256": "7f42106853a1f9d0895f6c2d02b37ad0bc44d7fa257f5515b96a50c685427be5",
+  "machine_sha256": "a705ef89bc00ac8d1e4ccc183c70c772d01b3c5ccc7d8ebc28e2d9a221615659",
+  "shared_source": "7717a2575263173f63bf72ba2a6faa278bef7dbb4e891b5d9efcabe3add8afa5",
+  "original_proof_objects": {
+    "steps": {
+      "contracts": "19afa9ad1b465400cb58c242d97ca0584ec8920c55af7e07c1712d81c622890f",
+      "theorem": "e77feeafbed82f6d6eca4de94f65315bbf21fdcd89387d181561887d626d2a97",
+      "typing": "03b1dbbb86e30e3474e9a4038ac87d0d6f9ca0fb75cc216f75659a6c7c2d99a0"
+    },
+    "objects": {
+      "sample_integrator.contracts.cache/Rattle-sample_integrator-contracts.oantt": {
+        "module": "Rattle-sample_integrator-contracts",
+        "items": 32,
+        "imports": [
+          "Rattle-sample_integrator-specs",
+          "Rattle-sample_integrator-types",
+          "RattleGenerated.Prelude",
+          "RattleGlue.Logic",
+          "std.Bool"
+        ],
+        "sha256": "43062333b4041eb40a9aa2a141bd4598187acab6650ad80bf5ee981ae0de6fb1"
+      },
+      "sample_integrator.contracts.cache/Rattle-sample_integrator-crate-impl_proofs.oantt": {
+        "module": "Rattle-sample_integrator-crate-impl_proofs",
+        "items": 0,
+        "imports": [],
+        "sha256": "e1c00ef28d642f3dfb0624119fef111134bf31c11b00b9d3ef68c9a3b76bb231"
+      },
+      "sample_integrator.contracts.cache/Rattle-sample_integrator-crate-impls.oantt": {
+        "module": "Rattle-sample_integrator-crate-impls",
+        "items": 0,
+        "imports": [],
+        "sha256": "83f28aaf65efae209058aa364e3d4fdaf9e41957b18b8a6d4144d070b41a3b57"
+      },
+      "sample_integrator.contracts.cache/Rattle-sample_integrator-descriptions.oantt": {
+        "module": "Rattle-sample_integrator-descriptions",
+        "items": 0,
+        "imports": [
+          "Rattle-sample_integrator-specs",
+          "Rattle-sample_integrator-types",
+          "RattleGenerated.Prelude"
+        ],
+        "sha256": "ba1b4f3ac71ec4f43eaca80e38da418943c47eb816d1925114b6273572dae75e"
+      },
+      "sample_integrator.contracts.cache/Rattle-sample_integrator-mir.oantt": {
+        "module": "Rattle-sample_integrator-mir",
+        "items": 2,
+        "imports": [
+          "RattleGenerated.Terms",
+          "RattleGlue.Logic",
+          "RattleLanguage.Syntax",
+          "RattleTypeCheck.Headers"
+        ],
+        "sha256": "75423d8815fa622b2c0badb80b015c1294c60d6b71c48a0e9cde7335d20d0616"
+      },
+      "sample_integrator.contracts.cache/Rattle-sample_integrator-specs.oantt": {
+        "module": "Rattle-sample_integrator-specs",
+        "items": 0,
+        "imports": [],
+        "sha256": "4bcd339a7658d2a316a62b465be0f3e15e073b3b660834236af6960fbf1daf9d"
+      },
+      "sample_integrator.contracts.cache/Rattle-sample_integrator-types.oantt": {
+        "module": "Rattle-sample_integrator-types",
+        "items": 0,
+        "imports": [
+          "RattleGenerated.Prelude"
+        ],
+        "sha256": "fb5ff1d582690fb684be364c47e8a65a25988f75f0bd3463a49390864b380b8a"
+      },
+      "sample_integrator.theorem.cache/Rattle-sample_integrator-crate-answers.oantt": {
+        "module": "Rattle-sample_integrator-crate-answers",
+        "items": 6,
+        "imports": [
+          "Rattle-sample_integrator-crate-needs",
+          "Rattle-sample_integrator-crate-proofs",
+          "RattleGenerated.Prelude"
+        ],
+        "sha256": "685c29045e838cf24e6293dc566ac4fe18a8ca8cb5adbf205a2c65553344a332"
+      },
+      "sample_integrator.theorem.cache/Rattle-sample_integrator-crate-closures.oantt": {
+        "module": "Rattle-sample_integrator-crate-closures",
+        "items": 0,
+        "imports": [
+          "Rattle-sample_integrator-specs",
+          "Rattle-sample_integrator-types",
+          "RattleGenerated.Prelude"
+        ],
+        "sha256": "e93860d924b331fa5f49f2fbfaf7fef9178ff993a45e89b947653cbfcd65d292"
+      },
+      "sample_integrator.theorem.cache/Rattle-sample_integrator-crate-code.oantt": {
+        "module": "Rattle-sample_integrator-crate-code",
+        "items": 3,
+        "imports": [
+          "Rattle-sample_integrator-crate-headers",
+          "Rattle-sample_integrator-crate-src",
+          "RattleGenerated.Tables",
+          "RattleGenerated.Terms",
+          "RattleGlue.Linking",
+          "RattleGlue.Logic",
+          "RattleGuarantees.Typed",
+          "RattleStatements.Linking.Headers"
+        ],
+        "sha256": "d08c26460abcdc18d2d326c941d0a19c188b23f20a1c1908d08fdc9059173cde"
+      },
+      "sample_integrator.theorem.cache/Rattle-sample_integrator-crate-contracts.oantt": {
+        "module": "Rattle-sample_integrator-crate-contracts",
+        "items": 0,
+        "imports": [
+          "Rattle-sample_integrator-contracts",
+          "Rattle-sample_integrator-specs",
+          "Rattle-sample_integrator-types",
+          "RattleGenerated.Prelude"
+        ],
+        "sha256": "046e9bfb16152e83d114d5019d2366e20aa7a483f850b009315ec6fe833a270e"
+      },
+      "sample_integrator.theorem.cache/Rattle-sample_integrator-crate-gathered.oantt": {
+        "module": "Rattle-sample_integrator-crate-gathered",
+        "items": 22,
+        "imports": [
+          "Rattle-core-contracts-'-'",
+          "Rattle-sample_integrator-contracts",
+          "Rattle-sample_integrator-crate-code",
+          "Rattle-sample_integrator-crate-goals",
+          "Rattle-sample_integrator-crate-src",
+          "Rattle-sample_integrator-crate-theorems",
+          "RattleGenerated.Guards",
+          "RattleGenerated.Prelude",
+          "RattleGenerated.Tables",
+          "RattleGenerated.Terms",
+          "RattleGlue.Linking",
+          "RattleGlue.Logic",
+          "std.List",
+          "std.Option"
+        ],
+        "sha256": "7f7ded65e8cdade2b1c1fc83fb99ddfe1790e19812a051ba2de627e3a291bcfc"
+      },
+      "sample_integrator.theorem.cache/Rattle-sample_integrator-crate-given.oantt": {
+        "module": "Rattle-sample_integrator-crate-given",
+        "items": 2,
+        "imports": [
+          "Rattle-sample_integrator-specs",
+          "Rattle-sample_integrator-types",
+          "RattleGenerated.Prelude"
+        ],
+        "sha256": "620b222b304b46e6bc3cdfab6493d7cfd3ff678432cf6874fdfb2a2cddcf1e7b"
+      },
+      "sample_integrator.theorem.cache/Rattle-sample_integrator-crate-goals.oantt": {
+        "module": "Rattle-sample_integrator-crate-goals",
+        "items": 4,
+        "imports": [
+          "Rattle-core-contracts-'-'",
+          "Rattle-sample_integrator-contracts",
+          "Rattle-sample_integrator-crate-src",
+          "RattleGenerated.Prelude",
+          "RattleGlue.Linking",
+          "RattleGlue.Logic",
+          "std.Option"
+        ],
+        "sha256": "551766e973a7853968144c33c1e4c83a459c597e3d49c4ebfd64e4545be31f26"
+      },
+      "sample_integrator.theorem.cache/Rattle-sample_integrator-crate-headers.oantt": {
+        "module": "Rattle-sample_integrator-crate-headers",
+        "items": 2,
+        "imports": [
+          "RattleGenerated.Terms",
+          "RattleGlue.Logic",
+          "RattleLanguage.Syntax",
+          "RattleTypeCheck.Headers"
+        ],
+        "sha256": "5f20c4249fa91123bf2d8b3fbc58472b5445c64cd8626db91ae7f512b522d074"
+      },
+      "sample_integrator.theorem.cache/Rattle-sample_integrator-crate-invariants.oantt": {
+        "module": "Rattle-sample_integrator-crate-invariants",
+        "items": 0,
+        "imports": [],
+        "sha256": "21ca779967019f9d69bde83a628dd3d6c2c0b8e6dc00a40ec98c0e6fc3496e78"
+      },
+      "sample_integrator.theorem.cache/Rattle-sample_integrator-crate-link-claims.oantt": {
+        "module": "Rattle-sample_integrator-crate-link-claims",
+        "items": 0,
+        "imports": [
+          "RattleGenerated.Prelude"
+        ],
+        "sha256": "0e70d95638487afdaf658aa36b3b5d02485163c09d6620f47d40f500ba84af55"
+      },
+      "sample_integrator.theorem.cache/Rattle-sample_integrator-crate-link-starts.oantt": {
+        "module": "Rattle-sample_integrator-crate-link-starts",
+        "items": 0,
+        "imports": [
+          "RattleGenerated.Prelude"
+        ],
+        "sha256": "18bd8a4c2e506ed8449872f67eb66f726fb91874cb44d855969193d6116a0750"
+      },
+      "sample_integrator.theorem.cache/Rattle-sample_integrator-crate-link.oantt": {
+        "module": "Rattle-sample_integrator-crate-link",
+        "items": 3,
+        "imports": [
+          "Rattle-sample_integrator-crate-gathered",
+          "RattleGenerated.Prelude",
+          "RattleGlue.Linking"
+        ],
+        "sha256": "86d66b564bd94a9ac299d279cb781d5b01bdddcd910ec3ca1e4e7583e3aa4652"
+      },
+      "sample_integrator.theorem.cache/Rattle-sample_integrator-crate-needs.oantt": {
+        "module": "Rattle-sample_integrator-crate-needs",
+        "items": 36,
+        "imports": [
+          "Rattle-core-contracts-'-'",
+          "Rattle-sample_integrator-contracts",
+          "Rattle-sample_integrator-crate-goals",
+          "Rattle-sample_integrator-crate-src",
+          "RattleChecker.Meaning",
+          "RattleChecker.Terms",
+          "RattleGenerated.Prelude",
+          "RattleGlue.Logic",
+          "RattleLanguage.Syntax",
+          "RattleStatements.Goal",
+          "RattleStatements.Use",
+          "RattleTyping.Givens",
+          "std.List",
+          "std.Option"
+        ],
+        "sha256": "fd93dc71e4d0a132baa1d87eaf2cb472a38adfc850914ec07ad23d0ffc2d09bc"
+      },
+      "sample_integrator.theorem.cache/Rattle-sample_integrator-crate-private.oantt": {
+        "module": "Rattle-sample_integrator-crate-private",
+        "items": 0,
+        "imports": [
+          "Rattle-sample_integrator-specs",
+          "Rattle-sample_integrator-types",
+          "RattleGenerated.Prelude"
+        ],
+        "sha256": "ac09702a13a1c2d9317b0d966ec92544fdabee71a5363d58ce290818ea485103"
+      },
+      "sample_integrator.theorem.cache/Rattle-sample_integrator-crate-proofs.oantt": {
+        "module": "Rattle-sample_integrator-crate-proofs",
+        "items": 0,
+        "imports": [
+          "Rattle-core-specs.Lemmas.Auto"
+        ],
+        "sha256": "1da78d696bb14376574e0ff6d1df09759f82d4e600639adedf9e0064e2b2ba11"
+      },
+      "sample_integrator.theorem.cache/Rattle-sample_integrator-crate-src.oantt": {
+        "module": "Rattle-sample_integrator-crate-src",
+        "items": 2,
+        "imports": [
+          "RattleGenerated.Terms",
+          "RattleLanguage.Syntax"
+        ],
+        "sha256": "e06550ce68621d0c37e77bcb629e6fe291716bb476cce12b20a279148df0935b"
+      },
+      "sample_integrator.theorem.cache/Rattle-sample_integrator-crate-theorems.oantt": {
+        "module": "Rattle-sample_integrator-crate-theorems",
+        "items": 6,
+        "imports": [
+          "Rattle-sample_integrator-crate-answers",
+          "Rattle-sample_integrator-crate-goals",
+          "Rattle-sample_integrator-crate-needs",
+          "RattleGenerated.Prelude",
+          "RattleGlue.Linking"
+        ],
+        "sha256": "d2587f6a241364d972ee697bc50f4136d128a0922d193c91d51f5880cd665569"
+      },
+      "sample_integrator.theorem.cache/Rattle-sample_integrator-descriptions-checks.oantt": {
+        "module": "Rattle-sample_integrator-descriptions-checks",
+        "items": 6,
+        "imports": [
+          "Rattle-sample_integrator-contracts",
+          "Rattle-sample_integrator-specs",
+          "Rattle-sample_integrator-types",
+          "RattleGenerated.Prelude",
+          "RattleGenerated.Source",
+          "RattleGlue.Logic",
+          "RattleLanguage.Syntax"
+        ],
+        "sha256": "53d3cced1346567de5f1c42329f1ffad558d394845dbc06575d79c41ca600cbd"
+      },
+      "sample_integrator.typing.cache/Rattle-sample_integrator-crate-typing.oantt": {
+        "module": "Rattle-sample_integrator-crate-typing",
+        "items": 8,
+        "imports": [
+          "Rattle-core-mir-'-'",
+          "Rattle-sample_integrator-crate-code",
+          "RattleGlue.Linking",
+          "RattleGlue.Logic",
+          "RattleGuarantees.Typed",
+          "RattleLanguage.Target",
+          "RattleStatements.Linking.Headers",
+          "RattleStatements.Linking.Parts"
+        ],
+        "sha256": "ae2dd52fe69b9fc3b86beb215eb3400fed61b58316cd202e616aa8082181d7c4"
+      }
+    }
+  },
+  "layouts": [
+    {
+      "elf": "19b6bf04076e476fa3c29f10849e5740ec0bd8f556fb9c1bdc024f1335e80757",
+      "loaded": "451e6055c0278e3d4810e2c07918752f23b67e670d30eabd37bbba9949c97921",
+      "layout": {
+        "entry": "0x40380000",
+        "main": "0x40380012",
+        "weight": "0x4038017c",
+        "advance": "0x40380178",
+        "samples": "0x40380184"
+      },
+      "transitions": 815,
+      "mutant": 822,
+      "proofs": {
+        "Weighted.Loop.head": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.control": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.setup": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.uart_bytes": [],
+        "Weighted.uart_execution": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.uart_preserves": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.uart_stores": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.uart_line": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.compiled": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.implements_stream": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.fixed_buffer": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Window.loop_safe": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Window.loop_first_overflow": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.buffer_layout": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Weighted.Loop.exact_uart": [],
+        "Weighted.Loop.linked_execution": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.boot_bytes": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.stack_region": [],
+        "Weighted.Loop.stack_layout": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Weighted.Loop.boot_execution": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.loaded_regions": [],
+        "Weighted.Loop.certified_boot": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.reject_mutant": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.weighted_return": [],
+        "Weighted.Loop.advance_return": [],
+        "Weighted.Loop.weighted_iff": [
+          "propext"
+        ],
+        "Weighted.Loop.advance_iff": [
+          "propext"
+        ],
+        "Weighted.Loop.update_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.specification_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.empty_input": [],
+        "Weighted.Loop.split_input": [
+          "propext"
+        ],
+        "Weighted.Loop.exact_input": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.source_loop": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.source_boot": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "audit_sha256": "4cc349433e5e02deb2beeab7af03c3508228c33da925735bd276fd4453a324f1"
+    },
+    {
+      "elf": "cba0d6975dfb7c66a8f20283d01fe181bdec5943e182757f9515c1994d1fba6b",
+      "loaded": "396fff0401a2d0aea81ec92cdac2171df6639086952fc7ea482b221388d3bd44",
+      "layout": {
+        "entry": "0x40382000",
+        "main": "0x40382040",
+        "weight": "0x40382200",
+        "advance": "0x40382280",
+        "samples": "0x40382400"
+      },
+      "transitions": 815,
+      "mutant": 822,
+      "proofs": {
+        "Weighted.Loop.head": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.control": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.setup": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.uart_bytes": [],
+        "Weighted.uart_execution": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.uart_preserves": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.uart_stores": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.uart_line": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.compiled": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.implements_stream": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.fixed_buffer": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Window.loop_safe": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Window.loop_first_overflow": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.buffer_layout": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Weighted.Loop.exact_uart": [],
+        "Weighted.Loop.linked_execution": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.boot_bytes": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.stack_region": [],
+        "Weighted.Loop.stack_layout": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Weighted.Loop.boot_execution": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.loaded_regions": [],
+        "Weighted.Loop.certified_boot": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.reject_mutant": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.weighted_return": [],
+        "Weighted.Loop.advance_return": [],
+        "Weighted.Loop.weighted_iff": [
+          "propext"
+        ],
+        "Weighted.Loop.advance_iff": [
+          "propext"
+        ],
+        "Weighted.Loop.update_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.specification_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.empty_input": [],
+        "Weighted.Loop.split_input": [
+          "propext"
+        ],
+        "Weighted.Loop.exact_input": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.source_loop": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.source_boot": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "audit_sha256": "4cc349433e5e02deb2beeab7af03c3508228c33da925735bd276fd4453a324f1"
+    }
+  ],
+  "scope": "Common pinned source, two independent proof paths. No general Rattle semantics theorem."
+}

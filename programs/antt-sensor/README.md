@@ -66,3 +66,49 @@ from the archive. It uses the pinned arithmetic Lean source and regenerates the
 predicates, typed expressions, sample tables and code bytes. It rechecks the
 primary emulator trace. Rebuilding the upstream proof objects and measuring
 a board require the separate procedures above.
+
+## Replayed sensor inputs
+
+The [original producer run](https://github.com/ANRGUSC/rattle2rust/actions/runs/50841405603)
+built the two upstream theorems with the default tactic enabled. The
+[producer record](observed/producer.json) identifies the generated goals,
+answers, dependencies, type data and exact MIR call targets. The
+[combined record](observed/combined.json) binds it to the
+[machine proof](observed/receipt.json) from a separate local run.
+The arithmetic translation in that run came from the pinned main-branch
+study. The seal check compared all 22 item digests against the full native
+export. The gate for new runs re-exports the imported dependencies directly.
+
+The [compiler's first run](https://github.com/ANRGUSC/rattle2rust/actions/runs/50838598341)
+with the proof directory omitted printed both unsolved return goals. We
+retained those [diagnostics](obligations.json) as a negative control.
+[The importer](obligations.py) checks the exact input ranges, result
+bindings and primitive composition, specializes the printed value equations
+to 32 bits and substitutes the intermediates. Lean verifies the resulting
+equations agree with the source postconditions. The dependency audit
+requires both lemmas on the path to the entry theorem. This supports the two
+printed return obligations. It does not decode arbitrary AnTT proof bodies.
+The diagnostic text and input identity checks remain trusted.
+
+To check a fresh pair of evidence directories, unpack the producer archive
+into `upstream` and point the second argument at the weighted run.
+
+```sh
+python3 -B programs/antt-sensor/combine.py upstream/producer /path/to/weighted-run combined.json
+```
+
+### Private offline archive
+
+The separate `C3-Verification-Evidence.zip` holds generated artifacts for
+the combined record. It omits compiled Lean modules and refers to files
+in this checkout by path. Use the Python environment above with Lean
+4.37.1 on PATH. Run this command from the repository root.
+
+```sh
+python3 -B programs/antt-sensor/archive.py /path/to/C3-Verification-Evidence.zip
+```
+
+The verifier checks the pinned ZIP digest, restores the proof objects and
+linked images in a temporary directory, recomputes the combined record,
+and invokes the offline Lean replay. It compares the compiler proof objects
+by identity. Running the compiler again requires the upstream build.

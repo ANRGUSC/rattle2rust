@@ -6,19 +6,32 @@ open Sensor
 set_option maxRecDepth 16000
 set_option maxHeartbeats 4000000
 
+/-- Value component of each printed return goal, specialized to 32 bits.
+    Primitive binders are substituted in the order printed by Rattle. -/
+theorem weighted_return (a b c : Nat) :
+    weightedSpec a b c = weightedProducer a b c := rfl
+
+theorem advance_return (a b : Nat) :
+    advanceSpec a b = advanceProducer a b := rfl
+
+#print axioms weighted_return
+#print axioms advance_return
+
 /-- The only domain restriction is the declared u32 type. The two postconditions
     determine the results uniquely in both directions, including at overflow. -/
 theorem weighted_iff (a b c out : Word) :
     out.toNat = weightedSpec a.toNat b.toNat c.toNat ↔ out = weighted a b c := by
   have h : (weighted a b c).toNat = weightedSpec a.toNat b.toNat c.toNat := by
-    simp only [weighted, weightedSpec, BitVec.toNat_mul, BitVec.toNat_add]
+    rw [weighted_return]
+    simp only [weighted, weightedProducer, BitVec.toNat_mul, BitVec.toNat_add]
   rw [← h]
   exact ⟨fun e => by simpa using congrArg (BitVec.ofNat 32) e, fun e => congrArg BitVec.toNat e⟩
 
 theorem advance_iff (a b out : Word) :
     out.toNat = advanceSpec a.toNat b.toNat ↔ out = advance a b := by
   have h : (advance a b).toNat = advanceSpec a.toNat b.toNat := by
-    simp only [advance, advanceSpec, BitVec.toNat_add]
+    rw [advance_return]
+    simp only [advance, advanceProducer, BitVec.toNat_add]
   rw [← h]
   exact ⟨fun e => by simpa using congrArg (BitVec.ofNat 32) e, fun e => congrArg BitVec.toNat e⟩
 
@@ -107,6 +120,7 @@ open Lean Weighted Weighted.Loop in
 run_cmd do
   let env ← getEnv
   for (name, required) in [
+      (``weighted_iff, ``weighted_return), (``advance_iff, ``advance_return),
       (``source_boot, ``certified_boot), (``source_boot, ``specification_eq),
       (``source_loop, ``compiled), (``source_loop, ``specification_eq),
       (``specification_eq, ``update_eq), (``update_eq, ``weighted_iff),

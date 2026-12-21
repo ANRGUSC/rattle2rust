@@ -85,7 +85,7 @@ def reconstruct(run):
                             proofs=certificate["audits"], audit_sha256=digest(root / "Sensor.audit")))
     require(layouts[0]["loaded"] != layouts[1]["loaded"], "duplicate image")
     return dict(schema=1, source=dict(rattle=digest(SOURCE), kernel=digest(EXAMPLE / "kernel.rt"),
-                proof_input=digest(HERE / "proofs/Lib.antt"), predicates=digest(run / "Predicates.lean"),
+                obligations=digest(HERE / "obligations.json"), proof_input=digest(HERE / "proofs/Lib.antt"), predicates=digest(run / "Predicates.lean"),
                 rust=digest(run / "kernel.rs"), lean=digest(HERE / "Sensor.lean")),
                 inputs=ref.identities, antt_revision=report["antt_revision"],
                 translator=report["antt2lean_revision"], lean=report["lean"], rustc=report["firmware"]["rustc"],

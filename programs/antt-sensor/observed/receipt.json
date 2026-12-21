@@ -1,0 +1,716 @@
+{
+  "schema": 1,
+  "source": {
+    "rattle": "7717a2575263173f63bf72ba2a6faa278bef7dbb4e891b5d9efcabe3add8afa5",
+    "kernel": "734669e8da9dffc1d541cdaccf17b19bfbe77a7717ce01195d905114f406c9a5",
+    "obligations": "3fbb314867ca777361e5814d04b4364524430037c7b339c99236c03d87d03e33",
+    "proof_input": "24e82b583806c68ea74ac941ecfc520565b0177c4fa8bf7edc2d8073eaa7659f",
+    "predicates": "31df86699d63ae53311b8ce810e409bf362a72323ba641f392ffaa63283a4c24",
+    "rust": "9dec383be60f9fc1b8a7ef14dca7137bf6777f1f0b14c305f7ffa87109119d80",
+    "lean": "a0568805fa222046925ec7a08bf4a699a1861babeb37704b8ff26432697b52a5"
+  },
+  "inputs": {
+    "elf": "19b6bf04076e476fa3c29f10849e5740ec0bd8f556fb9c1bdc024f1335e80757",
+    "segment": "451e6055c0278e3d4810e2c07918752f23b67e670d30eabd37bbba9949c97921",
+    "source": "734669e8da9dffc1d541cdaccf17b19bfbe77a7717ce01195d905114f406c9a5",
+    "report": "aaef6fdde57c1c8ddffa3b0095c50c4e4f289bd132f7882fd3c43bcbe26874e7",
+    "loop": "05ea2e710d84d314ab3d25fedf2346224814eb05a7ec5bea44e3e7440f9c6737",
+    "qemu_trace": "a80e41f5fb3ed6c489d4511723f025669a0018324ef5dd90209f8489ae62ef09",
+    "qemu_uart": "40d4a8f37e199dca0d5f142d649b6e6d2ab1d119bb26623788479a63486ff330",
+    "checker": "df9b5c06090af840195de45046233b09163c92dbd8b8c7d4405b110e35e46810",
+    "layouts": "2363b77e9fa331165829caa8a1a63bb0a659add02180da5e25672b4d2a3d97d1",
+    "verifier": "921f5433186a5157d1288e9e61467cb147519aebf7a01d82b98c053d5919f011",
+    "capture": "e547a8da288016d1218d3ee3bf9353b177ad7cc00612de3a594ce0c147f86189"
+  },
+  "antt_revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "translator": "76cfea5638109289ebdcaa2f68c9a9a379dcc4dd",
+  "lean": "Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "rustc": "rustc 1.97.0 (2d8144b78 2026-07-07)",
+  "declarations": [
+    {
+      "name": "std.Path.\u25cc\u2261\u25cc",
+      "digests": [
+        "bff6d27617f982b73b7d2f48375e18977d623f88249428b514c0e6f0675920db",
+        "224c9cfd24db926b8dd0c36dcddb8b0351fde308e1536ddfa8d3f3ca655b3344"
+      ],
+      "status": "definition",
+      "lean": "dstd_2e_Path_2e__25cc__2261__25cc_",
+      "type": "(\u2200 (x0 : (Type u0)) (x1 : x0) (x2 : x0), Prop)",
+      "set_level_interpretations": [
+        "core:path-with-constant-family"
+      ],
+      "axioms": []
+    },
+    {
+      "name": "std.Path.refl",
+      "digests": [
+        "f7242c335887295d6ecca8e5fd221524ab685fe243f608bcd1766f0a988708d8",
+        "0b97df4c83fbc5eb82c419e6791b4b2b3e10e56f4b34e08e1d12ba859d24b8ca"
+      ],
+      "status": "definition",
+      "lean": "dstd_2e_Path_2e_refl",
+      "type": "(\u2200 (x0 : (Type u0)) (x1 : x0), (dstd_2e_Path_2e__25cc__2261__25cc_.{u0} x0 x1 x1))",
+      "set_level_interpretations": [
+        "core:dimension-independent-path-abstraction"
+      ],
+      "axioms": []
+    },
+    {
+      "name": "std.Path.sym",
+      "digests": [
+        "30f11f62b5bf770ca25b82f48c64e69d232c097ba531ccd69b117420ac55cd09",
+        "131a06daa075ca58fe13e9ebd295563903fcb0b53e8259d659a15a10a713188e"
+      ],
+      "status": "definition",
+      "lean": "dstd_2e_Path_2e_sym",
+      "type": "(\u2200 (x0 : (Type u0)) (x1 : x0) (x2 : x0) (x3 : (dstd_2e_Path_2e__25cc__2261__25cc_.{u0} x0 x1 x2)), (dstd_2e_Path_2e__25cc__2261__25cc_.{u0} x0 x2 x1))",
+      "set_level_interpretations": [
+        "core:path-reversal"
+      ],
+      "axioms": []
+    },
+    {
+      "name": "std.Path.\u25cc\u2219\u25cc",
+      "digests": [
+        "d40355728b0b0dad0cc7b204c2555eb25ee23d111b39c3693bae36dd949e2320",
+        "5f932c025001ad61a70ab77af0503dff65c720128a44109c8f2684040e762bd8"
+      ],
+      "status": "definition",
+      "lean": "dstd_2e_Path_2e__25cc__2219__25cc_",
+      "type": "(\u2200 (x0 : (Type u0)) (x1 : x0) (x2 : x0) (x3 : x0) (x4 : (dstd_2e_Path_2e__25cc__2261__25cc_.{u0} x0 x1 x2)) (x5 : (dstd_2e_Path_2e__25cc__2261__25cc_.{u0} x0 x2 x3)), (dstd_2e_Path_2e__25cc__2261__25cc_.{u0} x0 x1 x3))",
+      "set_level_interpretations": [
+        "core:path-composition"
+      ],
+      "axioms": []
+    },
+    {
+      "name": "std.Path.ap",
+      "digests": [
+        "4249a6883e858dd1f83231e8103f59b9a180f1a85468f3395bbf1822422c8664",
+        "057ae37cfb5a665259ddc40bf10ef96f5bc327838c70bcd2dda6580b282b25b1"
+      ],
+      "status": "definition",
+      "lean": "dstd_2e_Path_2e_ap",
+      "type": "(\u2200 (x0 : (Type u0)) (x1 : (Type u1)) (x2 : (\u2200 (x2 : x0), x1)) (x3 : x0) (x4 : x0) (x5 : (dstd_2e_Path_2e__25cc__2261__25cc_.{u0} x0 x3 x4)), (dstd_2e_Path_2e__25cc__2261__25cc_.{u1} x1 (x2 x3) (x2 x4)))",
+      "set_level_interpretations": [
+        "core:pointwise-path-congruence"
+      ],
+      "axioms": []
+    },
+    {
+      "name": "std.Nat.\u2115",
+      "digests": [
+        "cc12f6ee7008c01fe4ccb338ad21cb3fc4f88976330f3676dd2ffb83ac99e19f"
+      ],
+      "status": "inductive",
+      "iota_rules": [
+        {
+          "constructor": "std.Nat.zero",
+          "lean": "dstd_2e_Nat_2e__2115__iota0",
+          "status": "proof_term",
+          "axioms": []
+        },
+        {
+          "constructor": "std.Nat.suc",
+          "lean": "dstd_2e_Nat_2e__2115__iota1",
+          "status": "proof_term",
+          "axioms": []
+        }
+      ],
+      "eliminators": [
+        {
+          "family": "std.Nat.\u2115",
+          "lean": "dstd_2e_Nat_2e__2115__elim",
+          "status": "definition",
+          "axioms": []
+        }
+      ],
+      "eliminator": "dstd_2e_Nat_2e__2115__elim",
+      "lean": "dstd_2e_Nat_2e__2115_",
+      "families": [
+        "std.Nat.\u2115"
+      ],
+      "axioms": [],
+      "eliminator_status": "definition",
+      "eliminator_axioms": []
+    },
+    {
+      "name": "std.Nat.\u25cc+\u25cc",
+      "digests": [
+        "4ab53a26a4283e7e49e2189ca07b2c9353067fbd60b917fbc6f0932fad101084",
+        "8b6ea62d6fd7eaae4b2ef316b908a5f1531912fdc5d0761de6646ebc412d6e37"
+      ],
+      "status": "definition",
+      "lean": "dstd_2e_Nat_2e__25cc__2b__25cc_",
+      "type": "(\u2200 (x0 : dstd_2e_Nat_2e__2115_) (x1 : dstd_2e_Nat_2e__2115_), dstd_2e_Nat_2e__2115_)",
+      "evaluation": "kernel_only",
+      "axioms": []
+    },
+    {
+      "name": "std.Nat.mul_f",
+      "digests": [
+        "4ab53a26a4283e7e49e2189ca07b2c9353067fbd60b917fbc6f0932fad101084",
+        "c3a582c3e27124992122984de6c88d593ec307c73e05d4e026d7f257403306d3"
+      ],
+      "status": "definition",
+      "lean": "dstd_2e_Nat_2e_mul_5f_f",
+      "type": "(\u2200 (x0 : dstd_2e_Nat_2e__2115_) (x1 : dstd_2e_Nat_2e__2115_), dstd_2e_Nat_2e__2115_)",
+      "evaluation": "kernel_only",
+      "axioms": []
+    },
+    {
+      "name": "std.Nat.\u25cc*\u25cc",
+      "digests": [
+        "4ab53a26a4283e7e49e2189ca07b2c9353067fbd60b917fbc6f0932fad101084",
+        "be7e8d0ab5d5b18c4e9e79eb34d360ee3f280fa31eea364c5b57a4b9dca892eb"
+      ],
+      "status": "definition",
+      "lean": "dstd_2e_Nat_2e__25cc__2a__25cc_",
+      "type": "(\u2200 (x0 : dstd_2e_Nat_2e__2115_) (x1 : dstd_2e_Nat_2e__2115_), dstd_2e_Nat_2e__2115_)",
+      "evaluation": "kernel_only",
+      "axioms": []
+    },
+    {
+      "name": "std.Nat.zero-add",
+      "digests": [
+        "2b768d09a5fbc394e8cfa7e0633326e30d4e162a5b56edafa0c94e95b22e48a2",
+        "6f0686d3456dd98dbb610fcc21b06506ff099fa11e60a9853b2b15eb49dc612e"
+      ],
+      "status": "definition",
+      "lean": "dstd_2e_Nat_2e_zero_2d_add",
+      "type": "(\u2200 (x0 : dstd_2e_Nat_2e__2115_), (dstd_2e_Path_2e__25cc__2261__25cc_.{0} dstd_2e_Nat_2e__2115_ (dstd_2e_Nat_2e__25cc__2b__25cc_ dstd_2e_Nat_2e__2115_.dstd_2e_Nat_2e_zero x0) x0))",
+      "evaluation": "kernel_only",
+      "set_level_interpretations": [
+        "core:prop-valued-path-motive"
+      ],
+      "axioms": []
+    },
+    {
+      "name": "std.Nat.suc-add",
+      "digests": [
+        "5ff06cbe621dbca64bb4060fb02a05ab928e48e2ed822e21102ea786a6ecaf62",
+        "e308a1264e23464819aec738782cab540f5ea675b69f41ba0727a9e284f4e09e"
+      ],
+      "status": "definition",
+      "lean": "dstd_2e_Nat_2e_suc_2d_add",
+      "type": "(\u2200 (x0 : dstd_2e_Nat_2e__2115_) (x1 : dstd_2e_Nat_2e__2115_), (dstd_2e_Path_2e__25cc__2261__25cc_.{0} dstd_2e_Nat_2e__2115_ (dstd_2e_Nat_2e__25cc__2b__25cc_ (dstd_2e_Nat_2e__2115_.dstd_2e_Nat_2e_suc x0) x1) (dstd_2e_Nat_2e__2115_.dstd_2e_Nat_2e_suc (dstd_2e_Nat_2e__25cc__2b__25cc_ x0 x1))))",
+      "evaluation": "kernel_only",
+      "set_level_interpretations": [
+        "core:prop-valued-path-motive"
+      ],
+      "axioms": []
+    },
+    {
+      "name": "std.Nat.add_assoc",
+      "digests": [
+        "c5182b007cea897df1a01a4f36ead6626c91c42abe1b55d7facd9387e24e31e2",
+        "ef5ebc2e9bdff81aa5c8edc42d4427a17b056edbedc4a921aa89023159bdeee8"
+      ],
+      "status": "definition",
+      "lean": "dstd_2e_Nat_2e_add_5f_assoc",
+      "type": "(\u2200 (x0 : dstd_2e_Nat_2e__2115_) (x1 : dstd_2e_Nat_2e__2115_) (x2 : dstd_2e_Nat_2e__2115_), (dstd_2e_Path_2e__25cc__2261__25cc_.{0} dstd_2e_Nat_2e__2115_ (dstd_2e_Nat_2e__25cc__2b__25cc_ (dstd_2e_Nat_2e__25cc__2b__25cc_ x0 x1) x2) (dstd_2e_Nat_2e__25cc__2b__25cc_ x0 (dstd_2e_Nat_2e__25cc__2b__25cc_ x1 x2))))",
+      "evaluation": "kernel_only",
+      "set_level_interpretations": [
+        "core:prop-valued-path-motive"
+      ],
+      "axioms": []
+    },
+    {
+      "name": "std.Nat.add_comm",
+      "digests": [
+        "b0263b9a8a80d82bf42c688f4c532d7b04dbd7f89a665d75759d528f01648833",
+        "bef3c59e93be360790d4400fdb502dbe8aaf6bfb822e7ee93ecfbf0df8170f88"
+      ],
+      "status": "definition",
+      "lean": "dstd_2e_Nat_2e_add_5f_comm",
+      "type": "(\u2200 (x0 : dstd_2e_Nat_2e__2115_) (x1 : dstd_2e_Nat_2e__2115_), (dstd_2e_Path_2e__25cc__2261__25cc_.{0} dstd_2e_Nat_2e__2115_ (dstd_2e_Nat_2e__25cc__2b__25cc_ x0 x1) (dstd_2e_Nat_2e__25cc__2b__25cc_ x1 x0)))",
+      "evaluation": "kernel_only",
+      "set_level_interpretations": [
+        "core:prop-valued-path-motive"
+      ],
+      "axioms": []
+    },
+    {
+      "name": "std.Nat.zero-mul",
+      "digests": [
+        "2d3397225571e34fa811853944bd83a8e9ef013f11a2e131083f984b5846a0d0",
+        "ae78ecab1065a263748de128877e4e5653f7bf91a178d80e2a3e0187086e02a1"
+      ],
+      "status": "definition",
+      "lean": "dstd_2e_Nat_2e_zero_2d_mul",
+      "type": "(\u2200 (x0 : dstd_2e_Nat_2e__2115_), (dstd_2e_Path_2e__25cc__2261__25cc_.{0} dstd_2e_Nat_2e__2115_ (dstd_2e_Nat_2e__25cc__2a__25cc_ dstd_2e_Nat_2e__2115_.dstd_2e_Nat_2e_zero x0) dstd_2e_Nat_2e__2115_.dstd_2e_Nat_2e_zero))",
+      "evaluation": "kernel_only",
+      "set_level_interpretations": [
+        "core:prop-valued-path-motive"
+      ],
+      "axioms": []
+    },
+    {
+      "name": "std.Nat.suc-mul",
+      "digests": [
+        "946a1463608bfc678b1af8aa70e8905b60279f0dd14b1694bff0aec5c3374f40",
+        "71e573ad477ca6f6b691a45c572fb14a8126c30776919e962b397cffecb5efd1"
+      ],
+      "status": "definition",
+      "lean": "dstd_2e_Nat_2e_suc_2d_mul",
+      "type": "(\u2200 (x0 : dstd_2e_Nat_2e__2115_) (x1 : dstd_2e_Nat_2e__2115_), (dstd_2e_Path_2e__25cc__2261__25cc_.{0} dstd_2e_Nat_2e__2115_ (dstd_2e_Nat_2e__25cc__2a__25cc_ (dstd_2e_Nat_2e__2115_.dstd_2e_Nat_2e_suc x0) x1) (dstd_2e_Nat_2e__25cc__2b__25cc_ (dstd_2e_Nat_2e__25cc__2a__25cc_ x0 x1) x1)))",
+      "evaluation": "kernel_only",
+      "set_level_interpretations": [
+        "core:prop-valued-path-motive"
+      ],
+      "axioms": []
+    },
+    {
+      "name": "std.Nat.mul_comm",
+      "digests": [
+        "a7e22d8079a3bbe7b4fd3130b18bac73ab265240ae7670344dc860b00ad5be49",
+        "5581141580046b45746987cf65bc206a79146ff9fb2a96b48aad3885d8e4acdb"
+      ],
+      "status": "definition",
+      "lean": "dstd_2e_Nat_2e_mul_5f_comm",
+      "type": "(\u2200 (x0 : dstd_2e_Nat_2e__2115_) (x1 : dstd_2e_Nat_2e__2115_), (dstd_2e_Path_2e__25cc__2261__25cc_.{0} dstd_2e_Nat_2e__2115_ (dstd_2e_Nat_2e__25cc__2a__25cc_ x0 x1) (dstd_2e_Nat_2e__25cc__2a__25cc_ x1 x0)))",
+      "evaluation": "kernel_only",
+      "set_level_interpretations": [
+        "core:prop-valued-path-motive"
+      ],
+      "axioms": []
+    },
+    {
+      "name": "std.Nat.@{mul-add}",
+      "digests": [
+        "d3e78e1108bd4ffd5966c1559314857434a41aab001d52f0c38ddc935136594b",
+        "2186497a570347aec47b00165cfc89e4a0c1524eba33de61d4a75c93bf51b911"
+      ],
+      "status": "unsupported",
+      "reason": "not an ordinary definition"
+    },
+    {
+      "name": "std.Nat.mul-add.@unfolding",
+      "digests": [
+        "95e85db72775ded87c9ba01ad824926c21e189348dcf512f088dff7c6c7e0d87",
+        "2eac266613ffe9e828c12101fdde5794554638a85335f2658fd1eeecfbf4ec26"
+      ],
+      "status": "definition",
+      "lean": "dstd_2e_Nat_2e_mul_2d_add_2e__40_unfolding",
+      "type": "(\u2200 (x0 : dstd_2e_Nat_2e__2115_) (x1 : dstd_2e_Nat_2e__2115_) (x2 : dstd_2e_Nat_2e__2115_), (dstd_2e_Path_2e__25cc__2261__25cc_.{0} dstd_2e_Nat_2e__2115_ (dstd_2e_Nat_2e__25cc__2a__25cc_ x0 (dstd_2e_Nat_2e__25cc__2b__25cc_ x1 x2)) (dstd_2e_Nat_2e__25cc__2b__25cc_ (dstd_2e_Nat_2e__25cc__2a__25cc_ x0 x1) (dstd_2e_Nat_2e__25cc__2a__25cc_ x0 x2))))",
+      "evaluation": "kernel_only",
+      "set_level_interpretations": [
+        "core:prop-valued-path-motive"
+      ],
+      "axioms": []
+    },
+    {
+      "name": "std.Nat.mul-add",
+      "digests": [
+        "efb7ebaf841209179e91438b0965f5d75c9acff60e46c67310616f46a3861bc1",
+        "f6c75d6300128fad198df4178fe986f870be29e9b654d7513a72cfde1ed8b8eb"
+      ],
+      "status": "definition",
+      "unfolding": [
+        "95e85db72775ded87c9ba01ad824926c21e189348dcf512f088dff7c6c7e0d87",
+        "2eac266613ffe9e828c12101fdde5794554638a85335f2658fd1eeecfbf4ec26"
+      ],
+      "lean": "dstd_2e_Nat_2e_mul_2d_add",
+      "type": "(\u2200 (x0 : dstd_2e_Nat_2e__2115_) (x1 : dstd_2e_Nat_2e__2115_) (x2 : dstd_2e_Nat_2e__2115_), (dstd_2e_Path_2e__25cc__2261__25cc_.{0} dstd_2e_Nat_2e__2115_ (dstd_2e_Nat_2e__25cc__2a__25cc_ x0 (dstd_2e_Nat_2e__25cc__2b__25cc_ x1 x2)) (dstd_2e_Nat_2e__25cc__2b__25cc_ (dstd_2e_Nat_2e__25cc__2a__25cc_ x0 x1) (dstd_2e_Nat_2e__25cc__2a__25cc_ x0 x2))))",
+      "evaluation": "kernel_only",
+      "set_level_interpretations": [
+        "core:prop-valued-path-motive"
+      ],
+      "axioms": []
+    },
+    {
+      "name": "std.Nat.@{add-mul}",
+      "digests": [
+        "d3e78e1108bd4ffd5966c1559314857434a41aab001d52f0c38ddc935136594b",
+        "2186497a570347aec47b00165cfc89e4a0c1524eba33de61d4a75c93bf51b911"
+      ],
+      "status": "unsupported",
+      "reason": "not an ordinary definition"
+    },
+    {
+      "name": "std.Nat.add-mul.@unfolding",
+      "digests": [
+        "92b83eb2d0ac13af9604253090c37ae1c40657373267fd92662c25598fd6d4fa",
+        "3e707454d6f03def8fced74fb6bfe2d2e7e7e4cbaefd29242f0f569dc3721418"
+      ],
+      "status": "definition",
+      "lean": "dstd_2e_Nat_2e_add_2d_mul_2e__40_unfolding",
+      "type": "(\u2200 (x0 : dstd_2e_Nat_2e__2115_) (x1 : dstd_2e_Nat_2e__2115_) (x2 : dstd_2e_Nat_2e__2115_), (dstd_2e_Path_2e__25cc__2261__25cc_.{0} dstd_2e_Nat_2e__2115_ (dstd_2e_Nat_2e__25cc__2a__25cc_ (dstd_2e_Nat_2e__25cc__2b__25cc_ x0 x1) x2) (dstd_2e_Nat_2e__25cc__2b__25cc_ (dstd_2e_Nat_2e__25cc__2a__25cc_ x0 x2) (dstd_2e_Nat_2e__25cc__2a__25cc_ x1 x2))))",
+      "evaluation": "kernel_only",
+      "axioms": []
+    },
+    {
+      "name": "std.Nat.add-mul",
+      "digests": [
+        "5238ebfbe9accb399d6c8c10acfab63f2677f6c8f0f1eb1f314de8470e787359",
+        "f6c75d6300128fad198df4178fe986f870be29e9b654d7513a72cfde1ed8b8eb"
+      ],
+      "status": "definition",
+      "unfolding": [
+        "92b83eb2d0ac13af9604253090c37ae1c40657373267fd92662c25598fd6d4fa",
+        "3e707454d6f03def8fced74fb6bfe2d2e7e7e4cbaefd29242f0f569dc3721418"
+      ],
+      "lean": "dstd_2e_Nat_2e_add_2d_mul",
+      "type": "(\u2200 (x0 : dstd_2e_Nat_2e__2115_) (x1 : dstd_2e_Nat_2e__2115_) (x2 : dstd_2e_Nat_2e__2115_), (dstd_2e_Path_2e__25cc__2261__25cc_.{0} dstd_2e_Nat_2e__2115_ (dstd_2e_Nat_2e__25cc__2a__25cc_ (dstd_2e_Nat_2e__25cc__2b__25cc_ x0 x1) x2) (dstd_2e_Nat_2e__25cc__2b__25cc_ (dstd_2e_Nat_2e__25cc__2a__25cc_ x0 x2) (dstd_2e_Nat_2e__25cc__2a__25cc_ x1 x2))))",
+      "evaluation": "kernel_only",
+      "axioms": []
+    }
+  ],
+  "seal_metadata": {
+    "checker_revision": "b3d48d69b8efd55717fbc6755add0d7f9353b27d",
+    "export": "f7439f84341d7717e2bdb2ad4f0d55eb0c87753496863594df14a4ffd5d1cd4c",
+    "original_export": "5d80a4e02bbcadc9997bf997d6c03a3cd2c971b31f409aa2e28d8f2c9f523e31",
+    "original_lean_sha256": "82d3bb48320725fa9306cffbbc6b63b10e8fa1fce83c682bb3dcff90d17c3c00",
+    "original_declarations": 20,
+    "strict_failures": [
+      "std.Path.\u25cc\u2261\u25cc",
+      "std.Path.refl",
+      "std.Path.sym",
+      "std.Path.\u25cc\u2219\u25cc",
+      "std.Path.ap",
+      "std.Nat.zero-add",
+      "std.Nat.suc-add",
+      "std.Nat.add_assoc",
+      "std.Nat.add_comm",
+      "std.Nat.zero-mul",
+      "std.Nat.suc-mul",
+      "std.Nat.mul_comm",
+      "std.Nat.@{mul-add}",
+      "std.Nat.mul-add.@unfolding",
+      "std.Nat.mul-add",
+      "std.Nat.@{add-mul}"
+    ],
+    "owners": {
+      "std.Nat.mul-add": [
+        "std.Nat.@{mul-add}",
+        "std.Nat.mul-add.@unfolding"
+      ],
+      "std.Nat.add-mul": [
+        "std.Nat.@{add-mul}",
+        "std.Nat.add-mul.@unfolding"
+      ]
+    },
+    "audited": [
+      "SealAudit.opening",
+      "SealAudit.link",
+      "SealAudit.dstd_2e_Nat_2e_add_2d_mul",
+      "SealAudit.dstd_2e_Nat_2e_mul_2d_add"
+    ]
+  },
+  "layouts": [
+    {
+      "elf": "19b6bf04076e476fa3c29f10849e5740ec0bd8f556fb9c1bdc024f1335e80757",
+      "loaded": "451e6055c0278e3d4810e2c07918752f23b67e670d30eabd37bbba9949c97921",
+      "layout": {
+        "entry": "0x40380000",
+        "main": "0x40380012",
+        "weight": "0x4038017c",
+        "advance": "0x40380178",
+        "samples": "0x40380184"
+      },
+      "transitions": 815,
+      "mutant": 822,
+      "proofs": {
+        "Weighted.Loop.head": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.control": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.setup": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.uart_bytes": [],
+        "Weighted.uart_execution": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.uart_preserves": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.uart_stores": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.uart_line": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.compiled": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.implements_stream": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.fixed_buffer": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Window.loop_safe": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Window.loop_first_overflow": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.buffer_layout": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Weighted.Loop.exact_uart": [],
+        "Weighted.Loop.linked_execution": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.boot_bytes": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.stack_region": [],
+        "Weighted.Loop.stack_layout": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Weighted.Loop.boot_execution": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.loaded_regions": [],
+        "Weighted.Loop.certified_boot": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.reject_mutant": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.weighted_return": [],
+        "Weighted.Loop.advance_return": [],
+        "Weighted.Loop.weighted_iff": [
+          "propext"
+        ],
+        "Weighted.Loop.advance_iff": [
+          "propext"
+        ],
+        "Weighted.Loop.update_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.specification_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.empty_input": [],
+        "Weighted.Loop.split_input": [
+          "propext"
+        ],
+        "Weighted.Loop.exact_input": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.source_loop": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.source_boot": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "audit_sha256": "4cc349433e5e02deb2beeab7af03c3508228c33da925735bd276fd4453a324f1"
+    },
+    {
+      "elf": "cba0d6975dfb7c66a8f20283d01fe181bdec5943e182757f9515c1994d1fba6b",
+      "loaded": "396fff0401a2d0aea81ec92cdac2171df6639086952fc7ea482b221388d3bd44",
+      "layout": {
+        "entry": "0x40382000",
+        "main": "0x40382040",
+        "weight": "0x40382200",
+        "advance": "0x40382280",
+        "samples": "0x40382400"
+      },
+      "transitions": 815,
+      "mutant": 822,
+      "proofs": {
+        "Weighted.Loop.head": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.control": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.setup": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.uart_bytes": [],
+        "Weighted.uart_execution": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.uart_preserves": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.uart_stores": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.uart_line": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.compiled": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.implements_stream": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.fixed_buffer": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Window.loop_safe": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Window.loop_first_overflow": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.buffer_layout": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Weighted.Loop.exact_uart": [],
+        "Weighted.Loop.linked_execution": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.boot_bytes": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.stack_region": [],
+        "Weighted.Loop.stack_layout": [
+          "Classical.choice",
+          "propext"
+        ],
+        "Weighted.Loop.boot_execution": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.loaded_regions": [],
+        "Weighted.Loop.certified_boot": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.reject_mutant": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.weighted_return": [],
+        "Weighted.Loop.advance_return": [],
+        "Weighted.Loop.weighted_iff": [
+          "propext"
+        ],
+        "Weighted.Loop.advance_iff": [
+          "propext"
+        ],
+        "Weighted.Loop.update_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.specification_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.empty_input": [],
+        "Weighted.Loop.split_input": [
+          "propext"
+        ],
+        "Weighted.Loop.exact_input": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.source_loop": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weighted.Loop.source_boot": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "audit_sha256": "4cc349433e5e02deb2beeab7af03c3508228c33da925735bd276fd4453a324f1"
+    }
+  ],
+  "scope": {
+    "original_arithmetic": true,
+    "replacement_proofs": false,
+    "original_sensor_producer": "separate",
+    "symbolic": "two typed u32 postconditions",
+    "emulator": true,
+    "physical": false,
+    "assumptions": [
+      "set interpretations listed per dependency",
+      "valid buffer and loop registers",
+      "RAM, interrupt-free execution and MMIO store log through first WFI"
+    ]
+  },
+  "detachment_rejected": "missing dependency Weighted.Loop.update_eq -> Weighted.Loop.weighted_iff"
+}

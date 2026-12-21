@@ -28,8 +28,14 @@ but the proof reference audit rejects it.
 The [linked caller proofs](EDGES.md) check 144 distinct bytes (53
 instructions) of the larger image. They establish how both callers
 transfer the computed index to `is_pair`. The earlier capacity check
-uses two explicit call summaries for arbitrary inputs. Lean separately
-executes those calls from the linked bytes on all 20 guarded traversals
+uses two explicit call summaries for arbitrary inputs.
+[Words.lean](Words.lean) proves normal return, register preservation
+and a bound on the result of every `words_below` invocation with a
+row below 2²¹ and an observed function length at most 16.
+[FirstCall.lean](FirstCall.lean) follows the linked guard through that
+call and the second JALR. For a stale table and separated input words
+it proves both calls return and the caller rejects the row. Lean also
+executes both calls from the linked bytes on all 20 guarded traversals
 in the shape fixtures. It checks the 40 returns, callee-saved registers
 and subsequent branches. Two malformed input examples instead reach
 Rust panic entries.

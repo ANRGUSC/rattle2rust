@@ -1,4 +1,4 @@
-import Retry
+import RetrySearch
 /-! Standalone RV32IM regression for the retry protocol. The two short
 programs below are test inputs, distinct from sketch 73's image in RetryCase.
 One issues direct services; the other uses the staged-argument protocol.
@@ -52,6 +52,19 @@ def drift : Model :=
 
 theorem rejectsDrift : (offline drift 2).isNone = true := by native_decide
 
+-- Starting at setup exercises the queue and both query replies. After
+-- connection this small fixture needs no further service calls.
+theorem findPath : returnPath fixture 6 (Retry.start fixture) = some [0,1] := by native_decide
+theorem insufficientBudget : returnPath fixture 1 (Retry.start fixture) = none := by native_decide
+theorem rejectBadSuffix : verifiedSuffix drift 2 6 = false := by native_decide
+
+theorem certifiedReturn :
+    ∃ tail, ∃ trace : List Request, returnSuffix fixture 2 6 = some tail ∧
+      trace.getLast?.map Request.code = some 0 ∧
+      ∀ n : Nat, connectedTrace fixture (2+2*n) tail = some trace :=
+  completeAfterDelay fixture 2 6 (offlinePairs 0) (by native_decide)
+
+#print axioms certifiedReturn
 #print axioms lateSuccess
 #print axioms allReplies
 #print axioms rejectsDrift

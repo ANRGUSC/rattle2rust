@@ -13,7 +13,9 @@ from call_image import CALLEES, extract_calls
 from call_cases import replay
 
 HERE = Path(__file__).resolve().parent
-GOALS = {"closed_guards", "closed_calls", "words_bounds_panic", "alone_key_panic", "guarded_execution", "guarded_edge",
+GOALS = {"first_call", "capacity_reject", "stale_guard", "words_below_return", "words_abi",
+         "words_zero", "words_outside", "alone_stale", "closed_guards", "closed_calls",
+         "words_bounds_panic", "alone_key_panic", "guarded_execution", "guarded_edge",
          "loaded_execution", "parted_execution", "loaded_edge", "parted_edge"}
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -84,7 +86,8 @@ def audit(text):
 def main(elf, lean):
     out = elf.resolve().parent
     for file in ("edges.json", "edges.audit", "Edges.olean", "Guard.olean", "CallImage.olean",
-                 "Calls.olean", "CallCases.olean", "Closed.olean", "Agreement.olean"):
+                 "Calls.olean", "CallCases.olean", "Closed.olean", "Agreement.olean", "Returns.olean",
+                 "Words.olean", "FirstCall.olean"):
         (out / file).unlink(missing_ok=True)
     caller = (HERE / "Caller.lean").read_text()
     edges = (HERE / "Edges.lean").read_text()
@@ -136,7 +139,10 @@ def main(elf, lean):
     for name, src in (("Caller", caller), ("Edges", edges), ("Guard", guard),
                       ("CallImage", image), ("Calls", (HERE / "Calls.lean").read_text()),
                       ("CallCases", cases), ("Closed", (HERE / "Closed.lean").read_text()),
-                      ("Agreement", (HERE / "Agreement.lean").read_text())):
+                      ("Agreement", (HERE / "Agreement.lean").read_text()),
+                      ("Returns", (HERE / "Returns.lean").read_text()),
+                      ("Words", (HERE / "Words.lean").read_text()),
+                      ("FirstCall", (HERE / "FirstCall.lean").read_text())):
         (out / f"{name}.lean").write_text(src)
         checked = subprocess.run(
             [lean, "-j1", "-s", "65536", "-o", f"{name}.olean", f"{name}.lean"], cwd=out, env=env,
@@ -155,7 +161,8 @@ def main(elf, lean):
                    abstract_calls={n: hex(symbols[n][0]) for n in ("words_below", "was_loaded_alone")})
     (out / "edges.json").write_text(json.dumps(summary, indent=2) + "\n")
     print("ShapeEdges: 144 linked bytes across two callers and lower_row, "
-          "two callee panic witnesses, 20 closed guard traversals and 10 rejected mutations.")
+          "first call and stale lookup proved, two callee panic witnesses, "
+          "20 closed guard traversals and 10 rejected mutations.")
 
 
 if __name__ == "__main__":

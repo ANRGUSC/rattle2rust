@@ -1,0 +1,45 @@
+{
+  "arena_bytes": 81920,
+  "checkpoints": {
+    "aligned_start": 12,
+    "capacity": 81920,
+    "item_bytes": 4,
+    "reached_wfi": true,
+    "request": 262144,
+    "slots": 65536,
+    "symbols": {
+      "allocation_exhausted": 1077448714,
+      "mark_heads": 1077411858,
+      "oom_wait": 1077411860
+    }
+  },
+  "compared_all_stream_digests": false,
+  "compiler": "rustc 1.97.0 (2d8144b78 2026-07-07)",
+  "files": 35,
+  "input_lengths": [
+    0,
+    1,
+    5,
+    256
+  ],
+  "largest_successful_bump": 587,
+  "levels": [
+    0
+  ],
+  "machine": "esp32c3",
+  "qemu": "QEMU emulator version 9.0.0 (esp_develop_9.0.0_20240606)",
+  "round_trips": 4,
+  "scope": "source projection and QEMU execution only",
+  "sha256": {
+    "codec.rs": "6f09674d366b9a94256ce63729edbac1a618b36d963e41c7a6e74306cab1274f",
+    "compat.rs": "20028ccda6dd1468f3132007179683b68505d06232a4ed3902f72c3fb0b625b1",
+    "config.rs": "d88017a28843778cbe5a75c9164d253631979f5dad8c4999d10de8fbce23249a",
+    "firmware.elf": "aa0e557b207ee7eca96a8812692eba670c64d8c4c0c1ca2403b739474c703141",
+    "firmware.rs": "9a390486faeb1b6f39d03654ad69479203987325c30c338368c3d4b7689b8a7e",
+    "layout.ld": "a047bd79eef09e4faa301736ba515b09468fed215b1b1791e8e1c1ffc915a8f6",
+    "registers.log": "b0fce8953c3884366b5eddded98fb5ce6463a3d134d7b798ff069948411582ff",
+    "sources.json": "847ae5f0faa064eb0d23311be4a787b22a28060c5f289c4d8d1cc3245e171d90",
+    "uart.txt": "b27dcc1ad421f391d51b7b4dac40ee6e81d9586f50d103cdcfea34a33c78c1ca"
+  },
+  "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56"
+}

@@ -1,0 +1,21 @@
+{
+  "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "repo_commit": "7ee64a8f0d6cac1d24e38aa03ae3b8a836c02fdd",
+  "job": 156904434007,
+  "source_sha256": "7717a2575263173f63bf72ba2a6faa278bef7dbb4e891b5d9efcabe3add8afa5",
+  "weighted": [
+    "this-call : ThisCall",
+    "args : { left : ℕ; right : ℕ; count : ℕ; }",
+    "ranges : { left : args.left < (2 ^ 32); right : args.right < (2 ^ 32); count : args.count < (2 ^ 32); }",
+    "wrapping_add : { result : ℕ; ensures : ⟦value : $at usize_bits λ bits. result ≡ (self + other) % 2 ^ bits; low_bits : result % 2 ^ $least ≡ (self + other) % 2 ^ $least; exact : self ≤ result → result ≡ self + other; at_most : result ≤ self + other⟧ where self = args.left, other = args.right, result = wrapping_add.result; range : wrapping_add.result < (2 ^ 32); }",
+    "wrapping_mul : { result : ℕ; ensures : ⟦value : $at usize_bits λ bits. result ≡ (self * other) % 2 ^ bits; low_bits : result % 2 ^ $least ≡ (self * other) % 2 ^ $least⟧ where self = wrapping_add.result, other = args.count, result = wrapping_mul.result; range : wrapping_mul.result < (2 ^ 32); }",
+    "goal returns, line 5 : ⟦result ≡ (((left + right) % 2 ^ 32) * count) % 2 ^ 32⟧ where left = args.left, right = args.right, count = args.count, result = wrapping_mul.result"
+  ],
+  "advance": [
+    "this-call : ThisCall",
+    "args : { total : ℕ; amount : ℕ; }",
+    "ranges : { total : args.total < (2 ^ 32); amount : args.amount < (2 ^ 32); }",
+    "wrapping_add : { result : ℕ; ensures : ⟦value : $at usize_bits λ bits. result ≡ (self + other) % 2 ^ bits; low_bits : result % 2 ^ $least ≡ (self + other) % 2 ^ $least; exact : self ≤ result → result ≡ self + other; at_most : result ≤ self + other⟧ where self = args.total, other = args.amount, result = wrapping_add.result; range : wrapping_add.result < (2 ^ 32); }",
+    "goal returns, line 12 : ⟦result ≡ (total + amount) % 2 ^ 32⟧ where total = args.total, amount = args.amount, result = wrapping_add.result"
+  ]
+}

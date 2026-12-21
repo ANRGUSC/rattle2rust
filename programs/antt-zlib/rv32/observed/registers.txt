@@ -1,0 +1,112 @@
+Not initializing SPI Flash
+ V      =   0
+ pc       40380012
+ mhartid  00000000
+ mstatus  00000000
+ mstatush 00000000
+ hstatus  00000000
+ vsstatus 00000000
+ mip      00000000
+ mie      00000eee
+ mideleg  00001444
+ hideleg  00000000
+ medeleg  00000000
+ hedeleg  00000000
+ mtvec    00000000
+ stvec    00000000
+ vstvec   00000000
+ mepc     00000000
+ sepc     00000000
+ vsepc    00000000
+ mcause   00000000
+ scause   00000000
+ vscause  00000000
+ mtval    00000000
+ stval    00000000
+ htval    00000000
+ mtval2   00000000
+ mscratch 00000000
+ sscratch 00000000
+ satp     00000000
+ x0/zero  00000000 x1/ra    403844d2 x2/sp    3fcbd760 x3/gp    00000000
+ x4/tp    00000000 x5/t0    00000000 x6/t1    4038a9e0 x7/t2    00000000
+ x8/s0    3fcbe3d4 x9/s1    00010000 x10/a0   00010000 x11/a1   00000004
+ x12/a2   00000000 x13/a3   3fcbfbe4 x14/a4   3fcbfbe4 x15/a5   00000000
+ x16/a6   00000000 x17/a7   002aaa80 x18/s2   3fcac000 x19/s3   00000000
+ x20/s4   3fcbfbe8 x21/s5   00000001 x22/s6   3fc98000 x23/s7   1e35a7bd
+ x24/s8   00000000 x25/s9   0040201f x26/s10  3fcbfda0 x27/s11  3fcbfd80
+ x28/t3   000000bd x29/t4   000001db x30/t5   00000000 x31/t6   00000040
+ V      =   0
+ pc       4038900a
+ mhartid  00000000
+ mstatus  00000000
+ mstatush 00000000
+ hstatus  00000000
+ vsstatus 00000000
+ mip      00000000
+ mie      00000eee
+ mideleg  00001444
+ hideleg  00000000
+ medeleg  00000000
+ hedeleg  00000000
+ mtvec    00000000
+ stvec    00000000
+ vstvec   00000000
+ mepc     00000000
+ sepc     00000000
+ vsepc    00000000
+ mcause   00000000
+ scause   00000000
+ vscause  00000000
+ mtval    00000000
+ stval    00000000
+ htval    00000000
+ mtval2   00000000
+ mscratch 00000000
+ sscratch 00000000
+ satp     00000000
+ x0/zero  00000000 x1/ra    4038900a x2/sp    3fcbd720 x3/gp    00000000
+ x4/tp    00000000 x5/t0    00000000 x6/t1    4038a9e0 x7/t2    00000000
+ x8/s0    00040000 x9/s1    00010000 x10/a0   0000000c x11/a1   00040000
+ x12/a2   00014000 x13/a3   00013ff4 x14/a4   3fc9800b x15/a5   00000000
+ x16/a6   00000000 x17/a7   002aaa80 x18/s2   00000001 x19/s3   3fcbd748
+ x20/s4   00000004 x21/s5   00000001 x22/s6   3fc98000 x23/s7   1e35a7bd
+ x24/s8   00000000 x25/s9   0040201f x26/s10  3fcbfda0 x27/s11  3fcbfd80
+ x28/t3   000000bd x29/t4   000001db x30/t5   00000000 x31/t6   00000040
+ V      =   0
+ pc       40380014
+ mhartid  00000000
+ mstatus  00000000
+ mstatush 00000000
+ hstatus  00000000
+ vsstatus 00000000
+ mip      00000000
+ mie      00000eee
+ mideleg  00001444
+ hideleg  00000000
+ medeleg  00000000
+ hedeleg  00000000
+ mtvec    00000000
+ stvec    00000000
+ vstvec   00000000
+ mepc     00000000
+ sepc     00000000
+ vsepc    00000000
+ mcause   00000000
+ scause   00000000
+ vscause  00000000
+ mtval    00000000
+ stval    00000000
+ htval    00000000
+ mtval2   00000000
+ mscratch 00000000
+ sscratch 00000000
+ satp     00000000
+ x0/zero  00000000 x1/ra    4038907e x2/sp    3fcbd700 x3/gp    00000000
+ x4/tp    00000000 x5/t0    00000000 x6/t1    4038a9e0 x7/t2    00000000
+ x8/s0    60000000 x9/s1    00000020 x10/a0   4038c541 x11/a1   4038c541
+ x12/a2   0000000a x13/a3   60000000 x14/a4   00000030 x15/a5   00000030
+ x16/a6   00000000 x17/a7   002aaa80 x18/s2   00014000 x19/s3   00040000
+ x20/s4   00000004 x21/s5   00000001 x22/s6   3fc98000 x23/s7   1e35a7bd
+ x24/s8   00000000 x25/s9   0040201f x26/s10  3fcbfda0 x27/s11  3fcbfd80
+ x28/t3   000000bd x29/t4   000001db x30/t5   00000000 x31/t6   00000040

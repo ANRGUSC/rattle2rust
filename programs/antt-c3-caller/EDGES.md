@@ -43,6 +43,32 @@ The second return value controls the branch to the tail call. Whenever execution
 
 The checker locates the two panic symbols, checks the full callee bodies against their digests, and extracts little-endian instruction data directly from the ELF. It rejects a one-bit change at each callee entry. The panic theorems stop at the function entries. They make no assumption about the behavior of the handlers.
 
+## Return proofs for arbitrary register and memory values
+
+[Returns.lean](Returns.lean) specializes the same decoder to three classes of inputs. These theorems place no constraint on initial stack pointer, link or saved registers. They use the interpreter's total word memory and assume successful accesses.
+
+- `words_zero` proves that `words_below` with row zero returns zero in 25 instructions for every initial memory and function argument. It executes all eight stack spills and reloads, even when the 32-bit stack arithmetic wraps.
+- `words_outside` covers every nonzero row below 2²¹ when the function length is at most the row. The function returns zero in 41 instructions below row 64, or 42 otherwise. The comparison uses the length as it appears after the eight spills.
+- `alone_stale` proves that `was_loaded_alone` returns false in 43 instructions when the first address word differs from the panic sentinel and the requested version exceeds the newest table version. The comparison covers the whole unsigned 64-bit value, including equal high words. The hypotheses refer to values read after the thirteen stack spills, even if the inputs alias those slots.
+
+All three conclusions include the real return PC (the incoming link with bit zero cleared), restored stack pointer and all twelve preserved registers.
+
+## Complete normal return proof for `words_below`
+
+[Words.lean](Words.lean) discharges the first call's ABI requirement for **every** row below 2²¹ whenever the function length read after the prologue is at most 16. This is the array capacity of the firmware's `Func`. The theorem quantifies over all other register values and all word memories satisfying that length condition. The panic example above explains why a representation invariant is necessary.
+
+For the in-range loop, the number of remaining rows decreases by one. Lean tracks both the accumulated count and the remaining byte distance, which is 80 times the number of remaining rows. Each comparison can finish the scan early. The proof checks the instructions and both branch successors through the body, and shows that they preserve the fields needed for termination and register restoration. The array bounds panic is unreachable under the stated conditions.
+
+The `words_abi` theorem produces a finite execution and its final register and memory state. The return PC is the incoming link with bit zero cleared, `abiReturn` leaves the actual result registers unchanged, and the result is at most the input row and at most 15. The final memory equals the original memory with exactly the eight prologue stores applied. This proves the smaller firmware's numerical bound and the original upper bound of 64. It does not specify which adjacent loads are paired.
+
+## From the capacity guard through the actual calls
+
+[FirstCall.lean](FirstCall.lean) starts at the linked capacity check at `0x40381282`. Its three results use the same instruction interpreter as the callee proofs.
+
+* `capacity_reject` shows that an oversized row reaches `0x403812e0` in three instructions, with unchanged memory and `a0`.
+* `first_call` handles every admitted row under the 16-slot length condition above. It runs the first ten instructions, all of `words_below` and the next six instructions through the second JALR. At `0x40381494`, the three arguments are the original `a0`, original `a3` and the low bit of the **actual** return value at `0x403812a0`. The theorem also checks the link, stack pointer, saved row, parity and function pointer, and the exact contents of memory after the first call.
+* `stale_guard` runs both calls through the final rejection branch without assuming either return. It covers an admitted row, a function length at most 16, an address word different from the panic sentinel, and a requested version newer than the table. All these conditions refer to the **initial** state. The seven memory words used for the length and lookup must lie outside the 52 bytes below the incoming stack pointer. The proof checks that the spills preserve them even with wrapping addresses. Execution reaches `0x403812e0` with `a0 = 0`, the original stack pointer and all memory outside that interval unchanged.
+
 ## Executing the two calls on the shape fixtures
 
 [Closed.lean](Closed.lean) starts at the capacity guard and executes the linked caller, both callees, any nested calls on the path, and the remaining caller instructions up to the rejection boundary or the tail call to `is_pair`. All instructions use one register file and one memory that changes at stores. The instruction interpreter in [Calls.lean](Calls.lean) fetches from the five executable symbols. It has no special return rule for any callee. The script uses the full symbols to fetch instructions. Execution covers only the reached paths.
@@ -59,7 +85,7 @@ The theorem checks both sets of arguments, both links, both return PCs, both res
 
 [call_cases.py](call_cases.py) requests one instruction per QEMU translation block. It extracts initial registers and the lengths of the callees and caller tail from the trace. It recovers memory bytes from load destinations and checks consistency with repeated reads and earlier stack stores. Untouched bytes default to zero. These are concrete memory witnesses consistent with the observed loads. They are not full hardware RAM snapshots. The generated inputs contain no theorem bodies. The Lean interpreter derives the observations independently from the loaded instructions and those inputs. The checker also alters `s11` at each return and requires both failures.
 
-The 5,326 instructions across those traversals establish normal return for 40 calls from the guard, including successful and unsuccessful table lookups. Other inputs retain the explicit ABI assumptions of `guarded_execution`. No well-formedness theorem for arbitrary upstream `Walk` values, guarantee of termination for all inputs or general theorem for the rest of `is_pair` follows from this finite check.
+The 5,326 instructions across those traversals establish normal return for 40 calls from the guard, including successful and unsuccessful table lookups. The abstract `guarded_execution` theorem retains both call summaries. The separate `words_abi` theorem establishes the first for the admitted length range. For the second, inputs beyond these fixtures and the stale-version theorem still need an independent return argument. No well-formedness theorem for arbitrary upstream `Walk` values, guarantee of termination for all inputs or general theorem for the rest of `is_pair` follows from this finite check.
 
 ## Replay and scope
 

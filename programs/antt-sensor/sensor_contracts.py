@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from r2r.front import parse
+from obligations import projection, PIN
 
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "src/lib.rt"
@@ -37,6 +38,7 @@ def lower(source, reference):
         expr = " ".join(tokens[2:]).replace("% 2 ^ 32", "% (2 ^ 32)")
         out.append(f"def {fn.name}Spec ({' '.join(fn.args)} : Nat) : Nat := {expr}")
         bodies.append(replace(fn, clauses=[]))
+    out.extend(projection(source.encode(), functions))
     return bodies, "\n".join(out + ["end Sensor", ""])
 
 
@@ -61,6 +63,7 @@ def render(reference):
             raise RuntimeError(f"accepted mutant: {name}")
     Path("Predicates.lean").write_text(lean)
     Path("sensor.json").write_text(json.dumps(dict(
+        obligations_sha256=PIN,
         source_sha256=hashlib.sha256(data).hexdigest(),
         predicates_sha256=hashlib.sha256(lean.encode()).hexdigest(),
         rejected=failures), indent=2) + "\n")

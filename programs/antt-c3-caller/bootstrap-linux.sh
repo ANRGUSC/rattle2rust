@@ -91,6 +91,14 @@ if [[ ${C3_EXAMPLE:-0} == 1 ]]; then
         fetch_pinned "$SEAL_CHECKER" https://github.com/ANRGUSC/antt2lean.git b3d48d69b8efd55717fbc6755add0d7f9353b27d
         python3 -B "$here/../antt-sensor/seals.py" "$TMPDIR"/weighted-c3-*
         python3 -B "$here/../antt-sensor/receipt.py" "$TMPDIR"/weighted-c3-*
+        zlib="$here/../antt-zlib/rv32"
+        python3 -B "$zlib/test_rv32.py"
+        "$LEAN" "$zlib/Capacity.lean"
+        python3 -B "$zlib/run.py" "$RATTLE_DIR/rattle" "$TMPDIR/zlib-virt"
+        python3 -B "$zlib/run.py" "$RATTLE_DIR/rattle" "$TMPDIR/zlib-c3" --c3
+        if [[ -n ${RMT_SOURCE:-} ]]; then
+            python3 -B "$here/../pulses/eot/check.py" --source "$RMT_SOURCE" --out "$TMPDIR/eot"
+        fi
         python3 -B "$here/../antt-c3-board/paced/check.py" "$TMPDIR/uart-paced"
         python3 -B "$here/../antt-c3-board/selftest.py" "$TMPDIR"/weighted-c3-*
         python3 -B "$here/../antt-c3-board/qemu_probe.py" "$TMPDIR"/weighted-c3-* | tee "$TMPDIR/qemu-probe.json"

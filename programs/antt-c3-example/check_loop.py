@@ -25,7 +25,7 @@ GOALS = {
     "Linked": ["Loop.buffer_layout", "Loop.exact_uart", "Loop.linked_execution"],
     "Boot": ["Loop.boot_bytes", "Loop.stack_region", "Loop.stack_layout", "Loop.boot_execution"],
     "Loaded": ["Loop.loaded_regions", "Loop.certified_boot", "Loop.reject_mutant"],
-    "Sensor": ["Loop.weighted_iff", "Loop.advance_iff", "Loop.update_eq",
+    "Sensor": ["Loop.weighted_return", "Loop.advance_return", "Loop.weighted_iff", "Loop.advance_iff", "Loop.update_eq",
                "Loop.specification_eq", "Loop.empty_input", "Loop.split_input", "Loop.exact_input",
                "Loop.source_loop", "Loop.source_boot"],
 }

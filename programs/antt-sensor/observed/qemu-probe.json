@@ -1,0 +1,53 @@
+{
+  "kind": "QEMU only",
+  "hardware_attested": false,
+  "emulator": "QEMU emulator version 9.0.0 (esp_develop_9.0.0_20240606)",
+  "identities": {
+    "elf": "19b6bf04076e476fa3c29f10849e5740ec0bd8f556fb9c1bdc024f1335e80757",
+    "segment": "451e6055c0278e3d4810e2c07918752f23b67e670d30eabd37bbba9949c97921",
+    "source": "734669e8da9dffc1d541cdaccf17b19bfbe77a7717ce01195d905114f406c9a5",
+    "report": "aaef6fdde57c1c8ddffa3b0095c50c4e4f289bd132f7882fd3c43bcbe26874e7",
+    "loop": "478cb2475ede34329e4804f099190dfe4b1b4cdb999420aa11ba84742260d9e4",
+    "qemu_trace": "a80e41f5fb3ed6c489d4511723f025669a0018324ef5dd90209f8489ae62ef09",
+    "qemu_uart": "40d4a8f37e199dca0d5f142d649b6e6d2ab1d119bb26623788479a63486ff330",
+    "checker": "df9b5c06090af840195de45046233b09163c92dbd8b8c7d4405b110e35e46810",
+    "layouts": "2363b77e9fa331165829caa8a1a63bb0a659add02180da5e25672b4d2a3d97d1",
+    "verifier": "921f5433186a5157d1288e9e61467cb147519aebf7a01d82b98c053d5919f011",
+    "capture": "e547a8da288016d1218d3ee3bf9353b177ad7cc00612de3a594ce0c147f86189"
+  },
+  "cases": {
+    "reset": {
+      "initial_sha256": "f77af4b5f4f720d7e9b1fe680877722d4b32f28d8358e9b5be94a7ce6df71c33",
+      "stack_sha256": "fbc0ebe08ef68bbdd83acbbaae62ab5ff18979b364cff6dcebca6a4a916420cb",
+      "transitions": 815,
+      "unique_pcs": 118,
+      "sample_loads": 36,
+      "stack_stores": 12,
+      "uart_stores": 160,
+      "stop_pc": "0x40380172",
+      "uart_sha256": "40d4a8f37e199dca0d5f142d649b6e6d2ab1d119bb26623788479a63486ff330"
+    },
+    "ones": {
+      "initial_sha256": "8482f34ce13ee02249343f37f26c5bfd9f7c1f5c67eeedf5524fe03365bd5969",
+      "stack_sha256": "200ec5614648bec36433712abc063c1d5019bd708376202788d95df21b5db723",
+      "transitions": 815,
+      "unique_pcs": 118,
+      "sample_loads": 36,
+      "stack_stores": 12,
+      "uart_stores": 160,
+      "stop_pc": "0x40380172",
+      "uart_sha256": "40d4a8f37e199dca0d5f142d649b6e6d2ab1d119bb26623788479a63486ff330"
+    },
+    "distinct": {
+      "initial_sha256": "dfcacec5eeaeb755b94e3a3c45ee656160ad61609046db3e9b1c3257808b1c8c",
+      "stack_sha256": "9c59cc74a80681a5b6138c919c5c43bcca9f99498e2edde95e75f2e048994026",
+      "transitions": 815,
+      "unique_pcs": 118,
+      "sample_loads": 36,
+      "stack_stores": 12,
+      "uart_stores": 160,
+      "stop_pc": "0x40380172",
+      "uart_sha256": "40d4a8f37e199dca0d5f142d649b6e6d2ab1d119bb26623788479a63486ff330"
+    }
+  }
+}

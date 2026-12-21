@@ -1,0 +1,81 @@
+name: Frozen Bluetooth setup
+on:
+  push:
+    branches: [main, campaign/source-to-c3]
+    paths:
+      - '.github/workflows/paired-retry.yml'
+      - 'programs/ssa/rebuild_retry.py'
+      - 'programs/ssa/Retry*.lean'
+      - 'programs/ssa/replay-retry.sh'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  paired:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install cross frontend and Lean
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y llvm-19-dev qemu-user
+          python3 -m venv .venv
+          .venv/bin/python -m pip install -e . -r programs/requirements.txt
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install leanprover/lean4:v4.19.0
+          echo "CLANG=$(ELAN_TOOLCHAIN=leanprover/lean4:v4.19.0 elan which lean | xargs dirname)/clang" >> "$GITHUB_ENV"
+          rustup toolchain install 1.90.0 --profile minimal
+          rustup target add --toolchain 1.90.0 riscv32im-unknown-none-elf riscv32imc-unknown-none-elf
+      - name: Fetch pinned SDK inputs
+        working-directory: ${{ runner.temp }}
+        run: |
+          git init -q sdk
+          git -C sdk fetch --depth=1 https://github.com/espressif/arduino-esp32.git ac961f671abd5ae1da0a15fd4bee71ed807c2cf3
+          git -C sdk checkout -q --detach ac961f671abd5ae1da0a15fd4bee71ed807c2cf3
+          curl -fLsS --retry 3 -o libs.zip https://github.com/espressif/esp32-arduino-lib-builder/releases/download/idf-release_v5.4/esp32-arduino-libs-idf-release_v5.4-858a988d-v1.zip
+          echo '4fc6eace642735036404c722d5602a379fe16378c72ffd060096cbef1c62d69d  libs.zip' | sha256sum --check -
+          unzip -q libs.zip 'esp32-arduino-libs/esp32c3/*'
+          curl -fLsS --retry 3 -o gcc.tar.gz https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20241119/riscv32-esp-elf-14.2.0_20241119-x86_64-linux-gnu.tar.gz
+          echo 'a16942465d33c7f0334c16e83bc6feb62e06eeb79cf19099293480bb8d48c0cd  gcc.tar.gz' | sha256sum --check -
+          tar xzf gcc.tar.gz
+          echo "$PWD/riscv32-esp-elf/bin" >> "$GITHUB_PATH"
+          echo "ARDUINO_CORE=$PWD/sdk" >> "$GITHUB_ENV"
+          echo "IDF_LIBS=$PWD/esp32-arduino-libs" >> "$GITHUB_ENV"
+      - name: Build original syntax checker
+        run: |
+          source pins.env
+          dir="$RUNNER_TEMP/rattle"
+          git init -q "$dir"
+          git -C "$dir" fetch --depth=1 https://github.com/anthropics/rattle.git "$RATTLE"
+          git -C "$dir" checkout -q --detach "$RATTLE"
+          echo "RATTLE_DIR=$dir" >> "$GITHUB_ENV"
+          cd "$dir/antt"
+          CARGO_PROFILE_RELEASE_LTO=off CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16 CARGO_PROFILE_RELEASE_OPT_LEVEL=1 cargo build --locked --release -p antt -p antt-core -j1 --config 'profile.release.package.antt-elab.opt-level=0' --config 'profile.release.package.antt-elab.codegen-units=128'
+      - name: Run both pairs and extract the frozen RV32IM model
+        run: |
+          export LD_LIBRARY_PATH=/usr/lib/llvm-19/lib
+          "$CLANG" --version
+          qemu-riscv32 --version
+          python programs/ssa/rebuild_retry.py
+          python programs/ssa/retry.py
+      - name: Require proof of the actual positive path after arbitrary delays
+        env:
+          ELAN_TOOLCHAIN: leanprover/lean4:v4.37.1
+        run: bash programs/ssa/replay-retry.sh --require-model
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bluetooth-replay
+          path: |
+            build/ssa/073/*.json
+            build/ssa/073/diagnostics
+            build/ssa/073/rv32im
+            build/ssa/073/rv32im.isolated
+            build/ssa/073/rv32im.c1
+            build/ssa/073/rv32im.p1

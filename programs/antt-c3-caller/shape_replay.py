@@ -44,6 +44,10 @@ def binary(path, needed=NEEDED):
             if "words_below" in needed and re.fullmatch(
                     r"_RNvNtCs[0-9A-Za-z]+_5shape4port11words_below", name):
                 name="words_below"
+            for handler in ("panic_bounds_check", "panic"):
+                if handler in needed and re.fullmatch(
+                        rf"_RNvNtCs[0-9A-Za-z]+_4core9panicking{len(handler)}{handler}", name):
+                    name = handler
             if name not in needed or inf&15!=2 or not 0<section<len(sh):
                 continue
             candidates=[s for s in ph if s[0]==1 and s[6]&1 and s[2]<=pc<pc+size<=s[2]+s[4]]
@@ -55,9 +59,11 @@ def binary(path, needed=NEEDED):
         raise ValueError("missing analysis symbols")
     return data,names
 
-def run_c3(qemu,path,trace=None):
+def run_c3(qemu,path,trace=None,intervals=None):
     argv=[qemu,"-M","esp32c3","-nographic","-nic","none",
           "-device",f"loader,file={path.resolve()},cpu-num=0"]
+    if intervals is not None:
+        argv+=["-accel","tcg,one-insn-per-tb=on","-dfilter",intervals]
     if trace is not None:
         argv+=["-d","cpu,exec,nochain","-D",str(trace.resolve())]
     data=bytearray()

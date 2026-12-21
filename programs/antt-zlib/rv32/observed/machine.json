@@ -1,0 +1,25 @@
+{
+  "scope": "recorded mark_heads state with cursor 11 through arrival at linked WFI",
+  "source_files": 35,
+  "loaded_sha256": "17ed370f9fba44f056809d6e3a43471d2270f51e6b03d3a68fb5c883454c9976",
+  "proofs": [
+    "failure",
+    "changed_cursor",
+    "changed_branch",
+    "changed_letter",
+    "changed_final_register"
+  ],
+  "transitions": 321,
+  "distinct_pcs": 133,
+  "register_observations": 10304,
+  "uart_stores": 35,
+  "failure_output": "OOM 0000000c 00040000 00014000\nEND\n",
+  "sha256": {
+    "sources.json": "847ae5f0faa064eb0d23311be4a787b22a28060c5f289c4d8d1cc3245e171d90",
+    "codec.rs": "6f09674d366b9a94256ce63729edbac1a618b36d963e41c7a6e74306cab1274f",
+    "firmware.elf": "aa0e557b207ee7eca96a8812692eba670c64d8c4c0c1ca2403b739474c703141",
+    "Failure.lean": "0a10a50139588211e288d8f9d31566b4b8e5e871b7366f0439b4b416fbc8c1e2",
+    "audit.txt": "693ee119894f82632da24071ba4e08f392ad57903a6f53d5943d3d8a91309555",
+    "uart.txt": "b27dcc1ad421f391d51b7b4dac40ee6e81d9586f50d103cdcfea34a33c78c1ca"
+  }
+}

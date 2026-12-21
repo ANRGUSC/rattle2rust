@@ -1,0 +1,44 @@
+{
+  "arena_bytes": 8388608,
+  "checkpoints": null,
+  "compared_all_stream_digests": true,
+  "compiler": "rustc 1.97.0 (2d8144b78 2026-07-07)",
+  "files": 35,
+  "input_lengths": [
+    0,
+    1,
+    5,
+    256,
+    32768
+  ],
+  "largest_successful_bump": 3192352,
+  "levels": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "machine": "virt",
+  "qemu": "QEMU emulator version 9.0.0 (esp_develop_9.0.0_20240606)",
+  "round_trips": 55,
+  "scope": "source projection and QEMU execution only",
+  "sha256": {
+    "codec.rs": "6f09674d366b9a94256ce63729edbac1a618b36d963e41c7a6e74306cab1274f",
+    "compat.rs": "20028ccda6dd1468f3132007179683b68505d06232a4ed3902f72c3fb0b625b1",
+    "config.rs": "ed563e2ed1e52e7b8a3114d842ef7076c1292655a84c1a3117b84a30cdbfee14",
+    "firmware.elf": "6b57c11650a63484403324f33bb6b06d4fa3b2d25bca0d57ecfc57ec3b11d2d3",
+    "firmware.rs": "9a390486faeb1b6f39d03654ad69479203987325c30c338368c3d4b7689b8a7e",
+    "layout.ld": "b0af76a3c9426b870f38a480792d863a62bd206aefa3834cc0ec9027584d3cb6",
+    "repeating.bin": "e11360251d1173650cdcd20f111d8f1ca2e412f572e8b36a4dc067121c1799b8",
+    "sources.json": "847ae5f0faa064eb0d23311be4a787b22a28060c5f289c4d8d1cc3245e171d90",
+    "uart.txt": "e069a8c6ce93953880684962242a2bb4e67699f399bf7c76c63a49cefbd35088"
+  },
+  "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56"
+}

@@ -4,6 +4,17 @@ on:
     paths:
       - '.github/workflows/antt-c3.yml'
       - 'programs/antt-c3-*/**'
+      - 'programs/antt-sensor/**'
+      - 'programs/rtos/**'
+      - 'programs/holdout/**'
+      - 'programs/antt-zlib/rv32/**'
+      - 'programs/pulses/**'
+      - 'programs/ssa/Retry*.lean'
+      - 'programs/ssa/replay-retry.sh'
+      - 'programs/campaign.py'
+      - 'programs/LEDGER.md'
+      - 'espbench/programs.json'
+      - 'programs/frozen.json'
       - 'r2r/**'
       - 'pyproject.toml'
   workflow_dispatch:
@@ -27,12 +38,30 @@ jobs:
           echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Test the blinded holdout protocol on synthetic candidates
+        run: python3 -B programs/holdout/test_holdout.py
+      - name: Audit all 200 frozen sketch identities and comparison results
+        run: python3 -B programs/campaign.py "$RUNNER_TEMP/ledger.json"
       - name: Build pinned inputs and run both C3 studies
         env:
+          C3_PROBE: '1'
           C3_EXAMPLE: '1'
           PILOT_DEPS: ${{ runner.temp }}/c3-tools
           TMPDIR: ${{ runner.temp }}/c3-runs
-        run: bash programs/antt-c3-caller/bootstrap-linux.sh
+          RMT_SOURCE: ${{ runner.temp }}/RMT_EndOfTransmissionState.ino
+        run: |
+          curl -fsSL --retry 3 -o "$RMT_SOURCE" https://raw.githubusercontent.com/espressif/arduino-esp32/ac961f671abd5ae1da0a15fd4bee71ed807c2cf3/libraries/ESP32/examples/RMT/RMT_EndOfTransmissionState/RMT_EndOfTransmissionState.ino
+          bash programs/antt-c3-caller/bootstrap-linux.sh
+      - name: Replay both firmware proofs from the archived inputs
+        env:
+          ELAN_TOOLCHAIN: leanprover/lean4:v4.37.1
+        run: python3 -B programs/antt-sensor/offline.py "$RUNNER_TEMP"/c3-runs/weighted-c3-*
+      - name: Verify the queue under arbitrary schedules and fair rounds
+        env:
+          ELAN_TOOLCHAIN: leanprover/lean4:v4.37.1
+        run: |
+          bash programs/rtos/replay.sh
+          bash programs/ssa/replay-retry.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -46,3 +75,32 @@ jobs:
             ${{ runner.temp }}/c3-runs/weighted-c3-*/*.lean
             ${{ runner.temp }}/c3-runs/weighted-c3-*/*.trace
             ${{ runner.temp }}/c3-runs/weighted-c3-*/*.uart
+            ${{ runner.temp }}/c3-runs/qemu-probe.json
+            ${{ runner.temp }}/c3-runs/weighted-c3-*/firmware.elf
+            ${{ runner.temp }}/c3-runs/weighted-c3-*/lost-left.elf
+            ${{ runner.temp }}/c3-runs/weighted-c3-*/kernel.rs
+            ${{ runner.temp }}/c3-runs/weighted-c3-*/relocated/firmware.elf
+            ${{ runner.temp }}/c3-runs/weighted-c3-*/relocated/lost-left.elf
+            ${{ runner.temp }}/c3-runs/weighted-c3-*/relocated/kernel.rs
+            ${{ runner.temp }}/c3-runs/weighted-c3-*/relocated/*.lean
+            ${{ runner.temp }}/c3-runs/weighted-c3-*/relocated/*.audit
+            ${{ runner.temp }}/c3-runs/weighted-c3-*/relocated/*.json
+            ${{ runner.temp }}/c3-runs/weighted-c3-*/relocated/*.trace
+            ${{ runner.temp }}/c3-runs/weighted-c3-*/relocated/*.uart
+            ${{ runner.temp }}/ledger.json
+            ${{ runner.temp }}/c3-runs/rattle-antt-c3.*/CallImage.lean
+            ${{ runner.temp }}/c3-runs/rattle-antt-c3.*/CallCases.lean
+            ${{ runner.temp }}/c3-runs/weighted-c3-*/Imports.antt
+            ${{ runner.temp }}/c3-runs/uart-paced/*.audit
+            ${{ runner.temp }}/c3-runs/uart-paced/*.lean
+            ${{ runner.temp }}/c3-runs/uart-paced/*.json
+            ${{ runner.temp }}/c3-runs/uart-paced/*.uart
+            ${{ runner.temp }}/c3-runs/uart-paced/paced.elf
+            ${{ runner.temp }}/c3-runs/eot/eot.json
+            ${{ runner.temp }}/c3-runs/eot/*.audit
+            ${{ runner.temp }}/c3-runs/zlib-*/*.json
+            ${{ runner.temp }}/c3-runs/zlib-*/uart.txt
+            ${{ runner.temp }}/c3-runs/zlib-*/firmware.elf
+            ${{ runner.temp }}/c3-runs/zlib-c3/registers.log
+            ${{ runner.temp }}/c3-runs/zlib-failure/Failure.lean
+            ${{ runner.temp }}/c3-runs/zlib-failure/audit.txt

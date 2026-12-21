@@ -1,0 +1,32 @@
+name: Original sensor contracts
+on:
+  push:
+    branches: [main, campaign/source-to-c3]
+    paths: ['.github/workflows/sensor-source.yml', 'programs/antt-sensor/src/**', 'programs/antt-sensor/proofs/**', 'programs/antt-sensor/BUILD.bazel', 'programs/antt-sensor/prove.sh', 'programs/antt-sensor/producer.py']
+  workflow_dispatch:
+concurrency:
+  group: sensor-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  prove:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: CS21B043/setup-rattle@243b80176b64ddf5616130a495b682075519e625
+        with:
+          cache-proofs: 'false'
+          swap-gb: '8'
+      - name: Check both functions in the original Rattle compiler
+        env:
+          SENSOR_OUT: ${{ runner.temp }}/sensor
+        run: bash programs/antt-sensor/prove.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-sensor
+          path: ${{ runner.temp }}/sensor

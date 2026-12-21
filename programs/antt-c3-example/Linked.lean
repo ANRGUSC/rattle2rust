@@ -8,13 +8,13 @@ set_option maxHeartbeats 4000000
 -- The certificate only reads aligned words in this table. All other
 -- addresses return zero in this particular total memory instance.
 def memory (p : Word) : Word :=
-  let delta := (p - 0x40380184).toNat
+  let delta := (p - sampleStart).toNat
   if delta % 4 ≠ 0 then 0 else
     linkedWords[delta / 4]?.getD 0
 
 
-theorem buffer_layout : layout memory 0x4038018c 0x4038021c fixture := by
-  simp [fixture, layout, sample, memory, linkedWords]
+theorem buffer_layout : layout memory ticksStart ticksLimit fixture := by
+  simp [fixture, layout, sample, memory, linkedWords, sampleStart, ticksStart, ticksLimit, bufferAddress]
 
 theorem exact_uart :
     (BitVec.ofNat 32 (0xfffffffa + (fixture.map contribution).sum),

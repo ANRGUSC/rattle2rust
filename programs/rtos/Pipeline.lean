@@ -123,8 +123,7 @@ theorem stalled (input : Bytes) (h : input.length % 256 = 0) (xs : List Action) 
 
 theorem boundedIdle (cap n : Nat) (pos : 0 < cap) (small : cap < 256) :
     width cap n = 0 ↔ n = 0 := by
-  simp [width, Nat.ne_of_gt pos, Nat.mod_eq_of_lt (show min cap n < 256 by omega)]
-  omega
+  simp [width, Nat.ne_of_gt pos, Nat.mod_eq_of_lt (show min cap n < 256 by omega)] <;> omega
 
 #print axioms allSchedules
 #print axioms exactRemainder

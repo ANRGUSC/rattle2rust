@@ -5,6 +5,18 @@ import LoopImage
     absolute addresses. The arithmetic leaf bodies come from Machine.lean. -/
 namespace Weighted.Loop
 
+-- All absolute addresses are supplied by the loaded ELF. Instruction
+-- offsets in this proof are relative to the firmware_main symbol.
+def pcAt (offset : Nat) : Nat := mainStart + offset
+def linkAt (offset : Nat) : Word := BitVec.ofNat 32 (pcAt offset)
+def sampleStart : Word := BitVec.ofNat 32 bufferAddress
+def ticksStart : Word := sampleStart + 8
+def ticksLimit : Word := sampleStart + 152
+def sampleHigh : Word := BitVec.ofNat 32 (bufferAddress / 4096 * 4096)
+def sampleLow : Word := BitVec.ofNat 32 (bufferAddress % 4096)
+def weightDisp : Int := Int.ofNat (weightEntry - pcAt 0x66)
+def advanceDisp : Int := Int.ofNat (advanceEntry - pcAt 0x72)
+
 abbrev Memory := Word → Word
 
 inductive Inst
@@ -22,8 +34,8 @@ def sx (x width : Nat) : Int :=
   if x < (1 <<< (width-1) : Nat) then x else (x : Int) - (1 <<< width : Nat)
 
 def fetch (pc : Nat) : Option (Nat × Inst) := do
-  guard (pc ≥ 0x40380012)
-  let offset := pc - 0x40380012
+  guard (pc ≥ mainStart)
+  let offset := pc - mainStart
   let x ← mainCode[offset]?
   let y ← mainCode[offset+1]?
   let h := x + 256*y
@@ -70,10 +82,10 @@ def jumpTo (addr : Word) (off : Int) := ((addOffset addr off) &&& 0xfffffffe).to
 -- The two validated leaves execute as a single transition each. Both
 -- transfer control to the PC returned by the decoder, not a fixed label.
 def step (m : Memory) (pc : Nat) (r : Registers) : Option (Nat × Registers) := do
-  if pc == 0x4038017c then
+  if pc == weightEntry then
     let (dest, result) ← call weightCode r
     return (dest.toNat, result)
-  if pc == 0x40380178 then
+  if pc == advanceEntry then
     let (dest, result) ← call advanceCode r
     return (dest.toNat, result)
   let (size, i) ← fetch pc
@@ -98,70 +110,75 @@ set_option maxRecDepth 4096
 set_option maxHeartbeats 1200000
 variable (m : Memory) (r : Registers)
 
-@[local simp] private theorem at2c : step m 0x4038002c r =
-    some (0x40380030, put r 10 0x40380000) := by rfl
-@[local simp] private theorem at30 : step m 0x40380030 r =
-    some (0x40380034, put r 10 (r 10 + 388)) := by rfl
-@[local simp] private theorem at34 : step m 0x40380034 r =
-    some (0x40380036, put r 8 (addOffset 0 (-6))) := by rfl
-@[local simp] private theorem at36 : step m 0x40380036 r =
-    some (0x4038003a, put r 25 0x60000000) := by rfl
-@[local simp] private theorem at3a : step m 0x4038003a r =
-    some (0x4038003e, put r 18 83) := by rfl
-@[local simp] private theorem at3e : step m 0x4038003e r =
-    some (0x40380042, put r 19 85) := by rfl
-@[local simp] private theorem at42 : step m 0x40380042 r =
-    some (0x40380046, put r 20 77) := by rfl
-@[local simp] private theorem at46 : step m 0x40380046 r =
-    some (0x4038004a, put r 21 32) := by rfl
-@[local simp] private theorem at4a : step m 0x4038004a r =
-    some (0x4038004c, put r 22 5) := by rfl
-@[local simp] private theorem at4c : step m 0x4038004c r =
-    some (0x4038004e, put r 23 10) := by rfl
-@[local simp] private theorem at4e : step m 0x4038004e r =
-    some (0x40380052, put r 24 160) := by rfl
-@[local simp] private theorem at52 : step m 0x40380052 r =
-    some (0x40380056, put r 9 (r 10 + 8)) := by rfl
-@[local simp] private theorem at56 : step m 0x40380056 r =
-    some (0x4038005a, put r 26 (r 10 + 152)) := by rfl
-@[local simp] private theorem at5a : step m 0x4038005a r =
-    some (0x4038006e, r) := by rfl
-@[local simp] private theorem at6a : step m 0x4038006a r =
-    some ((if r 9 == r 26 then 0x40380158 else 0x4038006e), r) := by rfl
-@[local simp] private theorem at6e : step m 0x4038006e r =
-    some (0x40380072, put r 10 (m (r 9 + 0xfffffff8))) := by rfl
-@[local simp] private theorem at72 : step m 0x40380072 r =
-    some (0x40380076, put r 11 (m (r 9 + 0xfffffffc))) := by rfl
-@[local simp] private theorem at76 : step m 0x40380076 r =
-    some (0x40380078, put r 12 (m (r 9 + 0))) := by rfl
-@[local simp] private theorem at78 : step m 0x40380078 r =
-    some (0x4038007c, put r 1 0x40380078) := by rfl
-@[local simp] private theorem at7c : step m 0x4038007c r =
-    some (jumpTo (r 1) 260, put r 1 0x40380080) := by rfl
-@[local simp] private theorem at80 : step m 0x40380080 r =
-    some (0x40380082, put r 11 (r 10)) := by rfl
-@[local simp] private theorem at82 : step m 0x40380082 r =
-    some (0x40380084, put r 10 (r 8)) := by rfl
-@[local simp] private theorem at84 : step m 0x40380084 r =
-    some (0x40380088, put r 1 0x40380084) := by rfl
-@[local simp] private theorem at88 : step m 0x40380088 r =
-    some (jumpTo (r 1) 244, put r 1 0x4038008c) := by rfl
-@[local simp] private theorem at8c : step m 0x4038008c r =
-    some (0x4038008e, put r 8 (r 10)) := by rfl
+@[local simp] private theorem at1a : step m (pcAt 0x1a) r =
+    some (pcAt 0x1e, put r 10 sampleHigh) := by rfl
+@[local simp] private theorem at1e : step m (pcAt 0x1e) r =
+    some (pcAt 0x22, put r 10 (r 10 + sampleLow)) := by rfl
+@[local simp] private theorem at22 : step m (pcAt 0x22) r =
+    some (pcAt 0x24, put r 8 (addOffset 0 (-6))) := by rfl
+@[local simp] private theorem at24 : step m (pcAt 0x24) r =
+    some (pcAt 0x28, put r 25 0x60000000) := by rfl
+@[local simp] private theorem at28 : step m (pcAt 0x28) r =
+    some (pcAt 0x2c, put r 18 83) := by rfl
+@[local simp] private theorem at2c : step m (pcAt 0x2c) r =
+    some (pcAt 0x30, put r 19 85) := by rfl
+@[local simp] private theorem at30 : step m (pcAt 0x30) r =
+    some (pcAt 0x34, put r 20 77) := by rfl
+@[local simp] private theorem at34 : step m (pcAt 0x34) r =
+    some (pcAt 0x38, put r 21 32) := by rfl
+@[local simp] private theorem at38 : step m (pcAt 0x38) r =
+    some (pcAt 0x3a, put r 22 5) := by rfl
+@[local simp] private theorem at3a : step m (pcAt 0x3a) r =
+    some (pcAt 0x3c, put r 23 10) := by rfl
+@[local simp] private theorem at3c : step m (pcAt 0x3c) r =
+    some (pcAt 0x40, put r 24 160) := by rfl
+@[local simp] private theorem at40 : step m (pcAt 0x40) r =
+    some (pcAt 0x44, put r 9 (r 10 + 8)) := by rfl
+@[local simp] private theorem at44 : step m (pcAt 0x44) r =
+    some (pcAt 0x48, put r 26 (r 10 + 152)) := by rfl
+@[local simp] private theorem at48 : step m (pcAt 0x48) r =
+    some (pcAt 0x5c, r) := by rfl
+@[local simp] private theorem at58 : step m (pcAt 0x58) r =
+    some ((if r 9 == r 26 then pcAt 0x146 else pcAt 0x5c), r) := by rfl
+@[local simp] private theorem at5c : step m (pcAt 0x5c) r =
+    some (pcAt 0x60, put r 10 (m (r 9 + 0xfffffff8))) := by rfl
+@[local simp] private theorem at60 : step m (pcAt 0x60) r =
+    some (pcAt 0x64, put r 11 (m (r 9 + 0xfffffffc))) := by rfl
+@[local simp] private theorem at64 : step m (pcAt 0x64) r =
+    some (pcAt 0x66, put r 12 (m (r 9 + 0))) := by rfl
+@[local simp] private theorem at66 : step m (pcAt 0x66) r =
+    some (pcAt 0x6a, put r 1 (linkAt 0x66)) := by rfl
+@[local simp] private theorem at6a : step m (pcAt 0x6a) r =
+    some (jumpTo (r 1) weightDisp, put r 1 (linkAt 0x6e)) := by rfl
+@[local simp] private theorem at6e : step m (pcAt 0x6e) r =
+    some (pcAt 0x70, put r 11 (r 10)) := by rfl
+@[local simp] private theorem at70 : step m (pcAt 0x70) r =
+    some (pcAt 0x72, put r 10 (r 8)) := by rfl
+@[local simp] private theorem at72 : step m (pcAt 0x72) r =
+    some (pcAt 0x76, put r 1 (linkAt 0x72)) := by rfl
+@[local simp] private theorem at76 : step m (pcAt 0x76) r =
+    some (jumpTo (r 1) advanceDisp, put r 1 (linkAt 0x7a)) := by rfl
+@[local simp] private theorem at7a : step m (pcAt 0x7a) r =
+    some (pcAt 0x7c, put r 8 (r 10)) := by rfl
 
-@[local simp] private theorem atWeight : step m 0x4038017c r =
+@[local simp] private theorem atWeight : step m weightEntry r =
     some ((r 1 &&& 0xfffffffe).toNat,
       put (put r 10 (r 10 + r 11)) 10 ((r 10 + r 11) * r 12)) := by
   rw [step]
   simp [(execute r).1]
 
-@[local simp] private theorem atAdvance : step m 0x40380178 r =
+@[local simp] private theorem atAdvance : step m advanceEntry r =
     some ((r 1 &&& 0xfffffffe).toNat, put r 10 (r 10 + r 11)) := by
   rw [step]
-  simp [(execute r).2]
+  simp [(execute r).2, show advanceEntry ≠ weightEntry by decide]
 
-@[local simp] private theorem weightTarget : jumpTo 0x40380078#32 260 = 0x4038017c := by decide
-@[local simp] private theorem advanceTarget : jumpTo 0x40380084#32 244 = 0x40380178 := by decide
+@[local simp] private theorem weightTarget : jumpTo (linkAt 0x66) weightDisp = weightEntry := by decide
+@[local simp] private theorem advanceTarget : jumpTo (linkAt 0x72) advanceDisp = advanceEntry := by decide
+
+@[local simp] private theorem weightReturn :
+    (linkAt 0x6e).toNat &&& 0xfffffffe = pcAt 0x6e := by decide
+@[local simp] private theorem advanceReturn :
+    (linkAt 0x7a).toNat &&& 0xfffffffe = pcAt 0x7a := by decide
 
 def sample (mem : Memory) (ptr : Word) : Reading :=
   ⟨mem (ptr + 0xfffffff8), mem (ptr + 0xfffffffc), mem ptr⟩
@@ -172,23 +189,23 @@ def stable (a b : Registers) : Prop :=
   b 22 = a 22 ∧ b 23 = a 23 ∧ b 24 = a 24
 
 theorem head (mem : Memory) (start : Registers) :
-    ∃ s, walk mem 12 0x4038006e start = some (0x4038008e, s) ∧
+    ∃ s, walk mem 12 (pcAt 0x5c) start = some (pcAt 0x7c, s) ∧
       stable start s ∧ s 10 = s 8 ∧
       accumulate (start 8) (sample mem (start 9)) start = some (s 8) := by
   rw [matches_parsed]
   simp [walk, put, stable, sample, advance, weighted]
 
 theorem control (mem : Memory) (start : Registers) :
-    step mem 0x4038006a start =
-      some ((if start 9 = start 26 then 0x40380158 else 0x4038006e), start) := by
+    step mem (pcAt 0x58) start =
+      some ((if start 9 = start 26 then pcAt 0x146 else pcAt 0x5c), start) := by
   simp
 
 theorem setup (mem : Memory) (start : Registers) :
-    ∃ s, walk mem 14 0x4038002c start = some (0x4038006e, s) ∧
-      s 9 = 0x4038018c ∧ s 26 = 0x4038021c ∧ s 8 = 0xfffffffa ∧ s 25 = 0x60000000 ∧
+    ∃ s, walk mem 14 (pcAt 0x1a) start = some (pcAt 0x5c, s) ∧
+      s 9 = ticksStart ∧ s 26 = ticksLimit ∧ s 8 = 0xfffffffa ∧ s 25 = 0x60000000 ∧
       s 18 = 83 ∧ s 19 = 85 ∧ s 20 = 77 ∧ s 21 = 32 ∧
       s 22 = 5 ∧ s 23 = 10 ∧ s 24 = 160 := by
-  simp [walk, put, addOffset]
+  simp [walk, put, addOffset] <;> decide
 
 #print axioms head
 #print axioms control

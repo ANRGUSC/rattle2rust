@@ -1,0 +1,31 @@
+{
+  "schema": "rattle2rust.applications/1",
+  "archive": "c133e481ad3002702c8e3da4b24383866bf99efbe8d5ebfdccad37458a816118",
+  "upstream": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "producer_proof_objects": 74,
+  "verdict": "d314e9e5df3de5b973542dffb9d7bff79dec6f59a4e9ab4281ebce2a106ec1c1",
+  "compiler_rerun": false,
+  "zlib": {
+    "shared_inputs": [
+      "examples/zlib/round_trip/src/main.rt",
+      "examples/zlib/zip/src/lib.rt"
+    ],
+    "loaded": "17ed370f9fba44f056809d6e3a43471d2270f51e6b03d3a68fb5c883454c9976",
+    "steps": 321,
+    "proofs": [
+      "failure",
+      "changed_cursor",
+      "changed_branch",
+      "changed_letter",
+      "changed_final_register"
+    ]
+  },
+  "bluetooth": {
+    "model": "4ad4b4112b8c0e5e316e89ebb42cc998923fdd54e5ced50d79291c2e1125d814",
+    "paired_texts": true,
+    "native_evaluation": true,
+    "scope": "Both setup waits under modeled service replies"
+  },
+  "physical": false,
+  "whole_codec_refinement": false
+}

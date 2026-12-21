@@ -1,0 +1,194 @@
+{
+  "scope": "unproved binary filter interoperability",
+  "revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "compiler_sha256": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+  "zlib": "1.4",
+  "compress_sha256": "a292e7d657aa6a73afbf8d536f213f582dad13f27c8da702b9f6bf9c63f5eabd",
+  "decompress_sha256": "939e533e531147e6411948185b108694fbf4a4d918195b5ef1e0ac380f5a1c33",
+  "rattle_round_trips": 110,
+  "independent_decodes": 110,
+  "independent_encodes": 100,
+  "invalid_streams": 220,
+  "cases": [
+    {
+      "bytes": 0,
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "encoded_sizes": [
+        11,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "streams_sha256": "36d2dd799e986ed089ecf65f200c0929b54278ecf6710046b84ae330c71f0bb2"
+    },
+    {
+      "bytes": 1,
+      "input_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "encoded_sizes": [
+        12,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "streams_sha256": "6b4ddb0a4b6a26dce4d6c2c735b76a229b5eacd39b3961e797eb2c0636f9d327"
+    },
+    {
+      "bytes": 5,
+      "input_sha256": "dfeccc109ae06d2333fae79d0a51fc81d8516ddf3f0d73ba9d4aed6bbb6af89b",
+      "encoded_sizes": [
+        16,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13
+      ],
+      "streams_sha256": "977dc910ef1908228e37cb6c85e4e66a89e5a9e5ed166d7f89de1291f542281a"
+    },
+    {
+      "bytes": 256,
+      "input_sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880",
+      "encoded_sizes": [
+        267,
+        267,
+        267,
+        267,
+        267,
+        267,
+        267,
+        267,
+        267,
+        267,
+        267
+      ],
+      "streams_sha256": "52405caf0e01b0a4e632e4d84f3362815e3e6870a859afc043d3d06f6db4e89d"
+    },
+    {
+      "bytes": 32768,
+      "input_sha256": "e11360251d1173650cdcd20f111d8f1ca2e412f572e8b36a4dc067121c1799b8",
+      "encoded_sizes": [
+        32779,
+        600,
+        464,
+        464,
+        464,
+        464,
+        464,
+        464,
+        464,
+        464,
+        464
+      ],
+      "streams_sha256": "839cdbcaed3909e6d90e2a71993f532f948ba9fcbec56e0564d6fe753a1f0688"
+    },
+    {
+      "bytes": 65534,
+      "input_sha256": "51a25afc0d95ad0976962087b95073ff571e494cf8c1ea80c963583804ac4a84",
+      "encoded_sizes": [
+        65545,
+        307,
+        276,
+        276,
+        276,
+        85,
+        85,
+        85,
+        85,
+        85,
+        85
+      ],
+      "streams_sha256": "1a44fc88e694803b0af260ff06e248075860c347705f0ee13fc16bb290ad2684"
+    },
+    {
+      "bytes": 65535,
+      "input_sha256": "9f797b60edaf440d5831da53c35f4d4847a2f55adc64cfe887a7bcfcd9eca495",
+      "encoded_sizes": [
+        65546,
+        307,
+        276,
+        276,
+        276,
+        85,
+        85,
+        85,
+        85,
+        85,
+        85
+      ],
+      "streams_sha256": "b65e5ab9d811051cfe3300ff3fe80577641f3a28380b46b5b23c2d4e0d17e957"
+    },
+    {
+      "bytes": 65536,
+      "input_sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+      "encoded_sizes": [
+        65552,
+        309,
+        277,
+        277,
+        277,
+        86,
+        86,
+        86,
+        86,
+        86,
+        86
+      ],
+      "streams_sha256": "879af96aec2383cafb269e84b229b93d4445bddbfc8963831c1e1b6335bd7621"
+    },
+    {
+      "bytes": 131071,
+      "input_sha256": "7d6d0bf52ce759862d4f62e20d038e0fca09df26dfb34ce2067efa0dc53558f0",
+      "encoded_sizes": [
+        131092,
+        596,
+        532,
+        532,
+        532,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150
+      ],
+      "streams_sha256": "75eebfc62cc2445c9bbcfef0baf21f0e623cd5810db0ddac76a78ed0a5ec659a"
+    },
+    {
+      "bytes": 65537,
+      "input_sha256": "f95e3ddeb4d4618ce0aef7a762eee680c042dab7db195fb5aba96f655cdb9880",
+      "encoded_sizes": [
+        65553,
+        65553,
+        65553,
+        65553,
+        65553,
+        65553,
+        65553,
+        65553,
+        65553,
+        65553,
+        65553
+      ],
+      "streams_sha256": "87b264adaaae4580b839c27dbedcfd06db171f21bb4d9a18fc4c3e6d4557c2d2"
+    }
+  ]
+}

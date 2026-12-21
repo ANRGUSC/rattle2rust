@@ -1,0 +1,17 @@
+{
+  "original": {
+    "source": "866f8342f04d23b17fcc88432730322cf40cf8a208bca2f59749941cfe4bcd35",
+    "mir": "19b9ef306ba0a2790eec9383372aa5ca07fc3af43878a461d81cd9aa05500b69",
+    "outcome": "returned 0"
+  },
+  "inverted_comparison": {
+    "source": "cfebe6fe071ede6688e893e957493df3a37e551ef8167b965805f19f4ec5fd9b",
+    "mir": "867ca481ca12b51839b0f89d86c0410e293044f7f6f00c91115179b31273ca06",
+    "outcome": "returned 1"
+  },
+  "stronger_precondition": {
+    "source": "d1cb1e217cc671d93dfdaa52159ef55b48328f37136e692e2a3c6288e8608721",
+    "mir": "19b9ef306ba0a2790eec9383372aa5ca07fc3af43878a461d81cd9aa05500b69",
+    "outcome": "returned 0"
+  }
+}

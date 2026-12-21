@@ -113,29 +113,82 @@ def recurring (m : Model) (p : Option (Pair State)) : Bool :=
       | some (b,v) =>
         a.code == 25 && b.code == 26 && b.x == 2 && b.y % mod32 == 10000 && decide (v = w)
 
+-- The entire machine pair repeats. Consequently every future response
+-- sequence, including the first successful connection, starts in the
+-- identical state regardless of the number of prior failed queries.
+theorem periodic (m : Model) (base : Nat)
+    (h : recurring m (offline m base) = true) (n : Nat) :
+    offline m (base+2*n) = offline m base := by
+  have twice : offline m (base+2) = offline m base := by
+    simp only [offline]
+    cases hs : offline m base with
+    | none => rfl
+    | some p =>
+      rw [hs] at h
+      unfold recurring at h
+      cases hu : zero m p with
+      | none => simp [hu] at h
+      | some u =>
+        cases hv : zero m u.2 with
+        | none => simp [hu,hv] at h
+        | some v =>
+          simp [hu,hv] at h
+          simp [hu,hv,h]
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Nat.mul_succ, ← Nat.add_assoc]
+    simp only [offline] at twice ⊢
+    rw [ih]
+    exact twice
+
 theorem repeat_cycle (m : Model) (base : Nat)
     (h : recurring m (offline m base) = true) (n : Nat) :
     recurring m (offline m (base+2*n)) = true := by
-  induction n with
-  | zero => simpa using h
-  | succ n ih =>
-    rw [Nat.mul_succ, ← Nat.add_assoc]
-    have twice : offline m (base+2*n+2) = offline m (base+2*n) := by
-      simp only [offline]
-      cases hs : offline m (base+2*n) with
-      | none => rfl
-      | some p =>
-        rw [hs] at ih
-        unfold recurring at ih
-        cases hu : zero m p with
-        | none => simp [hu] at ih
-        | some u =>
-          cases hv : zero m u.2 with
-          | none => simp [hu,hv] at ih
-          | some v =>
-            simp [hu,hv] at ih
-            simp [hu,hv,ih]
-    rw [twice]
-    exact ih
+  rw [periodic m base h n]
+  exact h
 
+-- Require both RV32 executions to present the same request and allow the
+-- selected reply. A terminal cut (code 0) cannot be answered as a service.
+def answer (m : Model) (p : Pair State) (v : Nat) : Option (Request × Pair State) := do
+  let a ← observe m false p.1
+  let b ← observe m true p.2
+  guard (a.request == b.request && a.request.code != 0 && a.request.replies.contains v)
+  return (a.request,(a.resume v,b.resume v))
+
+def connect (m : Model) (p : Option (Pair State)) : Option (Pair State) := do
+  let (print,q) ← answer m (← p) 0
+  guard (print.code == 25)
+  let (query,t) ← answer m q 1
+  guard (query.code == 26 && query.x == 2 && query.y % mod32 == 10000)
+  return t
+
+-- A successful result contains every request after connection, followed by a
+-- simultaneous setup return. Early returns, unmatched calls and timeouts fail.
+def toReturn (m : Model) : List Nat → Pair State → Option (List Request)
+  | [], p => do
+    let a ← observe m false p.1
+    let b ← observe m true p.2
+    guard (a.request == b.request && a.request.code == 0)
+    return [a.request]
+  | v::vs, p => do
+    let (req,q) ← answer m p v
+    return req :: (← toReturn m vs q)
+
+def connectedTrace (m : Model) (base : Nat) (tail : List Nat) : Option (List Request) :=
+  connect m (offline m base) >>= toReturn m tail
+
+theorem late_connect (m : Model) (base : Nat)
+    (h : recurring m (offline m base) = true) (n : Nat) :
+    connect m (offline m (base+2*n)) = connect m (offline m base) := by
+  rw [periodic m base h n]
+
+theorem late_return (m : Model) (base : Nat)
+    (h : recurring m (offline m base) = true) (n : Nat) (tail : List Nat) :
+    connectedTrace m (base+2*n) tail = connectedTrace m base tail := by
+  unfold connectedTrace
+  rw [late_connect m base h n]
+
+#print axioms periodic
+#print axioms late_return
 end Retry

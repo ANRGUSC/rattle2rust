@@ -1,0 +1,52 @@
+# From two Rattle contracts to C3 stores
+
+The integrator combines two channels with a duration. It accumulates the
+weighted readings into a 32-bit word. Every input is a u32, including the
+starting total. A reading with a zero duration contributes zero. Each sum or
+product may wrap. The linked program prints the running totals and an END line.
+
+## Run
+
+Start in a clean Rattle2Rust checkout on Linux x86-64. Install the project in
+a venv, the host libraries in [the C3 workflow](../../.github/workflows/antt-c3.yml),
+rustup and elan. For the upstream proof stage also supply Bazelisk and a
+fresh disposable [upstream checkout](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56)
+with the pinned bootstrap compiler installed in `rattle/build/rattle`.
+The [source workflow](../../.github/workflows/sensor-source.yml) shows the setup.
+The build writes a new example into that checkout and refuses to overwrite it.
+
+```sh
+RATTLE_WORKSPACE=/path/to/upstream/rattle PILOT_DEPS="$(mktemp -d)" \
+  bash programs/antt-sensor/reproduce.sh
+```
+
+Both stages must succeed for this command to write combined.json. The two
+workflows also run independently. To reproduce just the machine study with
+pinned public inputs and no Bazel workspace, use a fresh output directory.
+
+```sh
+export PILOT_DEPS="$(mktemp -d)" TMPDIR="$(mktemp -d)"
+C3_PROBE=1 C3_EXAMPLE=1 bash programs/antt-c3-caller/bootstrap-linux.sh
+```
+
+The machine replay includes a separate UART backpressure experiment.
+All emulator results are software observations. See the
+[board instructions](../antt-c3-board/) for physical capture and its limits.
+
+## What to inspect
+
+| Evidence | Meaning |
+| --- | --- |
+| [Source](src/lib.rt), [tactic](proofs/Lib.antt), [producer](producer.py) | Verify two total functions in the pinned frontend. Record the original MIR calls and compare a changed operator, a stronger precondition and a changed postcondition. Only checked mode requires the Bazel proof objects. |
+| [Importer](sensor_contracts.py) | Accept only the two published equations and typed bodies. Remove clauses for the existing backend after extracting Nat predicates. Reject seven altered interfaces or bodies. |
+| [Arithmetic](../antt-c3-example/Stream.lean) and [seals](seals.py) | The original arithmetic replay retains 20 declarations and two refused symbols. A second AnTT2Lean revision verifies both permission equations against the same 22 declaration identities. The symbols are metadata. The translation retains explicit path interpretations. |
+| [Contract proof](Sensor.lean) | The two iff lemmas characterize all u32 results. The stream starts at any word. The empty stream writes nothing. Splitting at any index preserves the final total and every store. Exact natural arithmetic holds iff the unbounded total is below 2^32. |
+| [Loaded proof](../antt-c3-example/Loaded.lean) | The nonempty loop theorem assumes a valid array and initialized registers. The entry theorem uses the twelve linked readings, models stack writes, and reaches the first WFI with 160 ordered UART stores. Both placements must pass. |
+| [Receipt](receipt.py) | Recheck source and generated files, image bytes, the primary trace and named audits. A mathematically valid alternative proof bypassing a required contract lemma must fail dependency inspection. |
+| [Join](combine.py) | Bind the producer and firmware records to the same source, tactic and upstream revision. This checks two receipts. Rerun the build to re-establish their proofs. |
+
+The trusted boundary includes the pinned source importer, ABI, memory and
+instruction models. UART stores do not imply physical delivery. The firmware
+loop is a Rust harness. The whole-stream specification lives in Lean. No
+general equivalence theorem between the Rattle compiler's elaborated
+contract language and Lean, or between arbitrary Rust and RV32, is claimed.

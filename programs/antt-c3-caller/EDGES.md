@@ -32,6 +32,17 @@ The theorem assumes both callees return normally to their respective links, pres
 
 The second return value controls the branch to the tail call. Whenever execution reaches `is_pair`, `guarded_edge` identifies its index with `pick(row, low bit of words_below result)` and proves the input row was below capacity. The model executes `lower_row` from bytes. It abstracts the two intervening calls, including the body of `was_loaded_alone` whose later call window has its own separate theorem.
 
+## Why capacity alone cannot guarantee normal return
+
+[Calls.lean](Calls.lean) evaluates linked RV32 instructions from both callees with explicit stack stores and memory reads. Two Lean counterexamples reach Rust panic entries despite a row below 2²¹. They concern malformed inputs allowed by the caller window's arbitrary memory model. They do not claim these inputs satisfy the original Rattle invariants.
+
+| Entry | Input | First failure boundary |
+| --- | --- | --- |
+| `words_below` | Row 16 and `ninsts = 17` in the 16-slot firmware representation | 38 instructions reach `panic_bounds_check` at `0x40381a92` |
+| `was_loaded_alone` | The address argument points to a first word of `0xffffffff` | 25 instructions reach `panic` at `0x40381ace` |
+
+The checker locates the two panic symbols, checks the full callee bodies against their digests, and extracts little-endian instruction data directly from the ELF. It rejects a one-bit change at each callee entry. The panic theorems stop at the function entries. They make no assumption about the behavior of the handlers.
+
 ## Replay and scope
 
 Run [reproduce.sh](reproduce.sh) with the tools listed in the [pilot guide](README.md). To repeat just this check on the resulting image, run the following from this directory with Lean 4.37.1.

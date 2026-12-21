@@ -2,7 +2,7 @@ name: Original sensor contracts
 on:
   push:
     branches: [main, campaign/source-to-c3]
-    paths: ['.github/workflows/sensor-source.yml', 'programs/antt-sensor/src/**', 'programs/antt-sensor/proofs/**', 'programs/antt-sensor/BUILD.bazel', 'programs/antt-sensor/prove.sh']
+    paths: ['.github/workflows/sensor-source.yml', 'programs/antt-sensor/src/**', 'programs/antt-sensor/proofs/**', 'programs/antt-sensor/BUILD.bazel', 'programs/antt-sensor/prove.sh', 'programs/antt-sensor/producer.py']
   workflow_dispatch:
 concurrency:
   group: sensor-${{ github.ref }}

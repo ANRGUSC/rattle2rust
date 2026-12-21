@@ -26,7 +26,8 @@ GOALS = {
     "Boot": ["Loop.boot_bytes", "Loop.stack_region", "Loop.stack_layout", "Loop.boot_execution"],
     "Loaded": ["Loop.loaded_regions", "Loop.certified_boot", "Loop.reject_mutant"],
     "Sensor": ["Loop.weighted_iff", "Loop.advance_iff", "Loop.update_eq",
-               "Loop.specification_eq", "Loop.source_loop", "Loop.source_boot"],
+               "Loop.specification_eq", "Loop.empty_input", "Loop.split_input", "Loop.exact_input",
+               "Loop.source_loop", "Loop.source_boot"],
 }
 
 

@@ -5,6 +5,13 @@ on:
       - '.github/workflows/antt-c3.yml'
       - 'programs/antt-c3-*/**'
       - 'programs/antt-sensor/**'
+      - 'programs/rtos/**'
+      - 'programs/ssa/Retry*.lean'
+      - 'programs/ssa/replay-retry.sh'
+      - 'programs/campaign.py'
+      - 'programs/LEDGER.md'
+      - 'espbench/programs.json'
+      - 'programs/frozen.json'
       - 'r2r/**'
       - 'pyproject.toml'
   workflow_dispatch:
@@ -28,6 +35,8 @@ jobs:
           echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Audit all 200 frozen sketch identities and comparison results
+        run: python3 -B programs/campaign.py "$RUNNER_TEMP/ledger.json"
       - name: Build pinned inputs and run both C3 studies
         env:
           C3_PROBE: '1'
@@ -35,6 +44,12 @@ jobs:
           PILOT_DEPS: ${{ runner.temp }}/c3-tools
           TMPDIR: ${{ runner.temp }}/c3-runs
         run: bash programs/antt-c3-caller/bootstrap-linux.sh
+      - name: Verify the queue under arbitrary schedules and fair rounds
+        env:
+          ELAN_TOOLCHAIN: leanprover/lean4:v4.37.1
+        run: |
+          bash programs/rtos/replay.sh
+          bash programs/ssa/replay-retry.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -60,3 +75,12 @@ jobs:
             ${{ runner.temp }}/c3-runs/weighted-c3-*/relocated/*.json
             ${{ runner.temp }}/c3-runs/weighted-c3-*/relocated/*.trace
             ${{ runner.temp }}/c3-runs/weighted-c3-*/relocated/*.uart
+            ${{ runner.temp }}/ledger.json
+            ${{ runner.temp }}/c3-runs/rattle-antt-c3.*/CallImage.lean
+            ${{ runner.temp }}/c3-runs/rattle-antt-c3.*/CallCases.lean
+            ${{ runner.temp }}/c3-runs/weighted-c3-*/Imports.antt
+            ${{ runner.temp }}/c3-runs/uart-paced/*.audit
+            ${{ runner.temp }}/c3-runs/uart-paced/*.lean
+            ${{ runner.temp }}/c3-runs/uart-paced/*.json
+            ${{ runner.temp }}/c3-runs/uart-paced/*.uart
+            ${{ runner.temp }}/c3-runs/uart-paced/paced.elf

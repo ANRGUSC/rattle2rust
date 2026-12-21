@@ -53,6 +53,31 @@ theorem specification_eq (total : Nat) (ss : List Reading) :
   | cons s ss ih =>
     simp only [specification, update_eq, ih, expected, List.map_cons, List.sum_cons, regroup]
 
+theorem empty_input (t : Word) : specification t [] = (t, []) := rfl
+
+/-- Composition preserves every intermediate UART store, even if the join wraps. -/
+theorem split_input (t : Word) (xs ys : List Reading) :
+    specification t (xs ++ ys) =
+      let prefixRun := specification t xs
+      let suffixRun := specification prefixRun.1 ys
+      (suffixRun.1, prefixRun.2 ++ suffixRun.2) := by
+  induction xs generalizing t with
+  | nil => simp [specification]
+  | cons x xs ih =>
+    simp only [List.cons_append, specification, ih, List.append_assoc]
+
+theorem exact_input (t : Word) (ss : List Reading) :
+    (specification t ss).1.toNat = t.toNat + (ss.map contribution).sum ↔
+    t.toNat + (ss.map contribution).sum < 2^32 := by
+  have h := specification_eq t.toNat ss
+  simp only [BitVec.ofNat_toNat, BitVec.setWidth_eq] at h
+  rw [h, BitVec.toNat_ofNat]
+  exact ⟨fun eq => eq ▸ Nat.mod_lt _ (by decide : 0 < 2^32), Nat.mod_eq_of_lt⟩
+
+#print axioms empty_input
+#print axioms split_input
+#print axioms exact_input
+
 theorem source_loop (m : Memory) (ss : List Reading) (r : Registers)
     (ne : ss ≠ []) (ok : uartConstants r) (data : layout m (r 9) (r 26) ss) :
     executeLoop m ss.length r = some (specification (r 8) ss) := by

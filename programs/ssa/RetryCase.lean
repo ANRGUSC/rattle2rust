@@ -15,6 +15,16 @@ theorem forever_offline (n : Nat) :
     recurring radio (offline radio (12+2*n)) = true :=
   repeat_cycle radio 12 (by native_decide) n
 
+-- The equality includes rejected suffixes. A successful check at the first
+-- retry therefore witnesses the same complete setup trace for every delay.
+theorem after_retries (n : Nat) :
+    connect radio (offline radio (12+2*n)) = connect radio (offline radio 12) :=
+  late_connect radio 12 (forever_offline 0) n
+
+theorem later_connection (n : Nat) (tail : List Nat) :
+    connectedTrace radio (12+2*n) tail = connectedTrace radio 12 tail :=
+  late_return radio 12 (forever_offline 0) n tail
+
 -- Redirect an actual two-argument connected request to a two-argument
 -- println. Neither a change of arity nor a decoding fault is needed.
 def redirected : Model :=
@@ -28,5 +38,7 @@ theorem detected :
 
 #print axioms all_replies
 #print axioms forever_offline
+#print axioms after_retries
+#print axioms later_connection
 #print axioms detected
 end Retry

@@ -113,3 +113,7 @@ describes a default TX FIFO allocation of 128 bytes. Debugger pacing allows
 bytes to drain between steps. A passing capture establishes agreement under
 that pacing only. Free-running delivery, boot from flash, interrupts and
 live sensor inputs remain separate experiments.
+
+The [FIFO-aware experiment](paced/README.md) builds a separate image
+and exercises saturation and delayed drains in QEMU. The lab harness
+above accepts only the original ELF.

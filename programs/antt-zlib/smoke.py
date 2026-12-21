@@ -12,7 +12,7 @@ import tempfile
 from export import COMPILER, REVISION, TARGET, check_inputs, exercise, require, sha256
 
 
-def graph(root):
+def graph(root, program="round_trip"):
     """Read only the static Rattle declarations of the pinned lean-zip graph."""
     crates = {}
 
@@ -28,12 +28,13 @@ def graph(root):
         if name not in crates:
             deps = [add("library/core")] if attrs.get("uses_core", True) else []
             deps.extend(add(label.removeprefix("//")) for label in attrs.get("deps", []))
-            file = "main.rt" if name == "round_trip" else "lib.rt"
+            file = "main.rt" if rule.func.id == "rattle_binary" else "lib.rt"
             crates[name] = (folder + "/src/" + file, deps)
         return name
 
-    add(TARGET.removeprefix("//"))
-    require(len(crates) == 20 and "lean_inflate" in crates and "lean_deflate" in crates,
+    require(program in ("round_trip", "compress", "decompress"), "unexpected program")
+    add(TARGET.removeprefix("//").rsplit("/", 1)[0] + "/" + program)
+    require(len(crates) == (20 if program == "round_trip" else 21) and "lean_inflate" in crates and "lean_deflate" in crates,
             "unexpected crate closure")
     return crates
 

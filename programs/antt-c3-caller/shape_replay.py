@@ -44,6 +44,10 @@ def binary(path, needed=NEEDED):
             if "words_below" in needed and re.fullmatch(
                     r"_RNvNtCs[0-9A-Za-z]+_5shape4port11words_below", name):
                 name="words_below"
+            for handler in ("panic_bounds_check", "panic"):
+                if handler in needed and re.fullmatch(
+                        rf"_RNvNtCs[0-9A-Za-z]+_4core9panicking{len(handler)}{handler}", name):
+                    name = handler
             if name not in needed or inf&15!=2 or not 0<section<len(sh):
                 continue
             candidates=[s for s in ph if s[0]==1 and s[6]&1 and s[2]<=pc<pc+size<=s[2]+s[4]]

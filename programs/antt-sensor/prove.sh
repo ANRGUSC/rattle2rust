@@ -29,3 +29,5 @@ for suffix in contracts theorem typing; do
   cp -L "$src" "$out/"
 done
 (cd "$out" && sha256sum lib.rt Lib.antt BUILD.bazel sample_integrator.{contracts,theorem,typing} | tee SHA256SUMS)
+python3 -B "$here/producer.py" --workspace "$RATTLE_WORKSPACE" --out "$out/producer" --checked
+python3 -B "$here/producer.py" --verify "$out/producer" --checked

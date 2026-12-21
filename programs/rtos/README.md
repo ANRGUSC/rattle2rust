@@ -18,11 +18,23 @@ In the first extended run the emulator reported an interrupt watchdog reset with
 
 [Pipeline.lean](Pipeline.lean) proves byte conservation, FIFO order and the NUL-prefix relation across arbitrary finite interleavings of send, receive and print in a model with one producer, one consumer and a fixed initial input. With whole-backlog delivery the initial length divided by 256 is invariant. At idle the unread bytes are exactly the suffix after dropping the initial length modulo 256. A multiple of 256 stalls from the initial state under **every** modeled schedule.
 
-For any positive availability cap below 256, a productive action exists until the system drains. Every productive action decreases a natural-number rank. This gives a finite draining schedule. It gives no guarantee for an unfair scheduler that never takes a productive action.
+[Rounds.lean](Rounds.lean) proves a finite fairness bound. Each round may repeat actions and choose any order, provided it offers produce, receive and print at least once. After at most three rounds per initial byte, the queue and held slot are empty. For a delivery cap between 1 and 255 inclusive, the completed messages concatenate to the entire input. For whole-backlog delivery, they concatenate to exactly the initial length modulo 256 bytes and the rest is unread. Forever suspending the consumer can still prevent progress.
 
-[emit.py](emit.py) extracts the guard and payload limit from optimized RV32 LLVM for the original task under the [call interface](../finite/queue.cpp) and the full command tree from the Rattle port. [Bridge.lean](Bridge.lean) proves the guard agrees with the model and the compiled Rattle handler consumes exactly the availability and delay operations for any number of idle polls with the same nonnegative signed-int backlog divisible by 256. The [paired binary checks](../finite/) address individual task iterations. The model's atomic operations and the extraction remain assumptions. The FreeRTOS scheduler, physical UART and ESP32 timing are outside the proofs.
+[emit.py](emit.py) extracts the guard and payload limit from optimized RV32 LLVM for the original task under the [call interface](../finite/queue.cpp) and the full command tree from the Rattle port. [Bridge.lean](Bridge.lean) proves the original guard and width agree with the model and covers repeated idle polling.
+
+[Payload.lean](Payload.lean) and [Tasks.lean](Tasks.lean) execute the extracted Rattle loops for every nonempty payload of at most 63 bytes. Each read, copy, scratch clear and serial write is checked, including stopping at the first NUL. [Schedule.lean](Schedule.lean) constructs concrete service requests and replies for any finite modeled action history, byte input shorter than 2³¹ and delivery cap. Its `compiledSchedules` theorem checks all of the following together.
+
+- The original conservation and queue-order invariants hold.
+- Grouping serial writes (operation 869) by consumer event yields the visible prefix of each completed message, including empty prefixes.
+- Every compiled event accepts its entire transcript with fuel 96. Every 128-word scratch frame is zero at the event boundary. The proof includes idle waits and full-queue retries.
+
+[Branches.lean](Branches.lean) covers setup, the background task and the empty and error replies of the receive service. For every `k`, failed queue allocation with exactly `k` delay replies exhausts `k + 9` units of execution fuel. In particular, adding more delay replies cannot make that setup path return successfully.
+
+The device supplies exactly the modeled replies. In particular a producer with space succeeds, a receive reserves the FIFO head, and consumer calls are serialized together when that consumer resumes to print. A suspended or blocked receive does not complete an event. This construction establishes accepted traces for the model. It does not infer that an arbitrary device, callback or RTOS interleaving satisfies the model. The [paired binary checks](../finite/) address individual task iterations. Extraction, atomicity of the modeled actions, the FreeRTOS scheduler, physical UART and ESP32 timing remain outside the proofs.
 
 ## Reproduce
+
+To check the committed extraction and all theorems with Lean alone, run `bash programs/rtos/replay.sh` from the repository root. Set `LEAN` to the Lean executable if it is not on PATH. This skips source regeneration.
 
 Use the [pinned environment](../image/README.md#reproduction). The first command checks generated terms and theorems. The second builds the original and translated tasks and boots a disposable flash copy.
 

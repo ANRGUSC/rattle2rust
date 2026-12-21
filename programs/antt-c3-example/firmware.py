@@ -11,6 +11,7 @@ import subprocess
 import time
 import sys
 
+from image_layout import linked_layout, ORIGINAL
 from step_trace import cross_check, frames
 
 HERE = Path(__file__).resolve().parent
@@ -27,7 +28,8 @@ def translate():
     # Render precisely the two modular operations of this expression from
     # the same parsed Rattle tree consumed by the Rust emitter.
     sys.path.insert(0, str(HERE.parents[1]))
-    from r2r.front import parse
+    sys.path.insert(0, str(HERE.parent / "antt-sensor"))
+    from sensor_contracts import render
     from r2r.rust import rust
 
     def lean(tree):
@@ -37,7 +39,7 @@ def translate():
         lhs, rhs = tree.args
         return f"({lean(lhs)} {op} {lean(rhs)})"
 
-    functions = parse((HERE / "kernel.rt").read_text())
+    functions = render((HERE / "kernel.rt").read_text())
     signatures = [("weighted", ["left", "right", "count"]), ("advance", ["total", "amount"])]
     declarations = []
     for fn, (name, params) in zip(functions, signatures, strict=True):
@@ -50,7 +52,7 @@ def translate():
     Path("Parsed.lean").write_text("".join(declarations))
 
 
-def build():
+def build(relocated=False):
     translate()
     shutil.copy(HERE / "firmware.rs", ".")
     Path("readings.rs").write_text(
@@ -67,7 +69,7 @@ def build():
         args.extend(["--sysroot", os.environ["RUST_SYSROOT"]])
     subprocess.run([*args, "--edition", "2021", "--crate-type", "lib", "--emit=obj",
                     "kernel.rs", "-o", "kernel.o"], check=True)
-    layout = HERE.parent / "antt-c3-caller/layout.ld"
+    layout = HERE / "relocated.ld" if relocated else HERE.parent / "antt-c3-caller/layout.ld"
     linker = os.environ.get("LLD", "ld.lld")
     subprocess.run([*args, "--edition", "2024", "--crate-type", "bin", "-C", f"linker={linker}",
                     "-C", f"link-arg=-T{layout}", "-C", "link-arg=--no-relax",
@@ -107,11 +109,12 @@ def window(data, name):
     return pc, start, data[start:start + size]
 
 
-def boot(path):
+def boot(path, layout=ORIGINAL):
     qemu = os.environ.get("QEMU", "qemu-system-riscv32")
     cmd = [qemu, "-M", "esp32c3", "-accel", "tcg,one-insn-per-tb=on", "-nographic", "-nic", "none", "-device",
            f"loader,file={path.resolve()},cpu-num=0",
            "-d", "cpu,exec,nochain", "-D", str(path.with_suffix(".trace"))]
+    last_pc = f"{layout.wait:08x}/".encode()
     data = bytearray()
     with subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                           stderr=subprocess.STDOUT) as proc:
@@ -133,7 +136,7 @@ def boot(path):
                         stop = min(deadline, time.monotonic() + 2)
                         while time.monotonic() < stop:
                             tail = trace.read_bytes()[-2048:]
-                            if b"40380172/" in tail and b"x31/t6" in tail.split(b"40380172/")[-1]:
+                            if last_pc in tail and b"x31/t6" in tail.split(last_pc)[-1]:
                                 break
                             time.sleep(0.01)
                         break
@@ -192,15 +195,16 @@ def calls(path, mutant=False):
     return trace
 
 
-def exercise():
-    version = build()
+def exercise_image(relocated=False):
+    version = build(relocated)
     path = Path("firmware.elf")
     data = path.read_bytes()
     pc, start, code = window(data, "r2r_weighted")
     other_pc, _, other = window(data, "r2r_advance")
     if code.hex() != "2e953305c5028280" or other.hex() != "2e958280":
         raise ValueError("unexpected instruction bytes")
-    rows = boot(path)
+    layout, image = linked_layout(data, READINGS, window)
+    rows = boot(path, layout)
     if rows != oracle():
         raise ValueError(f"wrong accumulator results {rows}")
     # Change C.ADD a0,a1 to C.MV a0,a1 and require the exact new behavior.
@@ -208,17 +212,42 @@ def exercise():
     mutant[start + 1] ^= 0x10
     changed = Path("lost-left.elf")
     changed.write_bytes(mutant)
-    altered = boot(changed)
+    altered = boot(changed, layout)
     if altered == rows or altered != oracle(mutant=True):
         raise ValueError("mutated firmware missed its predicted behavior")
-    steps = cross_check(path, rows)
-    changed_steps = cross_check(changed, altered)
+    steps = cross_check(path, rows, layout)
+    changed_steps = cross_check(changed, altered, layout)
     print("QEMU register transitions to WFI:", steps["transitions"], changed_steps["transitions"])
-    return dict(steps=steps, mutation_steps=changed_steps,
+    return dict(steps=steps, mutation_steps=changed_steps, layout=layout.document(),
+                image_sha256=hashlib.sha256(image).hexdigest(),
                 rustc=version, weighted=[hex(pc), code.hex()],
                 advance=[hex(other_pc), other.hex()],
                 source_sha256=hashlib.sha256((HERE / "kernel.rt").read_bytes()).hexdigest(),
+                contract_sha256=hashlib.sha256((HERE.parent / "antt-sensor/src/lib.rt").read_bytes()).hexdigest(),
                 rust_sha256=hashlib.sha256(Path("kernel.rs").read_bytes()).hexdigest(),
                 elf_sha256=hashlib.sha256(data).hexdigest(), observations=rows,
                 mutation_observations=altered, calls=calls(path),
                 mutation_calls=calls(changed, mutant=True))
+
+def exercise():
+    """Rebuild and boot two placements from the same translated Rust."""
+    primary = exercise_image()
+    here = Path.cwd()
+    shifted = here / "relocated"
+    shifted.mkdir()
+    try:
+        os.chdir(shifted)
+        second = exercise_image(relocated=True)
+    finally:
+        os.chdir(here)
+    for name in ("kernel.rs", "kernel.o", "Parsed.lean", "firmware.rs", "readings.rs"):
+        if (here / name).read_bytes() != (shifted / name).read_bytes():
+            raise ValueError(f"build inputs changed across layouts: {name}")
+    for field in ("observations", "mutation_observations"):
+        if primary[field] != second[field]:
+            raise ValueError("linker placement changed UART output")
+    if (any(primary["layout"][k] == v for k, v in second["layout"].items())
+            or primary["image_sha256"] == second["image_sha256"]):
+        raise ValueError("expected independent loader, code and buffer placements")
+    primary["relocated"] = second
+    return primary

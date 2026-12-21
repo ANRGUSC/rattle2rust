@@ -11,10 +11,12 @@ set_option maxHeartbeats 6000000
 -- the loaded image. All immediates here are fixed by the linker layout.
 def stackBase : Word := 0x3fcc0000
 
+def callDisp : Nat := mainStart - (linkedOrigin + 4)
+
 def entryBytes : List Nat :=
-  -- LUI sp, stackBase; AUIPC ra,0; JALR ra,14(ra)
+  -- LUI sp, stackBase; AUIPC ra,0; JALR ra,callDisp(ra)
   full (stackBase.toNat + 2*128 + 0x37) ++ full (128 + 0x17) ++
-    full (14*1048576 + 32768 + 128 + 0x67)
+    full (callDisp*1048576 + 32768 + 128 + 0x67)
 
 def frameSize : Nat := 48
 
@@ -32,7 +34,7 @@ def stackBytes (op : Nat × Nat) : List Nat :=
   half (0xc002 + op.1 * 4 + bits op.2 2 4 * 512 + bits op.2 6 2 * 128)
 
 def frameRegs (r : Registers) : Registers :=
-  put (put r 1 0x4038000c) 2 (stackBase - BitVec.ofNat 32 frameSize)
+  put (put r 1 (BitVec.ofNat 32 (linkedOrigin + 12))) 2 (stackBase - BitVec.ofNat 32 frameSize)
 
 def frameWrites (r : Registers) : Writes :=
   saves.map fun (src, off) => (r 2 + BitVec.ofNat 32 off, r src)
@@ -58,10 +60,10 @@ def endWrites : Writes := trailer.map fun v => (uartAddress, BitVec.ofNat 32 v)
 
 abbrev bootImage : Prop :=
   entryCode = entryBytes ∧
-  jumpTo 0x40380004 14 = 0x40380012 ∧
+  jumpTo (BitVec.ofNat 32 (linkedOrigin + 4)) (Int.ofNat callDisp) = mainStart ∧
   (mainCode.take 26 = adjustSP frameSize ++ saves.flatMap stackBytes) ∧
-  (mainCode.drop (0x158 - 0x12)).take 30 = endBytes ++ full 0x10500073 ∧
-  0x40380158 + endBytes.length = 0x40380172
+  (mainCode.drop 0x146).take 30 = endBytes ++ full 0x10500073 ∧
+  (pcAt 0x146) + endBytes.length = (pcAt 0x160)
 
 theorem boot_bytes : bootImage := by
   unfold bootImage
@@ -84,7 +86,7 @@ private theorem unchanged (m : Memory) (ws : Writes) (p : Word)
     rw [← applyWrites, ih _ h.2]
     simp [h.1]
 
-private theorem untouched (r : Registers) (p : Word) (hp : 0x40380184 ≤ p) :
+private theorem untouched (r : Registers) (p : Word) (hp : 0x40380000 ≤ p) :
     framed r p = memory p := by
   unfold framed
   apply unchanged
@@ -95,21 +97,21 @@ private theorem untouched (r : Registers) (p : Word) (hp : 0x40380184 ≤ p) :
   rcases h with h|h|h|h|h|h|h|h|h|h|h|h <;> subst p <;> contradiction
 
 theorem stack_layout (r : Registers) :
-    layout (framed r) 0x4038018c 0x4038021c fixture := by
-  simp [fixture, layout, sample, untouched, memory, linkedWords]
+    layout (framed r) ticksStart ticksLimit fixture := by
+  simp [fixture, layout, sample, untouched, memory, linkedWords, sampleStart, ticksStart, ticksLimit, bufferAddress]
 
 -- Stop at the first WFI. UART is a log of stores, independent of RAM.
 def entryToWait (r : Registers) : Option (Word × Writes × Nat) := do
   guard bootImage
   let (total, writes) ← firmware (framed r) (frameRegs r)
-  return (total, writes ++ endWrites, 0x40380158 + endBytes.length)
+  return (total, writes ++ endWrites, (pcAt 0x146) + endBytes.length)
 
 theorem boot_execution (r : Registers) :
     entryToWait r = some (observedTotal,
-      (observed ++ [69,78,68,10]).map (fun w => (0x60000000, w)), 0x40380172) := by
+      (observed ++ [69,78,68,10]).map (fun w => (0x60000000, w)), (pcAt 0x160)) := by
   rw [entryToWait, fixed_buffer (framed r) fixture (frameRegs r) (by decide) (stack_layout r),
       exact_uart]
-  simp only [guard, boot_bytes, List.map_append]
+  rw [guard, ite_eq_left boot_bytes, List.map_append]
   rfl
 
 #print axioms boot_bytes

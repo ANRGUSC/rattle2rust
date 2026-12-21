@@ -14,7 +14,8 @@ ZLIB_TREE = "e837057ec4c7607e3c7e1ab2b38ae847ade8cb44"
 COMPILER = "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0"
 TARGET = "//examples/zlib/round_trip"
 VARIANT = "--define=variant=lean-zip"
-CASES = [[], [b""], [b"hello"], [bytes(range(1, 256))], [b"abcd" * 10000]]
+CASES = [[], [b""], [b"hello"], [bytes(range(1, 256))], [b"abcd" * 10000],
+         [b"z" * 65535], [b"z" * 65536]]
 
 
 def require(ok, message):
@@ -27,7 +28,7 @@ def sha256(path):
         return hashlib.file_digest(src, "sha256").hexdigest()
 
 
-def check_inputs(root):
+def check_inputs(root, compiler):
     def git(*args):
         return subprocess.check_output(["git", *args], cwd=root, text=True).strip()
 
@@ -35,7 +36,7 @@ def check_inputs(root):
     require(git("rev-parse", "HEAD:rattle/examples/zlib") == ZLIB_TREE, "wrong Zlib tree")
     require(not git("status", "--porcelain", "--untracked-files=all"), "dirty checkout")
     require(not (root / "user.bazelrc").exists(), "unexpected workspace options")
-    require(sha256(root / "build/rattle") == COMPILER, "wrong compiler")
+    require(sha256(compiler) == COMPILER, "wrong compiler")
 
 
 def exercise(binary):
@@ -64,7 +65,7 @@ def capture(bin_dir, out):
 
 
 def export(root, out):
-    check_inputs(root)
+    check_inputs(root, root / "build/rattle")
     out.mkdir(parents=True, exist_ok=False)
     with tempfile.TemporaryDirectory(prefix="zlib-") as base:
         bazel = ["bazel", "--nosystem_rc", "--nohome_rc", f"--output_base={base}"]
@@ -74,7 +75,7 @@ def export(root, out):
             subprocess.run(bazel + build, cwd=root, check=True)
             bin_dir = (root / "bazel-bin").resolve(strict=True)
             report = capture(bin_dir, out)
-            check_inputs(root)
+            check_inputs(root, root / "build/rattle")
         finally:
             subprocess.run(bazel + ["shutdown"], cwd=root, check=False)
     report.update(revision=REVISION, zlib_tree=ZLIB_TREE, compiler_sha256=COMPILER,

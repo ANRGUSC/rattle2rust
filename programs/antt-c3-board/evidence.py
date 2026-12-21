@@ -101,6 +101,12 @@ def baseline(root):
     check(fw["source_sha256"] == digest((EXAMPLE / "kernel.rt").read_bytes()) == KERNEL,
           "source digest mismatch")
     check(fw["elf_sha256"] == linked["elf_sha256"] == ELF, "reports identify different ELF")
+    if any(key in meta for meta in (fw, linked) for key in ("layout", "image_sha256")):
+        primary = {"entry": hex(BASE), "main": hex(BASE + 0x12),
+                   "weight": hex(BASE + 0x17c), "advance": hex(BASE + 0x178),
+                   "samples": hex(BASE + 0x184)}
+        check(all(meta.get("layout") == primary and meta.get("image_sha256") == digest(segment)
+                  for meta in (fw, linked)), "inconsistent primary layout or segment")
     check(fw["observations"] == rows and linked["final_total"] == rows[-1]
           and linked["wfi_pc"] == hex(STOP) and linked["readings"] == 12
           and linked["stack_stores"] == 12 and linked["uart_stores"] == len(output),
@@ -122,7 +128,9 @@ def baseline(root):
         "elf": ELF, "segment": digest(segment), "source": KERNEL,
         "report": digest(report), "loop": digest(loop), "qemu_trace": digest(trace),
         "qemu_uart": digest(uart), "checker": digest(checker.read_bytes()),
-        "layouts": digest(layouts.read_bytes()) if layouts.exists() else None
+        "layouts": digest(layouts.read_bytes()) if layouts.exists() else None,
+        "verifier": digest(Path(__file__).read_bytes()),
+        "capture": digest(Path(__file__).with_name("capture.py").read_bytes())
     })
 
 

@@ -161,6 +161,7 @@ class BoardTests(unittest.TestCase):
                 ("firmware.elf", b"ELF", b"elf", "ELF digest"),
                 ("report.json", ev.KERNEL.encode(), b"0"*64, "source digest"),
                 ("loop.json", ev.ELF.encode(), b"0"*64, "different ELF"),
+                ("loop.json", b'"readings": 12', b'"layout": {}, "readings": 12', "layout"),
                 ("firmware.uart", b"END", b"end", "QEMU UART"),
                 ("firmware.trace", b"x17/a7", b"x99/a7", "pre-state")
             ]:
@@ -171,6 +172,11 @@ class BoardTests(unittest.TestCase):
                 with self.subTest(name=name), self.assertRaisesRegex(ValueError, error):
                     ev.baseline(root)
                 path.write_bytes(data)
+            path = root / "loop.json"
+            altered = {**json.loads(path.read_bytes()), "layout": {}}
+            path.write_text(json.dumps(altered))
+            with self.assertRaisesRegex(ValueError, "layout"):
+                ev.baseline(root)
 
 
 if __name__ == "__main__":

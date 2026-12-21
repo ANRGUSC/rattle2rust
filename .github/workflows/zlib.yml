@@ -6,6 +6,9 @@ on:
     paths:
       - .github/workflows/zlib.yml
       - programs/antt-zlib/**
+concurrency:
+  group: zlib-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:

@@ -13,7 +13,10 @@ git diff --quiet HEAD -- .
 echo 'f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0  build/rattle' | sha256sum -c -
 pkg=examples/sample_integrator
 mkdir "$pkg"
-mkdir "$pkg/src"
+mkdir "$pkg/src" "$pkg/proofs"
+cp "$here/proofs/Lib.antt" "$pkg/proofs/"
+cp "$pkg/proofs/Lib.antt" "$out/"
+cp "$here/BUILD.bazel" "$out/"
 cp "$here/BUILD.bazel" "$pkg/"
 cp "$here/src/lib.rt" "$pkg/src/"
 cp "$pkg/src/lib.rt" "$out/"
@@ -25,4 +28,4 @@ for suffix in contracts theorem typing; do
   test -s "$src"
   cp -L "$src" "$out/"
 done
-(cd "$out" && sha256sum lib.rt sample_integrator.{contracts,theorem,typing} | tee SHA256SUMS)
+(cd "$out" && sha256sum lib.rt Lib.antt BUILD.bazel sample_integrator.{contracts,theorem,typing} | tee SHA256SUMS)

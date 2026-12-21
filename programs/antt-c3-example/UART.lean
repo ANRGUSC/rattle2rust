@@ -7,7 +7,7 @@ set_option maxRecDepth 16000
 set_option maxHeartbeats 1500000
 
 -- A structured straight-line certificate for the UART part of firmware_main.
--- Offsets below are relative to the ELF load base, 0x40380000. Re-encode
+-- Offsets below are relative to the start of firmware_main. Re-encode
 -- every instruction, including both arms of each branch, into the linked image.
 namespace Print
 def half (i : Nat) := [i % 256, (i / 256) % 256]
@@ -44,10 +44,10 @@ def bytes : Step → List Nat
   -- via C.J +6 at pc+8 or fallthrough at pc+10.
   | .digit src limit => btype 6 11 limit 10 ++ imm 10 src 0 87 ++
       jump 6 ++ imm 10 src 0 48
-  -- At 0x14e BGEU x11,x23 branches back to the alphabetic case
-  -- at 0x5c, else ADDI and C.J from 0x156 to the shared SW at 0x60.
-  | .last => btype 7 11 23 (8192 + 0x5c - 0x14e) ++ imm 10 11 0 48 ++
-      jump (4096 + 0x60 - 0x156)
+  -- At 0x13c BGEU x11,x23 branches back to the alphabetic case
+  -- at 0x4a, else ADDI and C.J from 0x144 to the shared SW at 0x4e.
+  | .last => btype 7 11 23 (8192 + 0x4a - 0x13c) ++ imm 10 11 0 48 ++
+      jump (4096 + 0x4e - 0x144)
   | .inc => half (0x0001 + 9 * 128 + 12 * 4)
 
 def introBytes : List Step :=
@@ -59,11 +59,11 @@ def body := introBytes ++ [4, 8, 12, 16, 20].flatMap middle ++ suffix
 def finish : List Step := [.sw 10, .inc, .sw 23]
 
 abbrev image : Prop :=
-  (mainCode.drop (0x8e - 0x12)).take (0x158 - 0x8e) = body.flatMap bytes ∧
-  (mainCode.drop (0x5c - 0x12)).take (0x6a - 0x5c) =
+  (mainCode.drop 0x7c).take (0x146 - 0x7c) = body.flatMap bytes ∧
+  (mainCode.drop 0x4a).take (0x58 - 0x4a) =
     imm 10 11 0 87 ++ finish.flatMap bytes ∧
   ((introBytes ++ [4, 8, 12, 16, 20].flatMap middle ++ suffix.dropLast).flatMap bytes).length
-    = 0x14e - 0x8e
+    = 0x13c - 0x7c
 
 abbrev State := Registers × List (Word × Word)
 def step (s : State) (op : Step) : State :=

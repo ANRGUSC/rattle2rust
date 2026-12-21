@@ -35,7 +35,7 @@ Use Python 3.11+ with the repository's `z3-solver==4.15.4.0` dependency. The [ca
 python3 -B programs/antt-c3-example/check.py
 ```
 
-The command prints a new working directory, writes `report.json` after the source, leaf, stream, window and emulator checks, then writes `loop.json` after the compiled loop and entry-to-wait proofs. A complete run requires exit code zero and both files. The directory retains the generated Rust, two ELF images, UART output, CPU traces, Lean files, and axiom audits.
+The command prints a new working directory, writes `report.json` after the source, leaf, stream, window and emulator checks, then writes `loop.json` after the compiled loop and entry-to-wait proofs. A complete run requires exit code zero and both files. The directory retains the generated Rust, four ELF images (two placements, each with a one-bit control), UART output, CPU traces, Lean files, and axiom audits.
 
 ## Two checks of the same arithmetic
 
@@ -51,9 +51,9 @@ The [second check](original_paths.py) accounts for every item in the 22-item dep
 - **Translation.** The stock Rattle2Rust parser and Rust emitter process both functions. A separate two-operation renderer turns that same parsed tree into Lean bit-vector expressions. The Rust object links to a small, separately compiled [firmware harness](firmware.rs).
 - **Machine execution.** The [checker](firmware.py) reads both complete function symbols from the ELF's executable load segment. [Machine.lean](Machine.lean) decodes the 12 bytes as five RV32IMC instructions across two leaf functions. It computes results, the return PC and register preservation for arbitrary initial registers. No data-memory semantics are needed in those functions.
 - **Composition.** [Stream.lean](Stream.lean) checks the machine computation against the parsed expressions. It verifies both directions of the conversion between the generated type and Lean naturals, proves the recursive operations agree with natural arithmetic, then transports the exported distributivity and associativity proofs to prove the stream result. A Lean check inspects the elaborated proof bodies for the required references.
-- **Linked loop and output.** The [loop certificate](LOOP.md) covers 300 of the 358 bytes of `firmware_main`, from 0x4038002c through the branch to 0x40380158, plus both leaf functions. [UART.lean](UART.lean) re-encodes both sides of the digit branches, checks the instruction bytes, and proves the thirteen stores per line spell `SUM ` followed by the eight lowercase hex digits and a newline. Lean connects the twelve actual ELF readings to the 156 modeled stores matching the emulator’s totals and the final total of 6,141,934.
-- **ELF entry through the first wait instruction.** [Boot.lean](Boot.lean) checks the entry sequence, the stack frame and the final `END` line. The twelve stack stores preserve the reading buffer. The complete modeled path issues 160 UART stores before reaching WFI at `0x40380172`. The byte checks cover 12 entry bytes, 356 bytes of `firmware_main` including WFI, and 12 leaf bytes.
-- **Control.** A one-bit change from `C.ADD` to `C.MV` drops the left channel. Lean exhibits a reading for which the contribution changes from 12 to 8. Espressif QEMU runs both images. Each run checks 12 UART totals and 24 actual function calls, including argument values, return PCs, returned results, and preservation of all other registers. The mutated trace must match the predicted single-channel calculation and differ from the original.
+- **Linked loop and output.** The [loop certificate](LOOP.md) covers 300 of the 358 bytes of `firmware_main`, from offset `0x1a` through the branch to offset `0x146`, plus both leaf functions. [UART.lean](UART.lean) re-encodes both sides of the digit branches, checks the instruction bytes, and proves the thirteen stores per line spell `SUM ` followed by the eight lowercase hex digits and a newline. Lean connects the twelve actual ELF readings to the 156 modeled stores matching the emulator’s totals and the final total of 6,141,934.
+- **ELF entry through the first wait instruction.** [Boot.lean](Boot.lean) checks the entry sequence, the stack frame and the final `END` line. The twelve stack stores preserve the reading buffer. The complete modeled path issues 160 UART stores before reaching WFI at `0x40380172` or `0x403821a0`. [Loaded.lean](Loaded.lean) checks every code and data region against a single loaded segment. The same proofs run on two separately linked images with different entry, main, leaf and sample addresses. The byte checks cover 12 entry bytes, 356 bytes of `firmware_main` including WFI, and 12 leaf bytes.
+- **Control.** A one-bit change from `C.ADD` to `C.MV` drops the left channel. Lean exhibits a reading for which the contribution changes from 12 to 8. Espressif QEMU runs the original and changed images at both placements. Each run checks 12 UART totals and 24 actual function calls, including argument values, return PCs, returned results, and preservation of all other registers. The mutated trace must match the predicted single-channel calculation and differ from the original.
 
 ## Instruction-by-instruction emulator check
 
@@ -73,9 +73,9 @@ must reject that last transition.
 The decoder infers store addresses and values from the instructions and
 the observed pre-states. It compares them with the expected stack frame
 and the independently checked UART output. QEMU does not report physical
-memory transactions here. The counts describe these two runs, and the
-results appear in `report.json` under `firmware.steps` and
-`firmware.mutation_steps`.
+memory transactions here. Each placement yields the counts above. The results
+appear in `report.json` under `steps` and `mutation_steps` for both
+`firmware` and `firmware.relocated`.
 
 ## Assumptions and scope
 

@@ -12,12 +12,12 @@ abbrev Writes := List (Word × Word)
 def executeLoop (m : Memory) : Nat → Registers → Option (Word × Writes)
   | 0, _ => none
   | n+1, r => do
-    let (pc, s) ← walk m 12 0x4038006e r
-    guard (pc == 0x4038008e)
+    let (pc, s) ← walk m 12 (pcAt 0x5c) r
+    guard (pc == pcAt 0x7c)
     let f ← uartRun s
-    let (dest, t) ← step m 0x4038006a f
-    if dest == 0x40380158 then return (t 8, uartOutput s)
-    guard (dest == 0x4038006e)
+    let (dest, t) ← step m (pcAt 0x58) f
+    if dest == pcAt 0x146 then return (t 8, uartOutput s)
+    guard (dest == pcAt 0x5c)
     let (last, more) ← executeLoop m n t
     return (last, uartOutput s ++ more)
 
@@ -74,7 +74,7 @@ theorem compiled (m : Memory) (ss : List Reading) (r : Registers) (total : Nat)
       rw [layout] at next
       have unequal := next.1
       rw [List.length_cons] at more
-      simp [guard, out, control, unequal, more, line, expected, regroup]
+      simp [show pcAt 0x5c ≠ pcAt 0x146 by decide, guard, out, control, unequal, more, line, expected, regroup]
 
 theorem implements_stream (m : Memory) (ss : List Reading) (r : Registers) (total : Nat)
     (scratch : Nat → Registers) (nonempty : ss ≠ []) (ok : uartConstants r)
@@ -84,12 +84,12 @@ theorem implements_stream (m : Memory) (ss : List Reading) (r : Registers) (tota
   rfl
 
 def firmware (m : Memory) (r : Registers) : Option (Word × Writes) := do
-  let (pc, first) ← walk m 14 0x4038002c r
-  guard (pc == 0x4038006e)
+  let (pc, first) ← walk m 14 (pcAt 0x1a) r
+  guard (pc == pcAt 0x5c)
   executeLoop m 12 first
 
 theorem fixed_buffer (m : Memory) (ss : List Reading) (r : Registers)
-    (size : ss.length = 12) (data : layout m 0x4038018c 0x4038021c ss) :
+    (size : ss.length = 12) (data : layout m ticksStart ticksLimit ss) :
     firmware m r = some (BitVec.ofNat 32 (0xfffffffa + (ss.map contribution).sum),
                          expected 0xfffffffa ss) := by
   obtain ⟨s, enter, ptr, limit, initial, uart, a, b, c, d, e, f, g⟩ := setup m r

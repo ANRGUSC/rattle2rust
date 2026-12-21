@@ -86,4 +86,8 @@ fi
 bash "$here/reproduce.sh"
 if [[ ${C3_EXAMPLE:-0} == 1 ]]; then
     python3 -B "$here/../antt-c3-example/check.py"
+    if [[ ${C3_PROBE:-0} == 1 ]]; then
+        python3 -B "$here/../antt-c3-board/selftest.py" "$TMPDIR"/weighted-c3-*
+        python3 -B "$here/../antt-c3-board/qemu_probe.py" "$TMPDIR"/weighted-c3-* | tee "$TMPDIR/qemu-probe.json"
+    fi
 fi

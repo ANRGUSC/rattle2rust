@@ -4,6 +4,7 @@ on:
     paths:
       - '.github/workflows/antt-c3.yml'
       - 'programs/antt-c3-*/**'
+      - 'programs/antt-sensor/**'
       - 'r2r/**'
       - 'pyproject.toml'
   workflow_dispatch:
@@ -29,6 +30,7 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Build pinned inputs and run both C3 studies
         env:
+          C3_PROBE: '1'
           C3_EXAMPLE: '1'
           PILOT_DEPS: ${{ runner.temp }}/c3-tools
           TMPDIR: ${{ runner.temp }}/c3-runs
@@ -46,3 +48,15 @@ jobs:
             ${{ runner.temp }}/c3-runs/weighted-c3-*/*.lean
             ${{ runner.temp }}/c3-runs/weighted-c3-*/*.trace
             ${{ runner.temp }}/c3-runs/weighted-c3-*/*.uart
+            ${{ runner.temp }}/c3-runs/qemu-probe.json
+            ${{ runner.temp }}/c3-runs/weighted-c3-*/firmware.elf
+            ${{ runner.temp }}/c3-runs/weighted-c3-*/lost-left.elf
+            ${{ runner.temp }}/c3-runs/weighted-c3-*/kernel.rs
+            ${{ runner.temp }}/c3-runs/weighted-c3-*/relocated/firmware.elf
+            ${{ runner.temp }}/c3-runs/weighted-c3-*/relocated/lost-left.elf
+            ${{ runner.temp }}/c3-runs/weighted-c3-*/relocated/kernel.rs
+            ${{ runner.temp }}/c3-runs/weighted-c3-*/relocated/*.lean
+            ${{ runner.temp }}/c3-runs/weighted-c3-*/relocated/*.audit
+            ${{ runner.temp }}/c3-runs/weighted-c3-*/relocated/*.json
+            ${{ runner.temp }}/c3-runs/weighted-c3-*/relocated/*.trace
+            ${{ runner.temp }}/c3-runs/weighted-c3-*/relocated/*.uart

@@ -225,6 +225,11 @@
       "total_uj": 6372871369,
       "uart_sha256": "b19f98495d4915c5972b90022290da4b2590983a8d5977d834ee7624c88269b6"
     },
+    "interaction": {
+      "steps": 1859,
+      "device_reads": 166,
+      "uart_writes": 58
+    },
     "source_sha256": "a7323d51013d68f077aae5f998d2ba16f9ba32d3b9b2a79e6561f576bd004255",
     "audits": {
       "Energy.parsed": [
@@ -305,6 +310,20 @@
         "propext"
       ],
       "Energy.stream_energy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Energy.LivePath.loadedImage": [],
+      "Energy.LivePath.path": [
+        "Classical.choice",
+        "propext"
+      ],
+      "Energy.LivePath.live_path": [
+        "Classical.choice",
+        "propext"
+      ],
+      "Energy.LivePath.certified": [
         "Classical.choice",
         "Quot.sound",
         "propext"

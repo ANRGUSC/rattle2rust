@@ -101,9 +101,15 @@ verified or tested. A flashable bootloader-integrated image is separate work.
   a write-only stack. It excludes interrupts, faults and physical UART delivery.
 - [live_test.py](live_test.py) tests the real live firmware against a separate
   integer reference on varied well-formed and malformed frames. The live
-  arithmetic leaf has the same universal machine-code theorem. Live input
-  parsing, perpetual execution, timing, and serial delivery are tested or
-  assumed, rather than universally proved.
+  arithmetic leaf has the same universal machine-code theorem.
+- [LivePath.lean](LivePath.lean) independently checks a complete concrete
+  interactive trace from entry with two valid input frames and a malformed
+  one. The execution consumes exactly those FIFO bytes, models the recorded
+  status responses, reads only initialized stack words, and produces READY,
+  the correct prefix energies, and ERR in order. All CPU transitions are
+  checked by the kernel. The poll count may vary across runs. Universal live
+  input parsing, perpetual execution, timing and physical delivery remain
+  outside the proof.
 - [negative.py](negative.py) rejects a changed channel limit, changed
   postcondition and changed loaded opcode. The audit rejects native or
   additional axioms.

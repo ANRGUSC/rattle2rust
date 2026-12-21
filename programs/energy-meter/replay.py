@@ -10,6 +10,7 @@ import sys
 from build import build
 from boot import generate
 from live_test import probe
+from live_path import generate as interactive_path
 from negative import controls
 
 HERE = Path(__file__).resolve().parent
@@ -45,12 +46,17 @@ def certify(out,near=False,relocated=False,live=False):
     evidence={}
     if live:
         evidence["protocol"]=probe(out)
+        n,device_reads,sends=interactive_path(out)
+        proofs.update(lean(out,"LivePath"))
+        evidence["interaction"]={"steps":n,"device_reads":device_reads,"uart_writes":sends}
     else:
         steps,writes=generate(out,near)
         proofs.update(lean(out,"Boot"))
         evidence.update(steps=steps,uart_writes=writes)
     expected={"Energy."+n for n in ("parsed exact_source bounded_amount guard_correct halves_correct source_correct monotonic stream exact_until_limit runs_unique execute_code machine_source loaded linked_step linked_energy run_stream stream_unique stream_energy").split()}
-    if not live:
+    if live:
+        expected |= {"Energy.LivePath."+n for n in ("loadedImage path live_path certified").split()}
+    else:
         expected |= {"Energy.Boot."+n for n in ("loadedImage path boot certified").split()}
     if set(proofs)!=expected:
         raise ValueError(set(proofs)^expected)

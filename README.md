@@ -8,6 +8,24 @@ Run a scalar subset of Rattle on **32-bit RISC-V**. Rattle2Rust translates funct
 
 [Research report](REPORT.md) · [Coverage and refusals](docs/coverage.md) · [Architecture and trust](docs/architecture.md) · [ESP32-C3](esp32c3/README.md) · [Proof index](evidence/index.json)
 
+## Flagship demonstration: verified ESP32-C3 energy meter
+
+[Run the energy meter](programs/energy-meter/README.md) to see Rattle source, original AnTT verification, Rust lowering, and Lean proofs tied to the actual linked RV32IMC ELF bytes.
+
+The meter accumulates energy from two power readings in milliwatts and elapsed time in milliseconds. Its 64-bit microjoule total saturates instead of wrapping. Invalid readings leave it unchanged.
+
+| Evidence | Result |
+| --- | --- |
+| Universal update and finite-stream proofs | Exact accepted-sample accumulation until saturation, monotonicity, and unchanged totals for invalid inputs |
+| Linked RV32IMC arithmetic | Universal instruction-level proof for the installed function in all three firmware images |
+| Complete fixed-input firmware boots | 1,166 and 559 checked instruction transitions through first WFI |
+| Live UART firmware | 234 QEMU cases covering valid, out-of-range and malformed measurement frames |
+| Concrete live interaction | A Lean-checked instruction trace from entry through receipt of two valid frames and a malformed frame, with correct ordered replies |
+
+The [reproduction guide](programs/energy-meter/README.md), [recorded certificate results](programs/energy-meter/observed.json), and [CI workflow](.github/workflows/energy-meter.yml) document how to rebuild and check the evidence.
+
+**Scope:** the arithmetic theorem covers all inputs under the modeled ABI and restricted ISA semantics. The full boot and live interaction proofs cover concrete executions. Physical sensor accuracy, bootloader integration, interrupts, arbitrary live input parsing and perpetual execution remain open. The project is a research prototype.
+
 ## Reproduce the C3 proofs
 
 The [sample integrator](programs/antt-c3-example/) connects original

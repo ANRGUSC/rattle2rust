@@ -1,0 +1,42 @@
+name: Compositional scalar correctness
+on:
+  push:
+    paths: ['contracts/campaign5/**', '.github/workflows/campaign5-composition.yml']
+  pull_request:
+    paths: ['contracts/campaign5/**', '.github/workflows/campaign5-composition.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof-and-qemu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install compiler and emulator
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-19 qemu-user
+          rustup toolchain install 1.90.0 --profile minimal --target riscv32im-unknown-none-elf
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.37.1
+          LEAN=$(ELAN_TOOLCHAIN=leanprover/lean4:v4.37.1 "$HOME/.elan/bin/elan" which lean)
+          echo "LEAN=$LEAN" >> "$GITHUB_ENV"
+      - name: Install and validate
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install -e .
+          .venv/bin/python contracts/campaign5/replay.py "$RUNNER_TEMP/scalar-proof" | tee "$RUNNER_TEMP/scalar-proof.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compositional-proof
+          path: |
+            ${{ runner.temp }}/scalar-proof.json
+            ${{ runner.temp }}/scalar-proof/**/*.lean
+            ${{ runner.temp }}/scalar-proof/**/*.rt
+            ${{ runner.temp }}/scalar-proof/**/*.elf
+            ${{ runner.temp }}/scalar-proof/**/*.rs
+            ${{ runner.temp }}/scalar-proof/*.audit

@@ -25,10 +25,15 @@ jobs:
           LEAN=$(ELAN_TOOLCHAIN=leanprover/lean4:v4.37.1 "$HOME/.elan/bin/elan" which lean)
           echo "LEAN=$LEAN" >> "$GITHUB_ENV"
       - name: Install and validate
+        shell: bash
         run: |
+          set -euo pipefail
           python3 -m venv .venv
           .venv/bin/pip install -e .
-          .venv/bin/python contracts/campaign5/replay.py "$RUNNER_TEMP/scalar-proof" | tee "$RUNNER_TEMP/scalar-proof.json"
+          .venv/bin/python contracts/campaign5/replay.py "$RUNNER_TEMP/scalar-proof" > "$RUNNER_TEMP/scalar-proof.json"
+          test -s "$RUNNER_TEMP/scalar-proof.json"
+          test -s "$RUNNER_TEMP/scalar-proof/lean.audit"
+          cat "$RUNNER_TEMP/scalar-proof.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

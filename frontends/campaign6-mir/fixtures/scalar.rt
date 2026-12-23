@@ -1,0 +1,18 @@
+// These are executable scalar MIR samples, not claims of upstream proof.
+#[total]
+fn mix(x: u32, y: u32) -> u32 {
+    (x ^ y).wrapping_add(x)
+}
+
+#[total]
+fn choose(x: u32, y: u32) -> u32 {
+    if x < y {
+        return x ^ y;
+    }
+    y
+}
+
+#[total]
+fn main() -> u8 {
+    if mix(2, 4) == 8 && choose(2, 4) == 6 { 0 } else { 1 }
+}

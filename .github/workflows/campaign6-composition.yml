@@ -35,6 +35,16 @@ jobs:
           .venv/bin/python contracts/campaign6/replay.py "$RUNNER_TEMP/cfg-proof" | tee "$RUNNER_TEMP/cfg-proof.json"
           test -s "$RUNNER_TEMP/cfg-proof.json"
           test -s "$RUNNER_TEMP/cfg-proof/lean.audit"
+          .venv/bin/python contracts/campaign6/replay_loop.py "$RUNNER_TEMP/loop-proof" > "$RUNNER_TEMP/loop-proof.json"
+          test -s "$RUNNER_TEMP/loop-proof.json"
+          test -s "$RUNNER_TEMP/loop-proof/lean.audit"
+          python3 - <<'PYCODE'
+          import json, os
+          from pathlib import Path
+          report = json.loads((Path(os.environ["RUNNER_TEMP"]) / "loop-proof.json").read_text())
+          for name, case in report.items():
+              print(name, "QEMU cases:", case["qemu_cases"], "back edges:", case["back_edges"])
+          PYCODE
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -47,3 +57,10 @@ jobs:
             ${{ runner.temp }}/cfg-proof/**/*.rs
             ${{ runner.temp }}/cfg-proof/**/*.S
             ${{ runner.temp }}/cfg-proof/lean.audit
+            ${{ runner.temp }}/loop-proof.json
+            ${{ runner.temp }}/loop-proof/**/*.lean
+            ${{ runner.temp }}/loop-proof/**/*.rt
+            ${{ runner.temp }}/loop-proof/**/*.rs
+            ${{ runner.temp }}/loop-proof/**/*.elf
+            ${{ runner.temp }}/loop-proof/**/*.S
+            ${{ runner.temp }}/loop-proof/lean.audit

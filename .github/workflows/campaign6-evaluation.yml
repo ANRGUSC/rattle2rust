@@ -1,0 +1,19 @@
+name: Campaign 6 evaluation roster
+on:
+  push:
+    paths: ['contracts/campaign6-evaluation/**', 'diverse/benchmark.tsv', 'diverse/src/**', 'r2r/front.py', '.github/workflows/campaign6-evaluation.yml']
+  pull_request:
+    paths: ['contracts/campaign6-evaluation/**', 'diverse/benchmark.tsv', 'diverse/src/**', 'r2r/front.py', '.github/workflows/campaign6-evaluation.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  roster:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python3 contracts/campaign6-evaluation/freeze.py --check
+          python3 contracts/campaign6-evaluation/test_freeze.py

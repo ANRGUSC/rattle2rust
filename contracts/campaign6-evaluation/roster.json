@@ -1,0 +1,1844 @@
+{
+  "benchmark_sha256": "9c24b205757794b6ca94537e7674de18d0a68ab93880ca5b5ac09f9a2a271691",
+  "programs": [
+    {
+      "ast_ops": {
+        "min": 3,
+        "num": 2,
+        "saturating_sub": 1,
+        "var": 3
+      },
+      "campaign5_chain_shape": false,
+      "category": "buffers",
+      "id": "allocated",
+      "scope": "Capacity 64 offset and requested length first slice from read index zero",
+      "source": "diverse/src/buffers.rt",
+      "split": "development",
+      "symbol": "app_allocated"
+    },
+    {
+      "ast_ops": {
+        "&": 4,
+        "+": 2,
+        "-": 2,
+        "min": 5,
+        "num": 10,
+        "seq": 1,
+        "var": 6
+      },
+      "campaign5_chain_shape": false,
+      "category": "buffers",
+      "id": "contig",
+      "scope": "Capacity 64 contiguous writable bytes",
+      "source": "diverse/src/buffers.rt",
+      "split": "development",
+      "symbol": "app_contig"
+    },
+    {
+      "ast_ops": {
+        "!=": 1,
+        "+": 1,
+        "-": 2,
+        "<": 1,
+        "if": 2,
+        "min": 8,
+        "num": 11,
+        "seq": 1,
+        "var": 9
+      },
+      "campaign5_chain_shape": false,
+      "category": "buffers",
+      "id": "depth",
+      "scope": "Full-aware wrapped length capacity 17",
+      "source": "diverse/src/buffers.rt",
+      "split": "held-out",
+      "symbol": "app_depth"
+    },
+    {
+      "ast_ops": {
+        "&": 1,
+        "-": 1,
+        "min": 2,
+        "num": 2,
+        "var": 3
+      },
+      "campaign5_chain_shape": false,
+      "category": "buffers",
+      "id": "dequeue",
+      "scope": "Capacity 64 contiguous bytes removed",
+      "source": "diverse/src/buffers.rt",
+      "split": "held-out",
+      "symbol": "app_dequeue"
+    },
+    {
+      "ast_ops": {
+        "-": 1,
+        "min": 2,
+        "num": 2,
+        "var": 2
+      },
+      "campaign5_chain_shape": false,
+      "category": "buffers",
+      "id": "enqueue",
+      "scope": "Capacity 64 bytes accepted",
+      "source": "diverse/src/buffers.rt",
+      "split": "development",
+      "symbol": "app_enqueue"
+    },
+    {
+      "ast_ops": {
+        "&": 1,
+        "num": 2,
+        "var": 2,
+        "wrapping_add": 1,
+        "wrapping_sub": 1
+      },
+      "campaign5_chain_shape": false,
+      "category": "buffers",
+      "id": "free",
+      "scope": "Free span with two-lap indices capacity 32",
+      "source": "diverse/src/buffers.rt",
+      "split": "development",
+      "symbol": "app_free"
+    },
+    {
+      "ast_ops": {
+        "==": 1,
+        "if": 1,
+        "num": 2,
+        "var": 2
+      },
+      "campaign5_chain_shape": false,
+      "category": "buffers",
+      "id": "front",
+      "scope": "Contiguous bytes before first hole",
+      "source": "diverse/src/buffers.rt",
+      "split": "development",
+      "symbol": "app_front"
+    },
+    {
+      "ast_ops": {
+        "%": 1,
+        "&": 2,
+        "+": 1,
+        "==": 1,
+        "if": 1,
+        "num": 6,
+        "var": 2
+      },
+      "campaign5_chain_shape": false,
+      "category": "buffers",
+      "id": "full",
+      "scope": "Sentinel-slot FIFO capacity 15",
+      "source": "diverse/src/buffers.rt",
+      "split": "development",
+      "symbol": "app_full"
+    },
+    {
+      "ast_ops": {
+        "&": 4,
+        "+": 2,
+        "<": 3,
+        "<=": 1,
+        "if": 4,
+        "min": 10,
+        "num": 18,
+        "seq": 1,
+        "var": 14
+      },
+      "campaign5_chain_shape": false,
+      "category": "buffers",
+      "id": "grant",
+      "scope": "Allocation offset or UINT_MAX capacity 64 no outstanding grants",
+      "source": "diverse/src/buffers.rt",
+      "split": "development",
+      "symbol": "app_grant"
+    },
+    {
+      "ast_ops": {
+        "+": 1,
+        "==": 1,
+        "if": 1,
+        "min": 3,
+        "num": 6,
+        "seq": 1,
+        "var": 3
+      },
+      "campaign5_chain_shape": false,
+      "category": "buffers",
+      "id": "next",
+      "scope": "Advance in non-power-of-two deque capacity 17",
+      "source": "diverse/src/buffers.rt",
+      "split": "development",
+      "symbol": "app_next"
+    },
+    {
+      "ast_ops": {
+        "&": 1,
+        "num": 1,
+        "var": 2,
+        "wrapping_sub": 1
+      },
+      "campaign5_chain_shape": false,
+      "category": "buffers",
+      "id": "occupied",
+      "scope": "Two-lap ring distance capacity 32",
+      "source": "diverse/src/buffers.rt",
+      "split": "development",
+      "symbol": "app_occupied"
+    },
+    {
+      "ast_ops": {
+        "-": 1,
+        ">=": 2,
+        "if": 1,
+        "min": 3,
+        "num": 2,
+        "seq": 1,
+        "var": 9,
+        "||": 1
+      },
+      "campaign5_chain_shape": false,
+      "category": "buffers",
+      "id": "packet",
+      "scope": "Admission with metadata available using free and contiguous window",
+      "source": "diverse/src/buffers.rt",
+      "split": "held-out",
+      "symbol": "app_packet"
+    },
+    {
+      "ast_ops": {
+        "-": 1,
+        "==": 1,
+        "if": 1,
+        "min": 1,
+        "num": 4,
+        "var": 2
+      },
+      "campaign5_chain_shape": false,
+      "category": "buffers",
+      "id": "prev",
+      "scope": "Reverse in same deque",
+      "source": "diverse/src/buffers.rt",
+      "split": "development",
+      "symbol": "app_prev"
+    },
+    {
+      "ast_ops": {
+        "-": 6,
+        "<": 2,
+        "==": 2,
+        "if": 4,
+        "min": 17,
+        "num": 24,
+        "saturating_sub": 2,
+        "seq": 1,
+        "var": 17
+      },
+      "campaign5_chain_shape": false,
+      "category": "buffers",
+      "id": "remaining",
+      "scope": "Largest available grant up to request capacity 64",
+      "source": "diverse/src/buffers.rt",
+      "split": "development",
+      "symbol": "app_remaining"
+    },
+    {
+      "ast_ops": {
+        "!=": 1,
+        "+": 1,
+        "-": 3,
+        "<": 1,
+        "if": 2,
+        "min": 10,
+        "num": 13,
+        "seq": 2,
+        "var": 13
+      },
+      "campaign5_chain_shape": false,
+      "category": "buffers",
+      "id": "slice",
+      "scope": "First contiguous logical span capacity 17",
+      "source": "diverse/src/buffers.rt",
+      "split": "development",
+      "symbol": "app_slice"
+    },
+    {
+      "ast_ops": {
+        "&": 4,
+        "+": 1,
+        "-": 1,
+        "min": 1,
+        "num": 4,
+        "seq": 1,
+        "var": 5
+      },
+      "campaign5_chain_shape": false,
+      "category": "buffers",
+      "id": "trim",
+      "scope": "Replace leading hole preserving end position",
+      "source": "diverse/src/buffers.rt",
+      "split": "development",
+      "symbol": "app_trim"
+    },
+    {
+      "ast_ops": {
+        "&": 2,
+        "*": 1,
+        ">>": 1,
+        "num": 3,
+        "var": 2
+      },
+      "campaign5_chain_shape": false,
+      "category": "control",
+      "id": "adc_mv",
+      "scope": "Unity gain 12-bit conversion with variable reference",
+      "source": "diverse/src/control.rt",
+      "split": "development",
+      "symbol": "app_adc_mv"
+    },
+    {
+      "ast_ops": {
+        "&": 1,
+        ">>": 1,
+        "num": 3,
+        "var": 3,
+        "wrapping_mul": 2,
+        "wrapping_sub": 1
+      },
+      "campaign5_chain_shape": false,
+      "category": "control",
+      "id": "beat",
+      "scope": "Timebase-relative Q8.8 beat phase",
+      "source": "diverse/src/control.rt",
+      "split": "development",
+      "symbol": "app_beat"
+    },
+    {
+      "ast_ops": {
+        "&": 3,
+        "*": 1,
+        "+": 1,
+        "-": 4,
+        ">>": 1,
+        "num": 9,
+        "seq": 1,
+        "var": 3
+      },
+      "campaign5_chain_shape": false,
+      "category": "control",
+      "id": "bright",
+      "scope": "Complementary raw brightening",
+      "source": "diverse/src/control.rt",
+      "split": "held-out",
+      "symbol": "app_bright"
+    },
+    {
+      "ast_ops": {
+        "&": 1,
+        "*": 1,
+        "/": 1,
+        "num": 3,
+        "var": 1
+      },
+      "campaign5_chain_shape": false,
+      "category": "control",
+      "id": "calibrate",
+      "scope": "Map unsigned 10-bit ADC to 8-bit duty",
+      "source": "diverse/src/control.rt",
+      "split": "development",
+      "symbol": "app_calibrate"
+    },
+    {
+      "ast_ops": {
+        "&": 4,
+        "*": 1,
+        "+": 1,
+        "==": 1,
+        ">>": 1,
+        "if": 1,
+        "num": 8,
+        "seq": 1,
+        "var": 4
+      },
+      "campaign5_chain_shape": false,
+      "category": "control",
+      "id": "dim",
+      "scope": "Video dimming with nonzero floor",
+      "source": "diverse/src/control.rt",
+      "split": "development",
+      "symbol": "app_dim"
+    },
+    {
+      "ast_ops": {
+        "&": 16,
+        "*": 3,
+        "+": 3,
+        "-": 8,
+        "<": 1,
+        "<<": 3,
+        ">>": 3,
+        "if": 1,
+        "min": 7,
+        "num": 34,
+        "seq": 1,
+        "var": 16
+      },
+      "campaign5_chain_shape": false,
+      "category": "control",
+      "id": "ease",
+      "scope": "Portable C easing fixed scaling",
+      "source": "diverse/src/control.rt",
+      "split": "held-out",
+      "symbol": "app_ease"
+    },
+    {
+      "ast_ops": {
+        "&": 2,
+        ">>": 2,
+        "num": 4,
+        "seq": 2,
+        "var": 6,
+        "wrapping_sub": 1,
+        "|": 2
+      },
+      "campaign5_chain_shape": false,
+      "category": "control",
+      "id": "inverse",
+      "scope": "Alpha component sin and cos both 0.5",
+      "source": "diverse/src/control.rt",
+      "split": "development",
+      "symbol": "app_inverse"
+    },
+    {
+      "ast_ops": {
+        "&": 15,
+        "*": 3,
+        "+": 4,
+        "<=": 1,
+        ">>": 3,
+        "abs_diff": 3,
+        "if": 1,
+        "num": 21,
+        "seq": 1,
+        "var": 15,
+        "wrapping_sub": 1
+      },
+      "campaign5_chain_shape": false,
+      "category": "control",
+      "id": "lerp",
+      "scope": "LED transition fixed scaling",
+      "source": "diverse/src/control.rt",
+      "split": "development",
+      "symbol": "app_lerp"
+    },
+    {
+      "ast_ops": {
+        "&": 2,
+        ">>": 2,
+        "num": 4,
+        "seq": 2,
+        "var": 6,
+        "wrapping_add": 1,
+        "|": 2
+      },
+      "campaign5_chain_shape": false,
+      "category": "control",
+      "id": "park",
+      "scope": "Direct axis sin and cos both 0.5 fixed transform coefficients",
+      "source": "diverse/src/control.rt",
+      "split": "development",
+      "symbol": "app_park"
+    },
+    {
+      "ast_ops": {
+        "&": 29,
+        "<": 2,
+        "<<": 21,
+        "<=": 1,
+        ">>": 34,
+        "^": 34,
+        "if": 3,
+        "num": 157,
+        "seq": 29,
+        "var": 56,
+        "wrapping_add": 14,
+        "wrapping_sub": 41
+      },
+      "campaign5_chain_shape": false,
+      "category": "control",
+      "id": "pid",
+      "scope": "PID A0=16384 A1=-8192 A2=4096 previous output and three Q15 errors",
+      "source": "diverse/src/control.rt",
+      "split": "development",
+      "symbol": "app_pid"
+    },
+    {
+      "ast_ops": {
+        "/": 1,
+        "num": 1,
+        "var": 1
+      },
+      "campaign5_chain_shape": false,
+      "category": "control",
+      "id": "pwm_us",
+      "scope": "Cycles to microseconds at 16 MHz",
+      "source": "diverse/src/control.rt",
+      "split": "development",
+      "symbol": "app_pwm_us"
+    },
+    {
+      "ast_ops": {
+        "*": 1,
+        "+": 1,
+        "/": 1,
+        "min": 1,
+        "num": 4,
+        "var": 1
+      },
+      "campaign5_chain_shape": false,
+      "category": "control",
+      "id": "servo_angle",
+      "scope": "Default angle mode to microseconds",
+      "source": "diverse/src/control.rt",
+      "split": "development",
+      "symbol": "app_servo_angle"
+    },
+    {
+      "ast_ops": {
+        "*": 1,
+        "-": 1,
+        "/": 1,
+        "max": 1,
+        "min": 1,
+        "num": 5,
+        "var": 1
+      },
+      "campaign5_chain_shape": false,
+      "category": "control",
+      "id": "servo_read",
+      "scope": "Default actual microseconds to degrees",
+      "source": "diverse/src/control.rt",
+      "split": "development",
+      "symbol": "app_servo_read"
+    },
+    {
+      "ast_ops": {
+        "*": 1,
+        "-": 1,
+        "max": 1,
+        "min": 1,
+        "num": 4,
+        "var": 1
+      },
+      "campaign5_chain_shape": false,
+      "category": "control",
+      "id": "servo_ticks",
+      "scope": "Default clamp trim and ticks at 16 MHz",
+      "source": "diverse/src/control.rt",
+      "split": "held-out",
+      "symbol": "app_servo_ticks"
+    },
+    {
+      "ast_ops": {
+        "&": 4,
+        "<": 1,
+        "==": 1,
+        "if": 1,
+        "num": 7,
+        "seq": 1,
+        "var": 4,
+        "||": 1
+      },
+      "campaign5_chain_shape": false,
+      "category": "control",
+      "id": "square",
+      "scope": "Duty-controlled square wave",
+      "source": "diverse/src/control.rt",
+      "split": "development",
+      "symbol": "app_square"
+    },
+    {
+      "ast_ops": {
+        "&": 3,
+        "-": 1,
+        "<<": 1,
+        "min": 1,
+        "num": 5,
+        "seq": 1,
+        "var": 3
+      },
+      "campaign5_chain_shape": false,
+      "category": "control",
+      "id": "triangle",
+      "scope": "LED triangular modulation",
+      "source": "diverse/src/control.rt",
+      "split": "development",
+      "symbol": "app_triangle"
+    },
+    {
+      "ast_ops": {
+        ">=": 1,
+        ">>": 1,
+        "if": 1,
+        "num": 3,
+        "var": 3,
+        "|": 1
+      },
+      "campaign5_chain_shape": false,
+      "category": "network",
+      "id": "broadcast",
+      "scope": "IPv4 subnet broadcast or zero for /31 and /32",
+      "source": "diverse/src/network.rt",
+      "split": "development",
+      "symbol": "app_broadcast"
+    },
+    {
+      "ast_ops": {
+        "&": 4,
+        "+": 4,
+        ">>": 4,
+        "num": 8,
+        "seq": 1,
+        "var": 6
+      },
+      "campaign5_chain_shape": false,
+      "category": "network",
+      "id": "checksum",
+      "scope": "Fold 32-bit Internet checksum",
+      "source": "diverse/src/network.rt",
+      "split": "development",
+      "symbol": "app_checksum"
+    },
+    {
+      "ast_ops": {
+        "&": 25,
+        "+": 18,
+        ">>": 4,
+        "num": 29,
+        "seq": 2,
+        "var": 21
+      },
+      "campaign5_chain_shape": false,
+      "category": "network",
+      "id": "combine",
+      "scope": "Combine three partial checksums",
+      "source": "diverse/src/network.rt",
+      "split": "development",
+      "symbol": "app_combine"
+    },
+    {
+      "ast_ops": {
+        "&": 1,
+        "-": 1,
+        "<<": 1,
+        "==": 2,
+        "^": 1,
+        "if": 2,
+        "min": 3,
+        "num": 10,
+        "seq": 2,
+        "var": 6
+      },
+      "campaign5_chain_shape": false,
+      "category": "network",
+      "id": "contains",
+      "scope": "IPv4 prefix membership",
+      "source": "diverse/src/network.rt",
+      "split": "development",
+      "symbol": "app_contains"
+    },
+    {
+      "ast_ops": {
+        "&": 1,
+        "<<": 1,
+        "num": 2,
+        "var": 1
+      },
+      "campaign5_chain_shape": false,
+      "category": "network",
+      "id": "fragment",
+      "scope": "IPv4 fragment byte offset",
+      "source": "diverse/src/network.rt",
+      "split": "held-out",
+      "symbol": "app_fragment"
+    },
+    {
+      "ast_ops": {
+        "&": 4,
+        "&&": 2,
+        "<<": 1,
+        ">=": 3,
+        "if": 1,
+        "num": 8,
+        "seq": 1,
+        "var": 6
+      },
+      "campaign5_chain_shape": false,
+      "category": "network",
+      "id": "iplen",
+      "scope": "IP packet length validation given buffer, IHL and total",
+      "source": "diverse/src/network.rt",
+      "split": "development",
+      "symbol": "app_iplen"
+    },
+    {
+      "ast_ops": {
+        "&": 3,
+        "==": 3,
+        "if": 3,
+        "num": 10,
+        "var": 3
+      },
+      "campaign5_chain_shape": false,
+      "category": "network",
+      "id": "key",
+      "scope": "802.15.4 key identifier size",
+      "source": "diverse/src/network.rt",
+      "split": "development",
+      "symbol": "app_key"
+    },
+    {
+      "ast_ops": {
+        "&": 1,
+        "==": 1,
+        "if": 1,
+        "num": 4,
+        "var": 1
+      },
+      "campaign5_chain_shape": false,
+      "category": "network",
+      "id": "mac",
+      "scope": "MAC group and broadcast exclusion",
+      "source": "diverse/src/network.rt",
+      "split": "development",
+      "symbol": "app_mac"
+    },
+    {
+      "ast_ops": {
+        "-": 1,
+        "<<": 1,
+        "==": 1,
+        "if": 1,
+        "min": 3,
+        "num": 7,
+        "seq": 1,
+        "var": 3
+      },
+      "campaign5_chain_shape": false,
+      "category": "network",
+      "id": "netmask",
+      "scope": "CIDR prefix to mask",
+      "source": "diverse/src/network.rt",
+      "split": "development",
+      "symbol": "app_netmask"
+    },
+    {
+      "ast_ops": {
+        "&": 2,
+        "*": 1,
+        "+": 1,
+        "max": 2,
+        "min": 1,
+        "num": 6,
+        "var": 2
+      },
+      "campaign5_chain_shape": false,
+      "category": "network",
+      "id": "rto",
+      "scope": "TCP timeout in milliseconds",
+      "source": "diverse/src/network.rt",
+      "split": "development",
+      "symbol": "app_rto"
+    },
+    {
+      "ast_ops": {
+        "&": 13,
+        "*": 6,
+        "+": 12,
+        "/": 6,
+        "<<": 1,
+        "abs_diff": 2,
+        "num": 32,
+        "seq": 1,
+        "var": 13,
+        "|": 1
+      },
+      "campaign5_chain_shape": false,
+      "category": "network",
+      "id": "sample",
+      "scope": "RTT and deviation update packed in two halves",
+      "source": "diverse/src/network.rt",
+      "split": "development",
+      "symbol": "app_sample"
+    },
+    {
+      "ast_ops": {
+        "&": 5,
+        "+": 1,
+        "==": 5,
+        "if": 5,
+        "num": 18,
+        "seq": 2,
+        "var": 6
+      },
+      "campaign5_chain_shape": false,
+      "category": "network",
+      "id": "security",
+      "scope": "802.15.4 auxiliary header size",
+      "source": "diverse/src/network.rt",
+      "split": "held-out",
+      "symbol": "app_security"
+    },
+    {
+      "ast_ops": {
+        "&": 6,
+        "+": 2,
+        "<<": 2,
+        ">>": 1,
+        "num": 9,
+        "saturating_sub": 1,
+        "seq": 1,
+        "var": 6
+      },
+      "campaign5_chain_shape": false,
+      "category": "network",
+      "id": "segment",
+      "scope": "TCP sequence space including SYN and FIN",
+      "source": "diverse/src/network.rt",
+      "split": "development",
+      "symbol": "app_segment"
+    },
+    {
+      "ast_ops": {
+        "<": 1,
+        "==": 1,
+        "if": 2,
+        "num": 5,
+        "seq": 1,
+        "var": 6,
+        "wrapping_sub": 3
+      },
+      "campaign5_chain_shape": false,
+      "category": "network",
+      "id": "seq",
+      "scope": "TCP signed modular comparison",
+      "source": "diverse/src/network.rt",
+      "split": "held-out",
+      "symbol": "app_seq"
+    },
+    {
+      "ast_ops": {
+        "&": 3,
+        "&&": 1,
+        "<=": 1,
+        ">=": 1,
+        "if": 1,
+        "num": 6,
+        "seq": 1,
+        "var": 4
+      },
+      "campaign5_chain_shape": false,
+      "category": "network",
+      "id": "udplen",
+      "scope": "UDP declared length validation",
+      "source": "diverse/src/network.rt",
+      "split": "development",
+      "symbol": "app_udplen"
+    },
+    {
+      "ast_ops": {
+        "==": 3,
+        ">>": 1,
+        "if": 1,
+        "num": 6,
+        "var": 3,
+        "||": 2
+      },
+      "campaign5_chain_shape": false,
+      "category": "network",
+      "id": "unicast",
+      "scope": "IPv4 unicast classification",
+      "source": "diverse/src/network.rt",
+      "split": "development",
+      "symbol": "app_unicast"
+    },
+    {
+      "ast_ops": {
+        ">>": 1,
+        "min": 2,
+        "num": 2,
+        "var": 2
+      },
+      "campaign5_chain_shape": false,
+      "category": "network",
+      "id": "window",
+      "scope": "TCP advertised window given available space and scale",
+      "source": "diverse/src/network.rt",
+      "split": "held-out",
+      "symbol": "app_window"
+    },
+    {
+      "ast_ops": {
+        "&&": 1,
+        "<": 3,
+        ">": 2,
+        "if": 3,
+        "num": 4,
+        "seq": 1,
+        "var": 16,
+        "wrapping_add": 5,
+        "||": 1
+      },
+      "campaign5_chain_shape": false,
+      "category": "scheduling",
+      "id": "delay",
+      "scope": "Should block given previous wake, period and now",
+      "source": "diverse/src/scheduling.rt",
+      "split": "held-out",
+      "symbol": "app_delay"
+    },
+    {
+      "ast_ops": {
+        "&": 2,
+        "==": 1,
+        "if": 1,
+        "num": 3,
+        "var": 3
+      },
+      "campaign5_chain_shape": false,
+      "category": "scheduling",
+      "id": "disinherit",
+      "scope": "Restored priority after giving one mutex",
+      "source": "diverse/src/scheduling.rt",
+      "split": "development",
+      "symbol": "app_disinherit"
+    },
+    {
+      "ast_ops": {
+        ">": 1,
+        "if": 1,
+        "num": 2,
+        "seq": 1,
+        "var": 6,
+        "wrapping_sub": 3
+      },
+      "campaign5_chain_shape": false,
+      "category": "scheduling",
+      "id": "elapsed",
+      "scope": "Elapsed or UINT_MAX on backward time",
+      "source": "diverse/src/scheduling.rt",
+      "split": "development",
+      "symbol": "app_elapsed"
+    },
+    {
+      "ast_ops": {
+        "&": 1,
+        "-": 1,
+        "num": 2,
+        "var": 1
+      },
+      "campaign5_chain_shape": false,
+      "category": "scheduling",
+      "id": "event",
+      "scope": "New list key for 32 priorities",
+      "source": "diverse/src/scheduling.rt",
+      "split": "development",
+      "symbol": "app_event"
+    },
+    {
+      "ast_ops": {
+        "&": 5,
+        "+": 1,
+        "<<": 3,
+        "^": 1,
+        "num": 8,
+        "seq": 1,
+        "var": 4
+      },
+      "campaign5_chain_shape": false,
+      "category": "scheduling",
+      "id": "extend",
+      "scope": "Combine half-period count and sampled 16-bit timer",
+      "source": "diverse/src/scheduling.rt",
+      "split": "held-out",
+      "symbol": "app_extend"
+    },
+    {
+      "ast_ops": {
+        "&&": 1,
+        "<=": 1,
+        "==": 1,
+        "if": 1,
+        "num": 3,
+        "var": 3
+      },
+      "campaign5_chain_shape": false,
+      "category": "scheduling",
+      "id": "idle",
+      "scope": "Single-core no higher ready task, snapshot current priority, idle ready count, time to unblock",
+      "source": "diverse/src/scheduling.rt",
+      "split": "development",
+      "symbol": "app_idle"
+    },
+    {
+      "ast_ops": {
+        "&": 2,
+        "max": 1,
+        "num": 2,
+        "var": 2
+      },
+      "campaign5_chain_shape": false,
+      "category": "scheduling",
+      "id": "inherit",
+      "scope": "Effective holder priority after contention",
+      "source": "diverse/src/scheduling.rt",
+      "split": "development",
+      "symbol": "app_inherit"
+    },
+    {
+      "ast_ops": {
+        "==": 2,
+        ">": 1,
+        "if": 2,
+        "num": 6,
+        "seq": 1,
+        "var": 8,
+        "wrapping_sub": 4,
+        "||": 1
+      },
+      "campaign5_chain_shape": false,
+      "category": "scheduling",
+      "id": "order",
+      "scope": "Rollover ordering including exact tie convention",
+      "source": "diverse/src/scheduling.rt",
+      "split": "development",
+      "symbol": "app_order"
+    },
+    {
+      "ast_ops": {
+        "+": 1,
+        "/": 2,
+        ">=": 1,
+        "if": 1,
+        "max": 4,
+        "num": 8,
+        "seq": 1,
+        "var": 4
+      },
+      "campaign5_chain_shape": false,
+      "category": "scheduling",
+      "id": "period",
+      "scope": "Rounded period at 32768 Hz",
+      "source": "diverse/src/scheduling.rt",
+      "split": "development",
+      "symbol": "app_period"
+    },
+    {
+      "ast_ops": {
+        "!=": 1,
+        "&&": 1,
+        "==": 1,
+        "if": 1,
+        "num": 4,
+        "var": 2
+      },
+      "campaign5_chain_shape": false,
+      "category": "scheduling",
+      "id": "resched",
+      "scope": "Uniprocessor unlocked key and ISR guard",
+      "source": "diverse/src/scheduling.rt",
+      "split": "development",
+      "symbol": "app_resched"
+    },
+    {
+      "ast_ops": {
+        "!=": 1,
+        ">=": 1,
+        "if": 2,
+        "num": 4,
+        "var": 5,
+        "wrapping_add": 1,
+        "wrapping_sub": 1
+      },
+      "campaign5_chain_shape": false,
+      "category": "scheduling",
+      "id": "retry",
+      "scope": "Retransmit timer decision normal timer with delay 10 or fast",
+      "source": "diverse/src/scheduling.rt",
+      "split": "development",
+      "symbol": "app_retry"
+    },
+    {
+      "ast_ops": {
+        "saturating_sub": 1,
+        "var": 2
+      },
+      "campaign5_chain_shape": false,
+      "category": "scheduling",
+      "id": "since",
+      "scope": "Nonnegative elapsed ticks 32-bit inputs",
+      "source": "diverse/src/scheduling.rt",
+      "split": "development",
+      "symbol": "app_since"
+    },
+    {
+      "ast_ops": {
+        "!=": 1,
+        "==": 1,
+        "if": 2,
+        "num": 5,
+        "var": 2
+      },
+      "campaign5_chain_shape": false,
+      "category": "scheduling",
+      "id": "state",
+      "scope": "Return stopped 0 suspended 1 running 2",
+      "source": "diverse/src/scheduling.rt",
+      "split": "development",
+      "symbol": "app_state"
+    },
+    {
+      "ast_ops": {
+        "&": 1,
+        "*": 1,
+        "+": 1,
+        "/": 1,
+        "num": 4,
+        "var": 1
+      },
+      "campaign5_chain_shape": false,
+      "category": "scheduling",
+      "id": "ticks",
+      "scope": "Round up 32768 Hz ticks from 16-bit milliseconds",
+      "source": "diverse/src/scheduling.rt",
+      "split": "development",
+      "symbol": "app_ticks"
+    },
+    {
+      "ast_ops": {
+        "!=": 1,
+        "&": 1,
+        "&&": 1,
+        ">=": 2,
+        ">>": 1,
+        "if": 1,
+        "num": 5,
+        "var": 6,
+        "wrapping_sub": 1,
+        "||": 1
+      },
+      "campaign5_chain_shape": false,
+      "category": "scheduling",
+      "id": "timeout",
+      "scope": "Finite wait no abort elapsed and overflow change",
+      "source": "diverse/src/scheduling.rt",
+      "split": "held-out",
+      "symbol": "app_timeout"
+    },
+    {
+      "ast_ops": {
+        "==": 1,
+        "if": 1,
+        "num": 2,
+        "var": 2
+      },
+      "campaign5_chain_shape": false,
+      "category": "scheduling",
+      "id": "unblock",
+      "scope": "Next unblock tick from delayed-list head or infinity",
+      "source": "diverse/src/scheduling.rt",
+      "split": "development",
+      "symbol": "app_unblock"
+    },
+    {
+      "ast_ops": {
+        "&&": 2,
+        "==": 3,
+        "if": 1,
+        "num": 5,
+        "var": 3
+      },
+      "campaign5_chain_shape": false,
+      "category": "scheduling",
+      "id": "yield_ok",
+      "scope": "Kernel phase ISR and idle guards",
+      "source": "diverse/src/scheduling.rt",
+      "split": "development",
+      "symbol": "app_yield_ok"
+    },
+    {
+      "ast_ops": {
+        "&": 4,
+        "-": 1,
+        "<=": 1,
+        "if": 1,
+        "min": 1,
+        "num": 7,
+        "seq": 2,
+        "var": 5
+      },
+      "campaign5_chain_shape": false,
+      "category": "signal",
+      "id": "abs",
+      "scope": "Q7 saturating absolute magnitude",
+      "source": "diverse/src/signal.rt",
+      "split": "held-out",
+      "symbol": "app_abs"
+    },
+    {
+      "ast_ops": {
+        "&": 12,
+        "-": 3,
+        "<=": 3,
+        ">>": 10,
+        "if": 3,
+        "max": 2,
+        "min": 3,
+        "num": 31,
+        "seq": 6,
+        "var": 15
+      },
+      "campaign5_chain_shape": false,
+      "category": "signal",
+      "id": "absmax",
+      "scope": "Three lanes largest saturated magnitude",
+      "source": "diverse/src/signal.rt",
+      "split": "development",
+      "symbol": "app_absmax"
+    },
+    {
+      "ast_ops": {
+        "&": 36,
+        "&&": 1,
+        "-": 9,
+        "<=": 12,
+        ">>": 30,
+        "if": 11,
+        "min": 9,
+        "num": 96,
+        "seq": 19,
+        "var": 45
+      },
+      "campaign5_chain_shape": false,
+      "category": "signal",
+      "id": "absmin",
+      "scope": "Three lanes first minimum magnitude index",
+      "source": "diverse/src/signal.rt",
+      "split": "held-out",
+      "symbol": "app_absmin"
+    },
+    {
+      "ast_ops": {
+        "&": 13,
+        "<": 3,
+        "^": 12,
+        "if": 3,
+        "num": 42,
+        "seq": 13,
+        "var": 24,
+        "wrapping_add": 6,
+        "wrapping_sub": 12
+      },
+      "campaign5_chain_shape": false,
+      "category": "signal",
+      "id": "add",
+      "scope": "Q7 saturating sum",
+      "source": "diverse/src/signal.rt",
+      "split": "development",
+      "symbol": "app_add"
+    },
+    {
+      "ast_ops": {
+        "&": 118,
+        "<": 18,
+        "<<": 2,
+        ">>": 204,
+        "^": 148,
+        "if": 18,
+        "num": 650,
+        "seq": 181,
+        "var": 336,
+        "wrapping_add": 14,
+        "wrapping_mul": 56,
+        "wrapping_sub": 148,
+        "|": 2
+      },
+      "campaign5_chain_shape": false,
+      "category": "signal",
+      "id": "conv",
+      "scope": "Two by two convolution packed three outputs",
+      "source": "diverse/src/signal.rt",
+      "split": "development",
+      "symbol": "app_conv"
+    },
+    {
+      "ast_ops": {
+        "&": 456,
+        "<": 18,
+        "<<": 171,
+        ">>": 373,
+        "^": 148,
+        "if": 18,
+        "num": 1326,
+        "seq": 182,
+        "var": 507,
+        "wrapping_add": 14,
+        "wrapping_mul": 56,
+        "wrapping_sub": 148,
+        "|": 171
+      },
+      "campaign5_chain_shape": false,
+      "category": "signal",
+      "id": "corr",
+      "scope": "Two by two correlation packed three lags",
+      "source": "diverse/src/signal.rt",
+      "split": "development",
+      "symbol": "app_corr"
+    },
+    {
+      "ast_ops": {
+        "&": 4,
+        ">>": 6,
+        "^": 4,
+        "num": 18,
+        "seq": 6,
+        "var": 12,
+        "wrapping_add": 1,
+        "wrapping_mul": 2,
+        "wrapping_sub": 4
+      },
+      "campaign5_chain_shape": false,
+      "category": "signal",
+      "id": "dot",
+      "scope": "Two packed Q7 pairs to signed accumulator",
+      "source": "diverse/src/signal.rt",
+      "split": "development",
+      "symbol": "app_dot"
+    },
+    {
+      "ast_ops": {
+        "&": 29,
+        "<": 3,
+        ">>": 48,
+        "^": 34,
+        "if": 3,
+        "num": 150,
+        "seq": 51,
+        "var": 98,
+        "wrapping_add": 7,
+        "wrapping_mul": 14,
+        "wrapping_sub": 34
+      },
+      "campaign5_chain_shape": false,
+      "category": "signal",
+      "id": "fir",
+      "scope": "Two taps reversed coefficients one output",
+      "source": "diverse/src/signal.rt",
+      "split": "held-out",
+      "symbol": "app_fir"
+    },
+    {
+      "ast_ops": {
+        "&": 3,
+        ">>": 4,
+        "^": 6,
+        "num": 19,
+        "seq": 1,
+        "var": 6,
+        "wrapping_add": 1,
+        "wrapping_mul": 2,
+        "wrapping_sub": 6
+      },
+      "campaign5_chain_shape": false,
+      "category": "signal",
+      "id": "mag",
+      "scope": "One complex Q15 sample squared magnitude",
+      "source": "diverse/src/signal.rt",
+      "split": "development",
+      "symbol": "app_mag"
+    },
+    {
+      "ast_ops": {
+        "&": 3,
+        ">>": 2,
+        "^": 5,
+        "max": 2,
+        "num": 10,
+        "seq": 1,
+        "var": 4
+      },
+      "campaign5_chain_shape": false,
+      "category": "signal",
+      "id": "maxval",
+      "scope": "Three lanes maximum value",
+      "source": "diverse/src/signal.rt",
+      "split": "development",
+      "symbol": "app_maxval"
+    },
+    {
+      "ast_ops": {
+        "&": 17,
+        ">=": 2,
+        ">>": 25,
+        "^": 16,
+        "if": 2,
+        "num": 80,
+        "seq": 17,
+        "var": 32,
+        "wrapping_add": 13,
+        "wrapping_sub": 16
+      },
+      "campaign5_chain_shape": false,
+      "category": "signal",
+      "id": "mean",
+      "scope": "Four signed bytes with truncation toward zero",
+      "source": "diverse/src/signal.rt",
+      "split": "development",
+      "symbol": "app_mean"
+    },
+    {
+      "ast_ops": {
+        "&": 9,
+        "&&": 1,
+        "<=": 3,
+        ">>": 6,
+        "^": 10,
+        "if": 2,
+        "num": 28,
+        "seq": 2,
+        "var": 10
+      },
+      "campaign5_chain_shape": false,
+      "category": "signal",
+      "id": "minidx",
+      "scope": "Three lanes first minimum index",
+      "source": "diverse/src/signal.rt",
+      "split": "held-out",
+      "symbol": "app_minidx"
+    },
+    {
+      "ast_ops": {
+        "&": 15,
+        "<": 3,
+        ">>": 6,
+        "^": 20,
+        "if": 3,
+        "num": 66,
+        "seq": 23,
+        "var": 42,
+        "wrapping_mul": 7,
+        "wrapping_sub": 20
+      },
+      "campaign5_chain_shape": false,
+      "category": "signal",
+      "id": "mul",
+      "scope": "Q7 fixed point product",
+      "source": "diverse/src/signal.rt",
+      "split": "development",
+      "symbol": "app_mul"
+    },
+    {
+      "ast_ops": {
+        "&": 6,
+        ">>": 14,
+        "^": 6,
+        "num": 32,
+        "seq": 10,
+        "var": 20,
+        "wrapping_add": 2,
+        "wrapping_mul": 3,
+        "wrapping_sub": 6
+      },
+      "campaign5_chain_shape": false,
+      "category": "signal",
+      "id": "power",
+      "scope": "Three signed bytes to energy",
+      "source": "diverse/src/signal.rt",
+      "split": "development",
+      "symbol": "app_power"
+    },
+    {
+      "ast_ops": {
+        "&": 2,
+        ">>": 2,
+        "num": 4,
+        "var": 2,
+        "|": 1
+      },
+      "campaign5_chain_shape": false,
+      "category": "signal",
+      "id": "quant",
+      "scope": "Q15 pair narrowed to two bytes",
+      "source": "diverse/src/signal.rt",
+      "split": "development",
+      "symbol": "app_quant"
+    },
+    {
+      "ast_ops": {
+        "&": 3,
+        ">>": 1,
+        "^": 2,
+        "num": 8,
+        "seq": 3,
+        "var": 6,
+        "wrapping_mul": 1,
+        "wrapping_sub": 2
+      },
+      "campaign5_chain_shape": false,
+      "category": "signal",
+      "id": "scale",
+      "scope": "Q7 gain with exponent -1",
+      "source": "diverse/src/signal.rt",
+      "split": "development",
+      "symbol": "app_scale"
+    },
+    {
+      "ast_ops": {
+        "&": 7,
+        "<": 3,
+        "<<": 6,
+        "^": 6,
+        "if": 3,
+        "num": 30,
+        "seq": 7,
+        "var": 12,
+        "wrapping_sub": 6
+      },
+      "campaign5_chain_shape": false,
+      "category": "signal",
+      "id": "shift",
+      "scope": "Q7 saturating gain 4",
+      "source": "diverse/src/signal.rt",
+      "split": "development",
+      "symbol": "app_shift"
+    },
+    {
+      "ast_ops": {
+        "&": 13,
+        "<": 3,
+        "^": 12,
+        "if": 3,
+        "num": 42,
+        "seq": 13,
+        "var": 24,
+        "wrapping_sub": 18
+      },
+      "campaign5_chain_shape": false,
+      "category": "signal",
+      "id": "sub",
+      "scope": "Q7 saturating difference",
+      "source": "diverse/src/signal.rt",
+      "split": "development",
+      "symbol": "app_sub"
+    },
+    {
+      "ast_ops": {
+        "&": 8,
+        "+": 4,
+        "<<": 1,
+        ">>": 8,
+        "num": 21,
+        "saturating_sub": 4,
+        "seq": 1,
+        "var": 8,
+        "|": 1
+      },
+      "campaign5_chain_shape": false,
+      "category": "structures",
+      "id": "center",
+      "scope": "Center point with integer tie handling",
+      "source": "diverse/src/structures.rt",
+      "split": "development",
+      "symbol": "app_center"
+    },
+    {
+      "ast_ops": {
+        "!": 1,
+        "&": 8,
+        "<<": 2,
+        ">>": 2,
+        "num": 8,
+        "seq": 1,
+        "var": 8,
+        "|": 1
+      },
+      "campaign5_chain_shape": false,
+      "category": "structures",
+      "id": "copy",
+      "scope": "Copy a bit in a 32-bit set",
+      "source": "diverse/src/structures.rt",
+      "split": "development",
+      "symbol": "app_copy"
+    },
+    {
+      "ast_ops": {
+        "!": 1,
+        "&": 1,
+        "var": 2
+      },
+      "campaign5_chain_shape": false,
+      "category": "structures",
+      "id": "difference",
+      "scope": "Single-block set difference",
+      "source": "diverse/src/structures.rt",
+      "split": "development",
+      "symbol": "app_difference"
+    },
+    {
+      "ast_ops": {
+        "!": 1,
+        "&": 6,
+        "*": 4,
+        "-": 3,
+        "<<": 3,
+        ">>": 1,
+        "num": 15,
+        "seq": 1,
+        "var": 6,
+        "|": 1
+      },
+      "campaign5_chain_shape": false,
+      "category": "structures",
+      "id": "erase",
+      "scope": "Ordered removal from four-byte vector",
+      "source": "diverse/src/structures.rt",
+      "split": "development",
+      "symbol": "app_erase"
+    },
+    {
+      "ast_ops": {
+        "!": 1,
+        "&": 8,
+        "*": 5,
+        "-": 3,
+        "<<": 5,
+        "num": 18,
+        "seq": 1,
+        "var": 8,
+        "|": 2
+      },
+      "campaign5_chain_shape": false,
+      "category": "structures",
+      "id": "insert",
+      "scope": "Insert in three-byte vector capacity four",
+      "source": "diverse/src/structures.rt",
+      "split": "development",
+      "symbol": "app_insert"
+    },
+    {
+      "ast_ops": {
+        "&": 10,
+        "&&": 1,
+        "<": 2,
+        ">>": 5,
+        "if": 1,
+        "num": 17,
+        "seq": 1,
+        "var": 10,
+        "wrapping_sub": 4
+      },
+      "campaign5_chain_shape": false,
+      "category": "structures",
+      "id": "inside",
+      "scope": "Point inside rectangle packed byte coordinates and dimensions",
+      "source": "diverse/src/structures.rt",
+      "split": "development",
+      "symbol": "app_inside"
+    },
+    {
+      "ast_ops": {
+        "&": 12,
+        "+": 4,
+        ">>": 4,
+        "max": 1,
+        "min": 2,
+        "num": 16,
+        "saturating_sub": 1,
+        "seq": 1,
+        "var": 12
+      },
+      "campaign5_chain_shape": false,
+      "category": "structures",
+      "id": "intersection",
+      "scope": "Width of overlap of origin-aligned-height rectangles",
+      "source": "diverse/src/structures.rt",
+      "split": "development",
+      "symbol": "app_intersection"
+    },
+    {
+      "ast_ops": {
+        "&": 6,
+        "==": 2,
+        ">>": 3,
+        "if": 2,
+        "num": 10,
+        "seq": 1,
+        "var": 7
+      },
+      "campaign5_chain_shape": false,
+      "category": "structures",
+      "id": "lookup",
+      "scope": "Two packed byte key-value entries missing sentinel",
+      "source": "diverse/src/structures.rt",
+      "split": "development",
+      "symbol": "app_lookup"
+    },
+    {
+      "ast_ops": {
+        "&": 29,
+        "+": 4,
+        "-": 7,
+        ">>": 11,
+        "num": 40,
+        "seq": 1,
+        "var": 15
+      },
+      "campaign5_chain_shape": false,
+      "category": "structures",
+      "id": "ones",
+      "scope": "Population of one octet",
+      "source": "diverse/src/structures.rt",
+      "split": "development",
+      "symbol": "app_ones"
+    },
+    {
+      "ast_ops": {
+        "&": 6,
+        "<<": 1,
+        ">>": 6,
+        "max": 1,
+        "min": 1,
+        "num": 13,
+        "seq": 1,
+        "var": 6,
+        "|": 1
+      },
+      "campaign5_chain_shape": false,
+      "category": "structures",
+      "id": "pop",
+      "scope": "Maximum heap three byte keys packed remaining heap",
+      "source": "diverse/src/structures.rt",
+      "split": "development",
+      "symbol": "app_pop"
+    },
+    {
+      "ast_ops": {
+        "&": 1,
+        "<<": 1,
+        "num": 3,
+        "var": 2,
+        "wrapping_add": 1,
+        "|": 1
+      },
+      "campaign5_chain_shape": false,
+      "category": "structures",
+      "id": "position",
+      "scope": "Nonzero index and hash encoding",
+      "source": "diverse/src/structures.rt",
+      "split": "development",
+      "symbol": "app_position"
+    },
+    {
+      "ast_ops": {
+        "&": 2,
+        "num": 2,
+        "var": 2,
+        "wrapping_sub": 1
+      },
+      "campaign5_chain_shape": false,
+      "category": "structures",
+      "id": "probe",
+      "scope": "Robin Hood probe distance table size 256",
+      "source": "diverse/src/structures.rt",
+      "split": "development",
+      "symbol": "app_probe"
+    },
+    {
+      "ast_ops": {
+        "&": 7,
+        "<<": 1,
+        "max": 1,
+        "min": 1,
+        "num": 8,
+        "seq": 1,
+        "var": 7,
+        "|": 2
+      },
+      "campaign5_chain_shape": false,
+      "category": "structures",
+      "id": "push",
+      "scope": "Add third byte to two node max heap",
+      "source": "diverse/src/structures.rt",
+      "split": "held-out",
+      "symbol": "app_push"
+    },
+    {
+      "ast_ops": {
+        "!": 1,
+        "&": 1,
+        "==": 1,
+        "if": 1,
+        "num": 3,
+        "var": 2
+      },
+      "campaign5_chain_shape": false,
+      "category": "structures",
+      "id": "subset",
+      "scope": "Single-block set inclusion",
+      "source": "diverse/src/structures.rt",
+      "split": "held-out",
+      "symbol": "app_subset"
+    },
+    {
+      "ast_ops": {
+        "!": 1,
+        "&": 5,
+        "*": 3,
+        "<<": 2,
+        ">>": 1,
+        "num": 9,
+        "seq": 1,
+        "var": 5,
+        "|": 1
+      },
+      "campaign5_chain_shape": false,
+      "category": "structures",
+      "id": "swap",
+      "scope": "Remove one of four bytes pack remainder",
+      "source": "diverse/src/structures.rt",
+      "split": "held-out",
+      "symbol": "app_swap"
+    },
+    {
+      "ast_ops": {
+        "-": 2,
+        "<<": 2,
+        ">=": 2,
+        "^": 2,
+        "if": 2,
+        "num": 8,
+        "seq": 2,
+        "var": 7
+      },
+      "campaign5_chain_shape": false,
+      "category": "structures",
+      "id": "toggle",
+      "scope": "Toggle half-open range one 32-bit block",
+      "source": "diverse/src/structures.rt",
+      "split": "development",
+      "symbol": "app_toggle"
+    }
+  ],
+  "schema": 1,
+  "source_base": "b0ce58ab1b5b4e2052d4dbe0e8a188b8e6a84b5c",
+  "source_sha256": {
+    "diverse/src/buffers.rt": "43ba945827a8a5311c6b820e919f836be3c3aaef9a9ebba7da03bcf5cebaa763",
+    "diverse/src/control.rt": "8dd1074be8330393612d9a66942fca2c2075f29cf93a3063d180614b49183d32",
+    "diverse/src/network.rt": "e36c429e9dfaba1e90300aa1440b231730136a1ed68ae2166cb0caf58fc2f2f8",
+    "diverse/src/scheduling.rt": "1bc2a93a9435968a0e95751b5709bbec7164e0946ad9cd37fb769de59f1c8c66",
+    "diverse/src/signal.rt": "0738873229effb6f1ba81ebbfe828fa4fc48d7f064b7f38fcbd127e54f8bdcfd",
+    "diverse/src/structures.rt": "e5ec3dec8e5abba2170658979d246d58024eb9e78eb0e0f3406f1a5a7a5a8de1"
+  },
+  "split_salt": "rattle2rust-campaign6-v1"
+}

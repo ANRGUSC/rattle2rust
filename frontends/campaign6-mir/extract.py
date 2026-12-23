@@ -153,6 +153,35 @@ class Adapter:
                 raise Rejected(f"unsupported Statement {kind} at byte {stmt['offset']}")
         return tail
 
+    def structured(self, body):
+        """Render the original nested statement tree independently of CPS."""
+        result = ".skip"
+        for stmt in reversed(body):
+            kind = stmt["kind"]
+            if kind == "Assign":
+                index, rhs = tagged(stmt, "Assign", 2)
+                sort, exp = self.rvalue(rhs)
+                require(self.local(index) == sort, "assignment type mismatch")
+                node = f"(.assign (t := .{sort}) {index} {exp})"
+            elif kind == "Return":
+                operand, = tagged(stmt, "Return", 1)
+                node = f"(.ret {self.expect_operand(operand, 'word')})"
+            elif kind == "Cond":
+                pred, yes, no = tagged(stmt, "Cond", 3)
+                cond = self.expect_operand(pred, "flag")
+                node = f"(.cond {cond} {self.structured(yes)} {self.structured(no)})"
+            elif kind == "Block":
+                nested, = tagged(stmt, "Block", 1)
+                node = f"(.block {self.structured(nested)})"
+            elif kind == "Exit":
+                depth, = tagged(stmt, "Exit", 1)
+                require(type(depth) is int and depth >= 0, "invalid exit depth")
+                node = f"(.exit {depth})"
+            else:
+                raise Rejected(f"unsupported Statement {kind} at byte {stmt['offset']}")
+            result = f"(.seq {node} {result})"
+        return result
+
     def generate(self, fn):
         result = self.sequence(fn["body"])
         require(result is not None, "function does not return")
@@ -169,6 +198,7 @@ def bind(source: Path, artifact: Path, function: str):
     fn, = candidates
     adapter = Adapter(fn)
     code = adapter.generate(fn)
+    structured = adapter.structured(fn["body"])
     manifest = {
         "format": "campaign6-mir-v1",
         "source_sha256": digest(source.read_bytes()),
@@ -182,6 +212,8 @@ def bind(source: Path, artifact: Path, function: str):
         "parameters": adapter.params,
         "body": fn["body"],
         "lean_code_sha256": digest(code.encode("utf8")),
+        "lean_structured": structured,
+        "lean_structured_sha256": digest(structured.encode("utf8")),
         "source_to_mir_proved": False,
         "wire_decoder_proved": False,
     }
@@ -190,7 +222,7 @@ def bind(source: Path, artifact: Path, function: str):
 
 def lean_module(manifest, code, suffix=""):
     w = manifest["width"]
-    return f"""import Mir
+    return f"""import Structured
 
 namespace Campaign6.Mir.Fixture{suffix}
 open Campaign6.Mir
@@ -199,6 +231,18 @@ def sourceDigest : String := "{manifest['source_sha256']}"
 def bodiesDigest : String := "{manifest['artifact_sha256']}"
 def functionId : String := "{manifest['function_id']}"
 def body : Code {w} := {code}
+def rawBody : Stmt {w} := {manifest['lean_structured']}
+
+-- The independently rendered structured AST must agree by kernel reduction
+-- with the adapter-produced CPS body.
+theorem flatten_agrees : rawBody.flatten = body := by rfl
+
+theorem structured_normalized (args : List (BitVec {w})) :
+    (body.compile (fun _ n => .var n)).run (inputs args) = rawBody.run (inputs args) := by
+  rw [← flatten_agrees]
+  exact Stmt.normalize_correct rawBody (inputs args)
+
+#print axioms structured_normalized
 
 theorem normalized (args : List (BitVec {w})) :
     (body.compile (fun _ n => .var n)).run (inputs args) = body.run (inputs args) :=

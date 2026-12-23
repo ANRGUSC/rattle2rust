@@ -47,6 +47,10 @@ theorem every_register_file (r : RegFile) :
     runElf image 32 r = Mir.FixtureChoose.body.run (env layout r) :=
   mir_to_elf layout Mir.FixtureChoose.body sourceExpr certExpr image 32 source_shape cert_shape expression_equal r
 
+theorem every_structured_input (r : RegFile) :
+    runElf image 32 r = Mir.FixtureChoose.rawBody.run (env layout r) := by
+  rw [every_register_file, ← Mir.FixtureChoose.flatten_agrees, Mir.Stmt.flatten_correct]
+
 theorem all_inputs (r : RegFile) :
     runElf image 32 r =
       some (if (r 10).toNat < (r 11).toNat then r 10 ^^^ r 11 else r 11) := by
@@ -67,6 +71,7 @@ theorem all_inputs (r : RegFile) :
 #print axioms cert_shape
 #print axioms expression_equal
 #print axioms every_register_file
+#print axioms every_structured_input
 #print axioms all_inputs
 
 end Campaign6.Integration.Choose

@@ -33,6 +33,17 @@ semantic equality for **every** input environment and **every** well-typed
 AST in this finite, loop-free language, including faults and branches.
 They are structural induction proofs, not enumeration or fuzzing.
 
+`Structured.lean` independently implements nested MIR sequences, conditional
+arms, block scopes, `Exit` depth and return as an executable structured
+semantics with explicit continuation outcomes. `Stmt.lower_correct` proves
+the CPS flattening correct for every structured statement, initial environment,
+arbitrary continuation and arbitrary exit continuations. `Stmt.flatten_correct`
+and `Stmt.normalize_correct` compose the lowering with the symbolic
+normalization, including faults. Each generated Lean module contains both
+the original nested statement tree and the adapter's flattened body; the
+kernel checks `flatten_agrees` by reduction, so a bug in this flattening
+cannot silently change either fixture's statement semantics.
+
 `extract.py` decodes the exact upstream bodies wire format via pinned
 Rattlec, selects a unique function body by name, checks all accessed
 local types, operation kinds, word width, arities, constant ranges, entry
@@ -72,23 +83,27 @@ fresh output against the recorded bytes. This writes interface artifacts
 under `bazel-bin/library` in the supplied Rattle checkout; use a fresh
 checkout for live runs. CI uses the pinned setup-rattle action.
 
-Each replay emits `Mir.lean`, `Increment.lean`, `Choose.lean`, associated
+Each replay emits `Mir.lean`, `Structured.lean`, `Increment.lean`, `Choose.lean`, associated
 manifests with source/body hashes and MIR node data, a report, and Lean
 audit. For downstream proofs import `Choose` or `Increment`: the generated
 namespaces are `Campaign6.Mir.FixtureChoose` and
-`Campaign6.Mir.FixtureIncrement`. `normalized` is the instantiated
-simulation theorem, `exact` is an independently stated all-input result
+`Campaign6.Mir.FixtureIncrement`. `structured_normalized` composes the generic structured semantics through
+normalization, `normalized` is the mutable-local simulation theorem,
+and `exact` is an independently stated all-input result
 law. Kernel axiom audit permits the ordinary Lean axioms and disallows
 `sorryAx`. The negative controls cover source mismatch, a changed wire
 checksum, actual unsupported calls, invalid local destination, mutation of
 XOR to OR (the universal law must fail), strict dead assignment overflow,
-and uninitialized local read.
+uninitialized local read, a raw-tree-only mutation that must fail
+flattening agreement, nested block exits, and invalid fallthrough.
 
 ## Trust boundary
 
 The artifact-to-typed-AST adapter, pinned compiler, wire decoder, scalar
-interpretation of upstream operator descriptions, structured control-flow
-flattening, and hash/evidence collection remain trusted software.
+interpretation of upstream operator/control descriptions, and hash/evidence
+collection remain trusted software. The structured tree rendering and wire
+decoding are still trusted; the flattening from that rendered tree is checked
+by the kernel.
 Fresh byte identity binds these **two source snapshots** to their
 compiler-emitted bodies under the pinned toolchain. It is not a proof
 of compiler correctness, an authentication scheme, or a source-to-MIR

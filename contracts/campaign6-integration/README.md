@@ -35,8 +35,8 @@ and rejects nonstandard axioms for the named bridge and control theorems.
 
 `LinkedChoose.lean` imports the **generated** `Choose` module produced by the
 pinned Rattle MIR decoder/replay. The live workflow first re-emits and checks
-the exact upstream `crate.rtb` from source (not a manually written MIR AST).
-The same source is compiled with Rust 1.90.0 after removing three Rattle
+the exact `crate.rtb` from the project fixture using the upstream compiler (not a manually written MIR AST).
+The same project fixture source is compiled with Rust 1.90.0 after removing three Rattle
 attributes and exporting the `choose` function via the C ABI; no function
 body changes. This specialized transparent adapter is not the general
 Rattle2Rust source parser. The resulting leaf ELF is embedded by reading its
@@ -45,8 +45,8 @@ lowers to a conditional expression; the optimized machine code instead
 uses a branchless mask. The equality is proved for every 32-bit input pair
 using ordinary bit-vector lemmas, without a native proof axiom.
 
-Local checked results: `Choose.every_register_file` and `Choose.all_inputs`
-establish the same typed MIR return value and the independently stated
+Local checked results: `Choose.every_register_file`, `Choose.every_structured_input` and `Choose.all_inputs`
+establish the same typed MIR return value (including structured block/exit semantics) and the independently stated
 mathematical conditional result at the return register for every input
 register valuation. The fresh linked ELF reference SHA-256 is
 `5536d08c2ab4302c9bfab20ed6ae156aebc4988008f723cf72391cb9b6a8bede`.
@@ -59,3 +59,7 @@ The compiler, Rattle export wire decoder and typed AST adapter remain
 trusted for source-to-MIR semantics; their pinned identity and byte replay
 are evidence, not a kernel proof of the exporter/compiler. No physical
 ESP32-C3 hardware or general memory instructions are covered here.
+
+The concrete fixture has a totality attribute, not an AnTT requires/ensures clause.
+The generic contract theorem therefore remains conditional; a future fixture
+must instantiate it with an actual compiler-elaborated AnTT contract.

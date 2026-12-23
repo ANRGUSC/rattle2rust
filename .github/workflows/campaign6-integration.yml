@@ -67,7 +67,7 @@ jobs:
           common = " depends on axioms: [propext, Classical.choice, Quot.sound]"
           for theorem in ("mir_to_elf", "mir_contract_to_elf", "lowerTerm_sound",
                           "Controls.arithmetic_all_inputs", "Choose.expression_equal",
-                          "Choose.every_register_file", "Choose.all_inputs"):
+                          "Choose.every_register_file", "Choose.every_structured_input", "Choose.all_inputs"):
               assert f"'Campaign6.Integration.{theorem}'" + common in log
           assert "'Campaign6.Integration.Choose.cert_shape' depends on axioms: [propext, Classical.choice]" in log
           PY

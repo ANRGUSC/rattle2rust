@@ -23,3 +23,42 @@ checks the development report's implementation and source/roster bindings.
 
 The dedicated CI uploads the actual compiler artifacts, exact source
 snapshots, per-function reports, manifests and Lean audits.
+
+## First frozen results
+
+The development implementation was committed at
+`022169030a5f7d5fae5c5a03d589ed36ca9e607b` before running the holdouts.
+No evaluator, parser, source or proof-kernel change was made after freezing.
+The first report is retained in `evidence/report.json`, and the dedicated CI
+compares fresh module artifact hashes and per-function stage status to it.
+
+| Stage | Development (80) | Held out (20) | Total (100) |
+|---|---:|---:|---:|
+| Named body from genuine compiler MIR | 67 | 17 | 84 |
+| Accepted by typed MIR adapter | 10 | 0 | 10 |
+| Kernel-checked normalization | 10 | 0 | 10 |
+| Adapter rejected | 57 | 17 | 74 |
+| Not run: original module compiler rejection | 13 | 3 | 16 |
+
+Five exact source modules compiled. The unchanged buffers module failed on
+`32.wrapping_add(read)` (literal inferred as signed i32; method not in scope);
+all sixteen of its roster entries remain counted as compiler-rejected even
+though the type error is in one function. This is an honest module-level
+result, not evidence that each of those sixteen functions separately fails.
+
+The first rejection reasons among the 74 exported but unsupported bodies:
+
+| First blocked feature | Count |
+|---|---:|
+| Call | 35 |
+| I32 local/operand type | 25 |
+| Division | 6 |
+| Left shift | 3 |
+| Unary not | 3 |
+| Right shift | 1 |
+| Switch | 1 |
+
+These categories describe the first rejection only; expanding one feature
+may uncover others. The 0/20 holdout normalization result is a significant
+remaining expressiveness gap. Neither the compiler's 84 exports nor the
+10 normalization theorems are full end-to-end program proofs.

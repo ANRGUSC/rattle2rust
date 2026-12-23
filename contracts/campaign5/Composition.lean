@@ -340,8 +340,12 @@ theorem validated_source_correct (name : String) (p : Program) (raw : String)
     (elf : List Nat) (h : validateSource name p raw elf = true) (x y : W) :
     raw = renderSource name p ∧ runElf elf x y = some (sourceEval p x y) := by
   unfold validateSource at h
-  have both := Bool.and_eq_true.mp h
-  exact ⟨beq_iff_eq.mp both.1, validated_elf_correct p elf both.2 x y⟩
+  cases he : (raw == renderSource name p) with
+  | false => simp [he] at h
+  | true =>
+    have hr : raw = renderSource name p := by simpa using he
+    have hv : validateElf p elf = true := by simpa [he] using h
+    exact ⟨hr, validated_elf_correct p elf hv x y⟩
 
 -- One actual contracted source program. Its clauses are modeled in Lean
 -- explicitly; original AnTT elaboration is a separate bridge obligation.

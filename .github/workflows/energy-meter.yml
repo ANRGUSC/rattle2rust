@@ -55,12 +55,17 @@ jobs:
           python3 -B programs/energy-meter/replay.py "$RUNNER_TEMP/meter" > "$RUNNER_TEMP/meter.json"
           cat "$RUNNER_TEMP/meter.json"
           python3 -B programs/energy-meter/compare.py programs/energy-meter/observed.json "$RUNNER_TEMP/meter.json"
+      - name: Check arbitrary finite protocol traces and ELF-leaf composition
+        run: |
+          python3 -B programs/energy-meter/protocol_certify.py "$RUNNER_TEMP/meter/live" > "$RUNNER_TEMP/protocol.json"
+          cat "$RUNNER_TEMP/protocol.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: energy-certificate
           path: |
             ${{ runner.temp }}/meter.json
+            ${{ runner.temp }}/protocol.json
             ${{ runner.temp }}/meter/*/*.elf
             ${{ runner.temp }}/meter/*/*.uart
             ${{ runner.temp }}/meter/*/*.lean

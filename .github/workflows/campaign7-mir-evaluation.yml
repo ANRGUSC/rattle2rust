@@ -1,0 +1,46 @@
+name: Campaign 7 real MIR corpus evaluation
+on:
+  push:
+    paths: ['contracts/campaign7-mir-evaluation/**', 'contracts/campaign6-evaluation/**', 'frontends/campaign6-mir/**', 'diverse/**', '.github/workflows/campaign7-mir-evaluation.yml']
+  pull_request:
+    paths: ['contracts/campaign7-mir-evaluation/**', 'contracts/campaign6-evaluation/**', 'frontends/campaign6-mir/**', 'diverse/**', '.github/workflows/campaign7-mir-evaluation.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  frozen-corpus:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: ANRGUSC/rattlec
+          ref: ef9a3c67d6da5f73517715df1ac9d60f8fe9db5c
+          path: _rattlec
+          persist-credentials: false
+      - uses: CS21B043/setup-rattle@243b80176b64ddf5616130a495b682075519e625
+        with:
+          cache-proofs: 'false'
+          swap-gb: '0'
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.37.1
+          LEAN=$(ELAN_TOOLCHAIN=leanprover/lean4:v4.37.1 "$HOME/.elan/bin/elan" which lean)
+          echo "LEAN=$LEAN" >> "$GITHUB_ENV"
+      - name: Development, then held-out evaluation without implementation edits
+        env:
+          PYTHONPATH: ${{ github.workspace }}/_rattlec
+        run: |
+          set -euo pipefail
+          python3 contracts/campaign7-mir-evaluation/evaluate.py development "$RUNNER_TEMP/mir-eval" --rattle-root "$RATTLE_WORKSPACE"
+          python3 contracts/campaign7-mir-evaluation/evaluate.py held-out "$RUNNER_TEMP/mir-eval" --rattle-root "$RATTLE_WORKSPACE"
+          test -s "$RUNNER_TEMP/mir-eval/report.json"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: real-mir-corpus
+          path: ${{ runner.temp }}/mir-eval/

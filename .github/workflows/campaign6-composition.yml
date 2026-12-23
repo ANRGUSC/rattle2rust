@@ -1,0 +1,66 @@
+name: Campaign 6 compositional correctness
+on:
+  push:
+    paths: ['contracts/campaign6/**', 'contracts/campaign5/Composition.lean', '.github/workflows/campaign6-composition.yml']
+  pull_request:
+    paths: ['contracts/campaign6/**', 'contracts/campaign5/Composition.lean', '.github/workflows/campaign6-composition.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-cfg-rv32-qemu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned compiler and independent emulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y clang-19 qemu-user
+          rustup toolchain install 1.90.0 --profile minimal --target riscv32im-unknown-none-elf
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.37.1
+          LEAN=$(ELAN_TOOLCHAIN=leanprover/lean4:v4.37.1 "$HOME/.elan/bin/elan" which lean)
+          echo "LEAN=$LEAN" >> "$GITHUB_ENV"
+      - name: Prove exact source and linked ELF correctness and run QEMU
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv .venv
+          .venv/bin/pip install -e .
+          .venv/bin/python contracts/campaign6/replay.py "$RUNNER_TEMP/cfg-proof" | tee "$RUNNER_TEMP/cfg-proof.json"
+          test -s "$RUNNER_TEMP/cfg-proof.json"
+          test -s "$RUNNER_TEMP/cfg-proof/lean.audit"
+          .venv/bin/python contracts/campaign6/replay_loop.py "$RUNNER_TEMP/loop-proof" > "$RUNNER_TEMP/loop-proof.json"
+          test -s "$RUNNER_TEMP/loop-proof.json"
+          test -s "$RUNNER_TEMP/loop-proof/lean.audit"
+          python3 - <<'PYCODE'
+          import json, os
+          from pathlib import Path
+          report = json.loads((Path(os.environ["RUNNER_TEMP"]) / "loop-proof.json").read_text())
+          for name, case in report.items():
+              print(name, "QEMU cases:", case["qemu_cases"], "back edges:", case["back_edges"])
+          PYCODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: campaign6-composition-proof
+          path: |
+            ${{ runner.temp }}/cfg-proof.json
+            ${{ runner.temp }}/cfg-proof/**/*.lean
+            ${{ runner.temp }}/cfg-proof/**/*.rt
+            ${{ runner.temp }}/cfg-proof/**/*.elf
+            ${{ runner.temp }}/cfg-proof/**/*.rs
+            ${{ runner.temp }}/cfg-proof/**/*.S
+            ${{ runner.temp }}/cfg-proof/lean.audit
+            ${{ runner.temp }}/loop-proof.json
+            ${{ runner.temp }}/loop-proof/**/*.lean
+            ${{ runner.temp }}/loop-proof/**/*.rt
+            ${{ runner.temp }}/loop-proof/**/*.rs
+            ${{ runner.temp }}/loop-proof/**/*.elf
+            ${{ runner.temp }}/loop-proof/**/*.S
+            ${{ runner.temp }}/loop-proof/lean.audit

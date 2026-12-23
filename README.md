@@ -8,6 +8,14 @@ Run a scalar subset of Rattle on **32-bit RISC-V**. Rattle2Rust translates funct
 
 [Research report](REPORT.md) · [Coverage and refusals](docs/coverage.md) · [Architecture and trust](docs/architecture.md) · [ESP32-C3](esp32c3/README.md) · [Proof index](evidence/index.json)
 
+## Reusable compositional verification (Campaign 5)
+
+The [scalar-fragment verifier](contracts/campaign5/README.md) checks source recognition, typed Rust lowering, and complete linked RV32IM instruction sequences using reusable Lean theorems rather than a separate machine proof for each program. It admits arbitrarily long straight-line sequences of wrapping add/subtract/multiply and three bitwise operations over two `u32` arguments. A successful, fail-closed ELF validation proves the modeled source result for **every** pair of 32-bit inputs, with finite execution to the ABI continuation. Eight compiled fixtures passed the Lean gate and 457 independent QEMU comparisons.
+
+The [AnTT2Lean cross-repository proof](https://github.com/ANRGUSC/antt2lean/tree/main/campaign5/contract-bridge) connects the original checked clause evaluator and its Lean interpretation to an actual linked `equal_sub` ELF: for all equal 32-bit arguments the modeled executable returns zero. The fixed Rattle header is recognized exactly; its equality predicates have an explicit atom interpretation. This does not establish arbitrary upstream header elaboration or Rattle MIR correctness.
+
+[Proof replay and assumptions](contracts/campaign5/README.md) · [Compositional CI](https://github.com/ANRGUSC/rattle2rust/actions/workflows/campaign5-composition.yml) · [Cross-repository CI](https://github.com/ANRGUSC/antt2lean/actions/workflows/campaign5-contract-bridge.yml)
+
 ## Flagship demonstration: verified ESP32-C3 energy meter
 
 [Run the energy meter](programs/energy-meter/README.md) to see Rattle source, original AnTT verification, Rust lowering, and Lean proofs tied to the actual linked RV32IMC ELF bytes.
@@ -20,11 +28,12 @@ The meter accumulates energy from two power readings in milliwatts and elapsed t
 | Linked RV32IMC arithmetic | Universal instruction-level proof for the installed function in all three firmware images |
 | Complete fixed-input firmware boots | 1,166 and 559 checked instruction transitions through first WFI |
 | Live UART firmware | 234 QEMU cases covering valid, out-of-range and malformed measurement frames |
+| Arbitrary finite protocol streams | 15 kernel-audited obligations for bounded buffering, complete-frame decoding, saturation and composition with the installed arithmetic leaf; 645 additional QEMU exchanges |
 | Concrete live interaction | A Lean-checked instruction trace from entry through receipt of two valid frames and a malformed frame, with correct ordered replies |
 
 The [reproduction guide](programs/energy-meter/README.md), [recorded certificate results](programs/energy-meter/observed.json), and [CI workflow](.github/workflows/energy-meter.yml) document how to rebuild and check the evidence.
 
-**Scope:** the arithmetic theorem covers all inputs under the modeled ABI and restricted ISA semantics. The full boot and live interaction proofs cover concrete executions. Physical sensor accuracy, bootloader integration, interrupts, arbitrary live input parsing and perpetual execution remain open. The project is a research prototype.
+**Scope:** the arithmetic theorem covers all inputs under the modeled ABI and restricted ISA semantics. The full boot and live interaction proofs cover concrete executions. The arbitrary-input protocol theorem uses a modeled parser and UART transitions, composed with the instruction-checked leaf; it is not a universal machine-code proof of the decoder. Physical sensor accuracy, bootloader integration, interrupts and perpetual execution remain open. The project is a research prototype.
 
 ## Reproduce the C3 proofs
 

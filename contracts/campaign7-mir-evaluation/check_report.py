@@ -36,7 +36,7 @@ def main():
     for r in rows:
         if r["normalization_status"] == "kernel-checked" and not (
                 r["compiler_status"] == "export-decoded" and r["body_status"] == "present"
-                and r["adapter_status"] == "accepted" and r.get("manifest_sha256", "reason")):
+                and r["adapter_status"] == "accepted" and r.get("manifest_sha256")):
             raise ValueError("impossible proof status for " + r["id"])
     if project(expected) != project(actual):
         raise ValueError("fresh result drifted from frozen first evaluation; inspect the artifacts")

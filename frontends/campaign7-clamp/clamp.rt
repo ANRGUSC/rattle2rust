@@ -1,0 +1,16 @@
+// Power-setpoint clamp: a positive ceiling limits the requested unsigned setpoint.
+#[total]
+fn clamp(x: u32, limit: u32) -> u32
+    requires { 0 < limit }
+    ensures { (result ≤ limit) × (((result ≡ x) ↔ (x ≤ limit)) × ((result ≡ limit) ↔ (limit ≤ x))) }
+{
+    if x < limit {
+        return x;
+    }
+    limit
+}
+
+#[total]
+fn main() -> u8 {
+    if clamp(80, 100) == 80 && clamp(150, 100) == 100 { 0 } else { 1 }
+}

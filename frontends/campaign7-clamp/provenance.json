@@ -1,0 +1,14 @@
+{
+  "upstream_pin": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "decoder_pin": "ef9a3c67d6da5f73517715df1ac9d60f8fe9db5c",
+  "source_sha256": "92ee72bfcb6f537005da025cbf5459c2b73e7549d8a28afc2f775a1572c2cc49",
+  "artifact_sha256": "cac7a2c0fa96f4a4d094069ed2ba8cfa80e3e508b6fdc7a2868882d967918002",
+  "function": "rattle_preview::clamp",
+  "function_id": "723838bb93a7f5b5",
+  "width": 32,
+  "parameters": 2,
+  "lean_code_sha256": "f0bcb12d29cc65876095254faf3cdc36f4672575ecf93c3601f0e236e6581b41",
+  "lean_structured_sha256": "a5c4d1cf0073f000eb75ff995d3fda74cc386f82567e3cba977a4b7e5b6d13f7",
+  "compiler_sha256": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+  "source_to_mir_proved": false
+}

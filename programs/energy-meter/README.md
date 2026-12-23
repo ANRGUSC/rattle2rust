@@ -119,3 +119,36 @@ hardware/ABI model are trusted definitions. The proof accepts only these
 specific binaries and their matched source. It does not assume Rust compiler
 correctness. It does not certify general Rattle translation, all RV32IMC
 instructions, physical metrology, or all hardware behavior.
+
+## Campaign 5: arbitrary finite protocol streams (draft)
+
+The additional [Protocol.lean](Protocol.lean) models a bounded receive
+buffer and LF-delimited framing. The pure decoder interprets three
+eight-character lowercase hexadecimal words. The planned kernel gate
+checks proof obligations for all finite byte lists: bounded buffer size,
+no reply for a partial frame, equivalence to a complete payload decoder,
+one reply and reset per frame, composition across arbitrary byte chunks,
+monotonic accumulation, and the exact saturated sum of complete readings.
+
+[ProtocolLeaf.lean](ProtocolLeaf.lean) replaces each modeled arithmetic
+call with an execution of the installed ELF's independently checked leaf.
+The parser and UART control flow remain abstract; the separate concrete
+LivePath certificate and emulator tests do not prove that every decoder
+instruction path refines this model. No liveness claim is made under
+arbitrary peripheral schedules.
+
+After the existing replay, check the new proof gate and QEMU stress suite:
+
+```sh
+python3 -B programs/energy-meter/protocol_certify.py /tmp/meter-proof/live
+```
+
+The separate [protocol_stress.py](protocol_stress.py) suite successfully
+ran locally against the linked live ELF in pinned ESP32-C3 QEMU: 645
+frames, final total 5,645,646,354 uJ, deterministic response digest
+`e138204aba5be8406d18f8ae5b0ea9e129e9a5a9976d12f76d075c92d1a72589`.
+It tests every split point of a valid frame, arbitrary seeded inputs,
+malformed positions, truncated inputs, overlength frames, numeric bounds,
+multiple frames in a write and post-error recovery. This avoids UART
+overrun by pacing long payloads; it is not a proof of fault-free delivery.
+The new Lean obligations are draft until their exact kernel audit passes.

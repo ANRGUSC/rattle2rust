@@ -1,0 +1,32 @@
+{
+  "upstream_pin": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "compiler_sha256": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+  "decoder_pin": "ef9a3c67d6da5f73517715df1ac9d60f8fe9db5c",
+  "archive_origin": {
+    "repository": "ANRGUSC/rattlec",
+    "workflow_run": 51295124889,
+    "artifact": 17647320370,
+    "archive_sha256": "e2d6c558cac9e44e205c26afb6dbdd006f43da6cd7c8318db07148758852563c",
+    "source": "increment/source.rt",
+    "artifact_path": "increment/crate.rtb",
+    "note": "Archived increment was byte-identical to a fresh local compile using the pinned upstream bootstrap compiler."
+  },
+  "fixtures": {
+    "increment": {
+      "source_sha256": "2d0e36967fbfd1f422457b6663bc4a33f34a3745c880f2e79d0ea3bc0b624549",
+      "artifact_sha256": "f046574238bf9352c1dc5bbb36adb5e45947c4f93edf5fe575c714165a8b760f",
+      "function": "rattle_preview::increment",
+      "function_id": "64535afcf749666f",
+      "module": "Increment",
+      "width": 8
+    },
+    "scalar": {
+      "source_sha256": "e8f5176949e41897c019d794679c3d739b4cf80a70b74b6ffb4988d92d4e1e58",
+      "artifact_sha256": "da312d12b2562d00de88902dd7746a16cb5800ee7c4693a0af71216b1a2ef18d",
+      "function": "rattle_preview::choose",
+      "function_id": "db9a90d5ff49b5c9",
+      "module": "Choose",
+      "width": 32
+    }
+  }
+}

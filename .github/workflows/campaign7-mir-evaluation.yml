@@ -40,6 +40,7 @@ jobs:
           python3 contracts/campaign7-mir-evaluation/evaluate.py held-out "$RUNNER_TEMP/mir-eval" --rattle-root "$RATTLE_WORKSPACE"
           test -s "$RUNNER_TEMP/mir-eval/report.json"
           python3 contracts/campaign7-mir-evaluation/check_report.py "$RUNNER_TEMP/mir-eval/report.json"
+          python3 contracts/campaign7-mir-evaluation/diagnose_buffers.py "$RUNNER_TEMP/mir-eval" --rattle-root "$RATTLE_WORKSPACE"
       - uses: actions/upload-artifact@v6
         if: always()
         with:

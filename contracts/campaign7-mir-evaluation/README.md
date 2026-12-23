@@ -62,3 +62,19 @@ These categories describe the first rejection only; expanding one feature
 may uncover others. The 0/20 holdout normalization result is a significant
 remaining expressiveness gap. Neither the compiler's 84 exports nor the
 10 normalization theorems are full end-to-end program proofs.
+
+### Post-hoc buffer diagnostic (not the frozen result)
+
+To distinguish the one reported compiler error from the 15 collateral
+failures, we isolated the exact bytes of the `app_free` declaration into its
+own compilation unit, leaving every other source byte unchanged in the
+remaining unit. We did **not** fix the literal or add annotations. The
+original module result above is unchanged.
+
+The unchanged 15 remaining functions all emitted genuine MIR; the isolated
+`app_free` still fails. One of these 15 passes typed MIR normalization.
+Across the five original successful modules and this alternate layout,
+99/100 programs therefore have named compiler-emitted bodies and 11/100
+have kernel-checked normalization. These are supplemental diagnostic
+counts, **not** a new holdout evaluation or machine-code proof count.
+Replay details and per-program results: `evidence/buffer-diagnostic.json`.

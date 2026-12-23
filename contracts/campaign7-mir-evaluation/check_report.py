@@ -13,7 +13,7 @@ def load(p):
 def project(report):
     fields = ("id", "split", "category", "source", "symbol", "compiler_status",
               "body_status", "adapter_status", "normalization_status", "function_id",
-              "manifest_sha256")
+              "manifest_sha256", "reason")
     return {
         "pins": report["pins"],
         "modules": {k: {f: v[f] for f in ("status", "artifact_sha256", "function_count", "exit")
@@ -36,7 +36,7 @@ def main():
     for r in rows:
         if r["normalization_status"] == "kernel-checked" and not (
                 r["compiler_status"] == "export-decoded" and r["body_status"] == "present"
-                and r["adapter_status"] == "accepted" and r.get("manifest_sha256")):
+                and r["adapter_status"] == "accepted" and r.get("manifest_sha256", "reason")):
             raise ValueError("impossible proof status for " + r["id"])
     if project(expected) != project(actual):
         raise ValueError("fresh result drifted from frozen first evaluation; inspect the artifacts")

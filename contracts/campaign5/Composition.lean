@@ -71,19 +71,19 @@ inductive MachineOp where
   | and | andRev | or | orRev
   deriving DecidableEq, Repr
 
-def decodeWord : Nat → Option MachineOp
-  | 0x00b50533 => some .add
-  | 0x00a58533 => some .addRev
-  | 0x40b50533 => some .sub
-  | 0x02b50533 => some .mul
-  | 0x02a58533 => some .mulRev
-  | 0x00b54533 => some .xor
-  | 0x00a5c533 => some .xorRev
-  | 0x00b57533 => some .and
-  | 0x00a5f533 => some .andRev
-  | 0x00b56533 => some .or
-  | 0x00a5e533 => some .orRev
-  | _ => none
+def decodeWord (w : Nat) : Option MachineOp :=
+  if w == 0x00b50533 then some .add
+  else if w == 0x00a58533 then some .addRev
+  else if w == 0x40b50533 then some .sub
+  else if w == 0x02b50533 then some .mul
+  else if w == 0x02a58533 then some .mulRev
+  else if w == 0x00b54533 then some .xor
+  else if w == 0x00a5c533 then some .xorRev
+  else if w == 0x00b57533 then some .and
+  else if w == 0x00a5f533 then some .andRev
+  else if w == 0x00b56533 then some .or
+  else if w == 0x00a5e533 then some .orRev
+  else none
 
 def machineOp : MachineOp → W → W → W
   | .add, a0, a1 => a0 + a1
@@ -152,6 +152,42 @@ def decodeProgram : List Nat → Option (List MachineOp)
 def decodeBytes (b : List Nat) : Option (List MachineOp) :=
   (words b).bind decodeProgram
 
+-- Small-step operational relation with explicit program counter and return
+-- address. The word suffix is exactly the instruction window at pc; a
+-- non-return consumes one 4-byte word and advances pc. Return clears bit 0
+-- of ra, as required by JALR. A caller must supply a legal continuation.
+inductive Executes : List Nat → Nat → Nat → W → W → Nat → W → Prop where
+  | ret (pc ra : Nat) (x y : W) :
+      Executes [0x00008067] pc ra x y (ra - ra % 2) x
+  | next {w ws pc ra x y lastPC result op} :
+      decodeWord w = some op →
+      Executes ws (pc+4) ra (machineOp op x y) y lastPC result →
+      Executes (w::ws) pc ra x y lastPC result
+
+theorem decode_execution (ws : List Nat) (ops : List MachineOp)
+    (h : decodeProgram ws = some ops) (pc ra : Nat) (x y : W) :
+    Executes ws pc ra x y (ra - ra % 2) (machineEval ops x y) := by
+  induction ws generalizing ops pc x with
+  | nil => simp [decodeProgram] at h
+  | cons w ws ih =>
+    by_cases hr : w = 0x00008067
+    · subst w
+      cases ws with
+      | nil =>
+        have he : [] = ops := by simpa [decodeProgram] using h
+        subst ops
+        exact .ret pc ra x y
+      | cons a tail => simp [decodeProgram] at h
+    · cases hm : decodeWord w with
+      | none => simp [decodeProgram, hr, hm] at h
+      | some op =>
+        cases ht : decodeProgram ws with
+        | none => simp [decodeProgram, hr, hm, ht] at h
+        | some tail =>
+          have he : op::tail = ops := by simpa [decodeProgram, hr, hm, ht] using h
+          subst ops
+          exact .next hm (ih tail ht (pc+4) (machineOp op x y))
+
 -- The validator checks only normalized instructions and termination, never
 -- enumerates data inputs and never assumes the desired postcondition.
 def validate (p : Program) (b : List Nat) : Bool :=
@@ -218,6 +254,33 @@ theorem validated_elf_correct (p : Program) (elf : List Nat)
     rw [hs]
     exact validated_correct p b hv x y
 
+/-- Accepted linked code has a finite execution from the ELF entry PC
+    until the ABI continuation, for every pair of initial registers.
+    This operational relation models only the admitted leaf instructions. -/
+theorem validated_elf_execution (p : Program) (elf : List Nat)
+    (h : validateElf p elf = true) (ra : Nat) (x y : W) :
+    ∃ b ws, selectCode elf = some b ∧ words b = some ws ∧
+      Executes ws (readLE elf 24 4) ra x y (ra - ra % 2) (sourceEval p x y) := by
+  unfold validateElf at h
+  cases hs : selectCode elf with
+  | none => simp [hs] at h
+  | some b =>
+    have hv : validate p b = true := by simpa [hs] using h
+    unfold validate at hv
+    cases hd : decodeBytes b with
+    | none => simp [hd] at hv
+    | some ops =>
+      have hn : ops.map normalize = lower p := by simpa [hd] using hv
+      unfold decodeBytes at hd
+      cases hw : words b with
+      | none => simp [hw] at hd
+      | some ws =>
+        have hprog : decodeProgram ws = some ops := by simpa [hw] using hd
+        refine ⟨b, ws, rfl, hw, ?_⟩
+        have he := decode_execution ws ops hprog (readLE elf 24 4) ra x y
+        rw [machineEval_correct, hn, lowering_correct] at he
+        exact he
+
 -- A generic contract interface. The original AnTT predicate and its source
 -- interpretation must be related explicitly for each represented contract.
 structure Contract where
@@ -269,10 +332,48 @@ def renderSource (name : String) (p : Program) : String :=
   "#[total]\npub fn " ++ name ++ "(x: u32, y: u32) -> u32 {\n    " ++
     p.foldl (fun a op => renderOp op a) "x" ++ "\n}\n"
 
+def validateSource (name : String) (p : Program) (raw : String)
+    (elf : List Nat) : Bool :=
+  (raw == renderSource name p) && validateElf p elf
+
+theorem validated_source_correct (name : String) (p : Program) (raw : String)
+    (elf : List Nat) (h : validateSource name p raw elf = true) (x y : W) :
+    raw = renderSource name p ∧ runElf elf x y = some (sourceEval p x y) := by
+  unfold validateSource at h
+  have both := Bool.and_eq_true.mp h
+  exact ⟨beq_iff_eq.mp both.1, validated_elf_correct p elf both.2 x y⟩
+
+-- One actual contracted source program. Its clauses are modeled in Lean
+-- explicitly; original AnTT elaboration is a separate bridge obligation.
+def equalSubText : String :=
+  "#[total]\npub fn equal_sub(x: u32, y: u32) -> u32\n    requires { x ≡ y }\n    ensures { result ≡ 0 }\n{\n    (x).wrapping_sub(y)\n}\n"
+
+def equalSubContract : Contract :=
+  ⟨fun x y => x = y, fun _ _ r => r = 0⟩
+
+theorem equalSub_satisfies : Satisfies [.wrapSub] equalSubContract := by
+  intro x y h
+  change x = y at h
+  subst y
+  change x - x = 0
+  simp
+
+theorem equalSub_image (elf : List Nat) (h : validateElf [.wrapSub] elf = true)
+    (x y : W) (pre : x = y) : runElf elf x y = some 0 := by
+  rw [validated_elf_correct [.wrapSub] elf h x y]
+  subst y
+  change some (x - x) = some 0
+  simp
+
+#print axioms decode_execution
+#print axioms validated_elf_execution
 #print axioms lowering_correct
 #print axioms machineEval_correct
 #print axioms validated_correct
 #print axioms validated_elf_correct
 #print axioms composed
 #print axioms composed_every_return
+#print axioms validated_source_correct
+#print axioms equalSub_satisfies
+#print axioms equalSub_image
 end Campaign5

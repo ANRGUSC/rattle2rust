@@ -120,11 +120,11 @@ specific binaries and their matched source. It does not assume Rust compiler
 correctness. It does not certify general Rattle translation, all RV32IMC
 instructions, physical metrology, or all hardware behavior.
 
-## Campaign 5: arbitrary finite protocol streams (draft)
+## Campaign 5: arbitrary finite protocol streams
 
 The additional [Protocol.lean](Protocol.lean) models a bounded receive
 buffer and LF-delimited framing. The pure decoder interprets three
-eight-character lowercase hexadecimal words. The planned kernel gate
+eight-character lowercase hexadecimal words. The kernel gate
 checks proof obligations for all finite byte lists: bounded buffer size,
 no reply for a partial frame, equivalence to a complete payload decoder,
 one reply and reset per frame, composition across arbitrary byte chunks,
@@ -143,12 +143,11 @@ After the existing replay, check the new proof gate and QEMU stress suite:
 python3 -B programs/energy-meter/protocol_certify.py /tmp/meter-proof/live
 ```
 
-The separate [protocol_stress.py](protocol_stress.py) suite successfully
-ran locally against the linked live ELF in pinned ESP32-C3 QEMU: 645
+The separate [protocol_stress.py](protocol_stress.py) suite passed locally and in CI against the linked live ELF in pinned ESP32-C3 QEMU: 645
 frames, final total 5,645,646,354 uJ, deterministic response digest
 `e138204aba5be8406d18f8ae5b0ea9e129e9a5a9976d12f76d075c92d1a72589`.
 It tests every split point of a valid frame, arbitrary seeded inputs,
 malformed positions, truncated inputs, overlength frames, numeric bounds,
 multiple frames in a write and post-error recovery. This avoids UART
 overrun by pacing long payloads; it is not a proof of fault-free delivery.
-The new Lean obligations are draft until their exact kernel audit passes.
+All 15 named theorem audits passed on the merged Campaign 5 code. See the [main-branch CI run](https://github.com/ANRGUSC/rattle2rust/actions/runs/51309499303) for the proof and QEMU artifacts. The machine-level guarantee covers the installed arithmetic function; the parser and UART transitions are modeled.

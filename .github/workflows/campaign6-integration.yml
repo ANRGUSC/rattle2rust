@@ -1,0 +1,80 @@
+name: Campaign 6 MIR to RV32 bridge
+on:
+  push:
+    paths: ['contracts/campaign6-integration/**', 'contracts/campaign6/**', 'contracts/campaign5/Composition.lean', 'frontends/campaign6-mir/**', '.github/workflows/campaign6-integration.yml']
+  pull_request:
+    paths: ['contracts/campaign6-integration/**', 'contracts/campaign6/**', 'contracts/campaign5/Composition.lean', 'frontends/campaign6-mir/**', '.github/workflows/campaign6-integration.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bridge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: ANRGUSC/rattlec
+          ref: ef9a3c67d6da5f73517715df1ac9d60f8fe9db5c
+          path: _rattlec
+          persist-credentials: false
+      - uses: CS21B043/setup-rattle@243b80176b64ddf5616130a495b682075519e625
+        with:
+          cache-proofs: 'false'
+          swap-gb: '0'
+      - name: Install pinned Lean, Rust and QEMU
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-19 qemu-user
+          rustup toolchain install 1.90.0 --profile minimal --target riscv32im-unknown-none-elf
+          echo "RUSTUP_TOOLCHAIN=1.90.0" >> "$GITHUB_ENV"
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.37.1
+          LEAN=$(ELAN_TOOLCHAIN=leanprover/lean4:v4.37.1 "$HOME/.elan/bin/elan" which lean)
+          echo "LEAN=$LEAN" >> "$GITHUB_ENV"
+          python3 -m venv .venv
+          .venv/bin/pip install -e .
+      - name: Regenerate exact upstream MIR, compile same body and audit bridge
+        run: |
+          set -euo pipefail
+          export LEAN_PATH="$RUNNER_TEMP/proofs"
+          PYTHONPATH="$GITHUB_WORKSPACE/_rattlec" python3 frontends/campaign6-mir/replay.py "$LEAN_PATH" --rattle-root "$RATTLE_WORKSPACE"
+          .venv/bin/python contracts/campaign6-integration/replay_choose.py "$LEAN_PATH/scalar.rt" "$LEAN_PATH"
+          "$LEAN" -o "$LEAN_PATH/Composition.olean" contracts/campaign5/Composition.lean
+          "$LEAN" -o "$LEAN_PATH/Symbolic.olean" contracts/campaign6/Symbolic.lean
+          "$LEAN" -o "$LEAN_PATH/Bridge.olean" contracts/campaign6-integration/Bridge.lean | tee "$RUNNER_TEMP/bridge.audit"
+          "$LEAN" contracts/campaign6-integration/BridgeControls.lean | tee -a "$RUNNER_TEMP/bridge.audit"
+          (
+            cd "$LEAN_PATH"
+            "$LEAN" "$GITHUB_WORKSPACE/contracts/campaign6-integration/LinkedChoose.lean"
+          ) | tee -a "$RUNNER_TEMP/bridge.audit"
+          (
+            cd "$LEAN_PATH/mutant"
+            if "$LEAN" "$GITHUB_WORKSPACE/contracts/campaign6-integration/LinkedChoose.lean" > negative.log 2>&1; then
+              echo "Mutated ELF unexpectedly accepted"
+              exit 1
+            fi
+            grep -F 'certificate image 32 = some certExpr' negative.log
+            grep -F 'is false' negative.log
+          )
+          python3 - "$RUNNER_TEMP/bridge.audit" <<'PY'
+          import sys
+          from pathlib import Path
+          log = Path(sys.argv[1]).read_text()
+          common = " depends on axioms: [propext, Classical.choice, Quot.sound]"
+          for theorem in ("mir_to_elf", "mir_contract_to_elf", "lowerTerm_sound",
+                          "Controls.arithmetic_all_inputs", "Choose.expression_equal",
+                          "Choose.every_register_file", "Choose.every_structured_input", "Choose.all_inputs"):
+              assert f"'Campaign6.Integration.{theorem}'" + common in log
+          assert "'Campaign6.Integration.Choose.cert_shape' depends on axioms: [propext, Classical.choice]" in log
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: campaign6-integrated-proof
+          path: |
+            ${{ runner.temp }}/bridge.audit
+            ${{ runner.temp }}/proofs/

@@ -36,8 +36,8 @@ They must not be added or averaged.
 - **Property** (`property`): the ELF result equals the written contract in
   `diverse/specifications.py` for all register inputs.
 
-Normalization of genuine compiler MIR is measured in
-`contracts/campaign7-mir-evaluation`, not here.
+Normalization of genuine compiler MIR, and translation from it, are measured in
+`contracts/campaign8-mir`, not here.
 
 Development split (80 programs), same ELF bytes as the first run. Full rows are
 in `evidence/development.json`.

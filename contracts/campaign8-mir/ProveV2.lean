@@ -1,5 +1,5 @@
 import TranslateV2
-import BvKernel
+import DivMagic
 
 /-! Tactics for the two per-program obligations. They only search: Lean's
 kernel checks the resulting proofs, and the evaluator audits their axioms. -/
@@ -364,7 +364,9 @@ def prove (l r : Lean.Expr) : TacticM (Option Lean.Expr) := do
       fun _ => do s.restore; return false
   let comm ← `(tactic| first | with_reducible rfl | with_reducible exact BitVec.mul_comm _ _)
   let bv ← `(tactic| bv_kernel)
-  if ← (attempt comm false <||> attempt bv true <||> attempt bv false) then
+  let opaque' ← `(tactic| set_option bv_kernel.expand false in bv_kernel)
+  let ranges ← `(tactic| (bv_product_ranges; set_option bv_kernel.expand false in bv_kernel))
+  if ← (attempt comm false <||> attempt opaque' true <||> attempt ranges false <||> attempt bv false) then
     setGoals gs
     return some (← instantiateMVars m)
   saved.restore
@@ -413,16 +415,6 @@ elab "mir_sweep" : tactic => do
   if ← (do try withReducible g.refl; return true catch _ => return false) then
     replaceMainGoal []
 
-/-- Replace only the products of two unknowns by unknowns. -/
-elab "mir_cut_products" : tactic => do
-  let mut g ← getMainGoal
-  for e in (← g.withContext do candidates (← instantiateMVars (← g.getType))).reverse do
-    if e.isAppOfArity ``HMul.hMul 6 && !e.appArg!.isAppOf ``BitVec.ofNat && !e.appFn!.appArg!.isAppOf ``BitVec.ofNat then
-      if (subterms (← instantiateMVars (← g.getType))).contains e then
-        let (_, g') ← g.generalize #[{ expr := e }]
-        g := g'
-  replaceMainGoal [g]
-
 elab "mir_cut" : tactic => do
   replaceMainGoal [← cut (← getMainGoal)]
 end Sweep
@@ -448,8 +440,8 @@ macro "mir_equal" cert:ident nf:ident : tactic => `(tactic|
    | with_reducible rfl
    | (simp only [BitVec.mul_comm, mulLeft, BitVec.mul_assoc]; done)
    | (set_option bv_kernel.timeout 3 in bv_kernel)
-   | (mir_no_high; mir_sweep; first | done | (mir_cut; bv_kernel) | bv_kernel)
+   | (mir_no_high; mir_sweep; first | done | (mir_cut; bv_kernel) | (bv_product_ranges; bv_kernel) | bv_kernel)
    | (mir_facts; set_option bv_kernel.timeout 8 in bv_kernel)
    | (mir_split <;> first | (mir_facts; set_option bv_kernel.timeout 8 in bv_kernel) | mir_arith)
-   | (mir_facts; mir_sweep; first | done | (mir_cut; bv_kernel) | bv_kernel)))
+   | (mir_facts; mir_sweep; first | done | (mir_cut; bv_kernel) | (bv_product_ranges; bv_kernel) | bv_kernel)))
 end Campaign8.Mir

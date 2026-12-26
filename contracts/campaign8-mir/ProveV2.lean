@@ -73,6 +73,10 @@ theorem umodPow (x : W) : x % 16#32 = x &&& 15#32 := by
 theorem shl32 (a b : W) : a <<< (b.toNat % 32) = a <<< (b &&& 31#32) := BVK.shl_toNat_mod a b
 theorem shr32 (a b : W) : a >>> (b.toNat % 32) = a >>> (b &&& 31#32) := BVK.shr_toNat_mod a b
 
+theorem shlLit (x : W) (k : Nat) : x <<< BitVec.ofNat 32 k = x <<< (k % 4294967296) := rfl
+theorem shrLit (x : W) (k : Nat) : x >>> BitVec.ofNat 32 k = x >>> (k % 4294967296) := rfl
+theorem sraLit (x : W) (k : Nat) : x.sshiftRight' (BitVec.ofNat 32 k) = x.sshiftRight (k % 4294967296) := rfl
+
 /-- Compilers clear high bits with a pair of shifts. -/
 theorem clearHigh (x : W) (k : Nat) : x <<< k >>> k = x &&& (4294967295#32 >>> k) := by
   apply BitVec.eq_of_getLsbD_eq
@@ -89,7 +93,7 @@ macro "mir_unfold" "[" ids:ident,* "]" : tactic => `(tactic|
     num_true, BitVec.reduceToInt, Int.reduceMod, Int.reduceToNat, Int.cast_ofNat_Int,
     BitVec.reduceToNat, Nat.reduceMod]
    try simp only [shl32, shr32]
-   try simp only [BitVec.zero_add, BitVec.add_zero, BitVec.sub_self, BitVec.sub_zero, BitVec.reduceAdd, BitVec.reduceSub,
+   try simp only [shlLit, shrLit, sraLit, Nat.reduceMod, BitVec.zero_add, BitVec.add_zero, BitVec.sub_self, BitVec.sub_zero, BitVec.reduceAdd, BitVec.reduceSub,
     BitVec.reduceXOr, BitVec.reduceAnd, BitVec.reduceOr, BitVec.reduceNot, BitVec.reduceMul, BitVec.reduceULT,
     BitVec.reduceULE, BitVec.reduceShiftLeft, BitVec.reduceUShiftRight, BitVec.reduceHShiftLeft,
     BitVec.reduceHShiftRight, clearHigh, Bool.cond_true, Bool.cond_false, Bool.not_true, Bool.not_false,
@@ -116,15 +120,143 @@ macro "mir_arith" : tactic => `(tactic|
     Bool.and_eq_true, Bool.not_eq_true', decide_eq_true_eq, decide_eq_false_iff_not, beq_iff_eq, beq_eq_false_iff_ne, ne_eq,
     BitVec.toNat_eq, BitVec.lt_def, BitVec.le_def, m1, m8, m10, m12, m16, BitVec.toNat_add, BitVec.toNat_sub, BitVec.toNat_mul, BitVec.toNat_udiv, BitVec.toNat_umod,
     BitVec.toNat_ofNat, BitVec.reduceToNat, Nat.reducePow, Nat.reduceMod, Nat.shiftRight_eq_div_pow, BitVec.toNat_ushiftRight,
-    BitVec.ushiftRight_eq', mulhu_toNat]
+    BitVec.ushiftRight_eq', mulhu_toNat, Bool.false_eq_true, ite_false, ite_true, eq_self] at *
    first | omega | (repeat' split) <;> omega))
+
+/-! Division by a constant compiled to a high product. -/
+def magicOk (C s d N : Nat) : Bool :=
+  decide (0 < d ∧ d < 2^32 ∧ C < 2^32 ∧ N < 2^32 ∧ 2^(32+s) ≤ d*C ∧ (d*C - 2^(32+s)) * N ≤ 2^(32+s))
+
+theorem magic_nat (n C p d N : Nat) (hd : 0 < d) (hp : 0 < p) (h1 : p ≤ d*C) (h2 : (d*C - p)*N ≤ p) (hn : n < N) :
+    n * C / p = n / d := by
+  obtain ⟨e, he⟩ : ∃ e, d*C = p + e := ⟨d*C - p, by omega⟩
+  rw [he, Nat.add_sub_cancel_left] at h2
+  have hne : e * n < p := by
+    rcases Nat.eq_zero_or_pos e with rfl | h
+    · simpa using hp
+    · exact Nat.lt_of_lt_of_le (Nat.mul_lt_mul_of_pos_left hn h) h2
+  have key : d * (n * C) = n * p + e * n := by
+    rw [Nat.mul_left_comm, he, Nat.mul_add, Nat.mul_comm n e]
+  have hq := Nat.div_add_mod n d
+  have hr := Nat.mod_lt n hd
+  generalize n / d = q at *
+  generalize n % d = r at *
+  apply Nat.div_eq_of_lt_le
+  · apply Nat.le_of_mul_le_mul_left _ hd
+    rw [key, ← hq, Nat.add_mul, Nat.mul_assoc]; omega
+  · apply Nat.lt_of_mul_lt_mul_left (a := d)
+    have : r * p + p ≤ d * p := by rw [← Nat.succ_mul]; exact Nat.mul_le_mul_right _ hr
+    have e1 : d * ((q + 1) * p) = d * (q * p) + d * p := by rw [Nat.succ_mul, Nat.mul_add]
+    have e2 : n * p = d * (q * p) + r * p := by rw [← hq, Nat.add_mul, Nat.mul_assoc]
+    rw [key, e1, e2]; omega
+
+theorem magic (y : W) (C s d N : Nat) (h : magicOk C s d N = true) (hb : y.ult (BitVec.ofNat 32 N) = true) :
+    mulhu y (BitVec.ofNat 32 C) >>> s = y / BitVec.ofNat 32 d := by
+  simp only [magicOk, decide_eq_true_eq] at h
+  obtain ⟨hd, hd', hC, hN, h1, h2⟩ := h
+  simp only [BitVec.ult, BitVec.toNat_ofNat, decide_eq_true_eq] at hb
+  rw [Nat.mod_eq_of_lt hN] at hb
+  apply BitVec.eq_of_toNat_eq
+  rw [BitVec.toNat_ushiftRight, mulhu_toNat, BitVec.toNat_udiv, BitVec.toNat_ofNat, BitVec.toNat_ofNat,
+    Nat.mod_eq_of_lt hC, Nat.mod_eq_of_lt hd', Nat.shiftRight_eq_div_pow, Nat.div_div_eq_div_mul,
+    show 4294967296 * 2^s = 2^(32+s) by rw [Nat.pow_add]]
+  exact magic_nat _ _ _ _ _ hd (Nat.two_pow_pos _) h1 h2 hb
+
+theorem magic0 (y : W) (C d N : Nat) (h : magicOk C 0 d N = true) (hb : y.ult (BitVec.ofNat 32 N) = true) :
+    mulhu y (BitVec.ofNat 32 C) = y / BitVec.ofNat 32 d := by
+  have := magic y C 0 d N h hb; simpa using this
+
+def subterms (t : Lean.Expr) : Array Lean.Expr := Id.run do
+  let mut seen : Std.HashSet Lean.Expr := {}
+  let mut todo := #[t]
+  let mut out := #[]
+  while !todo.isEmpty do
+    let e := todo.back!
+    todo := todo.pop
+    if seen.contains e then continue
+    seen := seen.insert e
+    out := out.push e
+    todo := todo ++ e.getAppArgs
+  return out
+
+open Lean Elab Tactic Meta in
+/-- Rewrite each high product by a constant into the division it implements,
+after proving the range of its argument, and name both orders of each product
+of two unknowns. This only guides the search. -/
+elab "mir_facts" : tactic => withMainContext do
+  let word (e : Lean.Expr) : Option Nat :=
+    if e.isAppOfArity ``BitVec.ofNat 2 then e.appArg!.rawNatLit? <|> e.appArg!.nat? else none
+  let t ← instantiateMVars (← (← getMainGoal).getType)
+  let mut divs : Array Nat := #[]
+  let mut highs : Array (Lean.Expr × Nat × Nat) := #[]
+  let mut muls : Array (Lean.Expr × Lean.Expr) := #[]
+  for e in subterms t do
+    if e.isAppOfArity ``HDiv.hDiv 6 then
+      if let some d := word e.appArg! then unless divs.contains d do divs := divs.push d
+    if e.isAppOfArity ``HMul.hMul 6 then
+      let (a, b) := (e.appFn!.appArg!, e.appArg!)
+      if (word a).isNone && (word b).isNone && !muls.contains (a, b) then muls := muls.push (a, b)
+    if e.isAppOfArity ``HShiftRight.hShiftRight 6 && e.appFn!.appArg!.isAppOfArity ``mulhu 2 then
+      let m := e.appFn!.appArg!
+      if let (some C, some s) := (word m.appArg!, e.appArg!.nat?) then
+        highs := highs.push (m.appFn!.appArg!, C, s)
+    if e.isAppOfArity ``mulhu 2 then
+      if let some C := word e.appArg! then highs := highs.push (e.appFn!.appArg!, C, 0)
+  for (y, C, s) in highs do
+    for d in divs do
+      let p := 2^(32+s)
+      if p ≤ d*C then
+        let e := d*C - p
+        let N := if e == 0 then 2^32-1 else min (2^32-1) (p/e)
+        if N > 1 then
+          let y ← PrettyPrinter.delab y
+          let (C, s, d, N) := (quote C, quote s, quote d, quote N)
+          try
+            if s.raw.isNatLit? == some 0 then
+              evalTactic (← `(tactic| (rw [magic0 $y $C $d $N (by decide) (by first | decide | bv_kernel | mir_arith)])))
+            else
+              evalTactic (← `(tactic| (rw [magic $y $C $s $d $N (by decide) (by first | decide | bv_kernel | mir_arith)])))
+          catch _ => pure ()
+  for (a, b) in muls do
+    let g ← getMainGoal
+    let pf ← mkAppM ``BitVec.mul_comm #[a, b]
+    let g ← g.assert `h (← inferType pf) pf
+    let (_, g) ← g.intro1
+    replaceMainGoal [g]
+
+/-- Split on the conditions of the goal, outermost first. -/
+syntax "mir_split" : tactic
+open Lean Elab Tactic Meta in
+elab_rules : tactic
+  | `(tactic| mir_split) => do
+    for _ in [0:12] do
+      let gs ← getGoals
+      let mut out := []
+      let mut changed := false
+      for g in gs do
+        setGoals [g]
+        let t ← instantiateMVars (← g.getType)
+        let c? := (subterms t).findSome? fun e =>
+          if e.isAppOfArity ``cond 4 && !(e.getArg! 1).isConst && ((subterms (e.getArg! 1)).all fun x => !x.isAppOf ``cond)
+          then some (e.getArg! 1) else none
+        if let some c := c? then
+          changed := true
+          g.withContext do
+            let c ← PrettyPrinter.delab c
+            evalTactic (← `(tactic| (rcases Bool.eq_false_or_eq_true ($c) with h | h <;> simp only [h, Bool.cond_true, Bool.cond_false])))
+        out := out ++ (← getGoals)
+      setGoals out
+      unless changed do break
 
 set_option linter.unusedSimpArgs false
 
+theorem mulLeft (x y z : W) : x * (y * z) = y * (x * z) := by
+  rw [← BitVec.mul_assoc, BitVec.mul_comm x y, BitVec.mul_assoc]
+
 macro "mir_total" nf:ident : tactic => `(tactic|
-  first | rfl | (mir_unfold [$nf]; first | done | rfl | mir_arith | (try unfold mulhu) <;> bv_kernel))
+  first | rfl | (mir_unfold [$nf]; first | done | rfl | bv_kernel | mir_arith))
 
 macro "mir_equal" cert:ident nf:ident : tactic => `(tactic|
   (mir_unfold [$cert, $nf]
-   first | done | rfl | ac_rfl | mir_arith | bv_kernel | bv_kernel_ac))
+   first | done | rfl | (simp only [BitVec.mul_comm, mulLeft, BitVec.mul_assoc]; done) | bv_kernel | (mir_facts; bv_kernel) | (mir_split <;> first | (mir_facts; bv_kernel) | mir_arith) | mir_arith | bv_kernel_ac))
 end Campaign8.Mir

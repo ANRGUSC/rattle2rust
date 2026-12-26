@@ -1,6 +1,6 @@
 """Normalization and translation of genuine compiler MIR, per program.
 
-    evaluate.py OUT --split development --workers 2 [--only id,id]
+    coverage.py OUT --split development --workers 2 [--only id,id]
 
 Stages, each decided by Lean's kernel and audited for the three standard
 axioms: `normalization` (structured MIR with its calls = one call-free total
@@ -54,7 +54,7 @@ def lean(work, model, name, text, timeout):
     env = {**os.environ, "LEAN_PATH": f"{model}{os.pathsep}{work}"}
     start = time.monotonic()
     try:
-        p = subprocess.run([LEAN, "-o", name + ".olean", name + ".lean"], cwd=work, env=env, text=True,
+        p = subprocess.run([LEAN, "-M", "6000", "-o", name + ".olean", name + ".lean"], cwd=work, env=env, text=True,
                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=timeout)
         rc, log = p.returncode, p.stdout
     except subprocess.TimeoutExpired as err:
@@ -189,7 +189,7 @@ def main():
         p.error("the held-out split needs --implementation and runs whole")
     out = a.out.resolve()
     out.mkdir(parents=True)
-    paths = MODEL + [f"contracts/campaign8-mir/{f}" for f in ("adapter.py", "evaluate.py", "snapshots/modules.json",
+    paths = MODEL + [f"contracts/campaign8-mir/{f}" for f in ("adapter.py", "coverage.py", "snapshots/modules.json",
                                                              "snapshots/core-scalars.json")] + [str(ROSTER.relative_to(ROOT))]
     hashes = {x: sha((ROOT / x).read_bytes()) for x in paths}
     if a.implementation:

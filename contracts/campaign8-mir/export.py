@@ -65,11 +65,11 @@ def compile_all(root):
 
 
 def scalar(ty):
-    return ty["kind"] in ("Int", "Bool")
+    return ty["kind"] == "Bool" or ty["kind"] == "Int" and ty["args"][0]["kind"] in ("U32", "I32")
 
 
 def library_scalars(root, binary):
-    """Every non-generic scalar function body of upstream's own core crate.
+    """Every non-generic function body over u32, i32 and bool of upstream's own core crate.
 
     The corpus calls methods such as u32::min by item id only; their bodies are
     in core's bodies file, produced here by the same pinned compiler."""
@@ -84,9 +84,8 @@ def library_scalars(root, binary):
     print("core.rtb", len(data), sha(data), flush=True)
     functions = [f for f in decode(data)["functions"] if f["has_body"]
                  and f["generics"]["parameter_count"] == 0 and scalar(f["result"])
-                 and f["parameters"] and all(map(scalar, f["parameters"]))
-                 and f["name"].startswith("core::num")]
-    print("scalar core::num bodies", len(functions), flush=True)
+                 and f["parameters"] and all(map(scalar, f["parameters"]))]
+    print("32-bit scalar core bodies", len(functions), flush=True)
     return {"crate": "core", "bodies_sha256": sha(data), "bodies_bytes": len(data),
             "functions": sorted(functions, key=lambda f: f["name"] + f["id"])}
 

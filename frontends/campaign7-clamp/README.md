@@ -62,6 +62,14 @@ law. Negative controls also reject altered source/precondition, corrupted
 wire checksum, invalid local index, unsupported calls, changed compiler
 header, changed scalar export and mismatched source/MIR/item metadata.
 
+## One identity record
+
+[`identity.json`](identity.json) names the source, the elaborated contract, the
+compiler MIR, the emitted Rust, the linked ELF and the final theorem in one
+place. `check_joint.py` recomputes every entry from the files the Lean proof
+and QEMU read, after both repositories rebuilt them, and refuses any
+difference. The Rust and ELF bytes are reproducible with Rust 1.90.0.
+
 ## Reproduction
 
 Use the CI job as the exact dependency recipe. The machine proof requires

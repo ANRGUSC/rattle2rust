@@ -17,6 +17,7 @@ import subprocess
 
 HERE = Path(__file__).resolve().parent
 EXPECTED = json.loads((HERE / "provenance.json").read_text())
+RECORD = json.loads((HERE / "identity.json").read_text())
 
 
 def require(ok, why):
@@ -46,6 +47,29 @@ def correlate(machine, header, m, h):
     require(digest(machine / "clamp.elf") == m["elf_sha256"], "stale machine image")
     require(digest(header / "HeaderContracts.lean") == h["header_module_sha256"], "stale generated header")
     require(digest(header / "host/kernel-audit.log") == h["kernel_audit_sha256"], "stale AnTT kernel audit")
+
+
+def identity(machine, header, h):
+    """The record's entries, recomputed from the artifacts the proof reads."""
+    return {
+        "function": h["function"],
+        "function_id": h["expected_mir_function_id"],
+        "source_sha256": digest(machine / "live/source.rt"),
+        "contract": {
+            "selected_header_sha256": digest(header / "SelectedHeader.rt"),
+            "content_hashes": h["header"]["content_hashes"],
+            "scalar_export_sha256": h["export_sha256"],
+            "lean_module_sha256": digest(header / "HeaderContracts.lean"),
+        },
+        "mir_sha256": digest(machine / "live/crate.rtb"),
+        "rust_sha256": digest(machine / "clamp.rs"),
+        "elf_sha256": digest(machine / "clamp.elf"),
+    }
+
+
+def check_identity(actual):
+    for key, value in actual.items():
+        require(RECORD[key] == value, f"identity record differs at {key}: {value}")
 
 
 def lean_run(lean, cwd, src, paths, *, module=False, strict=True, negative=None):
@@ -82,6 +106,14 @@ def check(machine, header, lean):
         require(str(exc) == "cross-repository function_id mismatch", "unexpected mismatch")
     else:
         raise ValueError("wrong header function identity accepted")
+    same = identity(machine, header, h)
+    check_identity(same)
+    try:
+        check_identity(dict(same, elf_sha256=m["mutant_elf_sha256"]))
+    except ValueError as exc:
+        require("elf_sha256" in str(exc), "unexpected identity mismatch")
+    else:
+        raise ValueError("another ELF accepted under the same identity record")
     # Recompile the actual fresh translated header source into this proof
     # directory; avoid relying on an externally provided .olean.
     generated = machine / "HeaderContracts.lean"
@@ -115,7 +147,11 @@ def check(machine, header, lean):
     shutil.copyfile(proof, bad_proof)
     lean_run(lean, bad, bad_proof, [bad, machine], negative="is false")
 
+    require(f"'{RECORD['theorem']}'" in accepted, "record names an unchecked theorem")
+    require(digest(machine / "clamp.elf") == RECORD["elf_sha256"], "ELF changed during the check")
     joint = {
+        "identity_record_sha256": digest(HERE / "identity.json"),
+        "identity_record_matches": True,
         "source_sha256": m["source_sha256"],
         "artifact_sha256": m["artifact_sha256"],
         "function_id": m["function_id"],

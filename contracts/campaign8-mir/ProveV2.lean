@@ -423,15 +423,20 @@ macro "mir_total" nf:ident : tactic => `(tactic|
   (mir_unfold [$nf]
    first | done | with_reducible rfl | bv_kernel | mir_arith))
 
+/-- Fails when a high product needs its division fact first. -/
+elab "mir_no_high" : tactic => do
+  if (subterms (← Lean.instantiateMVars (← (← Lean.Elab.Tactic.getMainGoal).getType))).any (·.isAppOf ``mulhu) then
+    throwError "high product"
+
 macro "mir_equal" cert:ident nf:ident : tactic => `(tactic|
   (mir_unfold [$cert, $nf]
    first
    | done
    | with_reducible rfl
    | (simp only [BitVec.mul_comm, mulLeft, BitVec.mul_assoc]; done)
-   | (set_option bv_kernel.timeout 8 in bv_kernel)
+   | (set_option bv_kernel.timeout 3 in bv_kernel)
+   | (mir_no_high; mir_sweep; first | done | (mir_cut; bv_kernel) | bv_kernel)
    | (mir_facts; set_option bv_kernel.timeout 8 in bv_kernel)
    | (mir_split <;> first | (mir_facts; set_option bv_kernel.timeout 8 in bv_kernel) | mir_arith)
-   | (mir_sweep; first | done | (mir_cut; bv_kernel) | bv_kernel)
    | (mir_facts; mir_sweep; first | done | (mir_cut; bv_kernel) | bv_kernel)))
 end Campaign8.Mir

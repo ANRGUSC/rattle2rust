@@ -1,0 +1,66 @@
+name: Campaign 8 MIR snapshots
+on:
+  push:
+    paths: ['contracts/campaign8-mir/**', 'contracts/campaign6/**', 'contracts/campaign8-coverage/**', 'frontends/campaign6-mir/build_interfaces.py', 'diverse/src/**', '.github/workflows/campaign8-mir.yml']
+  pull_request:
+    paths: ['contracts/campaign8-mir/**', 'contracts/campaign6/**', 'contracts/campaign8-coverage/**', 'frontends/campaign6-mir/build_interfaces.py', 'diverse/src/**', '.github/workflows/campaign8-mir.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  snapshots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: ANRGUSC/rattlec
+          ref: ef9a3c67d6da5f73517715df1ac9d60f8fe9db5c
+          path: _rattlec
+          persist-credentials: false
+      - uses: CS21B043/setup-rattle@243b80176b64ddf5616130a495b682075519e625
+        with:
+          cache-proofs: 'false'
+          swap-gb: '0'
+      - name: Rebuild the compiler's MIR and compare every byte with the snapshots
+        env:
+          PYTHONPATH: ${{ github.workspace }}/_rattlec
+        run: python3 contracts/campaign8-mir/export.py check contracts/campaign8-mir/snapshots --rattle-root "$RATTLE_WORKSPACE"
+  proofs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: ANRGUSC/rattlec
+          ref: ef9a3c67d6da5f73517715df1ac9d60f8fe9db5c
+          path: _rattlec
+          persist-credentials: false
+      - name: Install pinned Lean and Rust
+        run: |
+          rustup toolchain install 1.90.0 --profile minimal --target riscv32im-unknown-none-elf
+          echo "RUSTUP_TOOLCHAIN=1.90.0" >> "$GITHUB_ENV"
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.37.1
+          LEAN=$(ELAN_TOOLCHAIN=leanprover/lean4:v4.37.1 "$HOME/.elan/bin/elan" which lean)
+          echo "LEAN=$LEAN" >> "$GITHUB_ENV"
+          python3 -m venv .venv
+          .venv/bin/pip install -e .
+      - name: Prove the 80 development programs and compare with the stored report
+        env:
+          PYTHONPATH: ${{ github.workspace }}/_rattlec
+        run: |
+          set -euo pipefail
+          .venv/bin/python contracts/campaign8-mir/test_adapter.py
+          .venv/bin/python contracts/campaign8-mir/coverage.py "$RUNNER_TEMP/coverage" --split development --workers 2 --timeout 900 --check contracts/campaign8-mir/evidence/development.json
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: campaign8-mir-report
+          path: ${{ runner.temp }}/coverage/report.json

@@ -9,9 +9,10 @@ abbrev RegFile := Nat → W
 
 inductive Bin where
   | add | sub | mul | xor | band | bor | shl | shr | sltu
+  | slt | sra | mulh | mulhu | mulhsu | div | divu | rem | remu
   deriving DecidableEq, Repr
 inductive Cmp where
-  | eq | ne | ltu | geu
+  | eq | ne | ltu | geu | lt | ge
   deriving DecidableEq, Repr
 
 def bin : Bin → W → W → W
@@ -24,12 +25,24 @@ def bin : Bin → W → W → W
   | .shl, x, y => x <<< (y.toNat % 32)
   | .shr, x, y => x >>> (y.toNat % 32)
   | .sltu, x, y => if x < y then 1 else 0
+  | .slt, x, y => if x.slt y then 1 else 0
+  | .sra, x, y => x.sshiftRight (y.toNat % 32)
+  | .mulh, x, y => (x.signExtend 64 * y.signExtend 64).extractLsb' 32 32
+  | .mulhu, x, y => (x.zeroExtend 64 * y.zeroExtend 64).extractLsb' 32 32
+  | .mulhsu, x, y => (x.signExtend 64 * y.zeroExtend 64).extractLsb' 32 32
+  -- RISC-V M: division by zero returns all ones, remainder by zero the dividend
+  | .div, x, y => if y == 0 then 0xffffffff else x.sdiv y
+  | .divu, x, y => if y == 0 then 0xffffffff else x.udiv y
+  | .rem, x, y => if y == 0 then x else x.srem y
+  | .remu, x, y => if y == 0 then x else x.umod y
 
 def cmp : Cmp → W → W → Bool
   | .eq, x, y => x == y
   | .ne, x, y => x != y
   | .ltu, x, y => decide (x < y)
   | .geu, x, y => decide (x ≥ y)
+  | .lt, x, y => x.slt y
+  | .ge, x, y => !x.slt y
 
 /-- A pure u32 expression with explicitly typed comparisons and value arms.
     Initial register identities are independent variables. -/
@@ -93,6 +106,15 @@ def decode (pc w : Nat) : Option Inst := do
       | 0, 1 => some Bin.shl
       | 0, 5 => some Bin.shr
       | 0, 3 => some Bin.sltu
+      | 0, 2 => some Bin.slt
+      | 32, 5 => some Bin.sra
+      | 1, 1 => some Bin.mulh
+      | 1, 2 => some Bin.mulhsu
+      | 1, 3 => some Bin.mulhu
+      | 1, 4 => some Bin.div
+      | 1, 5 => some Bin.divu
+      | 1, 6 => some Bin.rem
+      | 1, 7 => some Bin.remu
       | _, _ => none
     return .alu op rd rs (.reg rt)
   else if opcode = 0x13 then
@@ -100,6 +122,7 @@ def decode (pc w : Nat) : Option Inst := do
     let imm := BitVec.ofInt 32 (signed (field w 20 12) 12)
     match f3 with
     | 0 => return .alu .add rd rs (.imm imm)
+    | 2 => return .alu .slt rd rs (.imm imm)
     | 3 => return .alu .sltu rd rs (.imm imm)
     | 4 => return .alu .xor rd rs (.imm imm)
     | 6 => return .alu .bor rd rs (.imm imm)
@@ -108,6 +131,7 @@ def decode (pc w : Nat) : Option Inst := do
       guard (f7 = 0)
       return .alu .shl rd rs (.imm (BitVec.ofNat 32 rt))
     | 5 => do
+      if f7 = 32 then return .alu .sra rd rs (.imm (BitVec.ofNat 32 rt))
       guard (f7 = 0)
       return .alu .shr rd rs (.imm (BitVec.ofNat 32 rt))
     | _ => none
@@ -118,6 +142,8 @@ def decode (pc w : Nat) : Option Inst := do
     let c ← match f3 with
       | 0 => some Cmp.eq
       | 1 => some Cmp.ne
+      | 4 => some Cmp.lt
+      | 5 => some Cmp.ge
       | 6 => some Cmp.ltu
       | 7 => some Cmp.geu
       | _ => none

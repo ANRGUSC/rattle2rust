@@ -85,3 +85,8 @@ equivalence was not proved with the foundational axioms alone. Lean limits
 are wall-clock times, so a slower or busier machine can prove fewer rows.
 The held-out 20 have **not** been run through this evaluator. Hosted CI checks
 the roster only; it does not run this evaluator.
+
+Campaign 8 replaced the native LRAT route with a kernel-only one, added the
+missing instructions and a separate property stage. Its development run and
+limits are in `../campaign8-coverage/README.md`. The table above is kept as the
+record of the first run.

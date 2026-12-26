@@ -207,7 +207,9 @@ class Corpus:
         name = "buffers-remaining" if stem == "buffers" else stem
         digest, functions = self.module(name)
         found = [f for f in functions if f["name"] == ENTRY + symbol and f["has_body"]]
-        need(found, "the compiler rejects this declaration, so it has no MIR")
+        need(found or (stem, symbol) != ("buffers", "app_free"),
+             "the compiler rejects this declaration, so it has no MIR")
+        need(found, "no body with this name in the compiler's MIR")
         need(len(found) == 1, "ambiguous body")
         entry, = found
         order = closure(entry, {**self.library, **{f["id"]: f for f in functions if f["has_body"]}})

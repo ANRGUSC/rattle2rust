@@ -49,8 +49,13 @@ def correlate(machine, header, m, h):
     require(digest(header / "host/kernel-audit.log") == h["kernel_audit_sha256"], "stale AnTT kernel audit")
 
 
-def identity(machine, header, h):
-    """The record's entries, recomputed from the artifacts the proof reads."""
+def identity(machine, header, m, h, lean):
+    """The record's entries for the artifacts this run used.
+
+    Files are hashed here. The AnTT content hashes and the scalar export's
+    hash come from the header replay's report, which computed them.
+    """
+    version = subprocess.check_output([lean, "--version"], text=True)
     return {
         "function": h["function"],
         "function_id": h["expected_mir_function_id"],
@@ -64,10 +69,17 @@ def identity(machine, header, h):
         "mir_sha256": digest(machine / "live/crate.rtb"),
         "rust_sha256": digest(machine / "clamp.rs"),
         "elf_sha256": digest(machine / "clamp.elf"),
+        "theorem": "Campaign7.Clamp.Joint.source_bound_end_to_end",
+        "toolchain": {
+            "rattle": h["rattle"],
+            "rustc": m["rustc"].split()[1],
+            "lean": version.split("version ")[1].split(",")[0],
+        },
     }
 
 
 def check_identity(actual):
+    require(set(RECORD) - {"record"} == set(actual), "identity record has unchecked entries")
     for key, value in actual.items():
         require(RECORD[key] == value, f"identity record differs at {key}: {value}")
 
@@ -106,7 +118,7 @@ def check(machine, header, lean):
         require(str(exc) == "cross-repository function_id mismatch", "unexpected mismatch")
     else:
         raise ValueError("wrong header function identity accepted")
-    same = identity(machine, header, h)
+    same = identity(machine, header, m, h, lean)
     check_identity(same)
     try:
         check_identity(dict(same, elf_sha256=m["mutant_elf_sha256"]))
@@ -119,6 +131,10 @@ def check(machine, header, lean):
     generated = machine / "HeaderContracts.lean"
     shutil.copyfile(header / generated.name, generated)
     lean_run(lean, machine, generated, [machine], module=True, strict=False)
+    # Rebuild the machine proof from the checked ELF, not from a stored .olean.
+    linked = machine / "LinkedClamp.lean"
+    require(linked.read_bytes() == (HERE / linked.name).read_bytes(), "stale machine proof source")
+    lean_run(lean, machine, linked, [machine], module=True)
     proof = machine / "JointClamp.lean"
     shutil.copyfile(HERE / proof.name, proof)
     accepted = lean_run(lean, machine, proof, [machine], module=True)

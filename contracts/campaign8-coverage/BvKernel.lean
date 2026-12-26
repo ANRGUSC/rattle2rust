@@ -21,6 +21,10 @@ register_option bv_kernel.timeout : Nat := {
   defValue := 30
   descr := "seconds allowed for one run of the SAT solver in bv_kernel" }
 
+register_option bv_kernel.expand : Bool := {
+  defValue := true
+  descr := "expand products of two variables when congruence is not enough" }
+
 /-- A used clause: an original one or a learned one with its hints. -/
 structure Learned where
   id : Nat
@@ -31,7 +35,8 @@ private def toLit (i : Int) : Nat := if i > 0 then 2*(i.natAbs-1) else 2*(i.natA
 private def nl (l : Nat) : Nat := if l % 2 == 0 then l+1 else l-1
 
 /-- Run the solver; `none` means satisfiable. -/
-def solve (nv : Nat) (cls : Array (List Nat)) (opts : Array String) : CoreM (Option (Array Learned)) :=
+def solve (nv : Nat) (cls : Array (List Nat)) (opts : Array String) (cap : Nat) :
+    CoreM (Option (Array Learned)) :=
   IO.FS.withTempFile fun h cnf => IO.FS.withTempFile fun _ prf => do
     let mut buf := s!"p cnf {nv} {cls.size}\n"
     for c in cls do
@@ -41,9 +46,9 @@ def solve (nv : Nat) (cls : Array (List Nat)) (opts : Array String) : CoreM (Opt
     h.putStr buf; h.flush
     if let some f ← IO.getEnv "BVK_DUMP" then IO.FS.writeFile f buf
     let cadical := (← IO.appPath).parent.get! / "cadical"
-    let t := bv_kernel.timeout.get (← getOptions)
+    let t := min cap (bv_kernel.timeout.get (← getOptions))
     let out ← External.runInterruptible t { cmd := cadical.toString, args :=
-      #[cnf.toString, prf.toString, "--lrat", "--quiet", "--binary=1"] ++ opts }
+      #[cnf.toString, prf.toString, "-t", toString t, "--lrat", "--quiet", "--binary=1"] ++ opts }
     let .success out := out | throwError "bv_kernel: SAT solver timed out after {t} s"
     if out.stdout.startsWith "s SATISFIABLE" then return none
     unless out.stdout.startsWith "s UNSATISFIABLE" do
@@ -200,7 +205,8 @@ def proveUnsat (mode K W : Nat) (defs : List Def) (dsE : Expr) (bv : BVLogicalEx
     gi := gi+1
   let t1 ← IO.monoMsNow
   let run (opts : Array String) : CoreM (Option (Array Learned × Array Bool × Nat)) := do
-    let some steps ← solve nv cls opts | return none
+    -- expanded products rarely succeed slowly
+    let some steps ← solve nv cls opts (if mode == 0 then 1000 else 8) | return none
     let (steps, orig) := trim cls.size steps
     return some (steps, orig, steps.foldl (fun n s => n + s.hints.size) 0)
   let some first ← run #["--unsat", "--shrink=3"] | return none
@@ -389,7 +395,7 @@ def prove (g : MVarId) : ReifyM Unit := g.withContext do
   trace[bv_kernel] "{defs.size} shared definitions, {sats.size} facts"
   trace[bv_kernel.goal] "{String.intercalate "\n" (defs.toList.map (·.dfn.show))}\n{sat.bvExpr}"
   trace[bv_kernel.goal] "{hyps.map (·.type)}"
-  for mode in [0, 1] do
+  for mode in (if bv_kernel.expand.get (← getOptions) then [0, 1] else [0]) do
     if let some h ← proveUnsat mode K W (defs.toList.map (·.dfn)) dsE sat.bvExpr sat.expr then
       let f ← ReifyM.atomsAssignmentExpr
       let mut hd := mkConst ``True.intro
@@ -475,6 +481,9 @@ simproc umodPow2 ((_ : BitVec _) % (_ : BitVec _)) := fun e => do
   let rhs ← mkAppM ``HAnd.hAnd #[x, r]
   return .visit { expr := rhs, proof? := some (mkApp4 (mkConst ``umod_and) (toExpr w) x (toExpr n) h) }
 
+/-- High half of the 64-bit product. -/
+def mulhu (x y : BitVec 32) : BitVec 32 := (x.zeroExtend 64 * y.zeroExtend 64).extractLsb' 32 32
+
 private def runCore (ac : Bool) : TacticM Unit := do
   let g ← getMainGoal
   g.withContext <| bvKernel g { acNf := ac }
@@ -491,7 +500,7 @@ macro "bv_kernel_shifts" : tactic => `(tactic| try simp only [BVK.ite_bool, BVK.
 /-- Kernel-only decision procedure for bit-vector goals: `bv_decide` without its
     native axiom. Products of two variables and divisions are compared by
     congruence; products are expanded only when that is not enough. -/
-macro "bv_kernel" : tactic => `(tactic| (bv_kernel_shifts; bv_kernel_core))
+macro "bv_kernel" : tactic => `(tactic| (bv_kernel_shifts; (try simp only [BVK.mulhu] at *); bv_kernel_core))
 /-- `bv_kernel` after normalizing associative and commutative operations. -/
-macro "bv_kernel_ac" : tactic => `(tactic| (bv_kernel_shifts; bv_kernel_core_ac))
+macro "bv_kernel_ac" : tactic => `(tactic| (bv_kernel_shifts; (try simp only [BVK.mulhu] at *); bv_kernel_core_ac))
 end BVK

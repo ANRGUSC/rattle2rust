@@ -39,7 +39,26 @@ They must not be added or averaged.
 Normalization of genuine compiler MIR is measured in
 `contracts/campaign7-mir-evaluation`, not here.
 
-RESULTS
+Development split (80 programs), same ELF bytes as the first run. Full rows are
+in `evidence/development.json`.
+
+| Stage | First run | Now | Of |
+|---|---:|---:|---:|
+| Source totality | 47 | 80 | 80 |
+| Machine certificate | 59 | 80 | 80 |
+| Expression equivalence | 37 | 80 | 80 |
+| **Translation**, composed theorem | 24 | 80 | 80 |
+| Contract exported and compared with z3 | not run | 80 | 80 |
+| **Property**, ELF meets written contract | not run | 80 | 80 |
+
+What closed the 56 earlier misses: 21 needed the added instructions, the others
+needed a kernel-only prover or shifts and conditions put in a form it can read.
+The tactics were developed on these 80 programs, so 80 of 80 says nothing about
+new ones. The held-out 20 have not been run with this code.
+
+Known limits: a quotient by a *variable* is opaque apart from
+`x % y = x - x / y * y`, so a range claim about it can fail. A goal that really
+needs two different variable products expanded is tried for 8 seconds only.
 
 ## Trusted parts
 

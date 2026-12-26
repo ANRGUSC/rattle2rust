@@ -66,6 +66,14 @@ theorem cLt (x y : W) : cmp .lt x y = x.slt y := rfl
 theorem cGe (x y : W) : cmp .ge x y = !x.slt y := rfl
 theorem cLtu (x y : W) : cmp .ltu x y = x.ult y := rfl
 theorem cGeu (x y : W) : cmp .geu x y = y.ule x := rfl
+theorem udivPow (x : W) (k : Nat) (h : k < 32) : x / BitVec.ofNat 32 (2^k) = x >>> k := by
+  have : 2^k < 2^32 := Nat.pow_lt_pow_right (by decide) h
+  apply BitVec.eq_of_toNat_eq
+  rw [BitVec.toNat_udiv, BitVec.toNat_ofNat, Nat.mod_eq_of_lt this, BitVec.toNat_ushiftRight, Nat.shiftRight_eq_div_pow]
+theorem udiv2 (x : W) : x / 2#32 = x >>> 1 := udivPow x 1 (by decide)
+theorem udiv4 (x : W) : x / 4#32 = x >>> 2 := udivPow x 2 (by decide)
+theorem udiv8 (x : W) : x / 8#32 = x >>> 3 := udivPow x 3 (by decide)
+theorem udiv16 (x : W) : x / 16#32 = x >>> 4 := udivPow x 4 (by decide)
 theorem umodPow (x : W) : x % 16#32 = x &&& 15#32 := by
   apply BitVec.eq_of_toNat_eq
   rw [BitVec.toNat_umod, BitVec.toNat_and]; exact (Nat.and_two_pow_sub_one_eq_mod _ 4).symm
@@ -97,7 +105,7 @@ macro "mir_unfold" "[" ids:ident,* "]" : tactic => `(tactic|
     BitVec.reduceXOr, BitVec.reduceAnd, BitVec.reduceOr, BitVec.reduceNot, BitVec.reduceMul, BitVec.reduceULT,
     BitVec.reduceULE, BitVec.reduceShiftLeft, BitVec.reduceUShiftRight, BitVec.reduceHShiftLeft,
     BitVec.reduceHShiftRight, clearHigh, Bool.cond_true, Bool.cond_false, Bool.not_true, Bool.not_false,
-    Bool.true_and, Bool.and_true, umodPow]))
+    Bool.true_and, Bool.and_true, umodPow, udiv2, udiv4, udiv8, udiv16]))
 
 /-! Linear arithmetic, for constant divisors and clamps. -/
 theorem toNat_mask (x : W) (k : Nat) (h : k ≤ 32) : (x &&& (BitVec.ofNat 32 (2^k-1))).toNat = x.toNat % 2^k := by
@@ -248,6 +256,162 @@ elab_rules : tactic
       setGoals out
       unless changed do break
 
+/-! Sweeping: subterms of the two sides that agree on sample inputs are proved
+equal smallest first, so that a large goal becomes a chain of small ones. -/
+namespace Sweep
+open Lean Elab Tactic Meta
+
+def samples : Nat := 32
+
+/-- Sample values of an unknown: edges, small numbers and full-range words. -/
+def sample (seed : UInt64) (i : Nat) : Nat :=
+  let h := (mixHash seed (hash (i * 7919 + 13))).toNat
+  let edges := #[0, 1, 127, 128, 255, 256, 32767, 32768, 65535, 2^31-1, 2^31, 2^32-1]
+  if i % 4 == 0 then edges[h % 12]! else if i % 4 == 1 then h % 512 else h / 7 % 2^32
+
+def signed (x : Nat) : Int := if x < 2^31 then x else (x : Int) - 2^32
+def wrap (x : Int) : Nat := (x % (2^32 : Int)).toNat
+
+/-- Values of a 32-bit or Boolean term on the samples; only used to guess. -/
+partial def value (e : Lean.Expr) : StateM (Std.HashMap Lean.Expr (Array Nat)) (Array Nat) := do
+  if let some v := (← get)[e]? then return v
+  let args := e.getAppArgs
+  let two (i j : Nat) (f : Nat → Nat → Nat) := do
+    let a ← value args[i]!; let b ← value args[j]!
+    return (Array.range samples).map fun k => f a[k]! b[k]!
+  let bit (b : Bool) := if b then 1 else 0
+  let amount (i : Nat) : StateM (Std.HashMap Lean.Expr (Array Nat)) (Array Nat) := do
+    match args[i]!.nat? with
+    | some n => return Array.replicate samples n
+    | none => value args[i]!
+  let shift (i j : Nat) (f : Nat → Nat → Nat) := do
+    let a ← value args[i]!; let b ← amount j
+    return (Array.range samples).map fun k => f a[k]! b[k]!
+  let v ← match e.getAppFn.constName?, args.size with
+    | some ``BitVec.ofNat, 2 => pure (Array.replicate samples ((args[1]!.nat? <|> args[1]!.rawNatLit?).getD 0 % 2^32))
+    | some ``HAdd.hAdd, 6 => two 4 5 fun a b => (a + b) % 2^32
+    | some ``HSub.hSub, 6 => two 4 5 fun a b => (a + 2^32 - b) % 2^32
+    | some ``HMul.hMul, 6 => two 4 5 fun a b => (a * b) % 2^32
+    | some ``HDiv.hDiv, 6 => two 4 5 fun a b => a / b
+    | some ``HMod.hMod, 6 => two 4 5 fun a b => a % b
+    | some ``HAnd.hAnd, 6 => two 4 5 (· &&& ·)
+    | some ``HOr.hOr, 6 => two 4 5 (· ||| ·)
+    | some ``HXor.hXor, 6 => two 4 5 (· ^^^ ·)
+    | some ``HShiftLeft.hShiftLeft, 6 => shift 4 5 fun a n => if n ≥ 32 then 0 else (a <<< n) % 2^32
+    | some ``HShiftRight.hShiftRight, 6 => shift 4 5 fun a n => if n ≥ 32 then 0 else a >>> n
+    | some ``BitVec.sshiftRight, 3 => shift 1 2 fun a n => wrap (signed a / (2^(min n 32) : Int))
+    | some ``BitVec.sshiftRight', 4 => shift 2 3 fun a n => wrap (signed a / (2^(min n 32) : Int))
+    | some ``Complement.complement, 3 => return (← value args[2]!).map (2^32 - 1 - ·)
+    | some ``mulhu, 2 => two 0 1 fun a b => a * b / 2^32
+    | some ``cond, 4 => do
+      let c ← value args[1]!; let a ← value args[2]!; let b ← value args[3]!
+      return (Array.range samples).map fun k => if c[k]! == 1 then a[k]! else b[k]!
+    | some ``BitVec.ult, 3 => two 1 2 fun a b => bit (a < b)
+    | some ``BitVec.ule, 3 => two 1 2 fun a b => bit (a ≤ b)
+    | some ``BitVec.slt, 3 => two 1 2 fun a b => bit (signed a < signed b)
+    | some ``BitVec.sle, 3 => two 1 2 fun a b => bit (signed a ≤ signed b)
+    | some ``BEq.beq, 4 => two 2 3 fun a b => bit (a == b)
+    | some ``Bool.not, 1 => return (← value args[0]!).map (1 - ·)
+    | some ``Bool.and, 2 => two 0 1 (· * ·)
+    | some ``Bool.or, 2 => two 0 1 max
+    | some ``Bool.true, 0 => pure (Array.replicate samples 1)
+    | some ``Bool.false, 0 => pure (Array.replicate samples 0)
+    | _, _ => pure ((Array.range samples).map (sample (hash e)))
+  modify (·.insert e v)
+  return v
+
+/-- Terms worth matching: words and conditions that compute something. -/
+def candidate (e : Lean.Expr) : MetaM Bool := do
+  if e.hasLooseBVars || !e.isApp || e.isAppOf ``BitVec.ofNat || e.getAppFn.isFVar || e.getAppFn.isLambda then return false
+  let some n := e.getAppFn.constName? | return false
+  return #[``HAdd.hAdd, ``HSub.hSub, ``HMul.hMul, ``HDiv.hDiv, ``HMod.hMod, ``HAnd.hAnd, ``HOr.hOr, ``HXor.hXor,
+    ``HShiftLeft.hShiftLeft, ``HShiftRight.hShiftRight, ``BitVec.sshiftRight, ``BitVec.sshiftRight',
+    ``Complement.complement, ``mulhu, ``cond, ``BitVec.ult, ``BitVec.ule, ``BitVec.slt, ``BitVec.sle, ``BEq.beq].contains n
+
+def candidates (t : Lean.Expr) : MetaM (Array Lean.Expr) := do
+  return (← (subterms t).filterM candidate).qsort fun a b => a.sizeWithoutSharing < b.sizeWithoutSharing
+
+/-- Replace the largest subterms that both sides share by unknowns. -/
+def cut (g : MVarId) : MetaM MVarId := g.withContext do
+  let some (_, l, r) := (← instantiateMVars (← g.getType)).eq? | return g
+  let rs := subterms r
+  let mut g := g
+  for e in ((← candidates l).filter rs.contains).reverse do
+    let t ← instantiateMVars (← g.getType)
+    let some (_, l', r') := t.eq? | return g
+    if (subterms l').contains e && (subterms r').contains e then
+      let (_, g') ← g.generalize #[{ expr := e }]
+      g := g'
+  return g
+
+def bv_kernel_timeout (o : Options) : Options := BVK.bv_kernel.timeout.set o 15
+
+def prove (l r : Lean.Expr) : TacticM (Option Lean.Expr) := do
+  let saved ← saveState
+  let m ← mkFreshExprMVar (← mkEq l r)
+  let gs ← getGoals
+  let attempt (tac : TSyntax `tactic) (cutting : Bool) : TacticM Bool := do
+    let s ← saveState
+    tryCatchRuntimeEx (do
+      setGoals [← if cutting then cut m.mvarId! else pure m.mvarId!]
+      withOptions (fun o => bv_kernel_timeout o) do evalTactic tac
+      return (← getGoals).isEmpty)
+      fun _ => do s.restore; return false
+  let comm ← `(tactic| first | rfl | exact BitVec.mul_comm _ _)
+  let bv ← `(tactic| bv_kernel)
+  if ← (attempt comm false <||> attempt bv true <||> attempt bv false) then
+    setGoals gs
+    return some (← instantiateMVars m)
+  saved.restore
+  return none
+
+/-- One spelling of each type, so that equal terms are syntactically equal. -/
+elab "mir_types" : tactic => do
+  let g ← getMainGoal
+  let t ← g.withContext do
+    Meta.transform (← instantiateMVars (← g.getType)) (post := fun e => do
+      let some n := e.getAppFn.constName? | return .done e
+      if #[``Campaign5.W, ``Campaign6.W, ``Val].contains n then return .done (← whnf e) else return .done e)
+  replaceMainGoal [← g.replaceTargetDefEq t]
+
+elab "mir_sweep" : tactic => do
+  evalTactic (← `(tactic| mir_types))
+  let failed ← IO.mkRef ({} : Std.HashSet (Lean.Expr × Lean.Expr))
+  for _ in [0:200] do
+    let g ← getMainGoal
+    let step ← g.withContext do
+      let some (_, l, r) := (← instantiateMVars (← g.getType)).eq? | return none
+      let rs ← candidates r
+      let shared := subterms r
+      let mut memo : Std.HashMap Lean.Expr (Array Nat) := {}
+      for a in ← candidates l do
+        if shared.contains a then continue
+        let (va, m) := (value a).run memo
+        memo := m
+        for b in rs do
+          let (vb, m) := (value b).run memo
+          memo := m
+          if va == vb && !(← failed.get).contains (a, b) then
+            if (← inferType a) != (← inferType b) then
+              unless ← isDefEq (← inferType a) (← inferType b) do continue
+            if let some h ← prove a b then return some (a, b, h)
+            failed.modify (·.insert (a, b))
+            break
+      return none
+    let some (a, b, h) := step | break
+    trace[bv_kernel] "sweep: {a} = {b}"
+    let g ← getMainGoal
+    let r ← g.rewrite (← g.getType) h
+    let g ← g.replaceTargetEq r.eNew r.eqProof
+    replaceMainGoal (g :: r.mvarIds)
+  let g ← getMainGoal
+  if ← (do try g.refl; return true catch _ => return false) then
+    replaceMainGoal []
+
+elab "mir_cut" : tactic => do
+  replaceMainGoal [← cut (← getMainGoal)]
+end Sweep
+
 set_option linter.unusedSimpArgs false
 
 theorem mulLeft (x y z : W) : x * (y * z) = y * (x * z) := by
@@ -258,5 +422,13 @@ macro "mir_total" nf:ident : tactic => `(tactic|
 
 macro "mir_equal" cert:ident nf:ident : tactic => `(tactic|
   (mir_unfold [$cert, $nf]
-   first | done | rfl | (simp only [BitVec.mul_comm, mulLeft, BitVec.mul_assoc]; done) | bv_kernel | (mir_facts; bv_kernel) | (mir_split <;> first | (mir_facts; bv_kernel) | mir_arith) | mir_arith | bv_kernel_ac))
+   first
+   | done
+   | rfl
+   | (simp only [BitVec.mul_comm, mulLeft, BitVec.mul_assoc]; done)
+   | (set_option bv_kernel.timeout 8 in bv_kernel)
+   | (mir_facts; set_option bv_kernel.timeout 8 in bv_kernel)
+   | (mir_split <;> first | (mir_facts; set_option bv_kernel.timeout 8 in bv_kernel) | mir_arith)
+   | (mir_sweep; first | done | (mir_cut; bv_kernel) | bv_kernel)
+   | (mir_facts; mir_sweep; first | done | (mir_cut; bv_kernel) | bv_kernel)))
 end Campaign8.Mir

@@ -37,7 +37,7 @@ STAGES = ("adapter", "normalization", "elf", "certificate", "totality", "equival
 FOUNDATIONS = {"propext", "Classical.choice", "Quot.sound"}
 LEAN = os.getenv("LEAN", "lean")
 FUEL = 512
-OPEN = "open Campaign6 Campaign8.Mir\nset_option maxRecDepth 100000\nset_option maxHeartbeats 0\n"
+OPEN = "open Campaign6 Campaign8.Mir\nset_option maxRecDepth 1000000\nset_option maxHeartbeats 0\n"
 
 
 def sha(data):
@@ -183,6 +183,7 @@ def main():
     p.add_argument("--implementation", help="frozen commit; required for the held-out split")
     p.add_argument("--only", help="comma-separated development ids")
     p.add_argument("--workers", type=int, default=2)
+    p.add_argument("--check", type=Path, help="fail unless every stage status and hash equals this report")
     p.add_argument("--timeout", type=int, default=300, help="seconds per Lean run")
     a = p.parse_args()
     if a.split == "held-out" and (not a.implementation or a.only):
@@ -210,6 +211,14 @@ def main():
                   "summary": summary(results), "rows": sorted(results, key=lambda r: (r["category"], r["id"]))},
                  out / "report.json")
     print(json.dumps(summary(results), indent=1))
+    if a.check:
+        keep = lambda r: {"id": r["id"], "elf": r["elf"].get("sha256"), "bodies": r["adapter"].get("bodies_sha256"),
+                          **{s: r[s]["status"] for s in STAGES}}
+        want = {r["id"]: keep(r) for r in json.loads(a.check.read_text())["rows"]}
+        bad = [i for i, r in ((r["id"], keep(r)) for r in results) if want[i] != r]
+        if bad or len(want) != len(results):
+            raise SystemExit(f"differs from {a.check}: {bad}")
+        print("same statuses and hashes as", a.check.name)
 
 
 if __name__ == "__main__":

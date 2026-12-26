@@ -230,6 +230,66 @@ elab "bv_div_facts" : tactic => do
     if seen.isEmpty then throwError "bv_div_facts: no division by a constant"
     replaceMainGoal [g]
 
+theorem mul_neg_fact {w} (a b c d : BitVec w) :
+    (!(a + c == 0#w && b == d) || (a * b + c * d == 0#w)) = true := by
+  by_cases h1 : a + c = 0#w
+  · by_cases h2 : b = d
+    · subst h2
+      have : a * b + c * b = 0#w := by rw [← BitVec.add_mul, h1, BitVec.zero_mul]
+      simp [this]
+    · simp [h2]
+  · simp [h1]
+
+theorem mul_bound_fact (a b : BitVec 32) (A B : Nat) (h : Nat.blt (A * B) (2^32) = true)
+    (hA : (Nat.ble 1 A && Nat.ble 1 B) = true) :
+    (!(a.ult (BitVec.ofNat 32 A) && b.ult (BitVec.ofNat 32 B)) ||
+      (a * b).ult (BitVec.ofNat 32 (A * B))) = true := by
+  have h := Nat.blt_eq.mp h
+  simp only [Bool.and_eq_true, Nat.ble_eq] at hA
+  have a1 : A ≤ A * B := Nat.le_mul_of_pos_right _ hA.2
+  have b1 : B ≤ A * B := Nat.le_mul_of_pos_left _ hA.1
+  have eA : (BitVec.ofNat 32 A).toNat = A := by simp; omega
+  have eB : (BitVec.ofNat 32 B).toNat = B := by simp; omega
+  have eP : (BitVec.ofNat 32 (A * B)).toNat = A * B := by simp; omega
+  by_cases h1 : a.toNat < A
+  · by_cases h2 : b.toNat < B
+    · have : a.toNat * b.toNat < A * B := Nat.mul_lt_mul'' h1 h2
+      have e : (a * b).toNat = a.toNat * b.toNat := by
+        rw [BitVec.toNat_mul, Nat.mod_eq_of_lt (by omega)]
+      simp only [BitVec.ult_eq_decide, eP, e]; simp [this]
+    · simp only [BitVec.ult_eq_decide, eB]; simp [h2]
+  · simp only [BitVec.ult_eq_decide, eA]; simp [h1]
+
+/-- State sign and range facts about products of two variable terms. -/
+elab "bv_mul_facts" : tactic => do
+  let g ← getMainGoal
+  g.withContext do
+    let t ← instantiateMVars (← g.getType)
+    let mut ps := #[]
+    for e in occs t (fun e => e.isAppOfArity ``HMul.hMul 6) do
+      let a := e.appFn!.appArg!; let b := e.appArg!
+      if (← getBitVecValue? a).isSome || (← getBitVecValue? b).isSome then continue
+      unless (← whnfR (← inferType e)).isAppOfArity ``BitVec 1 do continue
+      unless (← whnfR (← inferType e)).appArg!.nat? == some 32 || (← isDefEq (← inferType e) (mkApp (mkConst ``BitVec) (mkNatLit 32))) do continue
+      ps := ps.push (a, b)
+    if ps.isEmpty then throwError "bv_mul_facts: no variable product"
+    let tt := mkApp2 (mkConst ``Eq.refl [1]) (mkConst ``Bool) (mkConst ``Bool.true)
+    let n := mkNatLit
+    let mut facts := #[]
+    for (a, b) in ps do
+      for (i, j) in [(8, 8), (8, 9), (9, 8), (16, 15), (15, 16)] do
+        facts := facts.push (mkAppN (mkConst ``mul_bound_fact) #[a, b, n (2^i), n (2^j), tt, tt])
+    for i in [0:ps.size] do
+      for j in [0:i] do
+        let (a, b) := ps[i]!; let (c, d) := ps[j]!
+        facts := facts.push (mkAppN (mkConst ``mul_neg_fact) #[n 32, a, b, c, d])
+        facts := facts.push (mkAppN (mkConst ``mul_neg_fact) #[n 32, a, b, d, c])
+    let mut g := g
+    for f in facts do
+      let (_, g') ← (← g.assert `hmul (← inferType f) f).intro1P
+      g := g'
+    replaceMainGoal [g]
+
 /-- Fail unless the goal still divides by a constant. -/
 elab "bv_has_div" : tactic => do
   let g ← getMainGoal
@@ -259,5 +319,6 @@ macro "bv_kernel_div" : tactic => `(tactic| (
   first
     | (bv_has_div; set_option maxHeartbeats 200000 in grind)
     | bv_kernel_core
-    | (bv_div_facts; bv_kernel_core)))
+    | (bv_div_facts; bv_kernel_core)
+    | (bv_mul_facts; bv_kernel_core)))
 end BVK

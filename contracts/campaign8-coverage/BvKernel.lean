@@ -18,7 +18,7 @@ initialize registerTraceClass `bv_kernel
 initialize registerTraceClass `bv_kernel.goal
 
 register_option bv_kernel.timeout : Nat := {
-  defValue := 60
+  defValue := 30
   descr := "seconds allowed for one run of the SAT solver in bv_kernel" }
 
 /-- A used clause: an original one or a learned one with its hints. -/
@@ -31,7 +31,7 @@ private def toLit (i : Int) : Nat := if i > 0 then 2*(i.natAbs-1) else 2*(i.natA
 private def nl (l : Nat) : Nat := if l % 2 == 0 then l+1 else l-1
 
 /-- Run the solver; `none` means satisfiable. -/
-def solve (nv : Nat) (cls : Array (List Nat)) : CoreM (Option (Array Learned)) :=
+def solve (nv : Nat) (cls : Array (List Nat)) (opts : Array String) : CoreM (Option (Array Learned)) :=
   IO.FS.withTempFile fun h cnf => IO.FS.withTempFile fun _ prf => do
     let mut buf := s!"p cnf {nv} {cls.size}\n"
     for c in cls do
@@ -39,10 +39,11 @@ def solve (nv : Nat) (cls : Array (List Nat)) : CoreM (Option (Array Learned)) :
         buf := buf ++ (if l % 2 == 0 then "" else "-") ++ toString (l/2+1) ++ " "
       buf := buf ++ "0\n"
     h.putStr buf; h.flush
+    if let some f ← IO.getEnv "BVK_DUMP" then IO.FS.writeFile f buf
     let cadical := (← IO.appPath).parent.get! / "cadical"
     let t := bv_kernel.timeout.get (← getOptions)
     let out ← External.runInterruptible t { cmd := cadical.toString, args :=
-      #[cnf.toString, prf.toString, "--unsat", "--lrat", "--quiet", "--binary=1", "--shrink=3"] }
+      #[cnf.toString, prf.toString, "--lrat", "--quiet", "--binary=1"] ++ opts }
     let .success out := out | throwError "bv_kernel: SAT solver timed out after {t} s"
     if out.stdout.startsWith "s SATISFIABLE" then return none
     unless out.stdout.startsWith "s UNSATISFIABLE" do
@@ -198,8 +199,17 @@ def proveUnsat (mode K W : Nat) (defs : List Def) (dsE : Expr) (bv : BVLogicalEx
       cls := cls.push c; pos := pos.push (gi, j); j := j+1
     gi := gi+1
   let t1 ← IO.monoMsNow
-  let some steps ← solve nv cls | return none
-  let (steps, orig) := trim cls.size steps
+  let run (opts : Array String) : CoreM (Option (Array Learned × Array Bool × Nat)) := do
+    let some steps ← solve nv cls opts | return none
+    let (steps, orig) := trim cls.size steps
+    return some (steps, orig, steps.foldl (fun n s => n + s.hints.size) 0)
+  let some first ← run #["--unsat", "--shrink=3"] | return none
+  let mut best := first
+  -- the kernel pays per hint, the solver is cheap: look for a shorter refutation
+  if best.2.2 > 8000 && (← IO.monoMsNow) - t1 < 4000 then
+    for opts in [#["--chrono=0"], #[], #["--minimizedepth=10000", "--chrono=0", "--shrink=0"], #["--congruence=0", "--sweep=0"]] do
+      if let some r ← run opts then if r.2.2 < best.2.2 then best := r
+  let (steps, orig, hints) := best
   let t2 ← IO.monoMsNow
   let mut leaves := #[]
   let mut ids := #[]
@@ -212,7 +222,6 @@ def proveUnsat (mode K W : Nat) (defs : List Def) (dsE : Expr) (bv : BVLogicalEx
       last := g
   let core := mkCore leaves 0 leaves.size
   let ref ← ofExcept <| (refutation core leaves ids steps).mapError (s!"bv_kernel: {·}")
-  let hints := steps.foldl (fun n s => n + s.hints.size) 0
   let nat (n : Nat) : Expr := .lit (.natVal n)
   let bool : Expr := .const ``Bool []
   let base ← mkAuxDeclName `bv_kernel
@@ -438,6 +447,34 @@ theorem shl_toNat {w v} (x : BitVec w) (y : BitVec v) : x <<< y.toNat = x <<< y 
 theorem shr_toNat {w v} (x : BitVec w) (y : BitVec v) : x >>> y.toNat = x >>> y := rfl
 theorem sshr_toNat {w v} (x : BitVec w) (y : BitVec v) : x.sshiftRight y.toNat = x.sshiftRight' y := rfl
 
+theorem umod_and {w} (x y : BitVec w) (h : (!(y == 0#w) && (y &&& (y - 1#w)) == 0#w) = true) :
+    x % y = x &&& (y - 1#w) := by
+  simp only [Bool.and_eq_true, Bool.not_eq_true', beq_eq_false_iff_ne, beq_iff_eq] at h
+  obtain ⟨h0, h1⟩ := h
+  have hp : y.toNat ≠ 0 := fun e => h0 (BitVec.eq_of_toNat_eq (by simpa using e))
+  have hw : 0 < w := by
+    rcases Nat.eq_zero_or_pos w with rfl | h
+    · exact absurd (Subsingleton.elim y 0#0) h0
+    · exact h
+  have hs : (y - 1#w).toNat = y.toNat - 1 := by
+    have h1w : (1#w).toNat = 1 := by simpa using hw
+    rw [BitVec.toNat_sub_of_le (by rw [BitVec.le_def, h1w]; omega), h1w]
+  have hz : y.toNat &&& (y.toNat - 1) = 0 := by
+    have := congrArg BitVec.toNat h1
+    rwa [BitVec.toNat_and, hs, BitVec.toNat_zero] at this
+  obtain ⟨k, hk⟩ : ∃ k, y.toNat = 2 ^ k := (Nat.and_sub_one_eq_zero_iff_isPowerOfTwo hp).mp hz
+  apply BitVec.eq_of_toNat_eq
+  rw [BitVec.toNat_umod, BitVec.toNat_and, hs, hk, Nat.and_two_pow_sub_one_eq_mod]
+
+simproc umodPow2 ((_ : BitVec _) % (_ : BitVec _)) := fun e => do
+  let_expr HMod.hMod _ _ _ _ x y := e | return .continue
+  let some ⟨w, n⟩ ← getBitVecValue? y | return .continue
+  unless n.toNat != 0 && n.toNat &&& (n.toNat - 1) == 0 do return .continue
+  let h := mkApp2 (mkConst ``Eq.refl [1]) (mkConst ``Bool) (mkConst ``Bool.true)
+  let r := toExpr (n - 1#w)
+  let rhs ← mkAppM ``HAnd.hAnd #[x, r]
+  return .visit { expr := rhs, proof? := some (mkApp4 (mkConst ``umod_and) (toExpr w) x (toExpr n) h) }
+
 private def runCore (ac : Bool) : TacticM Unit := do
   let g ← getMainGoal
   g.withContext <| bvKernel g { acNf := ac }
@@ -447,7 +484,7 @@ elab "bv_kernel_core" : tactic => runCore false
 elab "bv_kernel_core_ac" : tactic => runCore true
 
 macro "bv_kernel_shifts" : tactic => `(tactic| try simp only [BVK.ite_bool, BVK.ite_bool',
-  BVK.ite_eq_bv, BVK.ite_ne_bv, BVK.ite_lt_bv, BVK.ite_le_bv,
+  BVK.umodPow2, BVK.ite_eq_bv, BVK.ite_ne_bv, BVK.ite_lt_bv, BVK.ite_le_bv,
   BVK.shl_toNat_mod, BVK.shr_toNat_mod,
   BVK.sshr_toNat_mod, BVK.shl_toNat, BVK.shr_toNat, BVK.sshr_toNat] at *)
 

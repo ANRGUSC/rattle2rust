@@ -1213,6 +1213,39 @@ theorem opq_spec {w} (tag xs ys) (x y : BitVec w) :
     · exact ig.tb e he
   · rw [ag v (Nat.lt_of_lt_of_le hv n1), ab v hv]
 
+/-- Opaque product: also compared with earlier products in swapped order. -/
+def opqC {R : Type} (w : Nat) (xs ys : List Nat) : St → (List Nat → St → R) → R := fun s k =>
+  freshL w s fun zs s => congK 0 xs ys zs s.tb s fun _ s => congK 0 ys xs zs s.tb s fun _ s =>
+    k zs ⟨s.n, s.cs, ⟨0, xs, ys, zs⟩ :: s.tb⟩
+
+theorem opqC_spec {w} (xs ys) (x y : BitVec w) :
+    Spec (fun {R} => opqC (R := R) w xs ys)
+      (fun α n => RepL α n xs (bits x) ∧ RepL α n ys (bits y))
+      (fun α n zs => RepL α n zs (bits (x * y))) := by
+  intro s
+  have sP : Stable (fun α n => RepL α n xs (bits x) ∧ RepL α n ys (bits y)) := Stable.repL.and Stable.repL
+  obtain ⟨zs, s1, e1, n1, h1⟩ := freshL_spec (w := w)
+    (fun α n => RepL α n xs (bits x) ∧ RepL α n ys (bits y)) (x * y) s
+  obtain ⟨u, s2, e2, n2, h2⟩ := (congK_spec (w := w) 0 xs ys zs s1.tb).at (x, y) s1
+  obtain ⟨v, s3, e3, n3, h3⟩ := (congK_spec (w := w) 0 ys xs zs s2.tb).at (y, x) s2
+  refine ⟨zs, ⟨s3.n, s3.cs, ⟨0, xs, ys, zs⟩ :: s3.tb⟩, fun R k => (e1 R _).trans ((e2 R _).trans (e3 R _)),
+    Nat.le_trans n1 (Nat.le_trans n2 n3), fun α hi hp => ?_⟩
+  obtain ⟨β, ib, ab, qb⟩ := h1 α hi hp
+  have hp1 := sP _ _ _ _ n1 ab hp
+  obtain ⟨γ, ig, ag, _⟩ := h2 β ib ⟨ib.tb, hp1.1, hp1.2, qb⟩
+  have hp2 := sP _ _ _ _ n2 ag hp1
+  have q2 := qb.mono n2 ag
+  obtain ⟨δ, id', ad, _⟩ := h3 γ ig ⟨ig.tb, hp2.2, hp2.1, by
+    show RepL γ s2.n zs (bits (y * x)); rw [BitVec.mul_comm]; exact q2⟩
+  have hp3 := sP _ _ _ _ n3 ad hp2
+  have q3 := q2.mono n3 ad
+  refine ⟨δ, ⟨id'.pos, id'.tt, id'.lt, id'.ok, ?_⟩, fun v hv => ?_, q3⟩
+  · intro e he
+    rcases List.mem_cons.mp he with rfl | he
+    · exact ⟨w, x, y, hp3.1, hp3.2, q3⟩
+    · exact id'.tb e he
+  · rw [ad v (by omega), ag v (by omega), ab v hv]
+
 /-! ## Expressions -/
 /-- Literal list all constant. -/
 def allC (xs : List Nat) : Bool := lrec true (fun x _ ih => bif Nat.ble x 1 then ih else false) xs
@@ -1221,7 +1254,7 @@ def allC (xs : List Nat) : Bool := lrec true (fun x _ ih => bif Nat.ble x 1 then
 def mulW {R : Type} (mode w : Nat) (xs ys : List Nat) : St → (List Nat → St → R) → R := fun s k =>
   bif allC ys then mulK w ys xs (litsN w 0) s k else
   bif allC xs then mulK w xs ys (litsN w 0) s k else
-  bif Nat.beq mode 1 then mulK w ys xs (litsN w 0) s k else opq 0 w xs ys s k
+  bif Nat.beq mode 1 then mulK w ys xs (litsN w 0) s k else opqC w xs ys s k
 
 def lastL (xs : List Nat) : Nat := lrec (R := Nat → Nat) (fun d => d) (fun x _ ih _ => ih x) xs 1
 def negL (xs : List Nat) : List Nat := lrec [] (fun x _ ih => neg x :: ih) xs
@@ -1320,7 +1353,7 @@ theorem mulW_spec {w} (mode xs ys) (x y : BitVec w) :
   refine Spec.ite (fun _ => (go ys xs y x).mono (fun _ _ h => ⟨h.2, h.1⟩) (fun _ _ _ _ h => h) sP) (fun _ => ?_)
   refine Spec.ite (fun _ => (go xs ys x y).mono (fun _ _ h => h) (fun _ _ _ _ h => by rw [BitVec.mul_comm]; exact h) sP) (fun _ => ?_)
   refine Spec.ite (fun _ => (go ys xs y x).mono (fun _ _ h => ⟨h.2, h.1⟩) (fun _ _ _ _ h => h) sP) (fun _ => ?_)
-  exact opq_spec 0 xs ys x y
+  exact opqC_spec xs ys x y
 
 
 theorem zip_bits {w} (op : Bool → Bool → Bool) (x y z : BitVec w)

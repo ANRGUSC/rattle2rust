@@ -233,5 +233,5 @@ macro_rules
         o_add, o_sub, o_mul, o_div, o_rem, o_shl, o_shr,
         o_wrapAdd, o_wrapSub, o_wrapMul, o_min, o_max, o_satAdd, o_satSub, o_absDiff, o_midpoint, o_band, o_bor, o_xor, o_wrapShl, o_wrapShr, o_rotateLeft, o_rotateRight, o_eq, o_ne, o_lt, o_le, o_gt, o_ge,
         truth_boolean, truth_eq, boolean_eq, Bool.true_and, Bool.and_true, Bool.not_true, Bool.not_false,
-        Bool.not_not, cond_true, cond_false]))
+        Bool.not_not, Bool.cond_true, Bool.cond_false]))
 end Campaign8

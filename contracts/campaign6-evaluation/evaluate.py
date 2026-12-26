@@ -21,6 +21,8 @@ sys.path.insert(0, str(ROOT))
 from r2r.front import E, U, B, parse
 from r2r.build import build, code, vectors, qemu
 from freeze import validate
+sys.path.insert(0, str(HERE.parent / "campaign8-coverage"))
+import export_spec
 
 BASE = "bd983e83595da06ed754fb22a3dc4ac30e083dc8"
 FUEL = 512
@@ -131,7 +133,7 @@ def command(args, cwd, env=None, timeout=60):
 
 def lean_run(work, model, filename, module=False, timeout=180):
     env = {**os.environ, "LEAN_PATH": os.pathsep.join((str(model), str(work)))}
-    args = [LEAN]
+    args = [LEAN, "-M", "5000"]
     if module:
         args += ["-o", filename.removesuffix(".lean") + ".olean"]
     args += ["./" + filename]
@@ -166,7 +168,7 @@ def evaluate(job):
     result = {k: row[k] for k in ("id", "category", "split", "source", "symbol")}
     result.update({k: {"status": "not-run"} for k in (
         "parse", "scalar_export", "elf", "qemu", "source_totality", "machine_certificate",
-        "expression_equivalence", "composition")})
+        "expression_equivalence", "composition", "contract_export", "property")})
     raw = (ROOT / row["source"]).read_bytes()
     result["source_sha256"] = sha(raw)
     try:
@@ -278,12 +280,52 @@ def evaluate(job):
         result["composition"] = proof_result(rc, log, ["source_to_elf"])
     else:
         result["composition"] = {"status":"blocked", "reason":"source totality or return equivalence not foundational-axiom checked"}
+    prove_property(row, target, model, result)
     return result
+
+
+def prove_property(row, target, model, result):
+    """ELF result equals the program's written contract, for all registers.
+
+    The contract is diverse/specifications.py, exported by export_spec (trusted
+    translation, compared with z3 on fixed vectors).
+    """
+    try:
+        text, expected = export_spec.module(row["category"], row["id"])
+    except Exception as err:
+        result["contract_export"] = {"status": "rejected", "reason": reason(err)}
+        return
+    (target/"Spec.lean").write_text("import ScalarSource\n" + OPTIONS + text)
+    rc, log = lean_run(target, model, "Spec.lean", module=True)
+    found = re.search(r"^\[([0-9, \n]*)\]", log, re.M)
+    if rc or not found or [int(n) for n in found[1].split(",")] != expected:
+        result["contract_export"] = {"status": "rejected", "reason": "Lean and z3 disagree on a vector" if not rc else log[:380]}
+        return
+    result["contract_export"] = {"status": "passed", "vectors": len(expected), "lean_sha256": sha(text.encode())}
+    head = "import Scalar\nimport Machine\nimport Spec\nimport EvalRules\n"
+    direct = ("theorem meets (r : RegFile) : Campaign6.eval r cert = spec (r 10) (r 11) (r 12) := by\n"
+              + PROPERTY_TACTIC.replace("[src]", "[cert]"))
+    routes = [direct]
+    if result["expression_equivalence"]["status"] == "kernel":
+        routes.insert(0, "theorem source_meets (r : RegFile) : value r src = spec (r 10) (r 11) (r 12) := by\n"
+            + PROPERTY_TACTIC + "theorem meets (r : RegFile) : Campaign6.eval r cert = spec (r 10) (r 11) (r 12) :=\n"
+            "  (source_equivalence r).trans (source_meets r)\n")
+    for number, route in enumerate(routes):
+        name = "Property.lean" if number == 0 else "PropertyDirect.lean"
+        imports = head + ("import Equiv\n" if "source_meets" in route else "")
+        (target/name).write_text(imports + "open Campaign6 Campaign6.Evaluation\n" + OPTIONS + route +
+            f"theorem elf_meets_contract (r : RegFile) :\n    runElf image {FUEL} r = some (spec (r 10) (r 11) (r 12)) := by\n"
+            "  rw [machine_universal, meets]\n#print axioms elf_meets_contract\n")
+        rc, log = lean_run(target, model, name, module=True)
+        result["property"] = proof_result(rc, log, ["elf_meets_contract"])
+        if result["property"]["status"] == "kernel":
+            result["property"]["route"] = "source" if "source_meets" in route else "machine"
+            break
 
 
 def summary(rows):
     stages = ("parse","scalar_export","elf","qemu","source_totality","machine_certificate",
-              "expression_equivalence","composition")
+              "expression_equivalence","composition","contract_export","property")
     def group(values):
         return {stage: dict(sorted(__import__("collections").Counter(r[stage]["status"] for r in values).items())) for stage in stages} | {
             "count": len(values), "qemu_vectors": sum(r["qemu"].get("cases",0) for r in values)}
@@ -294,7 +336,8 @@ def summary(rows):
 def implementation_paths():
     return MODEL_PATHS + [
         "contracts/campaign6-evaluation/evaluate.py", "contracts/campaign6-evaluation/roster.json",
-        "contracts/campaign6-evaluation/freeze.py", "r2r/front.py", "r2r/semantics.py", "r2r/rust.py",
+        "contracts/campaign6-evaluation/freeze.py", "contracts/campaign8-coverage/export_spec.py",
+        "diverse/specifications.py", "r2r/front.py", "r2r/semantics.py", "r2r/rust.py",
         "r2r/build.py", "pyproject.toml", "rust-toolchain",
     ]
 
@@ -355,7 +398,7 @@ def main():
             except Exception as err:
                 raise RuntimeError("unexpected infrastructure failure for "+row["id"]) from err
             result.append(item)
-            print(row["id"], *(item[key]["status"] for key in ("source_totality","machine_certificate","expression_equivalence","composition","qemu")),flush=True)
+            print(row["id"], *(item[key]["status"] for key in ("source_totality","machine_certificate","expression_equivalence","composition","contract_export","property","qemu")),flush=True)
             dump({"metadata":metadata,"results":sorted(result,key=lambda r:(r["category"],r["id"])),
                   "summary":summary(result)},out/"report.json")
     assert len(result)==expected

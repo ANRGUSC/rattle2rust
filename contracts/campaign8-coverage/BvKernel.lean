@@ -18,7 +18,7 @@ initialize registerTraceClass `bv_kernel
 initialize registerTraceClass `bv_kernel.goal
 
 register_option bv_kernel.timeout : Nat := {
-  defValue := 60
+  defValue := 30
   descr := "seconds allowed for one run of the SAT solver in bv_kernel" }
 
 /-- A used clause: an original one or a learned one with its hints. -/
@@ -31,7 +31,7 @@ private def toLit (i : Int) : Nat := if i > 0 then 2*(i.natAbs-1) else 2*(i.natA
 private def nl (l : Nat) : Nat := if l % 2 == 0 then l+1 else l-1
 
 /-- Run the solver; `none` means satisfiable. -/
-def solve (nv : Nat) (cls : Array (List Nat)) : CoreM (Option (Array Learned)) :=
+def solve (nv : Nat) (cls : Array (List Nat)) (opts : Array String) : CoreM (Option (Array Learned)) :=
   IO.FS.withTempFile fun h cnf => IO.FS.withTempFile fun _ prf => do
     let mut buf := s!"p cnf {nv} {cls.size}\n"
     for c in cls do
@@ -39,10 +39,11 @@ def solve (nv : Nat) (cls : Array (List Nat)) : CoreM (Option (Array Learned)) :
         buf := buf ++ (if l % 2 == 0 then "" else "-") ++ toString (l/2+1) ++ " "
       buf := buf ++ "0\n"
     h.putStr buf; h.flush
+    if let some f ← IO.getEnv "BVK_DUMP" then IO.FS.writeFile f buf
     let cadical := (← IO.appPath).parent.get! / "cadical"
     let t := bv_kernel.timeout.get (← getOptions)
     let out ← External.runInterruptible t { cmd := cadical.toString, args :=
-      #[cnf.toString, prf.toString, "--unsat", "--lrat", "--quiet", "--binary=1", "--shrink=3"] }
+      #[cnf.toString, prf.toString, "--lrat", "--quiet", "--binary=1"] ++ opts }
     let .success out := out | throwError "bv_kernel: SAT solver timed out after {t} s"
     if out.stdout.startsWith "s SATISFIABLE" then return none
     unless out.stdout.startsWith "s UNSATISFIABLE" do
@@ -198,8 +199,17 @@ def proveUnsat (mode K W : Nat) (defs : List Def) (dsE : Expr) (bv : BVLogicalEx
       cls := cls.push c; pos := pos.push (gi, j); j := j+1
     gi := gi+1
   let t1 ← IO.monoMsNow
-  let some steps ← solve nv cls | return none
-  let (steps, orig) := trim cls.size steps
+  let run (opts : Array String) : CoreM (Option (Array Learned × Array Bool × Nat)) := do
+    let some steps ← solve nv cls opts | return none
+    let (steps, orig) := trim cls.size steps
+    return some (steps, orig, steps.foldl (fun n s => n + s.hints.size) 0)
+  let some first ← run #["--unsat", "--shrink=3"] | return none
+  let mut best := first
+  -- the kernel pays per hint, the solver is cheap: look for a shorter refutation
+  if best.2.2 > 8000 && (← IO.monoMsNow) - t1 < 4000 then
+    for opts in [#["--chrono=0"], #[], #["--minimizedepth=10000", "--chrono=0", "--shrink=0"], #["--congruence=0", "--sweep=0"]] do
+      if let some r ← run opts then if r.2.2 < best.2.2 then best := r
+  let (steps, orig, hints) := best
   let t2 ← IO.monoMsNow
   let mut leaves := #[]
   let mut ids := #[]
@@ -212,7 +222,6 @@ def proveUnsat (mode K W : Nat) (defs : List Def) (dsE : Expr) (bv : BVLogicalEx
       last := g
   let core := mkCore leaves 0 leaves.size
   let ref ← ofExcept <| (refutation core leaves ids steps).mapError (s!"bv_kernel: {·}")
-  let hints := steps.foldl (fun n s => n + s.hints.size) 0
   let nat (n : Nat) : Expr := .lit (.natVal n)
   let bool : Expr := .const ``Bool []
   let base ← mkAuxDeclName `bv_kernel

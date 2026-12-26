@@ -237,6 +237,8 @@ syntax "mir_split" : tactic
 open Lean Elab Tactic Meta in
 elab_rules : tactic
   | `(tactic| mir_split) => do
+    let t ← instantiateMVars (← (← getMainGoal).getType)
+    unless (subterms t).any (·.isAppOf ``mulhu) do throwError "no high product to split for"
     for _ in [0:12] do
       let gs ← getGoals
       let mut out := []
@@ -329,7 +331,7 @@ def candidate (e : Lean.Expr) : MetaM Bool := do
     ``Complement.complement, ``mulhu, ``cond, ``BitVec.ult, ``BitVec.ule, ``BitVec.slt, ``BitVec.sle, ``BEq.beq].contains n
 
 def candidates (t : Lean.Expr) : MetaM (Array Lean.Expr) := do
-  return (← (subterms t).filterM candidate).qsort fun a b => a.sizeWithoutSharing < b.sizeWithoutSharing
+  return (← (subterms t).filterM candidate).qsort fun a b => a.approxDepth < b.approxDepth
 
 /-- Replace the largest subterms that both sides share by unknowns. -/
 def cut (g : MVarId) : MetaM MVarId := g.withContext do
@@ -357,7 +359,7 @@ def prove (l r : Lean.Expr) : TacticM (Option Lean.Expr) := do
       withOptions (fun o => bv_kernel_timeout o) do evalTactic tac
       return (← getGoals).isEmpty)
       fun _ => do s.restore; return false
-  let comm ← `(tactic| first | rfl | exact BitVec.mul_comm _ _)
+  let comm ← `(tactic| first | with_reducible rfl | with_reducible exact BitVec.mul_comm _ _)
   let bv ← `(tactic| bv_kernel)
   if ← (attempt comm false <||> attempt bv true <||> attempt bv false) then
     setGoals gs
@@ -383,20 +385,20 @@ elab "mir_sweep" : tactic => do
       let some (_, l, r) := (← instantiateMVars (← g.getType)).eq? | return none
       let rs ← candidates r
       let shared := subterms r
-      let mut memo : Std.HashMap Lean.Expr (Array Nat) := {}
-      for a in ← candidates l do
-        if shared.contains a then continue
-        let (va, m) := (value a).run memo
-        memo := m
-        for b in rs do
-          let (vb, m) := (value b).run memo
-          memo := m
-          if va == vb && !(← failed.get).contains (a, b) then
-            if (← inferType a) != (← inferType b) then
-              unless ← isDefEq (← inferType a) (← inferType b) do continue
-            if let some h ← prove a b then return some (a, b, h)
-            failed.modify (·.insert (a, b))
-            break
+      let ls ← candidates l
+      let sharedSet := Std.HashSet.ofArray shared
+      let ls := ls.filter (!sharedSet.contains ·)
+      let (vs, memo) := (rs.mapM value).run {}
+      let (us, _) := (ls.mapM value).run memo
+      let mut byValue : Std.HashMap (Array Nat) (Array Lean.Expr) := {}
+      for (b, v) in rs.zip vs do byValue := byValue.insert v ((byValue.getD v #[]).push b)
+      for (a, v) in ls.zip us do
+        for b in byValue.getD v #[] do
+          if (← failed.get).contains (a, b) then continue
+          unless ← isDefEq (← inferType a) (← inferType b) do continue
+          if let some h ← prove a b then return some (a, b, h)
+          failed.modify (·.insert (a, b))
+          break
       return none
     let some (a, b, h) := step | break
     trace[bv_kernel] "sweep: {a} = {b}"
@@ -405,7 +407,7 @@ elab "mir_sweep" : tactic => do
     let g ← g.replaceTargetEq r.eNew r.eqProof
     replaceMainGoal (g :: r.mvarIds)
   let g ← getMainGoal
-  if ← (do try g.refl; return true catch _ => return false) then
+  if ← (do try withReducible g.refl; return true catch _ => return false) then
     replaceMainGoal []
 
 elab "mir_cut" : tactic => do
@@ -418,13 +420,14 @@ theorem mulLeft (x y z : W) : x * (y * z) = y * (x * z) := by
   rw [← BitVec.mul_assoc, BitVec.mul_comm x y, BitVec.mul_assoc]
 
 macro "mir_total" nf:ident : tactic => `(tactic|
-  first | rfl | (mir_unfold [$nf]; first | done | rfl | bv_kernel | mir_arith))
+  (mir_unfold [$nf]
+   first | done | with_reducible rfl | bv_kernel | mir_arith))
 
 macro "mir_equal" cert:ident nf:ident : tactic => `(tactic|
   (mir_unfold [$cert, $nf]
    first
    | done
-   | rfl
+   | with_reducible rfl
    | (simp only [BitVec.mul_comm, mulLeft, BitVec.mul_assoc]; done)
    | (set_option bv_kernel.timeout 8 in bv_kernel)
    | (mir_facts; set_option bv_kernel.timeout 8 in bv_kernel)

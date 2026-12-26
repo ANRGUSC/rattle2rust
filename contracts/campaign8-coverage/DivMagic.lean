@@ -230,6 +230,15 @@ elab "bv_div_facts" : tactic => do
     if seen.isEmpty then throwError "bv_div_facts: no division by a constant"
     replaceMainGoal [g]
 
+/-- Fail unless the goal still divides by a constant. -/
+elab "bv_has_div" : tactic => do
+  let g ← getMainGoal
+  g.withContext do
+    for e in occs (← instantiateMVars (← g.getType)) (fun e =>
+        (e.isAppOf ``HDiv.hDiv || e.isAppOf ``HMod.hMod) && e.getAppNumArgs == 6) do
+      if (← getBitVecValue? e.appArg!).isSome then return
+    throwError "no division by a constant"
+
 theorem mulhu_def (x y : BitVec 32) :
     (x.zeroExtend 64 * y.zeroExtend 64).extractLsb' 32 32 = mulhu x y := rfl
 theorem smtUDiv_ne {w} (x y : BitVec w) (h : (y == 0#w) = false) : x.smtUDiv y = x / y := by
@@ -247,5 +256,8 @@ macro "bv_kernel_div" : tactic => `(tactic| (
     BitVec.reduceOfNat, BitVec.ofNat_eq_ofNat, BitVec.reduceMul])
   bv_magic
   (try simp only [BVK.mulhu] at *)
-  first | bv_kernel_core | (bv_div_facts; bv_kernel_core)))
+  first
+    | (bv_has_div; set_option maxHeartbeats 200000 in grind)
+    | bv_kernel_core
+    | (bv_div_facts; bv_kernel_core)))
 end BVK

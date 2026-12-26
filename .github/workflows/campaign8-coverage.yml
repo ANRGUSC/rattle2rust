@@ -1,0 +1,47 @@
+name: Campaign 8 kernel-only coverage
+on:
+  push:
+    paths: ['contracts/campaign5/Composition.lean', 'contracts/campaign6/**', 'contracts/campaign6-evaluation/**', 'contracts/campaign8-coverage/**', 'diverse/specifications.py', '.github/workflows/campaign8-coverage.yml']
+  pull_request:
+    paths: ['contracts/campaign5/Composition.lean', 'contracts/campaign6/**', 'contracts/campaign6-evaluation/**', 'contracts/campaign8-coverage/**', 'diverse/specifications.py', '.github/workflows/campaign8-coverage.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  development-split:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned compiler, emulator and Lean
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y clang-19 qemu-user
+          rustup toolchain install 1.90.0 --profile minimal --target riscv32im-unknown-none-elf
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.37.1
+          LEAN=$(ELAN_TOOLCHAIN=leanprover/lean4:v4.37.1 "$HOME/.elan/bin/elan" which lean)
+          echo "LEAN=$LEAN" >> "$GITHUB_ENV"
+          echo "RUSTUP_TOOLCHAIN=1.90.0" >> "$GITHUB_ENV"
+      - name: Prove the development programs and compare with the record
+        run: |
+          set -euo pipefail
+          python3 -m venv .venv
+          .venv/bin/pip install -e .
+          .venv/bin/python contracts/campaign6-evaluation/evaluate.py "$RUNNER_TEMP/coverage" --split development --workers 3
+          .venv/bin/python contracts/campaign8-coverage/compare.py "$RUNNER_TEMP/coverage/report.json"
+          cd "$RUNNER_TEMP/coverage/model"
+          cp "$GITHUB_WORKSPACE/contracts/campaign8-coverage/Controls.lean" .
+          LEAN_PATH=. "$LEAN" Controls.lean | tee controls.log
+          ! grep -E "sorryAx|_native|error" controls.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: campaign8-coverage
+          path: |
+            ${{ runner.temp }}/coverage/report.json
+            ${{ runner.temp }}/coverage/**/*.lean
+            ${{ runner.temp }}/coverage/**/*.log

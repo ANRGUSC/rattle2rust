@@ -1230,16 +1230,22 @@ def varL (w v : Nat) : List Nat := freshLits w v
 
 def rotL (w r : Nat) (xs : List Nat) : List Nat := tp w 1 (appL (dropK r xs) (tp r 1 xs))
 
+/-- Bits of shared words: atom index, width, literals. -/
+abbrev Env := List (Nat × Nat × List Nat)
+def look {R : Type} (env : Env) (idx w : Nat) (found : List Nat → R) (nf : Unit → R) : R :=
+  lrec (R := Unit → R) nf (fun d _ ih _ => bif Nat.beq d.1 idx then
+    (bif Nat.beq d.2.1 w then found d.2.2 else nf ()) else ih ()) env ()
+
 /-- `K` atoms of at most `W` bits occupy variables `1 .. K*W`. -/
-def blastE {R : Type} (mode K W : Nat) {w : Nat} (e : BVExpr w) : St → (List Nat → St → R) → R :=
+def blastE {R : Type} (mode K W : Nat) (env : Env) {w : Nat} (e : BVExpr w) : St → (List Nat → St → R) → R :=
   match e with
-  | .var idx => fun s k =>
+  | .var idx => fun s k => look env idx w (fun ls => k ls s) fun _ =>
     bif Nat.blt idx K then (bif Nat.ble w W then k (varL w (Nat.succ (Nat.mul idx W))) s else freshL w s k)
     else freshL w s k
   | .const v => fun s k => k (litsN w v.toNat) s
   | .extract (w := _) start len e => fun s k =>
-    blastE mode K W e s fun xs s => k (tp len 1 (dropK start xs)) s
-  | .bin x op y => fun s k => blastE mode K W x s fun xs s => blastE mode K W y s fun ys s =>
+    blastE mode K W env e s fun xs s => k (tp len 1 (dropK start xs)) s
+  | .bin x op y => fun s k => blastE mode K W env x s fun xs s => blastE mode K W env y s fun ys s =>
     match op with
     | .and => map2K (and2 · ·) xs ys s k
     | .or => map2K (or2 · ·) xs ys s k
@@ -1248,33 +1254,53 @@ def blastE {R : Type} (mode K W : Nat) {w : Nat} (e : BVExpr w) : St → (List N
     | .mul => mulW mode w xs ys s k
     | .udiv => opq 1 w xs ys s k
     | .umod => opq 2 w xs ys s k
-  | .un op x => fun s k => blastE mode K W x s fun xs s =>
+  | .un op x => fun s k => blastE mode K W env x s fun xs s =>
     match op with
     | .not => k (negL xs) s
     | .arithShiftRightConst n => k (shr w (lastL xs) n xs) s
     | .rotateLeft n => k (rotL w (Nat.sub w (Nat.mod n w)) xs) s
     | .rotateRight n => k (rotL w (Nat.mod n w) xs) s
     | _ => freshL w s k
-  | .append hi lo _ => fun s k => blastE mode K W hi s fun hs s => blastE mode K W lo s fun ls s =>
+  | .append hi lo _ => fun s k => blastE mode K W env hi s fun hs s => blastE mode K W env lo s fun ls s =>
     k (appL ls hs) s
   | .replicate _ _ _ => fun s k => freshL w s k
-  | .shiftLeft x y => fun s k => blastE mode K W x s fun xs s => blastE mode K W y s fun ys s =>
+  | .shiftLeft x y => fun s k => blastE mode K W env x s fun xs s => blastE mode K W env y s fun ys s =>
     barK (shl w) ys 1 xs s k
-  | .shiftRight x y => fun s k => blastE mode K W x s fun xs s => blastE mode K W y s fun ys s =>
+  | .shiftRight x y => fun s k => blastE mode K W env x s fun xs s => blastE mode K W env y s fun ys s =>
     barK (shr w 1) ys 1 xs s k
-  | .arithShiftRight x y => fun s k => blastE mode K W x s fun xs s => blastE mode K W y s fun ys s =>
+  | .arithShiftRight x y => fun s k => blastE mode K W env x s fun xs s => blastE mode K W env y s fun ys s =>
     barK (shr w (lastL xs)) ys 1 xs s k
 
-/-- Atom bits have their assigned values. -/
-def Base (f : BVExpr.Assignment) (K W : Nat) (α : Nat → Bool) (n : Nat) : Prop :=
-  1 + K * W ≤ n ∧ ∀ i, i < K → ∀ j, j < W → α (1 + i * W + j) = (f.get i).bv.getLsbD j
+/-- Atom bits have their assigned values, and shared words have their bits. -/
+def Base (f : BVExpr.Assignment) (K W : Nat) (env : Env) (α : Nat → Bool) (n : Nat) : Prop :=
+  (1 + K * W ≤ n ∧ ∀ i, i < K → ∀ j, j < W → α (1 + i * W + j) = (f.get i).bv.getLsbD j) ∧
+  ∀ d ∈ env, RepL α n d.2.2 (bits ((BVExpr.var d.1 : BVExpr d.2.1).eval f))
 
-theorem Base.stable (f K W) : Stable (Base f K W) := by
-  intro α β n m hn ha ⟨h1, h2⟩
-  refine ⟨Nat.le_trans h1 hn, fun i hi j hj => ?_⟩
+theorem Base.stable (f K W env) : Stable (Base f K W env) := by
+  intro α β n m hn ha ⟨⟨h1, h2⟩, h3⟩
+  refine ⟨⟨Nat.le_trans h1 hn, fun i hi j hj => ?_⟩, fun d hd => (h3 d hd).mono hn ha⟩
   rw [ha, h2 i hi j hj]
   have : i * W + W ≤ K * W := by rw [← Nat.succ_mul]; exact Nat.mul_le_mul_right _ hi
   omega
+
+theorem look_spec (f K W env) (idx w : Nat) (m : M (List Nat))
+    (h : Spec m (Base f K W env) (fun α n zs => RepL α n zs (bits ((BVExpr.var idx : BVExpr w).eval f)))) :
+    Spec (fun {R} s k => look (R := R) env idx w (fun ls => k ls s) fun _ => m s k) (Base f K W env)
+      (fun α n zs => RepL α n zs (bits ((BVExpr.var idx : BVExpr w).eval f))) := by
+  suffices g : ∀ l : Env, (∀ d ∈ l, d ∈ env) →
+      Spec (fun {R} s k => look (R := R) l idx w (fun ls => k ls s) fun _ => m s k) (Base f K W env)
+      (fun α n zs => RepL α n zs (bits ((BVExpr.var idx : BVExpr w).eval f))) from g env (fun _ h => h)
+  intro l
+  induction l with
+  | nil => intro _; exact h
+  | cons d l ih =>
+    intro hl
+    change Spec (fun {R} s k => bif Nat.beq d.1 idx then
+      (bif Nat.beq d.2.1 w then k d.2.2 s else m s k) else look (R := R) l idx w (fun ls => k ls s) fun _ => m s k) _ _
+    refine Spec.ite (fun h1 => Spec.ite (fun h2 => ?_) (fun _ => h)) (fun _ => ih (fun d hd => hl d (List.mem_cons_of_mem _ hd)))
+    refine Spec.ret _ (fun α n _ _ hb => ?_)
+    have := hb.2 d (hl d List.mem_cons_self)
+    have e1 := beq_t h1; have e2 := beq_t h2; subst e1; subst e2; exact this
 
 theorem mulW_spec {w} (mode xs ys) (x y : BitVec w) :
     Spec (fun {R} => mulW (R := R) mode w xs ys)
@@ -1355,17 +1381,17 @@ theorem rotL_rep {α n w} (hn : 0 < n) (ht : α 0 = true) {xs} {x y : BitVec w} 
   rw [← e]; unfold rotL; rw [appL_eq, dropK_eq]
   exact tp_rep (rep1 hn ht) w ((h.drop r).append (tp_rep (rep1 hn ht) r h))
 
-theorem blastE_spec (f : BVExpr.Assignment) (mode K W) {w} (e : BVExpr w) :
-    Spec (fun {R} => blastE (R := R) mode K W e) (Base f K W)
+theorem blastE_spec (f : BVExpr.Assignment) (mode K W env) {w} (e : BVExpr w) :
+    Spec (fun {R} => blastE (R := R) mode K W env e) (Base f K W env)
       (fun α n zs => RepL α n zs (bits (e.eval f))) := by
-  have sB := Base.stable f K W
+  have sB := Base.stable f K W env
   have two : ∀ {w1 w2 w3} (x : BVExpr w1) (y : BVExpr w2) (g : List Nat → List Nat → M (List Nat)) (z : BitVec w3),
-      Spec (fun {R} => blastE (R := R) mode K W x) (Base f K W) (fun α n zs => RepL α n zs (bits (x.eval f))) →
-      Spec (fun {R} => blastE (R := R) mode K W y) (Base f K W) (fun α n zs => RepL α n zs (bits (y.eval f))) →
+      Spec (fun {R} => blastE (R := R) mode K W env x) (Base f K W env) (fun α n zs => RepL α n zs (bits (x.eval f))) →
+      Spec (fun {R} => blastE (R := R) mode K W env y) (Base f K W env) (fun α n zs => RepL α n zs (bits (y.eval f))) →
       (∀ xs ys, Spec (g xs ys) (fun α n => RepL α n xs (bits (x.eval f)) ∧ RepL α n ys (bits (y.eval f)))
         (fun α n zs => RepL α n zs (bits z))) →
-      Spec (fun {R} s k => blastE (R := R) mode K W x s fun xs s => blastE mode K W y s fun ys s => g xs ys s k)
-        (Base f K W) (fun α n zs => RepL α n zs (bits z)) := by
+      Spec (fun {R} s k => blastE (R := R) mode K W env x s fun xs s => blastE mode K W env y s fun ys s => g xs ys s k)
+        (Base f K W env) (fun α n zs => RepL α n zs (bits z)) := by
     intro w1 w2 w3 x y g z hx hy hg
     refine Spec.bind sB hx (fun xs => ?_)
     refine Spec.bind (sB.and Stable.repL) (hy.mono (fun _ _ h => h.1) (fun _ _ _ _ h => h) (sB.and Stable.repL)) (fun ys => ?_)
@@ -1374,6 +1400,7 @@ theorem blastE_spec (f : BVExpr.Assignment) (mode K W) {w} (e : BVExpr w) :
   induction e with
   | @var w idx =>
     unfold blastE
+    refine look_spec f K W env idx w _ ?_
     refine Spec.ite (fun h1 => ?_) (fun _ => fr _ _)
     refine Spec.ite (fun h2 => ?_) (fun _ => fr _ _)
     have h1 : idx < K := Nat.blt_eq.mp h1
@@ -1381,9 +1408,9 @@ theorem blastE_spec (f : BVExpr.Assignment) (mode K W) {w} (e : BVExpr w) :
     refine Spec.ret _ (fun α n _ _ h => ?_)
     rw [BVExpr.eval_var]
     have hm : idx * W + W ≤ K * W := by rw [← Nat.succ_mul]; exact Nat.mul_le_mul_right _ h1
-    have := h.1
+    have := h.1.1
     refine freshLits_rep α n w (idx * W + 1) _ (by omega) (fun i hi => ?_)
-    have := h.2 idx h1 i (by omega)
+    have := h.1.2 idx h1 i (by omega)
     rw [Nat.add_comm 1] at this
     rw [this]
     have e2 : ((f.get idx).bv.truncate w).getLsbD i = (f.get idx).bv.getLsbD i := by simp [hi]
@@ -1509,37 +1536,37 @@ theorem blastE_spec (f : BVExpr.Assignment) (mode K W) {w} (e : BVExpr w) :
     simpa [BitVec.sshiftRight'] using h3
 
 /-! ## Predicates and Boolean structure -/
-def blastP {R : Type} (mode K W : Nat) (p : BVPred) : St → (Nat → St → R) → R :=
+def blastP {R : Type} (mode K W : Nat) (env : Env) (p : BVPred) : St → (Nat → St → R) → R :=
   match p with
-  | .bin x op y => fun s k => blastE mode K W x s fun xs s => blastE mode K W y s fun ys s =>
+  | .bin x op y => fun s k => blastE mode K W env x s fun xs s => blastE mode K W env y s fun ys s =>
     match op with
     | .eq => eqK xs ys 0 s k
     | .ult => ltK xs ys 1 s k
-  | .getLsbD e i => fun s k => blastE mode K W e s fun xs s =>
+  | .getLsbD e i => fun s k => blastE mode K W env e s fun xs s =>
     List.casesOn (dropK i xs) (k 1 s) fun l _ => k l s
 
-def blastG {R : Type} (mode K W : Nat) (e : BVLogicalExpr) : St → (Nat → St → R) → R :=
+def blastG {R : Type} (mode K W : Nat) (env : Env) (e : BVLogicalExpr) : St → (Nat → St → R) → R :=
   match e with
-  | .literal p => blastP mode K W p
+  | .literal p => blastP mode K W env p
   | .const b => fun s k => k (bif b then 0 else 1) s
-  | .not x => fun s k => blastG mode K W x s fun l s => k (neg l) s
-  | .gate g x y => fun s k => blastG mode K W x s fun a s => blastG mode K W y s fun b s =>
+  | .not x => fun s k => blastG mode K W env x s fun l s => k (neg l) s
+  | .gate g x y => fun s k => blastG mode K W env x s fun a s => blastG mode K W env y s fun b s =>
     match g with
     | .and => and2 a b s k
     | .or => or2 a b s k
     | .xor => xor2 a b s k
     | .beq => xor2 (neg a) b s k
-  | .ite c x y => fun s k => blastG mode K W c s fun c s => blastG mode K W x s fun a s =>
-    blastG mode K W y s fun b s => mux c a b s k
+  | .ite c x y => fun s k => blastG mode K W env c s fun c s => blastG mode K W env x s fun a s =>
+    blastG mode K W env y s fun b s => mux c a b s k
 
-theorem blastP_spec (f : BVExpr.Assignment) (mode K W) (p : BVPred) :
-    Spec (fun {R} => blastP (R := R) mode K W p) (Base f K W) (fun α n l => Rep α n l (p.eval f)) := by
-  have sB := Base.stable f K W
+theorem blastP_spec (f : BVExpr.Assignment) (mode K W env) (p : BVPred) :
+    Spec (fun {R} => blastP (R := R) mode K W env p) (Base f K W env) (fun α n l => Rep α n l (p.eval f)) := by
+  have sB := Base.stable f K W env
   cases p with
   | @bin w x op y =>
     unfold blastP
-    refine Spec.bind sB (blastE_spec f mode K W x) (fun xs => ?_)
-    refine Spec.bind (sB.and Stable.repL) ((blastE_spec f mode K W y).mono (fun _ _ h => h.1) (fun _ _ _ _ h => h)
+    refine Spec.bind sB (blastE_spec f mode K W env x) (fun xs => ?_)
+    refine Spec.bind (sB.and Stable.repL) ((blastE_spec f mode K W env y).mono (fun _ _ h => h.1) (fun _ _ _ _ h => h)
       (sB.and Stable.repL)) (fun ys => ?_)
     have st := (sB.and (Stable.repL (l := xs) (b := bits (x.eval f)))).and (Stable.repL (l := ys) (b := bits (y.eval f)))
     cases op
@@ -1564,7 +1591,7 @@ theorem blastP_spec (f : BVExpr.Assignment) (mode K W) (p : BVPred) :
       rw [← this]; exact h3
   | @getLsbD w e i =>
     unfold blastP
-    refine Spec.bind sB (blastE_spec f mode K W e) (fun xs => ?_)
+    refine Spec.bind sB (blastE_spec f mode K W env e) (fun xs => ?_)
     have key : ∀ α n, RepL α n xs (bits (e.eval f)) → RepL α n (dropK i xs) ((bits (e.eval f)).drop i) :=
       fun α n h => by rw [dropK_eq]; exact h.drop i
     have hd : ((bits (e.eval f)).drop i)[0]?.getD false = (e.eval f).getLsbD i := by
@@ -1583,11 +1610,11 @@ theorem blastP_spec (f : BVExpr.Assignment) (mode K W) (p : BVPred) :
                    rw [e1] at hd
                    rw [BVPred.eval_getLsbD, ← hd]; exact r
 
-theorem blastG_spec (f : BVExpr.Assignment) (mode K W) (e : BVLogicalExpr) :
-    Spec (fun {R} => blastG (R := R) mode K W e) (Base f K W) (fun α n l => Rep α n l (e.eval f)) := by
-  have sB := Base.stable f K W
+theorem blastG_spec (f : BVExpr.Assignment) (mode K W env) (e : BVLogicalExpr) :
+    Spec (fun {R} => blastG (R := R) mode K W env e) (Base f K W env) (fun α n l => Rep α n l (e.eval f)) := by
+  have sB := Base.stable f K W env
   induction e with
-  | literal p => exact blastP_spec f mode K W p
+  | literal p => exact blastP_spec f mode K W env p
   | const b => unfold blastG; exact Spec.ret _ (fun α n hn ht _ => by cases b; exact rep1 hn ht; exact rep0 hn ht)
   | not x ih => unfold blastG; exact Spec.bind sB ih (fun l => Spec.ret _ (fun α n _ _ h => h.2.neg))
   | gate g x y ihx ihy =>
@@ -1676,29 +1703,111 @@ theorem pick_sound (α) (t : Core) : ∀ gs k, (∀ g ∈ gs, ∀ c ∈ g, Cl α
     obtain ⟨h2, gs2, hg2, h⟩ := ihr gs1 _ hg1 h
     exact ⟨⟨h1, h2⟩, gs2, hg2, h⟩
 
+/-! ## Shared definitions -/
+/-- A definition of a shared atom, so that common subterms are blasted once. -/
+inductive Def where
+  | word (idx : Nat) {w : Nat} (e : BVExpr w)
+  | ite (idx : Nat) (c : BVLogicalExpr) {w : Nat} (a b : BVExpr w)
+  | flag (idx : Nat) (c : BVLogicalExpr)
+
+def Def.Holds (f : BVExpr.Assignment) : Def → Prop
+  | .word idx (w := w) e => (BVExpr.var idx : BVExpr w).eval f = e.eval f
+  | .ite idx c (w := w) a b => (BVExpr.var idx : BVExpr w).eval f = bif c.eval f then a.eval f else b.eval f
+  | .flag idx c => (BVExpr.var idx : BVExpr 1).eval f = BitVec.ofBool (c.eval f)
+def DefsHold (f : BVExpr.Assignment) : List Def → Prop
+  | [] => True
+  | d :: ds => d.Holds f ∧ DefsHold f ds
+
+def blastD {R : Type} (mode K W : Nat) (d : Def) (env : Env) : St → (Env → St → R) → R :=
+  match d with
+  | .word idx (w := w) e => fun s k => blastE mode K W env e s fun ls s => k ((idx, w, ls) :: env) s
+  | .ite idx c (w := w) a b => fun s k => blastG mode K W env c s fun c s =>
+    blastE mode K W env a s fun as s => blastE mode K W env b s fun bs s =>
+      muxL c as bs s fun ls s => k ((idx, w, ls) :: env) s
+  | .flag idx c => fun s k => blastG mode K W env c s fun c s => k ((idx, 1, [c]) :: env) s
+
+def blastDs {R : Type} (mode K W : Nat) (ds : List Def) (env : Env) : St → (Env → St → R) → R :=
+  lrec (R := Env → St → (Env → St → R) → R) (fun env s k => k env s)
+    (fun d _ ih env s k => blastD mode K W d env s fun env s => ih env s k) ds env
+
+theorem Base.cons {f K W env α n} {i w ls} (h : Base f K W env α n)
+    (hl : RepL α n ls (bits ((BVExpr.var i : BVExpr w).eval f))) : Base f K W ((i, w, ls) :: env) α n :=
+  ⟨h.1, fun d hd => by
+    rcases List.mem_cons.mp hd with rfl | hd
+    · exact hl
+    · exact h.2 d hd⟩
+
+theorem blastD_spec (f mode K W) (d : Def) (env) (hd : d.Holds f) :
+    Spec (fun {R} => blastD (R := R) mode K W d env) (Base f K W env) (fun α n env' => Base f K W env' α n) := by
+  have sB := Base.stable f K W env
+  cases d with
+  | word idx e =>
+    unfold blastD
+    refine Spec.bind sB (blastE_spec f mode K W env e) (fun ls => Spec.ret _ (fun α n _ _ h => h.1.cons ?_))
+    have hd : _ = _ := hd
+    rw [hd]; exact h.2
+  | ite idx c a b =>
+    unfold blastD
+    refine Spec.bind sB (blastG_spec f mode K W env c) (fun c' => ?_)
+    have s1 := sB.and (Stable.rep (l := c') (b := c.eval f))
+    refine Spec.bind s1 ((blastE_spec f mode K W env a).mono (fun _ _ h => h.1) (fun _ _ _ _ h => h) s1) (fun as => ?_)
+    have s2 := s1.and (Stable.repL (l := as) (b := bits (a.eval f)))
+    refine Spec.bind s2 ((blastE_spec f mode K W env b).mono (fun _ _ h => h.1.1) (fun _ _ _ _ h => h) s2) (fun bs => ?_)
+    have s3 := s2.and (Stable.repL (l := bs) (b := bits (b.eval f)))
+    refine Spec.bind s3 ((muxL_spec c' as bs (c.eval f) (a.eval f) (b.eval f)).mono
+      (fun _ _ h => ⟨h.1.1.2, h.1.2, h.2⟩) (fun _ _ _ _ h => h) s3) (fun ls => Spec.ret _ (fun α n _ _ h => h.1.1.1.1.cons ?_))
+    have hd : _ = _ := hd
+    rw [hd]; exact h.2
+  | flag idx c =>
+    unfold blastD
+    refine Spec.bind sB (blastG_spec f mode K W env c) (fun l => Spec.ret _ (fun α n _ _ h => h.1.cons ?_))
+    have hd : _ = _ := hd
+    rw [hd]
+    have : bits (BitVec.ofBool (c.eval f)) = [c.eval f] := by cases c.eval f <;> rfl
+    rw [this]; exact .cons h.2 .nil
+
+theorem blastDs_spec (f mode K W) (ds : List Def) (env) (hd : DefsHold f ds) :
+    Spec (fun {R} => blastDs (R := R) mode K W ds env) (Base f K W env) (fun α n env' => Base f K W env' α n) := by
+  induction ds generalizing env with
+  | nil => exact Spec.ret env (fun _ _ _ _ h => h)
+  | cons d ds ih =>
+    change Spec (fun {R} s k => blastD mode K W d env s fun env s => blastDs (R := R) mode K W ds env s k) _ _
+    have sB := Base.stable f K W env
+    refine Spec.bind sB (blastD_spec f mode K W d env hd.1) (fun env' => ?_)
+    exact (ih env' hd.2).mono (fun _ _ h => h.2) (fun _ _ _ _ h => h) (sB.and (Base.stable f K W env'))
+
 def init (K W : Nat) : St := ⟨Nat.succ (Nat.mul K W), [[[0]]], []⟩
 
 /-- All clause groups, for the untrusted certificate search. -/
-def groups (mode K W : Nat) (e : BVLogicalExpr) : Nat × List (List (List Nat)) :=
-  blastG mode K W e (init K W) fun l s => (s.n, [[l]] :: s.cs)
+def groups (mode K W : Nat) (ds : List Def) (e : BVLogicalExpr) : Nat × List (List (List Nat)) :=
+  blastDs mode K W ds [] (init K W) fun env s => blastG mode K W env e s fun l s => (s.n, [[l]] :: s.cs)
 
-noncomputable def check (mode K W : Nat) (e : BVLogicalExpr) (core : Core) : Bool :=
-  blastG mode K W e (init K W) fun l s => pick core ([[l]] :: s.cs) fun _ => true
+noncomputable def check (mode K W : Nat) (ds : List Def) (e : BVLogicalExpr) (core : Core) : Bool :=
+  blastDs mode K W ds [] (init K W) fun env s => blastG mode K W env e s fun l s =>
+    pick core ([[l]] :: s.cs) fun _ => true
 
-theorem unsat_of_check (mode K W : Nat) (e : BVLogicalExpr) (core : Core)
-    (h : check mode K W e core = true) (hu : ∀ α, CoreT α core → False) : e.Unsat := by
-  intro f
+/-- `e` is false under every valuation that respects the definitions. -/
+def UnsatD (ds : List Def) (e : BVLogicalExpr) : Prop := ∀ f, DefsHold f ds → e.eval f = false
+
+theorem unsat_of_check (mode K W : Nat) (ds : List Def) (e : BVLogicalExpr) (core : Core)
+    (h : check mode K W ds e core = true) (hu : ∀ α, CoreT α core → False) : UnsatD ds e := by
+  intro f hds
   cases he : e.eval f with
   | false => rfl
   | true =>
     exfalso
-    obtain ⟨l, s, e1, _, h1⟩ := blastG_spec f mode K W e (init K W)
+    have all : Spec (fun {R} s k => blastDs mode K W ds [] s fun env s => blastG (R := R) mode K W env e s k)
+        (Base f K W []) (fun α n l => Rep α n l (e.eval f)) := by
+      have sB := Base.stable f K W []
+      refine Spec.bind sB (blastDs_spec f mode K W ds [] hds) (fun env => ?_)
+      exact (blastG_spec f mode K W env e).mono (fun _ _ h => h.2) (fun _ _ _ _ h => h) (sB.and (Base.stable f K W env))
+    obtain ⟨l, s, e1, _, h1⟩ := all (init K W)
     let α : Nat → Bool := fun v => if v = 0 then true else (f.get ((v-1) / W)).bv.getLsbD ((v-1) % W)
     have hi : Inv α (init K W) := by
       refine ⟨Nat.succ_pos _, rfl, ?_, ?_, fun e he => by cases he⟩ <;>
         simp [init, ev, α]
-    have hb : Base f K W α (init K W).n := by
-      refine ⟨by show 1 + K * W ≤ K * W + 1; omega, fun i hi j hj => ?_⟩
+    have hb : Base f K W [] α (init K W).n := by
+      refine ⟨⟨by show 1 + K * W ≤ K * W + 1; omega, fun i hi j hj => ?_⟩, fun d hd => by cases hd⟩
       have a1 : 1 + i * W + j - 1 = j + W * i := by rw [Nat.mul_comm W i]; omega
       have a2 : (j + W * i) / W = i := by rw [Nat.add_mul_div_left _ _ (by omega), Nat.div_eq_of_lt hj, Nat.zero_add]
       have a3 : (j + W * i) % W = j := by rw [Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt hj]

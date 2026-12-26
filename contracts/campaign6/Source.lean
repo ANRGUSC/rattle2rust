@@ -23,17 +23,18 @@ def renderExpr (arity : Nat) : Expr → Option String
     | .bor => return "(" ++ x ++ " | " ++ y ++ ")"
     | .shl => return "(" ++ x ++ ").wrapping_shl(" ++ y ++ ")"
     | .shr => return "(" ++ x ++ ").wrapping_shr(" ++ y ++ ")"
-    | .sltu => none
+    | _ => none
   | .ite c a b yes no => do
     let x ← renderExpr arity a
     let y ← renderExpr arity b
     let a' ← renderExpr arity yes
     let b' ← renderExpr arity no
-    let cmpOp := match c with
-      | .eq => " == "
-      | .ne => " != "
-      | .ltu => " < "
-      | .geu => " >= "
+    let cmpOp ← match c with
+      | .eq => some " == "
+      | .ne => some " != "
+      | .ltu => some " < "
+      | .geu => some " >= "
+      | _ => none
     return "(if " ++ x ++ cmpOp ++ y ++ " { " ++ a' ++ " } else { " ++ b' ++ " })"
 
 def renderSource (name : String) (arity : Nat) (body : Expr) : Option String := do

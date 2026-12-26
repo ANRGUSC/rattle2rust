@@ -68,13 +68,28 @@ def scalar(ty):
     return ty["kind"] == "Bool" or ty["kind"] == "Int" and ty["args"][0]["kind"] in ("U32", "I32")
 
 
+def functions_of(data):
+    """The function list of a bodies file, checksums checked.
+
+    Core's later declaration list has type constants that the pinned decoder
+    does not read, so this stops after the functions, which come first."""
+    from rattlec.mir_codec import COMPILER, Reader
+    header = b"rattle " + COMPILER.encode() + b" bodies\n"
+    assert data.startswith(header), "not a bodies file of the pinned compiler"
+    file = Reader(data, len(header))
+    file.sub(file.number(8), checked=True)
+    file.sub(12, checked=True)
+    total = Reader(data, len(data) - 12).sub(12, checked=True).number()
+    body = file.sub(file.end - file.pos - total - 24, checked=True)
+    return body.many(body.defined)
+
+
 def library_scalars(root, binary):
     """Every non-generic function body over u32, i32 and bool of upstream's own core crate.
 
     The corpus calls methods such as u32::min by item id only; their bodies are
     in core's bodies file, produced here by the same pinned compiler."""
     from build_interfaces import LIBS
-    from rattlec.mir_codec import decode
     with tempfile.TemporaryDirectory() as temp:
         out = Path(temp) / "core.rtb"
         subprocess.run([binary, "bodies", "--library-crates", ",".join(LIBS), "--crate-name", "core",
@@ -82,7 +97,7 @@ def library_scalars(root, binary):
                        cwd=root, check=True, timeout=600)
         data = out.read_bytes()
     print("core.rtb", len(data), sha(data), flush=True)
-    functions = [f for f in decode(data)["functions"] if f["has_body"]
+    functions = [f for f in functions_of(data) if f["has_body"]
                  and f["generics"]["parameter_count"] == 0 and scalar(f["result"])
                  and f["parameters"] and all(map(scalar, f["parameters"]))]
     print("32-bit scalar core bodies", len(functions), flush=True)

@@ -66,9 +66,11 @@ header, changed scalar export and mismatched source/MIR/item metadata.
 
 [`identity.json`](identity.json) names the source, the elaborated contract, the
 compiler MIR, the emitted Rust, the linked ELF and the final theorem in one
-place. `check_joint.py` recomputes every entry from the files the Lean proof
-and QEMU read, after both repositories rebuilt them, and refuses any
-difference. The Rust and ELF bytes are reproducible with Rust 1.90.0.
+place. `check_joint.py` compares every entry, after both repositories rebuilt
+their parts, and refuses any difference. It hashes the source, header, Lean
+contract module, MIR, Rust and ELF files itself. The AnTT content hashes and
+the scalar export's hash are those that the header replay computed and
+reported. The Rust and ELF bytes are reproducible with Rust 1.90.0.
 
 ## Reproduction
 

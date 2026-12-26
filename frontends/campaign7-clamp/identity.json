@@ -1,5 +1,5 @@
 {
-  "record": "One identity for the clamp application: every artifact the final theorem and the replay use. check_joint.py recomputes each entry from the files themselves and refuses any difference.",
+  "record": "One identity for the clamp application: every artifact the final theorem and the replay use. check_joint.py compares every entry with the run it checks.",
   "function": "rattle_preview::clamp",
   "function_id": "723838bb93a7f5b5",
   "source_sha256": "92ee72bfcb6f537005da025cbf5459c2b73e7549d8a28afc2f775a1572c2cc49",

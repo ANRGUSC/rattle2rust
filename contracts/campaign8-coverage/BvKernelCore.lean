@@ -1747,9 +1747,9 @@ def Def.Holds (f : BVExpr.Assignment) : Def → Prop
   | .word idx (w := w) e => (BVExpr.var idx : BVExpr w).eval f = e.eval f
   | .ite idx c (w := w) a b => (BVExpr.var idx : BVExpr w).eval f = bif c.eval f then a.eval f else b.eval f
   | .flag idx c => (BVExpr.var idx : BVExpr 1).eval f = BitVec.ofBool (c.eval f)
-def DefsHold (f : BVExpr.Assignment) : List Def → Prop
-  | [] => True
-  | d :: ds => d.Holds f ∧ DefsHold f ds
+-- a raw recursor: the kernel opens one conjunct at a time
+def DefsHold (f : BVExpr.Assignment) (ds : List Def) : Prop :=
+  List.rec True (fun d _ ih => d.Holds f ∧ ih) ds
 
 def blastD {R : Type} (mode K W : Nat) (d : Def) (env : Env) : St → (Env → St → R) → R :=
   match d with

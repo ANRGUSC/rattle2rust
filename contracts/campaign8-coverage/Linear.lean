@@ -7,6 +7,8 @@ shares instead of comparing two adder trees. Checked by reflection. -/
 namespace BVK
 open Lean Meta Elab Tactic
 
+initialize registerTraceClass `bv_linear
+
 inductive Lin where
   | atom (i : Nat)
   | lit (n : Nat)
@@ -17,6 +19,7 @@ inductive Lin where
   | mul (a : Lin) (n : Nat)
   | lmul (n : Nat) (a : Lin)
   | shl (a : Lin) (k : Nat)
+  | shlN (a : Lin) (k : Nat)
   deriving BEq
 
 namespace Lin
@@ -30,6 +33,7 @@ def den {w} (at' : List (BitVec w)) : Lin → BitVec w
   | mul a n => den at' a * BitVec.ofNat w n
   | lmul n a => BitVec.ofNat w n * den at' a
   | shl a k => den at' a <<< BitVec.ofNat w k
+  | shlN a k => den at' a <<< k
 
 /-- Coefficients: constant first, then one per atom. -/
 def addP (m : Nat) : List Nat → List Nat → List Nat
@@ -51,6 +55,7 @@ def norm (w : Nat) : Lin → List Nat
   | not a => addP (2^w) (scale (2^w) (2^w - 1) (norm w a)) [2^w - 1]
   | mul a n | lmul n a => scale (2^w) n (norm w a)
   | shl a k => scale (2^w) (2^(k % 2^w)) (norm w a)
+  | shlN a k => scale (2^w) (2^k) (norm w a)
 /-- Equality of coefficient lists up to trailing zeros. -/
 def same : List Nat → List Nat → Bool
   | [], q => q.all (· == 0)
@@ -127,6 +132,11 @@ theorem norm_sound {w} (xs : List (BitVec w)) (e : Lin) : denP (1#w :: xs) (norm
     show _ = (den xs a <<< (BitVec.ofNat w k).toNat).toNat
     rw [BitVec.toNat_mul, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, BitVec.toNat_ofNat, BitVec.toNat_ofNat]
     simp
+  | shlN a k ih =>
+    simp only [norm, denP_scale, den, ih]
+    apply BitVec.eq_of_toNat_eq
+    rw [BitVec.toNat_mul, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, BitVec.toNat_ofNat]
+    simp
 
 theorem denP_zero {w} (xs : List (BitVec w)) (p : List Nat) (h : p.all (· == 0) = true) : denP xs p = 0#w := by
   induction xs generalizing p with
@@ -162,6 +172,7 @@ def toE : Lin → Expr
   | mul a n => mkApp2 (mkConst ``mul) a.toE (mkRawNatLit n)
   | lmul n a => mkApp2 (mkConst ``lmul) (mkRawNatLit n) a.toE
   | shl a k => mkApp2 (mkConst ``shl) a.toE (mkRawNatLit k)
+  | shlN a k => mkApp2 (mkConst ``shlN) a.toE (mkRawNatLit k)
 
 private def litOf (w : Nat) (e : Expr) : MetaM (Option Nat) := do
   let some ⟨w', n⟩ ← getBitVecValue? e | return none
@@ -180,7 +191,7 @@ partial def reify (w : Nat) (e : Expr) : StateT (Array Expr) MetaM Lin := do
     leaf e
   | HShiftLeft.hShiftLeft _ _ _ _ a k =>
     if let some n ← litOf w k then return shl (← reify w a) n
-    if let some n := k.nat? then if n < w then return shl (← reify w a) n
+    if let some n := k.nat? then if n < w then return shlN (← reify w a) n
     leaf e
   | _ => leaf e
 where
@@ -218,6 +229,7 @@ def toBV (w : Nat) (atoms : Array Expr) : Lin → MetaM Expr
   | mul a n => do mkAppM ``HMul.hMul #[← toBV w atoms a, toExpr (BitVec.ofNat w n)]
   | lmul n a => do mkAppM ``HMul.hMul #[toExpr (BitVec.ofNat w n), ← toBV w atoms a]
   | shl a k => do mkAppM ``HShiftLeft.hShiftLeft #[← toBV w atoms a, toExpr (BitVec.ofNat w k)]
+  | shlN a k => do mkAppM ``HShiftLeft.hShiftLeft #[← toBV w atoms a, mkNatLit k]
 
 def run (e : Expr) : MetaM (Option (Expr × Expr)) := do
   let ty ← whnfR (← inferType e)
@@ -229,10 +241,19 @@ def run (e : Expr) : MetaM (Option (Expr × Expr)) := do
   let new ← toBV w atoms c
   if new == e then return none
   let bv := mkApp (mkConst ``BitVec) wE
-  let xs := atoms.foldr (fun a r => mkApp3 (mkConst ``List.cons [0]) bv a r) (mkApp (mkConst ``List.nil [0]) bv)
-  let tt := mkApp2 (mkConst ``Eq.refl [1]) (mkConst ``Bool) (mkConst ``Bool.true)
-  let h := mkAppN (mkConst ``eq_of_norm) #[wE, xs, l.toE, c.toE, tt]
-  return some (new, ← mkExpectedTypeHint h (← mkEq e new))
+  let le := l.toE; let ce := c.toE
+  let tt := mkApp2 (mkConst ``Eq.refl [1]) (mkConst ``Bool)
+    (mkApp2 (mkConst ``same) (mkApp2 (mkConst ``norm) wE le) (mkApp2 (mkConst ``norm) wE ce))
+  trace[bv_linear] "{e}\n==> {new}"
+  -- check the identity over variables, then instantiate: comparing the atoms
+  -- themselves could make the kernel unfold their arithmetic
+  let decls := atoms.map fun _ => (`x, BinderInfo.default, fun _ => pure bv)
+  let gen ← withLocalDecls decls fun xs => do
+    let abs (t : Expr) := t.replace fun s => (atoms.findIdx? (· == s)).map (xs[·]!)
+    let list := xs.foldr (fun a r => mkApp3 (mkConst ``List.cons [0]) bv a r) (mkApp (mkConst ``List.nil [0]) bv)
+    let h := mkAppN (mkConst ``eq_of_norm) #[wE, list, le, ce, tt]
+    mkLambdaFVars xs (← mkExpectedTypeHint h (← mkEq (abs e) (abs new)))
+  return some (new, mkAppN gen atoms)
 end Lin
 
 private def linProc : Simp.Simproc := fun e => do

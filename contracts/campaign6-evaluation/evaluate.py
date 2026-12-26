@@ -63,13 +63,14 @@ SIMP = """simp [src, value, defined, sourceBin, opDefined, truth, boolean,
     BitVec.add_comm, BitVec.mul_comm, BitVec.xor_comm, BitVec.and_comm,
     BitVec.or_comm, BitVec.xor_assoc, BitVec.sub_eq_add_neg] <;> first | omega | grind"""
 TACTIC = f"""  first
-  | (open_eval [src, cert]; bv_kernel_div)
-  | (open_eval [src, cert]; bv_kernel_ac)
+  | (open_eval [src, cert] <;> bv_kernel_div)
+  | (open_eval [src, cert] <;> bv_kernel_ac)
   | ({SIMP})
 """
 SOURCE_TACTIC = TACTIC.replace("    cert, Campaign6.eval, Campaign6.bin, Campaign6.cmp,\n", "").replace("[src, cert]", "[src]")
-PROPERTY_TACTIC = """  open_eval [src]; simp only [spec]
-  first | bv_kernel_div | bv_kernel_ac
+PROPERTY_TACTIC = """  first
+  | ((open_eval [src]; simp only [spec]) <;> first | bv_kernel_div | bv_kernel_ac)
+  | ((open_eval [src]; simp only [spec]) <;> first | omega | grind)
 """
 
 

@@ -122,7 +122,7 @@ private def lit32? (e : Expr) : MetaM (Option Nat) := do
   let some ⟨w, n⟩ ← getBitVecValue? e | return none
   if w == 32 then return some n.toNat else return none
 
-private def bv32 (n : Nat) : Expr := mkApp2 (mkConst ``BitVec.ofNat) (mkNatLit 32) (mkNatLit n)
+private def bv32 (n : Nat) : Expr := toExpr (BitVec.ofNat 32 n)
 
 /-- All subterms satisfying `p`, outermost first. -/
 private def occs (e : Expr) (p : Expr → Bool) : Array Expr := Id.run do
@@ -207,6 +207,61 @@ elab "bv_magic" : tactic => do
         return true
       return false
     unless more do return
+
+theorem magic_fact (a : BitVec 32) (M d k B : Nat) (ok : magicOk M d k B = true) (hB : Nat.blt B (2^32) = true) :
+    (!(a.ult (BitVec.ofNat 32 B)) || (mulhu a (BitVec.ofNat 32 M) >>> BitVec.ofNat 32 k == a / BitVec.ofNat 32 d)) = true := by
+  cases h : a.ult (BitVec.ofNat 32 B)
+  · rfl
+  · rw [mulhu_div a M d k B ok (bound_ult a B hB h)]; simp
+theorem magic_fact0 (a : BitVec 32) (M d B : Nat) (ok : magicOk M d 0 B = true) (hB : Nat.blt B (2^32) = true) :
+    (!(a.ult (BitVec.ofNat 32 B)) || (mulhu a (BitVec.ofNat 32 M) == a / BitVec.ofNat 32 d)) = true := by
+  cases h : a.ult (BitVec.ofNat 32 B)
+  · rfl
+  · rw [mulhu_div0 a M d B ok (bound_ult a B hB h)]; simp
+
+/-- State, without proving its bound, that a magic product is a division below
+    that bound. The solver can then use the path condition of the product. -/
+elab "bv_magic_facts" : tactic => do
+  let g ← getMainGoal
+  g.withContext do
+    let t ← instantiateMVars (← g.getType)
+    let mut g := g
+    let mut found := false
+    let mut inner : Std.HashSet Expr := {}
+    let tt := mkApp2 (mkConst ``Eq.refl [1]) (mkConst ``Bool) (mkConst ``Bool.true)
+    for e in occs t (·.isAppOf ``HShiftRight.hShiftRight) ++ occs t (·.isAppOf ``mulhu) do
+      let (p, k) ← match_expr e with
+        | HShiftRight.hShiftRight _ _ _ _ p k =>
+          let some k ← lit32? k | continue
+          pure (p, k)
+        | _ => pure (e, 0)
+      let some (a, M, swap) ← constArg? p | continue
+      if k == 0 && inner.contains p then continue
+      inner := inner.insert p
+      if M == 0 || k ≥ 32 then continue
+      let P := 2^(32+k)
+      let d := (P + M - 1) / M
+      let ex := M*d - P
+      if d < 2 || d ≥ 2^32 || ex == 0 then continue
+      let B := min (2^32 - 1) (P / ex)
+      if B == 0 then continue
+      let n := mkNatLit
+      let h := if k == 0 then mkAppN (mkConst ``magic_fact0) #[a, n M, n d, n B, tt, tt]
+        else mkAppN (mkConst ``magic_fact) #[a, n M, n d, n k, n B, tt, tt]
+      let ty := (← instantiateMVars (← inferType h))
+      -- restate for a product written with the constant on the left
+      let (ty, h) ← if swap then
+          let q := mkApp2 (mkConst ``mulhu) a p.appFn!.appArg!
+          let ty ← instantiateMVars ty
+          let mot := mkLambda `z .default (mkApp (mkConst ``BitVec) (n 32)) (← kabstract ty q)
+          let eq := mkApp2 (mkConst ``mulhu_comm) a p.appFn!.appArg!
+          pure ((mkApp mot p).headBeta, ← mkEqMP (← mkCongrArg mot eq) h)
+        else pure (ty, h)
+      let (_, g') ← (← g.assert `hmagic ty h).intro1P
+      g := g'
+      found := true
+    unless found do throwError "bv_magic_facts: no high product with a constant"
+    replaceMainGoal [g]
 
 elab "bv_div_facts" : tactic => do
   let g ← getMainGoal
@@ -308,17 +363,43 @@ theorem shr_nat (x : BitVec 32) (k : Nat) (h : Nat.blt k (2^32) = true) : x >>> 
   have := Nat.blt_eq.mp h
   rw [show (BitVec.ofNat 32 k).toNat = k by simp; omega]
 
-/-- Prepare constant divisions, then decide with `bv_kernel`. -/
-macro "bv_kernel_div" : tactic => `(tactic| (
-  bv_kernel_shifts
-  (try simp (disch := decide) only [BVK.smtUDiv_ne, BitVec.reduceAdd, BitVec.reduceSub, BitVec.reduceAnd,
-    BitVec.reduceXOr, BitVec.reduceHShiftLeft', BitVec.reduceHShiftRight', BitVec.reduceShiftLeft,
-    BitVec.reduceOfNat, BitVec.ofNat_eq_ofNat, BitVec.reduceMul])
-  bv_magic
+macro "bv_kernel_div_rest" : tactic => `(tactic| (
   (try simp only [BVK.mulhu] at *)
   first
     | (bv_has_div; set_option maxHeartbeats 200000 in grind)
     | bv_kernel_core
     | (bv_div_facts; bv_kernel_core)
     | (bv_mul_facts; bv_kernel_core)))
+theorem mulhu_lit (x y : BitVec 32) (n : Nat) (h : Nat.beq (x.toNat * y.toNat / 2^32) n = true) :
+    mulhu x y = BitVec.ofNat 32 n := by
+  have h := Nat.eq_of_beq_eq_true h
+  apply BitVec.eq_of_toNat_eq
+  have := (mulhu x y).isLt
+  rw [mulhu_toNat] at this ⊢
+  rw [BitVec.toNat_ofNat, ← h, Nat.mod_eq_of_lt this]
+
+simproc reduceMulhu (mulhu _ _) := fun e => do
+  let_expr mulhu x y := e | return .continue
+  let some a ← lit32? x | return .continue
+  let some b ← lit32? y | return .continue
+  let n := a * b / 2^32
+  let tt := mkApp2 (mkConst ``Eq.refl [1]) (mkConst ``Bool) (mkConst ``Bool.true)
+  return .done { expr := bv32 n, proof? := some (mkApp4 (mkConst ``mulhu_lit) x y (mkNatLit n) tt) }
+
+/-- Fold constants, so that divisors and magic numbers become literals. -/
+macro "bv_fold" : tactic => `(tactic| (
+  (try simp (disch := decide) only [BVK.smtUDiv_ne, BVK.reduceMulhu, BitVec.reduceAdd, BitVec.reduceSub, BitVec.reduceAnd,
+    BitVec.reduceXOr, BitVec.reduceHShiftLeft', BitVec.reduceHShiftRight', BitVec.reduceShiftLeft,
+    BitVec.reduceOfNat, BitVec.ofNat_eq_ofNat, BitVec.reduceMul])))
+
+/-- Prepare constant divisions, then decide with `bv_kernel`. -/
+macro "bv_kernel_div" : tactic => `(tactic| (
+  bv_kernel_shifts
+  bv_fold
+  bv_magic
+  first
+    | (bv_magic_facts; bv_kernel_core)
+    | (bv_magic_facts; bv_div_facts; bv_kernel_core)
+    | bv_kernel_div_rest))
+
 end BVK

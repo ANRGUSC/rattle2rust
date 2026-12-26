@@ -1,0 +1,193 @@
+{
+  "method": "post-hoc exact declaration isolation; not original benchmark",
+  "modules": {
+    "free-only": {
+      "diagnostic": "error: `i32` has no method `wrapping_add` in scope\n --> free-only/source.rt:2:8\n  |\n2 |     32.wrapping_add(read).wrapping_sub(write) & 63\n  |        ^^^^^^^^^^^^\n\nfound 1 error\n",
+      "exit": 1,
+      "source_sha256": "4b81ff6fe7dce969db8a4d9519d0965138a920c320ed4b88e7229c18bd48fa82"
+    },
+    "remaining": {
+      "artifact_sha256": "6319308939a06a1a1912a0933a6c92eecb440267cb2a7d5aaee58f49c21161b9",
+      "diagnostic": "",
+      "exit": 0,
+      "source_sha256": "bfe66583356adb6b8f2ba68753256b04c3e5cff82074c100281195ae646d5ef0"
+    }
+  },
+  "original_sha256": "43ba945827a8a5311c6b820e919f836be3c3aaef9a9ebba7da03bcf5cebaa763",
+  "rows": [
+    {
+      "adapter_status": "rejected",
+      "body_status": "present",
+      "compiler_status": "export-decoded",
+      "id": "allocated",
+      "module": "remaining",
+      "normalization_status": "not-run",
+      "reason": "unsupported Statement Call at byte 3512",
+      "split": "development",
+      "symbol": "app_allocated"
+    },
+    {
+      "adapter_status": "rejected",
+      "body_status": "present",
+      "compiler_status": "export-decoded",
+      "id": "contig",
+      "module": "remaining",
+      "normalization_status": "not-run",
+      "reason": "unsupported Statement Call at byte 2773",
+      "split": "development",
+      "symbol": "app_contig"
+    },
+    {
+      "adapter_status": "rejected",
+      "body_status": "present",
+      "compiler_status": "export-decoded",
+      "id": "depth",
+      "module": "remaining",
+      "normalization_status": "not-run",
+      "reason": "unsupported Statement Call at byte 805",
+      "split": "held-out",
+      "symbol": "app_depth"
+    },
+    {
+      "adapter_status": "rejected",
+      "body_status": "present",
+      "compiler_status": "export-decoded",
+      "id": "dequeue",
+      "module": "remaining",
+      "normalization_status": "not-run",
+      "reason": "unsupported Statement Call at byte 3245",
+      "split": "held-out",
+      "symbol": "app_dequeue"
+    },
+    {
+      "adapter_status": "rejected",
+      "body_status": "present",
+      "compiler_status": "export-decoded",
+      "id": "enqueue",
+      "module": "remaining",
+      "normalization_status": "not-run",
+      "reason": "unsupported Statement Call at byte 3001",
+      "split": "development",
+      "symbol": "app_enqueue"
+    },
+    {
+      "adapter_status": "accepted",
+      "body_status": "present",
+      "compiler_status": "export-decoded",
+      "id": "front",
+      "module": "remaining",
+      "normalization_status": "kernel-checked",
+      "split": "development",
+      "symbol": "app_front"
+    },
+    {
+      "adapter_status": "rejected",
+      "body_status": "present",
+      "compiler_status": "export-decoded",
+      "id": "full",
+      "module": "remaining",
+      "normalization_status": "not-run",
+      "reason": "unsupported BinaryOp: Rem",
+      "split": "development",
+      "symbol": "app_full"
+    },
+    {
+      "adapter_status": "rejected",
+      "body_status": "present",
+      "compiler_status": "export-decoded",
+      "id": "grant",
+      "module": "remaining",
+      "normalization_status": "not-run",
+      "reason": "unsupported Statement Call at byte 1854",
+      "split": "development",
+      "symbol": "app_grant"
+    },
+    {
+      "adapter_status": "rejected",
+      "body_status": "present",
+      "compiler_status": "export-decoded",
+      "id": "next",
+      "module": "remaining",
+      "normalization_status": "not-run",
+      "reason": "unsupported Statement Call at byte 297",
+      "split": "development",
+      "symbol": "app_next"
+    },
+    {
+      "adapter_status": "rejected",
+      "body_status": "present",
+      "compiler_status": "export-decoded",
+      "id": "occupied",
+      "module": "remaining",
+      "normalization_status": "not-run",
+      "reason": "unsupported Statement Call at byte 1370",
+      "split": "development",
+      "symbol": "app_occupied"
+    },
+    {
+      "adapter_status": "rejected",
+      "body_status": "present",
+      "compiler_status": "export-decoded",
+      "id": "packet",
+      "module": "remaining",
+      "normalization_status": "not-run",
+      "reason": "unsupported Statement Call at byte 3721",
+      "split": "held-out",
+      "symbol": "app_packet"
+    },
+    {
+      "adapter_status": "rejected",
+      "body_status": "present",
+      "compiler_status": "export-decoded",
+      "id": "prev",
+      "module": "remaining",
+      "normalization_status": "not-run",
+      "reason": "unsupported Statement Call at byte 575",
+      "split": "development",
+      "symbol": "app_prev"
+    },
+    {
+      "adapter_status": "rejected",
+      "body_status": "present",
+      "compiler_status": "export-decoded",
+      "id": "remaining",
+      "module": "remaining",
+      "normalization_status": "not-run",
+      "reason": "unsupported Statement Call at byte 2443",
+      "split": "development",
+      "symbol": "app_remaining"
+    },
+    {
+      "adapter_status": "rejected",
+      "body_status": "present",
+      "compiler_status": "export-decoded",
+      "id": "slice",
+      "module": "remaining",
+      "normalization_status": "not-run",
+      "reason": "unsupported Statement Call at byte 1180",
+      "split": "development",
+      "symbol": "app_slice"
+    },
+    {
+      "adapter_status": "rejected",
+      "body_status": "present",
+      "compiler_status": "export-decoded",
+      "id": "trim",
+      "module": "remaining",
+      "normalization_status": "not-run",
+      "reason": "unsupported Statement Call at byte 4222",
+      "split": "development",
+      "symbol": "app_trim"
+    },
+    {
+      "adapter_status": "not-run",
+      "body_status": "not-run",
+      "compiler_status": "rejected",
+      "id": "free",
+      "module": "free-only",
+      "normalization_status": "not-run",
+      "split": "development",
+      "symbol": "app_free"
+    }
+  ]
+}

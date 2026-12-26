@@ -52,3 +52,36 @@ measure of actual machine-code coverage. It helps prioritize expressiveness.
 
 This change establishes only the roster and guards against accidental drift.
 It does not certify any of its functions under Campaign 6.
+
+## Scalar source to RV32 evaluator
+
+`evaluate.py` runs one split through separately reported stages: scalar parse
+and typed AST export, compiled ELF, QEMU comparison, source totality, machine
+certificate, expression equivalence and the composed `source_to_elf` theorem.
+A row counts as composed only when Lean accepts that theorem on the exact ELF
+bytes with no axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
+Results that rest on native LRAT checking, and QEMU matches, have their own
+statuses and are never counted as kernel proofs.
+
+The source side is this project's **synthetic scalar AST export**. Its parser
+and exporter are trusted. It is not genuine upstream compiler MIR, which is
+measured separately in `contracts/campaign7-mir-evaluation`; the two sets of
+counts must not be added or averaged.
+
+First development run at `e09825e2d18d` content (Lean 4.37.1, Rust 1.90.0,
+four workers), full rows in `evidence/development.json`:
+
+| Stage, development split | Passed | Of |
+|---|---:|---:|
+| Parsed, exported and compiled | 80 | 80 |
+| QEMU comparison (7,680 vectors) | 80 | 80 |
+| Source totality, kernel only | 47 | 80 |
+| Machine certificate, kernel | 59 | 80 |
+| Expression equivalence, kernel only | 37 | 80 |
+| **Composed source-to-ELF theorem** | **24** | **80** |
+
+The other 56 are 21 rejected machine certificates and 35 where totality or
+equivalence was not proved with the foundational axioms alone. Lean limits
+are wall-clock times, so a slower or busier machine can prove fewer rows.
+The held-out 20 have **not** been run through this evaluator. Hosted CI checks
+the roster only; it does not run this evaluator.

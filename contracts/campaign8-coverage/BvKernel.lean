@@ -475,6 +475,9 @@ simproc umodPow2 ((_ : BitVec _) % (_ : BitVec _)) := fun e => do
   let rhs ← mkAppM ``HAnd.hAnd #[x, r]
   return .visit { expr := rhs, proof? := some (mkApp4 (mkConst ``umod_and) (toExpr w) x (toExpr n) h) }
 
+/-- High half of the 64-bit product. -/
+def mulhu (x y : BitVec 32) : BitVec 32 := (x.zeroExtend 64 * y.zeroExtend 64).extractLsb' 32 32
+
 private def runCore (ac : Bool) : TacticM Unit := do
   let g ← getMainGoal
   g.withContext <| bvKernel g { acNf := ac }
@@ -491,7 +494,7 @@ macro "bv_kernel_shifts" : tactic => `(tactic| try simp only [BVK.ite_bool, BVK.
 /-- Kernel-only decision procedure for bit-vector goals: `bv_decide` without its
     native axiom. Products of two variables and divisions are compared by
     congruence; products are expanded only when that is not enough. -/
-macro "bv_kernel" : tactic => `(tactic| (bv_kernel_shifts; bv_kernel_core))
+macro "bv_kernel" : tactic => `(tactic| (bv_kernel_shifts; (try simp only [BVK.mulhu] at *); bv_kernel_core))
 /-- `bv_kernel` after normalizing associative and commutative operations. -/
-macro "bv_kernel_ac" : tactic => `(tactic| (bv_kernel_shifts; bv_kernel_core_ac))
+macro "bv_kernel_ac" : tactic => `(tactic| (bv_kernel_shifts; (try simp only [BVK.mulhu] at *); bv_kernel_core_ac))
 end BVK

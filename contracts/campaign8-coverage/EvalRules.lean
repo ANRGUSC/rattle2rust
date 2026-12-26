@@ -1,5 +1,6 @@
 import ScalarSource
 import BvKernel
+import DivMagic
 
 /-! Rewrite rules that open the machine and source evaluators into plain
 `BitVec`/`Bool` terms. `simp` must not unfold the evaluators directly: that
@@ -35,8 +36,7 @@ theorem m_slt : eval r (.op .slt x y) = bif (eval r x).slt (eval r y) then 1#32 
   show (if (eval r x).slt (eval r y) then _ else _) = _; exact bif_ite ..
 theorem m_mulh : eval r (.op .mulh x y) =
     ((eval r x).signExtend 64 * (eval r y).signExtend 64).extractLsb' 32 32 := rfl
-theorem m_mulhu : eval r (.op .mulhu x y) =
-    ((eval r x).zeroExtend 64 * (eval r y).zeroExtend 64).extractLsb' 32 32 := rfl
+theorem m_mulhu : eval r (.op .mulhu x y) = BVK.mulhu (eval r x) (eval r y) := rfl
 theorem m_mulhsu : eval r (.op .mulhsu x y) =
     ((eval r x).signExtend 64 * (eval r y).zeroExtend 64).extractLsb' 32 32 := rfl
 theorem m_div : eval r (.op .div x y) =

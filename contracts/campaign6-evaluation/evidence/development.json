@@ -1,0 +1,4870 @@
+{
+  "metadata": {
+    "base": "bd983e83595da06ed754fb22a3dc4ac30e083dc8",
+    "fuel": 512,
+    "implementation": "development-unfrozen",
+    "implementation_sha256": {
+      "contracts/campaign5/Composition.lean": "4895cc0bc1722386baec90f92609eeb3a51c85e34a832d635d61e8a28db1bb17",
+      "contracts/campaign6-evaluation/ScalarSource.lean": "8a37c900d403598149677823d8c87c69b9596cdcbecec9c9697eadc276158bbc",
+      "contracts/campaign6-evaluation/evaluate.py": "30f854da24b67826f00fd07b31087fed8fc03f8e2646721f6d22998d0129afc5",
+      "contracts/campaign6-evaluation/freeze.py": "7f53126e847bd830321410584bf00dd95a4315493b2d7eef33e1458d0e2246d0",
+      "contracts/campaign6-evaluation/roster.json": "7da65ddb58b4bfe71e5ea5176ce1bbe410cc25e51123c131395d67b3938cf960",
+      "contracts/campaign6/Source.lean": "da86fede512f7cec74fcabc47898e65dee4151ecaa13ea0e0a079efc1b4369f0",
+      "contracts/campaign6/StaticLoop.lean": "34ca5f6b8547e69a232139323f9f170afd302a2a0397117be857367f9ab37046",
+      "contracts/campaign6/Symbolic.lean": "510e99207bd193d0e277272728feb9fac3d407aad1896502466e63aea5c7d44b",
+      "pyproject.toml": "3e90b87a1b5f6c81fe4dd76bdb22b19af7f2c4e376c7e7cede1d0d9fef7b14a3",
+      "r2r/build.py": "f4f69177eee22601eacaada562a4e34d890c8b27d7fca72ba68dec8f012f5cf1",
+      "r2r/front.py": "50352d7fac1c6a2319e5263a08c7abd5560db5c080aaee40e9d257d9174ac371",
+      "r2r/rust.py": "fd3183d550fdff3b87aedce41e2dac3c6afdba2727d3da100af78d537ffa6534",
+      "r2r/semantics.py": "ff26b295ac95d590ea31d9ac28f4f3719f50f4792baee16205fd806681ff04c1",
+      "rust-toolchain": "5158a1daeb4fc119c5a1c351d9345ab411ac545a6768cb58e84d50dfcd7991d7"
+    },
+    "requested_qemu_cases": 96,
+    "roster_sha256": "7da65ddb58b4bfe71e5ea5176ce1bbe410cc25e51123c131395d67b3938cf960",
+    "split": "development",
+    "target": "rv32im",
+    "toolchains": {
+      "lean": "Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+      "qemu": "qemu-riscv32 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)\nCopyright (c) 2003-2023 Fabrice Bellard and the QEMU Project developers",
+      "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8"
+    }
+  },
+  "results": [
+    {
+      "category": "buffers",
+      "composition": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 52,
+        "rust_sha256": "006fc5ff349ac4ddf966d4ba7099d4f7f9978595a3119a2b2bae3c886b2c1dc5",
+        "sha256": "add776140c0cb230495817d8a3bab65f21341d62f85fcabd821ee74328fa8725",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "allocated",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "34515bc9afd1bc770a3954d18c9e9dceec0fe750ed7ef31b1de15f6fa4a7bfe1",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "len",
+          "offset",
+          "size"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "4ccdf6e3bde135c7cddca197cefd2185b244ccf6fbf5e114423aa118ee7c8818",
+        "lean_sha256": "5ec86b81ddecacca083687d5f091a80dfb9f113c649863730592d67a28b4bb3e",
+        "status": "passed"
+      },
+      "source": "diverse/src/buffers.rt",
+      "source_sha256": "43ba945827a8a5311c6b820e919f836be3c3aaef9a9ebba7da03bcf5cebaa763",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_allocated"
+    },
+    {
+      "category": "buffers",
+      "composition": {
+        "reason": "source totality or return equivalence not foundational-axiom checked",
+        "status": "blocked"
+      },
+      "elf": {
+        "bytes": 40,
+        "rust_sha256": "4840c357f3c08ca7ca93094c5cb6bf68bf6c9382d8174656b9ce9345f2c56fb9",
+        "sha256": "5f2e36ad94d2f122a1058ae5d393d19b90fbb418c8c4ba6cf8b92558d2781466",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "contig",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "19cd96a26d2c916af4f2bcc3411619bbd1cabceff9b623c93c48a6b290cbf6ec",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "head",
+          "len"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "8ebbfb4ebe4d41d1a0df0ce7734d6cc8e94ef1ae3a56568c4b55dfc26efb17ed",
+        "lean_sha256": "45c5317ba2e21a87a8bf5f4ef631cd7d1e30ce7e9253a79331a01864d2550d86",
+        "status": "passed"
+      },
+      "source": "diverse/src/buffers.rt",
+      "source_sha256": "43ba945827a8a5311c6b820e919f836be3c3aaef9a9ebba7da03bcf5cebaa763",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "src_total._native.bv_decide.ax_1_12"
+        ],
+        "status": "native-lrat-only"
+      },
+      "split": "development",
+      "symbol": "app_contig"
+    },
+    {
+      "category": "buffers",
+      "composition": {
+        "reason": "source totality or return equivalence not foundational-axiom checked",
+        "status": "blocked"
+      },
+      "elf": {
+        "bytes": 36,
+        "rust_sha256": "4d7273d752d199bdd8c00bfb2052f5ac67f22fbdc14c0cd2333e68e51a4099b6",
+        "sha256": "67827fc4f13bb568be938e54c0e5569aad15b0b237f93dab7e8f140bdeb0f81f",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "enqueue",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "d7f7f773f1a97506fec6791493697db800148b3720e07dafdfba6922a21dfc77",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "len",
+          "size"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "9bf4f63573623e931e271dcc9e869d069ae073d78d54535f1c0b6dd4a1cc2156",
+        "lean_sha256": "657d7b9ee56fc49e53280be2d6053e8c81ae9b30164f2fa85c872dcc4ebac175",
+        "status": "passed"
+      },
+      "source": "diverse/src/buffers.rt",
+      "source_sha256": "43ba945827a8a5311c6b820e919f836be3c3aaef9a9ebba7da03bcf5cebaa763",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "src_total._native.bv_decide.ax_1_12"
+        ],
+        "status": "native-lrat-only"
+      },
+      "split": "development",
+      "symbol": "app_enqueue"
+    },
+    {
+      "category": "buffers",
+      "composition": {
+        "reason": "source totality or return equivalence not foundational-axiom checked",
+        "status": "blocked"
+      },
+      "elf": {
+        "bytes": 16,
+        "rust_sha256": "ee5fa6b658a1bc1e1b40c848c10bc5ab9dfa47f50a1734ca26c994b456adf39e",
+        "sha256": "30bda60ce0fc6a297818619fdc58c29352dcb51851c7cff08abdc3670a8cfe17",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "source_equivalence._native.bv_decide.ax_1_15"
+        ],
+        "status": "native-lrat-only"
+      },
+      "id": "free",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "ef72dbf6ff2d10617727199bc3bad794b4ef91a1dfa19fff0a81acb208b15062",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "read",
+          "write"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "4833c22b945360ea4e098badd8bcc22921ce83ce45c51df8e54829e6af7f9a31",
+        "lean_sha256": "1f07162ec0511df0770de99d6f046eef29b418a7bda0eea7ce3c0d25ce7c6afc",
+        "status": "passed"
+      },
+      "source": "diverse/src/buffers.rt",
+      "source_sha256": "43ba945827a8a5311c6b820e919f836be3c3aaef9a9ebba7da03bcf5cebaa763",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_free"
+    },
+    {
+      "category": "buffers",
+      "composition": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 16,
+        "rust_sha256": "cdcbed4124bb34a81dc90166e5e42b68affd14cf09823120490e6be8bd5507e5",
+        "sha256": "97563c78ab9e144671ab5c81313468707079e82c9e0dec0583455b3dfa4d7b28",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "front",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "a79ed7ea4d87374d84eb24f40bb58ca924015e06e1382767226fb1d44d52e248",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "hole",
+          "bytes"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "0558bb8559429b6cd7ce739d5fa64cedf909f42869f8641c33ad128f4306ff4f",
+        "lean_sha256": "cff9ebdba33ffa20dd76be2bd23fa22adcdfa6e680807ac9839f8089e98da37f",
+        "status": "passed"
+      },
+      "source": "diverse/src/buffers.rt",
+      "source_sha256": "43ba945827a8a5311c6b820e919f836be3c3aaef9a9ebba7da03bcf5cebaa763",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_front"
+    },
+    {
+      "category": "buffers",
+      "composition": {
+        "reason": "source totality or return equivalence not foundational-axiom checked",
+        "status": "blocked"
+      },
+      "elf": {
+        "bytes": 20,
+        "rust_sha256": "62f2cc5ee8757901c3a84aa16f6d88a718dcc361c81c567650dde8e63f2bff79",
+        "sha256": "0b809dad5dbe92cd1bd2f21c204a34010e79a909be3a17b8cbe33204304879e8",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "source_equivalence._native.bv_decide.ax_1_16"
+        ],
+        "status": "native-lrat-only"
+      },
+      "id": "full",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "cb6cc51faa218aa16746ab21b59a4222056a1fbd7ddb83c949b198fdc0d4e338",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "head",
+          "tail"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "5b223495d627c3285d8eaa6a9c75efe0e487ae32776c9ee3cf6717b8872f002d",
+        "lean_sha256": "a3ae82911238aab9c129e9c6e97e507fc0f96d6a8ba49b7fbc73f5fd4fd18adf",
+        "status": "passed"
+      },
+      "source": "diverse/src/buffers.rt",
+      "source_sha256": "43ba945827a8a5311c6b820e919f836be3c3aaef9a9ebba7da03bcf5cebaa763",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "src_total._native.bv_decide.ax_1_12"
+        ],
+        "status": "native-lrat-only"
+      },
+      "split": "development",
+      "symbol": "app_full"
+    },
+    {
+      "category": "buffers",
+      "composition": {
+        "reason": "source totality or return equivalence not foundational-axiom checked",
+        "status": "blocked"
+      },
+      "elf": {
+        "bytes": 76,
+        "rust_sha256": "718cf5ff9ccde28759a56ee72ec9881f96772022026695ce7055c31e46d35c0d",
+        "sha256": "5e06cdd2c96c0925c63390c03553a2674d4763146237500281e99ef2963f934c",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "grant",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "b7bff5005b6efb5925063a15a67791d5ad5a4323c3fdc2cb9cf71d591148f0fb",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "read",
+          "write",
+          "size"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "c46b05941f16af5693d7600a7ef4c1d266ec24a66410e54b570723ee4a633f1e",
+        "lean_sha256": "9ec04e9ca278a8d617e86afb2851e5b54d72e93f011c34b1372f0426fb8edddd",
+        "status": "passed"
+      },
+      "source": "diverse/src/buffers.rt",
+      "source_sha256": "43ba945827a8a5311c6b820e919f836be3c3aaef9a9ebba7da03bcf5cebaa763",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "src_total._native.bv_decide.ax_1_12"
+        ],
+        "status": "native-lrat-only"
+      },
+      "split": "development",
+      "symbol": "app_grant"
+    },
+    {
+      "category": "buffers",
+      "composition": {
+        "reason": "source totality or return equivalence not foundational-axiom checked",
+        "status": "blocked"
+      },
+      "elf": {
+        "bytes": 20,
+        "rust_sha256": "2f057746795beb42b80760a42b20f1b1b18342908439766658d3a8d1a5b61002",
+        "sha256": "fd2ea9a3923e56b7af6124849ac88d102ab077467d141e22aaff03e945eaa48c",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "next",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "1b5e056ef12acb33944ff9b4c1f90f14cd8d73fd67f5deed318f48b7320d460a",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "i"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "9f2410d6a36b6f9ba87451d57e5f1b7b24ec852ebe2c5d6594df34025e690e88",
+        "lean_sha256": "ea7cc3a4d216e0009e7cf6f69f854590084d60b30363c5fd555ec31b3ae6671b",
+        "status": "passed"
+      },
+      "source": "diverse/src/buffers.rt",
+      "source_sha256": "43ba945827a8a5311c6b820e919f836be3c3aaef9a9ebba7da03bcf5cebaa763",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "src_total._native.bv_decide.ax_1_13"
+        ],
+        "status": "native-lrat-only"
+      },
+      "split": "development",
+      "symbol": "app_next"
+    },
+    {
+      "category": "buffers",
+      "composition": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 12,
+        "rust_sha256": "184981c4bc14b154f0189dd301fa51a59b18b3279e6a08ed5ad9abd957a2fe13",
+        "sha256": "e145fddb15950f3af0f01ffe890bd0ddefaded5068b492f04fab8eec7d189905",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "occupied",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "6de7c93d378effaa1b1322a620fe5eae68f27256788bb77e6aa27300d7ceafdf",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "read",
+          "write"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "c5a92f54db949c14e7dfbf5ccf891b52b79a7b6bbaf082866479138750bdc030",
+        "lean_sha256": "f9a81c28903bc5efb125107957728062989cbafb544e8966beef7ad0e6d02155",
+        "status": "passed"
+      },
+      "source": "diverse/src/buffers.rt",
+      "source_sha256": "43ba945827a8a5311c6b820e919f836be3c3aaef9a9ebba7da03bcf5cebaa763",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_occupied"
+    },
+    {
+      "category": "buffers",
+      "composition": {
+        "reason": "source totality or return equivalence not foundational-axiom checked",
+        "status": "blocked"
+      },
+      "elf": {
+        "bytes": 32,
+        "rust_sha256": "9e0be2168a6334dc57239021cf589c9051aa53fc5575685458d79defd4c024fe",
+        "sha256": "3ed9b72c3ea3650bae135e1404a0f487627e56083e64ffd80bca6bd28d8510c8",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "prev",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "0ecdfe4ff375a3618931c9c552a3dcacb19ea1f035711329b3055ac19a2efe78",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "i"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "48cfe7960344deeb845d42b1e26af3df239aba2770398fb21ba8045041bdcf81",
+        "lean_sha256": "264e7548c6ab0f8a5d38fbf0c0459402425c7fe811d9df336f73171710bbb723",
+        "status": "passed"
+      },
+      "source": "diverse/src/buffers.rt",
+      "source_sha256": "43ba945827a8a5311c6b820e919f836be3c3aaef9a9ebba7da03bcf5cebaa763",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "src_total._native.bv_decide.ax_1_13"
+        ],
+        "status": "native-lrat-only"
+      },
+      "split": "development",
+      "symbol": "app_prev"
+    },
+    {
+      "category": "buffers",
+      "composition": {
+        "reason": "source totality or return equivalence not foundational-axiom checked",
+        "status": "blocked"
+      },
+      "elf": {
+        "bytes": 104,
+        "rust_sha256": "8230bbe91f8e586c737a5657ec0106274d6125d61d0ce1897a554594c831ba0f",
+        "sha256": "8edaf9eaf6230641c125646b76f46abc24e68a7e05480ff5e14249ca20149e9f",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "source_equivalence._native.bv_decide.ax_1_15"
+        ],
+        "status": "native-lrat-only"
+      },
+      "id": "remaining",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "6a9432564efe4ff1f74d1e273700543a76e189939ad015b2cb15708bb2384ccb",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "read",
+          "write",
+          "size"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "ce58eaf21c40c0ce30e4079bc0202d8d9e60b0077a37b343f2465060a10bc2fd",
+        "lean_sha256": "b70a17a14220a290f867af17bcd21cb38589491492821de1c0d91f876189d1a2",
+        "status": "passed"
+      },
+      "source": "diverse/src/buffers.rt",
+      "source_sha256": "43ba945827a8a5311c6b820e919f836be3c3aaef9a9ebba7da03bcf5cebaa763",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "src_total._native.bv_decide.ax_1_12"
+        ],
+        "status": "native-lrat-only"
+      },
+      "split": "development",
+      "symbol": "app_remaining"
+    },
+    {
+      "category": "buffers",
+      "composition": {
+        "reason": "source totality or return equivalence not foundational-axiom checked",
+        "status": "blocked"
+      },
+      "elf": {
+        "bytes": 88,
+        "rust_sha256": "e6a87c8a67095d486fda774465abc2de0d18151fb2937f058b46f778feca9f9d",
+        "sha256": "3f90dd44f17c30a377d2441b5647fafcb9c1bb1e7fa8108661ec76bd298c83b3",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "slice",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "f0699491f4a6e4c2e3d3463132fe45a81701ff101c6e77169d3e9e9e96bf0b48",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "head",
+          "tail",
+          "full"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "6e7c1f60ff1807d5fae498acfb20560b04dd6fefc0e6bcaa03d3c8cf83fa1aca",
+        "lean_sha256": "2017f9095fc74d64a9e8b5f1eb498a41d1faed514ba715489930712825f08836",
+        "status": "passed"
+      },
+      "source": "diverse/src/buffers.rt",
+      "source_sha256": "43ba945827a8a5311c6b820e919f836be3c3aaef9a9ebba7da03bcf5cebaa763",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "src_total._native.bv_decide.ax_1_12"
+        ],
+        "status": "native-lrat-only"
+      },
+      "split": "development",
+      "symbol": "app_slice"
+    },
+    {
+      "category": "buffers",
+      "composition": {
+        "reason": "source totality or return equivalence not foundational-axiom checked",
+        "status": "blocked"
+      },
+      "elf": {
+        "bytes": 40,
+        "rust_sha256": "68bec333b54421443d786e8f6a32ff86a4aaba034e4a19181c5bae02ad39ceca",
+        "sha256": "fe4662d7820aab8ce0c11f1f33b29db788287fcbb5cba22c111e9e540cec0475",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "source_equivalence._native.bv_decide.ax_1_16"
+        ],
+        "status": "native-lrat-only"
+      },
+      "id": "trim",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "10df051b4668ea11fbd56e81a99e15c110a68cae3dae4de5616af2e243557542",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "hole",
+          "bytes",
+          "size"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "3efaf354c66e09024b3cc03526832ee45c4500992b16d755bb0328f0001e2180",
+        "lean_sha256": "ad6fb74ea9c50b70ea26e5ff1dc53ca0ae34b7271c7ab7e0347805d902aed63d",
+        "status": "passed"
+      },
+      "source": "diverse/src/buffers.rt",
+      "source_sha256": "43ba945827a8a5311c6b820e919f836be3c3aaef9a9ebba7da03bcf5cebaa763",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "src_total._native.bv_decide.ax_1_12"
+        ],
+        "status": "native-lrat-only"
+      },
+      "split": "development",
+      "symbol": "app_trim"
+    },
+    {
+      "category": "control",
+      "composition": {
+        "reason": "source totality or return equivalence not foundational-axiom checked",
+        "status": "blocked"
+      },
+      "elf": {
+        "bytes": 28,
+        "rust_sha256": "8697b75aee699ff5adf15058c2b970754351bb32a039119d88bf7b00d04700d1",
+        "sha256": "9a40edebb110b93d0f25a1c6da81bfafc2ba1c5f727be6db456e6f77601a0040",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "adc_mv",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "db427ffe6f9658a89539bcb03903e4e21e763b8653e614f5c7e9e48c81654dcb",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "x",
+          "y"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "7f055abbac60e7e120bfdc99ed51ad88daaa4cc2c8197f15619ad734989d63ec",
+        "lean_sha256": "6d3fce42faf6895939179b6ebbf4fc5b6d45b41dbf171e3210a0fe95da8bf689",
+        "status": "passed"
+      },
+      "source": "diverse/src/control.rt",
+      "source_sha256": "8dd1074be8330393612d9a66942fca2c2075f29cf93a3063d180614b49183d32",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "src_total._native.bv_decide.ax_1_12"
+        ],
+        "status": "native-lrat-only"
+      },
+      "split": "development",
+      "symbol": "app_adc_mv"
+    },
+    {
+      "category": "control",
+      "composition": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 32,
+        "rust_sha256": "ceace58f40abacaa83ce719f25e0e7760d50529b1f50f46ae0876457a9695035",
+        "sha256": "a6a31e99c23b59c0f4d56d662636d2b82f8603fc5bc51341bf219e9d0f1315b2",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "beat",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "e87450aa375342af2ea99e7f342bb0d3402f4a9c7d4ef7062107aa2d147b3407",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "x",
+          "y",
+          "z"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "cee34d773a728aa8e2729c72fbaf6b7c90679cc7227895a1bc88ac00ed6321de",
+        "lean_sha256": "f0b6abb195bba3b8139f63e3d983f0701dd5224c8b4e1120593a249cc640dd9f",
+        "status": "passed"
+      },
+      "source": "diverse/src/control.rt",
+      "source_sha256": "8dd1074be8330393612d9a66942fca2c2075f29cf93a3063d180614b49183d32",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_beat"
+    },
+    {
+      "category": "control",
+      "composition": {
+        "status": "not-run"
+      },
+      "elf": {
+        "bytes": 28,
+        "rust_sha256": "aef3e995cafdefff708d26b1a638eb5f74195d68a6c6fc7600c549ed00bda2fa",
+        "sha256": "a80b7f4e25c7d4b4269001f5afd03de21dc28e69654c68576afa1d5683be208e",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "status": "not-run"
+      },
+      "id": "calibrate",
+      "machine_certificate": {
+        "reason": "unsupported-word pc=20 word=44414259",
+        "status": "rejected"
+      },
+      "parse": {
+        "args": [
+          "x"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "049dbd212ced2d5f14149660459910d233bd1fdc22c371962594fba68c156980",
+        "lean_sha256": "f8256968c047d470e30f4333bf37d555a3d70b667e066d10efc8c921f13447fa",
+        "status": "passed"
+      },
+      "source": "diverse/src/control.rt",
+      "source_sha256": "8dd1074be8330393612d9a66942fca2c2075f29cf93a3063d180614b49183d32",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "src_total._native.bv_decide.ax_1_12"
+        ],
+        "status": "native-lrat-only"
+      },
+      "split": "development",
+      "symbol": "app_calibrate"
+    },
+    {
+      "category": "control",
+      "composition": {
+        "reason": "source totality or return equivalence not foundational-axiom checked",
+        "status": "blocked"
+      },
+      "elf": {
+        "bytes": 32,
+        "rust_sha256": "992cdb9eb391c0c00985d60a144aaff0379993de2b9d3e3f052ebdc19da1c746",
+        "sha256": "2e2c3e581a26327a808b8402d1549183954cbb8c411983a0cf64f543b3c01f27",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "dim",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "c84aa196217af364ad20c97db7ef7f8a2b2bc4dd091409c507f1c8204c068947",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "x"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "2ce365e23cda0f9f81cedbce95c00b5333ec538ef33dd5ce25ad478f3463fae2",
+        "lean_sha256": "b894311e2db45f36d092c00ab8eafe9f9813336c6a94412173fd82d3a947c2f0",
+        "status": "passed"
+      },
+      "source": "diverse/src/control.rt",
+      "source_sha256": "8dd1074be8330393612d9a66942fca2c2075f29cf93a3063d180614b49183d32",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "src_total._native.bv_decide.ax_1_13"
+        ],
+        "status": "native-lrat-only"
+      },
+      "split": "development",
+      "symbol": "app_dim"
+    },
+    {
+      "category": "control",
+      "composition": {
+        "reason": "source totality or return equivalence not foundational-axiom checked",
+        "status": "blocked"
+      },
+      "elf": {
+        "bytes": 36,
+        "rust_sha256": "271450f2f4c4b39522c662ac8a67befb9371c65528ea7db4aa3606c06c692399",
+        "sha256": "4a9d197102189529a8d1f6bac1e0e7526b20bec806e82dd687a8990379d72b3f",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "source_equivalence._native.bv_decide.ax_1_15"
+        ],
+        "status": "native-lrat-only"
+      },
+      "id": "inverse",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "85b2dd83987f1cc163464381cba347c2815e8e7ed85fd149018e1dad7a24662c",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "x",
+          "y"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "2e0382dd6032737242764f41f849f303a6ec9063d9af51e3bf8d11d4a612ff49",
+        "lean_sha256": "d2748bf98c20a6af630d350e028ae94d653293e189137fdf956e971c165bed0a",
+        "status": "passed"
+      },
+      "source": "diverse/src/control.rt",
+      "source_sha256": "8dd1074be8330393612d9a66942fca2c2075f29cf93a3063d180614b49183d32",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_inverse"
+    },
+    {
+      "category": "control",
+      "composition": {
+        "status": "not-run"
+      },
+      "elf": {
+        "bytes": 80,
+        "rust_sha256": "a3d9b57df5d48a522852d3f66f5713f884af8be5c931564907f07d771ee33ff4",
+        "sha256": "91cc6001c3497dc5f40ab7aa7b2ee5ecbc8368ccc6c055eefe2df465478ee9e0",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "status": "not-run"
+      },
+      "id": "lerp",
+      "machine_certificate": {
+        "reason": "unsupported-word pc=48 word=1106630291",
+        "status": "rejected"
+      },
+      "parse": {
+        "args": [
+          "x",
+          "y",
+          "z"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "9845f4f0b5ae38380db24ef065e29307247c05a8b8817d548cc4b4a7cf37d598",
+        "lean_sha256": "9d72521c6a3360db3f0cf92509ec9cd72598bb235cc0ecef5c11bc95bf78a6b4",
+        "status": "passed"
+      },
+      "source": "diverse/src/control.rt",
+      "source_sha256": "8dd1074be8330393612d9a66942fca2c2075f29cf93a3063d180614b49183d32",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "src_total._native.bv_decide.ax_1_12"
+        ],
+        "status": "native-lrat-only"
+      },
+      "split": "development",
+      "symbol": "app_lerp"
+    },
+    {
+      "category": "control",
+      "composition": {
+        "reason": "source totality or return equivalence not foundational-axiom checked",
+        "status": "blocked"
+      },
+      "elf": {
+        "bytes": 36,
+        "rust_sha256": "174703c66a23ee4f6d9ac644ef62751e5cacfd7d8a1eee1f41d21513d4418c7c",
+        "sha256": "2f3e4b2628fd4535b1dd93d16b007df03c3adc02e31be8242237374ddf50748d",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "source_equivalence._native.bv_decide.ax_1_15"
+        ],
+        "status": "native-lrat-only"
+      },
+      "id": "park",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "a3886ba071e479a5846553abdfe21d5aa2e6336d28d53bced42f664b7d6511d7",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "x",
+          "y"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "3617ecc9eda24f17ded81d7d8db166fd2c7a67dd0cf22ec8e97c1f8b536790b1",
+        "lean_sha256": "b393c405e3c51ad70bc6572d9b90cc18476df5a963025598277d2d8cbea2c6d9",
+        "status": "passed"
+      },
+      "source": "diverse/src/control.rt",
+      "source_sha256": "8dd1074be8330393612d9a66942fca2c2075f29cf93a3063d180614b49183d32",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_park"
+    },
+    {
+      "category": "control",
+      "composition": {
+        "status": "not-run"
+      },
+      "elf": {
+        "bytes": 96,
+        "rust_sha256": "c65b7c6609856015d68b89b210459c613966d9de5bede19f1109f529538708f7",
+        "sha256": "c4fc5c4abdf092b23f720497c9b4d0cfdc84142e405ffc90cfda51957525268c",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "status": "not-run"
+      },
+      "id": "pid",
+      "machine_certificate": {
+        "reason": "unsupported-word pc=4 word=1089819923",
+        "status": "rejected"
+      },
+      "parse": {
+        "args": [
+          "x",
+          "y"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "e42f7157f2c581634389fc62ce9bc4a024376eace7426da21dc1e8aaa83fa76b",
+        "lean_sha256": "6365c3e7f1f1fab711ad226e0dd19f7978de2c0a6b2b27db3bb2e4b7e71156d3",
+        "status": "passed"
+      },
+      "source": "diverse/src/control.rt",
+      "source_sha256": "8dd1074be8330393612d9a66942fca2c2075f29cf93a3063d180614b49183d32",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_pid"
+    },
+    {
+      "category": "control",
+      "composition": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 8,
+        "rust_sha256": "0d8d256056901b502ba766cfa6a7d7c31523e7807a15121c441597ea767149df",
+        "sha256": "47ef66e8f79e807c44d113f79c32de8c6315b65073a9bc68012cfb2c48ac0c6e",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "pwm_us",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "a4d38398401a90ad889e13d3443806a92abe57fe8572698a498ee03afe0fd480",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "x"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "9f71158b924ee9405ad61fd1dc4c54bc96afc9d66d263584c81578414db1451f",
+        "lean_sha256": "a38d5a83898fe3f21b1cd1a7176443e618d8bd55057ef7d3980b7288f8ebf47f",
+        "status": "passed"
+      },
+      "source": "diverse/src/control.rt",
+      "source_sha256": "8dd1074be8330393612d9a66942fca2c2075f29cf93a3063d180614b49183d32",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_pwm_us"
+    },
+    {
+      "category": "control",
+      "composition": {
+        "status": "not-run"
+      },
+      "elf": {
+        "bytes": 40,
+        "rust_sha256": "80c41c916fa9327e507bd707a4efffa9b2cbe740fd8afa39540e70db99aa3fa6",
+        "sha256": "73976ca8bce77500a7b4735f2c745cf972517d421be574395ee78ed1ba4a38c8",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "status": "not-run"
+      },
+      "id": "servo_angle",
+      "machine_certificate": {
+        "reason": "unsupported-word pc=28 word=45430067",
+        "status": "rejected"
+      },
+      "parse": {
+        "args": [
+          "x"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "35a29755df3f59e208ae3737520cd77885a04dd7d4413bc249a1d012debbcf74",
+        "lean_sha256": "3574498de9fcec39093b93c953797a3f6dafd4b95bb61504489c9ce6b25cb079",
+        "status": "passed"
+      },
+      "source": "diverse/src/control.rt",
+      "source_sha256": "8dd1074be8330393612d9a66942fca2c2075f29cf93a3063d180614b49183d32",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "src_total._native.bv_decide.ax_1_12"
+        ],
+        "status": "native-lrat-only"
+      },
+      "split": "development",
+      "symbol": "app_servo_angle"
+    },
+    {
+      "category": "control",
+      "composition": {
+        "status": "not-run"
+      },
+      "elf": {
+        "bytes": 60,
+        "rust_sha256": "295d26076251d6b10b905f30bb112183a0e8fe85ef20d4d6ad8b2ffaf0d08383",
+        "sha256": "eef05998af36d4956a7fc039f4ea99a85b0635b8a0cc9e96f3c3e0f5e735cb10",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "status": "not-run"
+      },
+      "id": "servo_read",
+      "machine_certificate": {
+        "reason": "unsupported-word pc=48 word=45430067",
+        "status": "rejected"
+      },
+      "parse": {
+        "args": [
+          "x"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "535845fe5cb41a97dc3f047c7aa346be9f56a327a0d2da78855447c2f53fa18e",
+        "lean_sha256": "0bf36b64b93c3e737febcffdaea3aee66ad43095aef2d0e9f59187971a86d0ea",
+        "status": "passed"
+      },
+      "source": "diverse/src/control.rt",
+      "source_sha256": "8dd1074be8330393612d9a66942fca2c2075f29cf93a3063d180614b49183d32",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "src_total._native.bv_decide.ax_1_12"
+        ],
+        "status": "native-lrat-only"
+      },
+      "split": "development",
+      "symbol": "app_servo_read"
+    },
+    {
+      "category": "control",
+      "composition": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 36,
+        "rust_sha256": "ee32dd73a2bf6806187e509c4e0757fbefe9834e4108b53a0bf75d18fca178ff",
+        "sha256": "262ec8ebf19e5883ff705dd3fcdfd31a0478c15e14a3da9ea6aa4932fca11fd8",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "square",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "e45cfc99b8e94f740d361f592c18d7a69f882ca667bb374cdd0e60ffcf46367c",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "x",
+          "y"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "f29698ce331ab83641f6c3f4c2a7e2f4fd4e8622d732ae69fba86657f82a2c09",
+        "lean_sha256": "23bdddc591ff5988c2338bdb78d245235233eab1f6710213621ab3477570e87d",
+        "status": "passed"
+      },
+      "source": "diverse/src/control.rt",
+      "source_sha256": "8dd1074be8330393612d9a66942fca2c2075f29cf93a3063d180614b49183d32",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_square"
+    },
+    {
+      "category": "control",
+      "composition": {
+        "reason": "source totality or return equivalence not foundational-axiom checked",
+        "status": "blocked"
+      },
+      "elf": {
+        "bytes": 24,
+        "rust_sha256": "7c0366f8fac52163f87c0209c4f0e877f64f25fe7bf0c823c9e9dd576763a65c",
+        "sha256": "915673d87390508341c7a98e346033b7a3680c504b32bb89ec79ad8eb5f0425d",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "source_equivalence._native.bv_decide.ax_1_17"
+        ],
+        "status": "native-lrat-only"
+      },
+      "id": "triangle",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "20232d94383c1d57668c85457310850caf2d4e58d86f8e4bffb6804e5393fd3a",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "x"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "2e65a427878805b06bbd922967bb0858ec6e966e20017a0843134ea77f3589a7",
+        "lean_sha256": "09b7697e995173a5a1cfe1ca3e0c4b01680988aa4657b169b9b5626a3051cf93",
+        "status": "passed"
+      },
+      "source": "diverse/src/control.rt",
+      "source_sha256": "8dd1074be8330393612d9a66942fca2c2075f29cf93a3063d180614b49183d32",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "src_total._native.bv_decide.ax_1_12"
+        ],
+        "status": "native-lrat-only"
+      },
+      "split": "development",
+      "symbol": "app_triangle"
+    },
+    {
+      "category": "network",
+      "composition": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 28,
+        "rust_sha256": "bd23fe41ec1a99ec0da73c2be59f3373ef6634243070583493c47dcffae16f12",
+        "sha256": "0e6d2858b512a5ba63915a958b9ce043b7c875cd0d000d00dc07c96e5d7e30dc",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "broadcast",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "95b08429fdd1b4269fa58d3e29af9a17e00e2cfebecc38675246fd0cdd47650f",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "addr",
+          "prefix"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "b94618f26a0d5ebba76e0a5029b46e7ca49620acad45ccc324a9d86c0bf1796b",
+        "lean_sha256": "d97a606faf24b4b965f0afca82f130bac9af4edf1cbb698f81b622be88481281",
+        "status": "passed"
+      },
+      "source": "diverse/src/network.rt",
+      "source_sha256": "e36c429e9dfaba1e90300aa1440b231730136a1ed68ae2166cb0caf58fc2f2f8",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_broadcast"
+    },
+    {
+      "category": "network",
+      "composition": {
+        "reason": "source totality or return equivalence not foundational-axiom checked",
+        "status": "blocked"
+      },
+      "elf": {
+        "bytes": 40,
+        "rust_sha256": "75b6e4cd5379c3e0e8b8bf1ff9b5a9c83235cac03ed8808721147f4b97488f55",
+        "sha256": "dc76da61d403c518e660b055236dbe0dcafb481475ecfac575393f67cf060799",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "source_equivalence._native.bv_decide.ax_1_15"
+        ],
+        "status": "native-lrat-only"
+      },
+      "id": "checksum",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "6904eccf13d2f99b7cc4e16ff4c98df67d60f16d0aa7f4bbffddf8a1a968483f",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "sum"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "db15aa57de80a01e7f3fb365f4d03a81256e7903e18b9e2b4829b6fdee8c44af",
+        "lean_sha256": "ff6ce89c78628a83d75073c15c1cecd64c7ace123b5d9c98cbd914409ae47368",
+        "status": "passed"
+      },
+      "source": "diverse/src/network.rt",
+      "source_sha256": "e36c429e9dfaba1e90300aa1440b231730136a1ed68ae2166cb0caf58fc2f2f8",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "src_total._native.bv_decide.ax_1_12"
+        ],
+        "status": "native-lrat-only"
+      },
+      "split": "development",
+      "symbol": "app_checksum"
+    },
+    {
+      "category": "network",
+      "composition": {
+        "reason": "source totality or return equivalence not foundational-axiom checked",
+        "status": "blocked"
+      },
+      "elf": {
+        "bytes": 64,
+        "rust_sha256": "eb64325a843eed959c1bf95a065856fc70d273e9595e34b6e674027acd6daa63",
+        "sha256": "2f7ef717e2911da77a5048e95342a5455a4d5009b7d55929664f58d49dae72be",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "combine",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "cca2bbaec11b6cbe45b48a274a05dd1c25da87c9b1ffff82a11f2d53d7f3b0c8",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "a",
+          "b",
+          "c"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "b28efd41a39dab14512920505c05dc6143ae6b2be8ccfb7d551ba728d2ffb583",
+        "lean_sha256": "e77193809ba6a9317de48d0380a3275cdb9421a755d765c5eb764b14b3a9bf30",
+        "status": "passed"
+      },
+      "source": "diverse/src/network.rt",
+      "source_sha256": "e36c429e9dfaba1e90300aa1440b231730136a1ed68ae2166cb0caf58fc2f2f8",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "src_total._native.bv_decide.ax_1_12"
+        ],
+        "status": "native-lrat-only"
+      },
+      "split": "development",
+      "symbol": "app_combine"
+    },
+    {
+      "category": "network",
+      "composition": {
+        "reason": "source totality or return equivalence not foundational-axiom checked",
+        "status": "blocked"
+      },
+      "elf": {
+        "bytes": 56,
+        "rust_sha256": "3f5666f79b1dde90c7dcc2909fdcbc17b02533319d4d77ba0775a34c151e266a",
+        "sha256": "b04a3724e35db722afca842d4287641a9fb0190ae620e003f450110743e6bc17",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "reason": "process timeout",
+        "status": "timeout"
+      },
+      "id": "contains",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "55b8327693fc3d967e46d43869c709e427dafbdc2ce5ff49b7c79b3ee7a21318",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "subnet",
+          "addr",
+          "prefix"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "9e860780738f74904c93338b185410edec32ea31acb27090c6ea204ff8dc902c",
+        "lean_sha256": "14d7238f75a1f638166f980f7a34bacb41b8defff88ff9527d5d0cc5c1942d4f",
+        "status": "passed"
+      },
+      "source": "diverse/src/network.rt",
+      "source_sha256": "e36c429e9dfaba1e90300aa1440b231730136a1ed68ae2166cb0caf58fc2f2f8",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "src_total._native.bv_decide.ax_1_13"
+        ],
+        "status": "native-lrat-only"
+      },
+      "split": "development",
+      "symbol": "app_contains"
+    },
+    {
+      "category": "network",
+      "composition": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 48,
+        "rust_sha256": "d211878c58f86cbc3cd5cc5326deb05dd3eaf075810688e9cc17bc119b014880",
+        "sha256": "d354ea137c9766c19d86981a11b379e291a4fa77a03519653ee51cbb6edc0bc6",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "iplen",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "c7435d13b6a4311cd862266f1a805fd04a03f15846e375887c0002361eefc113",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "bytes",
+          "ihl",
+          "total"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "3b96ba2a3c1582d40ea34afd46f4c39312d12797c85dcb0ab70197630c631b6f",
+        "lean_sha256": "44dca3a8ad9c6034869c3b63076ec8573dbc370e81b57637a645f98e0e44b8f2",
+        "status": "passed"
+      },
+      "source": "diverse/src/network.rt",
+      "source_sha256": "e36c429e9dfaba1e90300aa1440b231730136a1ed68ae2166cb0caf58fc2f2f8",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_iplen"
+    },
+    {
+      "category": "network",
+      "composition": {
+        "reason": "source totality or return equivalence not foundational-axiom checked",
+        "status": "blocked"
+      },
+      "elf": {
+        "bytes": 24,
+        "rust_sha256": "732e0423a176a00ddace3312ad00a452be6e44f003f6d2aaee80f6283e5180af",
+        "sha256": "09261f6211c73f2559dcdabf0c865d4fe14da4ccd975887dc1344509adb6b6ec",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "reason": "./Equiv.lean:12:28: error: The prover found a potentially spurious counterexample:",
+        "status": "lean-failed"
+      },
+      "id": "key",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "3298e6afd041ca96b4b7f1c5f95b35b71b9667b0be8d604d31a5f226f5ebd331",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "mode"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "8ebeb245e3df61a6b1b6a7db94e786c7d7a9fc0aaac51a682fdc923a07153990",
+        "lean_sha256": "589bccaa01f61e9b0ef5700f3825f70232409861adc1ac6976e2ca38976be051",
+        "status": "passed"
+      },
+      "source": "diverse/src/network.rt",
+      "source_sha256": "e36c429e9dfaba1e90300aa1440b231730136a1ed68ae2166cb0caf58fc2f2f8",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_key"
+    },
+    {
+      "category": "network",
+      "composition": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 16,
+        "rust_sha256": "08ebee6e6b5c7efa54892c7c0ee3797c2aeec4508f06083d92b0f5b2f488af82",
+        "sha256": "8bc2fb8bfd34b5bef1931ccdfc1b6a3789d10f2bbe96c8a9beec3993f5698cb0",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "mac",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "5b936d0eabb6f4d90655ac71c687925d29ef378ada58f690487f06c962cd9bdb",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "first"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "b6ac11eea892adf8069796a7928addfd26910ecb846a2197be9ca54fb1b74cac",
+        "lean_sha256": "bce3c5ccc2d0c0af3151a90912f7209b8000d856587d3f32ca6d00f7b5bd6166",
+        "status": "passed"
+      },
+      "source": "diverse/src/network.rt",
+      "source_sha256": "e36c429e9dfaba1e90300aa1440b231730136a1ed68ae2166cb0caf58fc2f2f8",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_mac"
+    },
+    {
+      "category": "network",
+      "composition": {
+        "reason": "source totality or return equivalence not foundational-axiom checked",
+        "status": "blocked"
+      },
+      "elf": {
+        "bytes": 44,
+        "rust_sha256": "62953a234ae5680bc4719549b0663bd3c6d3c187ab022f71459bd9d086a86378",
+        "sha256": "adc3fea6f17bb29e435f8618f58a1803e488294c1eddf99d8d08604c02b525f9",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "reason": "./Equiv.lean:12:28: error: The prover found a potentially spurious counterexample:",
+        "status": "lean-failed"
+      },
+      "id": "netmask",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "91ba2e6cece5755afd03ed4bf0cf9414adc7c0cff4c119310d25fe3069c9cf60",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "prefix"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "ede780dec069c119e1572c4b510926e18eb05d7fe8a852f7392d41e71175a095",
+        "lean_sha256": "00b15000b7a64ea8584cec602ec7237b7e2d57d396d3d9d51d2966781806acd8",
+        "status": "passed"
+      },
+      "source": "diverse/src/network.rt",
+      "source_sha256": "e36c429e9dfaba1e90300aa1440b231730136a1ed68ae2166cb0caf58fc2f2f8",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "src_total._native.bv_decide.ax_1_13"
+        ],
+        "status": "native-lrat-only"
+      },
+      "split": "development",
+      "symbol": "app_netmask"
+    },
+    {
+      "category": "network",
+      "composition": {
+        "reason": "source totality or return equivalence not foundational-axiom checked",
+        "status": "blocked"
+      },
+      "elf": {
+        "bytes": 64,
+        "rust_sha256": "8d3fc0c5b0eb4be39bed3126fe9180d4eb10c6671000192c52b7bf20148cda67",
+        "sha256": "112094bd892c27538a41249e25099b05af3289bad43fcff5c2162bf4ce2b973d",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "rto",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "4a503c425438972ea8ed14a9343e052562c557a2d1a14f5268d24023ea676870",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "rtt",
+          "dev"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "ce852f56be31fb5d2b0b782ec49d929c2ffbe201c4ac61c6e85b958a4623e764",
+        "lean_sha256": "e23d68b179f1743507b0d416cef27cf03bd0eff265f87fa59dcfd4efee307d1a",
+        "status": "passed"
+      },
+      "source": "diverse/src/network.rt",
+      "source_sha256": "e36c429e9dfaba1e90300aa1440b231730136a1ed68ae2166cb0caf58fc2f2f8",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "src_total._native.bv_decide.ax_1_12"
+        ],
+        "status": "native-lrat-only"
+      },
+      "split": "development",
+      "symbol": "app_rto"
+    },
+    {
+      "category": "network",
+      "composition": {
+        "status": "not-run"
+      },
+      "elf": {
+        "bytes": 96,
+        "rust_sha256": "91bff91481caf45e1351c78bb0f4fecca697ac5ab24a12ee486465e5d7a98fa0",
+        "sha256": "5b5fa9c79a1dcfaeaa3664818ca603512f0fca5cb5e62e98804bb91ddddbd701",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "status": "not-run"
+      },
+      "id": "sample",
+      "machine_certificate": {
+        "reason": "unsupported-word pc=56 word=1106597395",
+        "status": "rejected"
+      },
+      "parse": {
+        "args": [
+          "old",
+          "dev",
+          "measured"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "e8d32237bc03dba5b6465acaa68861e03d9dc13e320ff3052a586ce322856cfa",
+        "lean_sha256": "93c74a396259dd1ec868eedec6de072e13263be73104a2e145d0ce1aab9afd3b",
+        "status": "passed"
+      },
+      "source": "diverse/src/network.rt",
+      "source_sha256": "e36c429e9dfaba1e90300aa1440b231730136a1ed68ae2166cb0caf58fc2f2f8",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "src_total._native.bv_decide.ax_1_12"
+        ],
+        "status": "native-lrat-only"
+      },
+      "split": "development",
+      "symbol": "app_sample"
+    },
+    {
+      "category": "network",
+      "composition": {
+        "reason": "source totality or return equivalence not foundational-axiom checked",
+        "status": "blocked"
+      },
+      "elf": {
+        "bytes": 56,
+        "rust_sha256": "3c1a0f8ca29a8fa104bf63dbcd5b11c86c830f01f41ef650957d38c9399a4b35",
+        "sha256": "3fe3ac9cccb3719b97ae1ec0688bf7980e2da10d6246fe176c4da96932ef4082",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "segment",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "7fdaacbe439e4a320bda37a407610564aaa57dba9ca09da384f527d36e02b43b",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "bytes",
+          "header",
+          "flags"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "ae81ac40dbc1a3d9d57be5e7cb752f79774b7477e66843dfa75aa518b21f25ac",
+        "lean_sha256": "14157baee1063ed20fb24919076403eb1070ff47e2e92347cbd1fc3f969df9bd",
+        "status": "passed"
+      },
+      "source": "diverse/src/network.rt",
+      "source_sha256": "e36c429e9dfaba1e90300aa1440b231730136a1ed68ae2166cb0caf58fc2f2f8",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "src_total._native.bv_decide.ax_1_12"
+        ],
+        "status": "native-lrat-only"
+      },
+      "split": "development",
+      "symbol": "app_segment"
+    },
+    {
+      "category": "network",
+      "composition": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 28,
+        "rust_sha256": "b6a69608b86ed2f75809823c2526c5dbee468adfa3c41f8f9488a2e60768bf4c",
+        "sha256": "b4c49c147900602349e55eec491f49a51123c13b9b1b1473b42661c94fc3c9fe",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "udplen",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "a8c5ae3e2850dc60d3bbbcb8c3a6b3923061dbde66ac4573380e036734fd2ae3",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "bytes",
+          "declared"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "30f3a429ad126995dc4309b2853ece42cca1464e0c4e087ec836cb9f2883c6c5",
+        "lean_sha256": "01f203b339db50544fc493c9f8b9b8f9c5ebc68416065a6670398e0f4e835f9d",
+        "status": "passed"
+      },
+      "source": "diverse/src/network.rt",
+      "source_sha256": "e36c429e9dfaba1e90300aa1440b231730136a1ed68ae2166cb0caf58fc2f2f8",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_udplen"
+    },
+    {
+      "category": "network",
+      "composition": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 36,
+        "rust_sha256": "0dd1b05e9742801118c803eb57fe8df861ad65c877dbae7e6e54838dca6c02ce",
+        "sha256": "5f1726f08641b83332ab5b314c6e8b3f044a2e1d7683af5462ae6bdad30dae46",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "unicast",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "767e29b2c50a207629dfa3a5c48d827c575697000a3647a5a795360b856c68fe",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "addr"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "d5b303c1b40630e9d698a7dc2f3285ca6d74e6e21b54af9a72e6d1a40f530630",
+        "lean_sha256": "49c3c8d35247747ba80adb33e0b03948ca4f917f6b07b2c95d5d1146f399167f",
+        "status": "passed"
+      },
+      "source": "diverse/src/network.rt",
+      "source_sha256": "e36c429e9dfaba1e90300aa1440b231730136a1ed68ae2166cb0caf58fc2f2f8",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_unicast"
+    },
+    {
+      "category": "scheduling",
+      "composition": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 20,
+        "rust_sha256": "e575896efbca804543fbb8787774616320491c9ea2e6e72ed02ff155698ac70c",
+        "sha256": "61e5e44f6aff925a6817beff856ddc3c55dc69e39ef3c561b442dcf068006df3",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "disinherit",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "e899fceed7fc3c6e9aadd2dfdda1de1e0ca4c82b6991f4b3e31ff0d58fd88f83",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "current",
+          "base",
+          "held"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "af0d723e919bcd7eb30f142a36a13d1020261b71e43e6f52adce576e978c07c1",
+        "lean_sha256": "50c2fd782be0bc3f6e91507ca003b30b3c33bba5bee328b71c1f9b75c76b0a43",
+        "status": "passed"
+      },
+      "source": "diverse/src/scheduling.rt",
+      "source_sha256": "1bc2a93a9435968a0e95751b5709bbec7164e0946ad9cd37fb769de59f1c8c66",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_disinherit"
+    },
+    {
+      "category": "scheduling",
+      "composition": {
+        "status": "not-run"
+      },
+      "elf": {
+        "bytes": 16,
+        "rust_sha256": "a6ce17a44a758d7a75d36b18ff5a5958cb38c382ecc36a2b1473ca2bb76d6ec6",
+        "sha256": "b6a6a95d7c25515a4522078864a401db48912f57eae5b5408823a4421489a6b9",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "status": "not-run"
+      },
+      "id": "elapsed",
+      "machine_certificate": {
+        "reason": "unsupported-word pc=4 word=1106597267",
+        "status": "rejected"
+      },
+      "parse": {
+        "args": [
+          "now",
+          "prior"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "a2d9fa826c07e41e68c00c15bcdbf5299d0456d34014d89f43e98269100a81ea",
+        "lean_sha256": "e968c1f7f56161abee99c6868f5d9588bfecb010dcb7520a214b43dc99bdff01",
+        "status": "passed"
+      },
+      "source": "diverse/src/scheduling.rt",
+      "source_sha256": "1bc2a93a9435968a0e95751b5709bbec7164e0946ad9cd37fb769de59f1c8c66",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_elapsed"
+    },
+    {
+      "category": "scheduling",
+      "composition": {
+        "reason": "source totality or return equivalence not foundational-axiom checked",
+        "status": "blocked"
+      },
+      "elf": {
+        "bytes": 16,
+        "rust_sha256": "62d6f1113c29e336d2e8e9be816e837636e4ad26ee8ffd2dc5933c454a488b7f",
+        "sha256": "009bc31106c5fa6fd6a026b161674684d488595991d4c58e552450d42e18959e",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "event",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "9d2e6db80b9edd607a257945e7ff77af162d1bf8e78eb9a45e9edc99ae16d03b",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "priority"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "15e8022e6f57a5ef54da84e5f015d66534cc28d235fc756317eb4e93837c8669",
+        "lean_sha256": "689773cd9c869cf29ce2241b71bcb4d3217eaa40a0e746aa6c077e040556acab",
+        "status": "passed"
+      },
+      "source": "diverse/src/scheduling.rt",
+      "source_sha256": "1bc2a93a9435968a0e95751b5709bbec7164e0946ad9cd37fb769de59f1c8c66",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "src_total._native.bv_decide.ax_1_12"
+        ],
+        "status": "native-lrat-only"
+      },
+      "split": "development",
+      "symbol": "app_event"
+    },
+    {
+      "category": "scheduling",
+      "composition": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 24,
+        "rust_sha256": "e9eb7b479c2f397a76d3c2af224b0b3ba4bb24e17163134e9f3a02a2f5f606da",
+        "sha256": "26393cc2556257361ca3bfda6e696647c30b9d40b08e4e38ecc576b273922654",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "idle",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "8ea5eec3a3b7e850153dc4a0058d46f7878f9c4cbee67ea16675ee993c7f0cfc",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "priority",
+          "peers",
+          "gap"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "cd9f5d2d3c2c5a290b9c912ad2a925fba899c20292e408ed1097816c2b96418a",
+        "lean_sha256": "ace64296ed886fe50f04786718e76f7e88c481b5172426038430b88603937278",
+        "status": "passed"
+      },
+      "source": "diverse/src/scheduling.rt",
+      "source_sha256": "1bc2a93a9435968a0e95751b5709bbec7164e0946ad9cd37fb769de59f1c8c66",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_idle"
+    },
+    {
+      "category": "scheduling",
+      "composition": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 20,
+        "rust_sha256": "29bf270caed1f2f9759c332134c1574e292741842f84fedec71da664e681326a",
+        "sha256": "ad82471d0be77eb01725e4e92a3813ef1dba9cc3b11f61d04500dbb81932f0aa",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "inherit",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "d5009d08fc02a82492cf8d853181e768d13fdffdf5a584dd19204ba554aa3d78",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "holder",
+          "waiter"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "0a68bc21d3f286e80fffc98ffb94b118d810cea0ce5ec6e70e5013163f16ae64",
+        "lean_sha256": "deefd49bff62169efc223ebab7eeb100a315f740a4ba653c02f4529870e78732",
+        "status": "passed"
+      },
+      "source": "diverse/src/scheduling.rt",
+      "source_sha256": "1bc2a93a9435968a0e95751b5709bbec7164e0946ad9cd37fb769de59f1c8c66",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_inherit"
+    },
+    {
+      "category": "scheduling",
+      "composition": {
+        "status": "not-run"
+      },
+      "elf": {
+        "bytes": 52,
+        "rust_sha256": "6ec790e98912220064ef06271e435482c25eb97ab2388a04ca46269a7b939116",
+        "sha256": "19c379239d057adaaa360387cb362461085c7a0fccdb2ef69a7c069e9e78ea1e",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "status": "not-run"
+      },
+      "id": "order",
+      "machine_certificate": {
+        "reason": "unsupported-word pc=4 word=411747",
+        "status": "rejected"
+      },
+      "parse": {
+        "args": [
+          "now",
+          "prior"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "db6d9916599442f2043f597f3de7dabf9551336bb6a320d18e76b71d0408494e",
+        "lean_sha256": "a26aa9438ebf78fc7003889f302a2918ae475d25830de53774a2b73389bbc9c8",
+        "status": "passed"
+      },
+      "source": "diverse/src/scheduling.rt",
+      "source_sha256": "1bc2a93a9435968a0e95751b5709bbec7164e0946ad9cd37fb769de59f1c8c66",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_order"
+    },
+    {
+      "category": "scheduling",
+      "composition": {
+        "status": "not-run"
+      },
+      "elf": {
+        "bytes": 60,
+        "rust_sha256": "86a5750bf6a1584d538120bd6e4617f8deb33e9c7d6ee1a8bdf2bd2730fc13d5",
+        "sha256": "ddcb95fb50e7f443d974764fba3f2fbcee135df0616f566ec9e4ffc202d8e9b5",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "status": "not-run"
+      },
+      "id": "period",
+      "machine_certificate": {
+        "reason": "unsupported-word pc=52 word=45438259",
+        "status": "rejected"
+      },
+      "parse": {
+        "args": [
+          "hz"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "363a588c78071f0e9889b1aef94a59a1d186da730936c024b3c81bb33fb92507",
+        "lean_sha256": "8f5327af6b612c412e8f103f2fd0af940ea1b90da40bb0423cc9e44f770c02e8",
+        "status": "passed"
+      },
+      "source": "diverse/src/scheduling.rt",
+      "source_sha256": "1bc2a93a9435968a0e95751b5709bbec7164e0946ad9cd37fb769de59f1c8c66",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "src_total._native.bv_decide.ax_1_12"
+        ],
+        "status": "native-lrat-only"
+      },
+      "split": "development",
+      "symbol": "app_period"
+    },
+    {
+      "category": "scheduling",
+      "composition": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 16,
+        "rust_sha256": "1b4cfd0ce670d40d72aec24dac24ce798c07a7b76d3cb2f330a793471b3bb105",
+        "sha256": "5a0b77bd61d20a90c7f10b33da982df17edd383f0713a17e7a42a9a7ee0bf3b4",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "resched",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "03ad299d3f53ea513ccf5f28f991e9d7ef03b784d261a9a39232e64f496e7f5e",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "unlocked",
+          "interrupt"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "a1a09ad769585b5e29baf40816c90fc7cea68e63f35b3fdfcdbc6f22e9d04afe",
+        "lean_sha256": "e141bba8536fc9b5afc404f81883039f3ffb2036451fbc26831abe5ef8bb9383",
+        "status": "passed"
+      },
+      "source": "diverse/src/scheduling.rt",
+      "source_sha256": "1bc2a93a9435968a0e95751b5709bbec7164e0946ad9cd37fb769de59f1c8c66",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_resched"
+    },
+    {
+      "category": "scheduling",
+      "composition": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 36,
+        "rust_sha256": "00b6a0aac8b54ded17e2749549bd828f210b07dbd7aebea9251050a699ac671f",
+        "sha256": "f65fdc7f70c710230c623dddc9f04cc54b96292b244c57c196c1ee5da4fc0460",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "retry",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "b853860ae41fc5410bb27527c0b3ac656620b3f8cd16c6bb2287e6496f700c91",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "now",
+          "expiry",
+          "fast"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "89f904cf54cdaa6b05e2766358e8d66e2f8a49337f7c1ac9ff803206f6cf04bf",
+        "lean_sha256": "efa567ffffc440d0842051fff4e444e277ffaa54ffa17190a5233c600e69cdec",
+        "status": "passed"
+      },
+      "source": "diverse/src/scheduling.rt",
+      "source_sha256": "1bc2a93a9435968a0e95751b5709bbec7164e0946ad9cd37fb769de59f1c8c66",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_retry"
+    },
+    {
+      "category": "scheduling",
+      "composition": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 20,
+        "rust_sha256": "99e04dbbdb7052d34d366cf7d013517a6c8f6eee80dd319bb5addf7d6084b804",
+        "sha256": "a8c5dcfc28a79c7bd0eeb5f1e0939acc61624e961d398c41ea86233b2c92be64",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "since",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "8c6c2f1bccd29de423b45086df6cba98f7fdcbffd2f6b2de27eed37fcc1f8deb",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "now",
+          "prior"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "4d6388e273e25f2f201c3aeddcf3b069717b44ebaccdf9607bb7afa696ac5d3e",
+        "lean_sha256": "b3e445711d108ead68cac22e44543be4e218e0b7d22abf55b01e6167530fff4c",
+        "status": "passed"
+      },
+      "source": "diverse/src/scheduling.rt",
+      "source_sha256": "1bc2a93a9435968a0e95751b5709bbec7164e0946ad9cd37fb769de59f1c8c66",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_since"
+    },
+    {
+      "category": "scheduling",
+      "composition": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 24,
+        "rust_sha256": "0e91b27db9e2f951125ef4d78daed56efb719a8b3b4db195c4f683e5b6e835fd",
+        "sha256": "2e3c1968cb84074ef83e80eaeaf768dda74033ec34598e9577cf53f17e2167b7",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "state",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "85742a5be01c2a6e6df25a0e2f1b03e0026578ebf811b6ed4c9b6357d1a15a98",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "running",
+          "suspended"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "c9c51ff02a1fba6610ae7aff541920d713e49cbdd18df8a5516cc31695a9dbb2",
+        "lean_sha256": "cdf63177c325b6ebcc8d744fc8b12f664304ec367b073825cc897f8bf7082820",
+        "status": "passed"
+      },
+      "source": "diverse/src/scheduling.rt",
+      "source_sha256": "1bc2a93a9435968a0e95751b5709bbec7164e0946ad9cd37fb769de59f1c8c66",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_state"
+    },
+    {
+      "category": "scheduling",
+      "composition": {
+        "status": "not-run"
+      },
+      "elf": {
+        "bytes": 32,
+        "rust_sha256": "b3dae4561d11c9787c26e8aea003997ebf8455b19586f3478de657c4491e5dd3",
+        "sha256": "776479337a0822b848f496043036242822abe962101a739c506a94a0f7d82587",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "status": "not-run"
+      },
+      "id": "ticks",
+      "machine_certificate": {
+        "reason": "unsupported-word pc=20 word=45430067",
+        "status": "rejected"
+      },
+      "parse": {
+        "args": [
+          "ms"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "deef7c44dc0781c765175a0ea06a67c7d94c3b57c63b3b141be3660b59578602",
+        "lean_sha256": "f5be193304ef13d0a152b9bb9a58499f646fc00aec709e31ae8b4fd533926b7e",
+        "status": "passed"
+      },
+      "source": "diverse/src/scheduling.rt",
+      "source_sha256": "1bc2a93a9435968a0e95751b5709bbec7164e0946ad9cd37fb769de59f1c8c66",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "src_total._native.bv_decide.ax_1_12"
+        ],
+        "status": "native-lrat-only"
+      },
+      "split": "development",
+      "symbol": "app_ticks"
+    },
+    {
+      "category": "scheduling",
+      "composition": {
+        "reason": "source totality or return equivalence not foundational-axiom checked",
+        "status": "blocked"
+      },
+      "elf": {
+        "bytes": 16,
+        "rust_sha256": "858010e21618f1acb405bcdda39d205439e9ba2f6576418d2d06c7329f61aeb4",
+        "sha256": "058f929d0f7840d89e73ea3addb6b5a914db271a4ebfeddba6f82d6f0d50c588",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "source_equivalence._native.bv_decide.ax_1_16"
+        ],
+        "status": "native-lrat-only"
+      },
+      "id": "unblock",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "bfa0311aa5f019c474700a036720da7c76e7ca58c427aafd8f106b885f9b9d02",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "count",
+          "head"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "20ff0b0ac18e96d651974d066d9e0b95f2fef9edbf953bd344639c7a353f5b7c",
+        "lean_sha256": "d2a121592270e3a98537af6e98e2dc87374c5871b0784cc0d9b373b87ff0b750",
+        "status": "passed"
+      },
+      "source": "diverse/src/scheduling.rt",
+      "source_sha256": "1bc2a93a9435968a0e95751b5709bbec7164e0946ad9cd37fb769de59f1c8c66",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_unblock"
+    },
+    {
+      "category": "scheduling",
+      "composition": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 16,
+        "rust_sha256": "4ec529b51065a10f9a6abf397fc76448c7b593f90af8c9382b286d152b8fadf1",
+        "sha256": "7fcf403e988e4a1bb6860b602a906480d51ffef4285e6825dd03436f65bc8712",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "yield_ok",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "4f11c5c114fae8146f1815e9467b7c87266175bba7aac0e8b6397c0f4c177a29",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "boot",
+          "interrupt",
+          "idle_task"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "7c3d3762f667eca443f5b10132bebf11419322fd2ac819c50730c5c48c3770b3",
+        "lean_sha256": "472f5ba6e4fb2d0cb4ad8e4cc17767f180e1584be1921e2ef6c9299b827de4cd",
+        "status": "passed"
+      },
+      "source": "diverse/src/scheduling.rt",
+      "source_sha256": "1bc2a93a9435968a0e95751b5709bbec7164e0946ad9cd37fb769de59f1c8c66",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_yield_ok"
+    },
+    {
+      "category": "signal",
+      "composition": {
+        "reason": "source totality or return equivalence not foundational-axiom checked",
+        "status": "blocked"
+      },
+      "elf": {
+        "bytes": 136,
+        "rust_sha256": "443d67244e1d34254a68d722d7f51f595c765a4fe8c5f3ef7702d1bb38f42c97",
+        "sha256": "42f4437d613b772b0e5d63bed525fb5a10eb5ffc80bb3c1ba039e4189119d7bc",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "source_equivalence._native.bv_decide.ax_1_20"
+        ],
+        "status": "native-lrat-only"
+      },
+      "id": "absmax",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "4554f3440fe29d21453ca80908444158d44d6e2bc8c99726240506abc10d5531",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "x"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "2ccf2b4001b67d6d71f6dfc90041e8b5922a1111bf2a869f4b5338a3654cc136",
+        "lean_sha256": "f58f258b919056f69902f618dfaa4eadf7c389a91e9a245a6752dcf4d9de79c4",
+        "status": "passed"
+      },
+      "source": "diverse/src/signal.rt",
+      "source_sha256": "0738873229effb6f1ba81ebbfe828fa4fc48d7f064b7f38fcbd127e54f8bdcfd",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "src_total._native.bv_decide.ax_1_12"
+        ],
+        "status": "native-lrat-only"
+      },
+      "split": "development",
+      "symbol": "app_absmax"
+    },
+    {
+      "category": "signal",
+      "composition": {
+        "status": "not-run"
+      },
+      "elf": {
+        "bytes": 60,
+        "rust_sha256": "9ef2aae439f9a644ef8c8b19dd2b0f9809639131d5b8183d8bd10e3aceac020c",
+        "sha256": "c9d6731407c47425135ce1cf791242c946119bcb7d1bf952cddf211d5126c89f",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "status": "not-run"
+      },
+      "id": "add",
+      "machine_certificate": {
+        "reason": "unsupported-word pc=8 word=1099257107",
+        "status": "rejected"
+      },
+      "parse": {
+        "args": [
+          "x",
+          "y"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "5347a15fcedbffe7832b8d0b80eda029c9d920ccfb5b263a13e54ed5dcd487fd",
+        "lean_sha256": "688ba3ff6910cfebcc81940bd80831623ce1df5ffa145a1e89ee9edec31692f1",
+        "status": "passed"
+      },
+      "source": "diverse/src/signal.rt",
+      "source_sha256": "0738873229effb6f1ba81ebbfe828fa4fc48d7f064b7f38fcbd127e54f8bdcfd",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_add"
+    },
+    {
+      "category": "signal",
+      "composition": {
+        "status": "not-run"
+      },
+      "elf": {
+        "bytes": 168,
+        "rust_sha256": "adba084c0ec86428ae841804152591a781b77fef29658df8c39b5729fd05b6be",
+        "sha256": "8550ada3ac9cd80de20aa7d83bd1d99b7d03fc8534d30f28bcbe5fec1912b4b5",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "status": "not-run"
+      },
+      "id": "conv",
+      "machine_certificate": {
+        "reason": "unsupported-word pc=16 word=1099355795",
+        "status": "rejected"
+      },
+      "parse": {
+        "args": [
+          "x",
+          "y"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "054d9f3e5a991a2de46e7dea9492ad79679b96a23d3599b7da8c11ab2121d9f0",
+        "lean_sha256": "923efa1299fccff53fc36764ed6552a67d3069109432b53ed61f372a206653ee",
+        "status": "passed"
+      },
+      "source": "diverse/src/signal.rt",
+      "source_sha256": "0738873229effb6f1ba81ebbfe828fa4fc48d7f064b7f38fcbd127e54f8bdcfd",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_conv"
+    },
+    {
+      "category": "signal",
+      "composition": {
+        "status": "not-run"
+      },
+      "elf": {
+        "bytes": 168,
+        "rust_sha256": "9eff3451d4fa79892ad92c1d7b5b071d51e210955dec5ce76b3e146cea52298b",
+        "sha256": "35d2a576864fee4a57c95eecda3e12e19900528e3692e7773c3ae2b2c8d18ff3",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "status": "not-run"
+      },
+      "id": "corr",
+      "machine_certificate": {
+        "reason": "unsupported-word pc=16 word=1099355795",
+        "status": "rejected"
+      },
+      "parse": {
+        "args": [
+          "x",
+          "y"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "ca476a0c49965124966d082f458013d44e752d9fc8d86594ef9e9dc6e5b7b4de",
+        "lean_sha256": "d0eae3c2f8321680f55ba5fc6105d4664ca3982590e5f9c061db07262d3fd2be",
+        "status": "passed"
+      },
+      "source": "diverse/src/signal.rt",
+      "source_sha256": "0738873229effb6f1ba81ebbfe828fa4fc48d7f064b7f38fcbd127e54f8bdcfd",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_corr"
+    },
+    {
+      "category": "signal",
+      "composition": {
+        "status": "not-run"
+      },
+      "elf": {
+        "bytes": 48,
+        "rust_sha256": "a4e34b3470629bd2b2be51ac442f62fa37e7655545f2b182ac0ae628ca6bca3e",
+        "sha256": "c68b5949b30d20186e452daa038c846cbf6e0007ce7bc83813ba8f1f8e913d4b",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "status": "not-run"
+      },
+      "id": "dot",
+      "machine_certificate": {
+        "reason": "unsupported-word pc=16 word=1099322899",
+        "status": "rejected"
+      },
+      "parse": {
+        "args": [
+          "x",
+          "y"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "f0cad9104cf9714a2b438958e8d45fcbdaab2ecf9d1214aaaa17212599ae0542",
+        "lean_sha256": "112b293b3096d13b31ef2775f2f74607a2a4c31d0f9e031f9776e9370aebda7f",
+        "status": "passed"
+      },
+      "source": "diverse/src/signal.rt",
+      "source_sha256": "0738873229effb6f1ba81ebbfe828fa4fc48d7f064b7f38fcbd127e54f8bdcfd",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_dot"
+    },
+    {
+      "category": "signal",
+      "composition": {
+        "status": "not-run"
+      },
+      "elf": {
+        "bytes": 32,
+        "rust_sha256": "96b08bfde8be7f1727d295089e77c7920014405ac1f4e07f143260c7955defe2",
+        "sha256": "f65c9741919659d5dd6991ffe074b9e080df6b3609c8bc2d0abe0506d1ac7045",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "status": "not-run"
+      },
+      "id": "mag",
+      "machine_certificate": {
+        "reason": "unsupported-word pc=4 word=1090868499",
+        "status": "rejected"
+      },
+      "parse": {
+        "args": [
+          "x"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "13e6756c62b398ced9e06de49a2cdfd775cd6cd03dbf6bd4009a077034e46f2f",
+        "lean_sha256": "969bb0488b847e7a7656a55806189eca4c862909d23af0fa57eb2efe17873b62",
+        "status": "passed"
+      },
+      "source": "diverse/src/signal.rt",
+      "source_sha256": "0738873229effb6f1ba81ebbfe828fa4fc48d7f064b7f38fcbd127e54f8bdcfd",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_mag"
+    },
+    {
+      "category": "signal",
+      "composition": {
+        "reason": "source totality or return equivalence not foundational-axiom checked",
+        "status": "blocked"
+      },
+      "elf": {
+        "bytes": 56,
+        "rust_sha256": "dd326fd5330ee922b1afc7600da41f5e7d40015b0115087d0f425ee360ccd6bc",
+        "sha256": "e218fe1a295cf320e4727c68beafa3a00285f234aa73340616afc565f6420dd1",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "source_equivalence._native.bv_decide.ax_1_20"
+        ],
+        "status": "native-lrat-only"
+      },
+      "id": "maxval",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "cd405f85e57c53f5977af0973e4e03c87a728ecdc4d76d752bdc4f51c67d1701",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "x"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "002770a89cf4ad4e051faebaec27493a4a72c463e7ccbca66a7a34a248583b32",
+        "lean_sha256": "540de8b417df81f5181f2be2073c4998e91e56995b37d9091fd01a0978eb9b4c",
+        "status": "passed"
+      },
+      "source": "diverse/src/signal.rt",
+      "source_sha256": "0738873229effb6f1ba81ebbfe828fa4fc48d7f064b7f38fcbd127e54f8bdcfd",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_maxval"
+    },
+    {
+      "category": "signal",
+      "composition": {
+        "status": "not-run"
+      },
+      "elf": {
+        "bytes": 64,
+        "rust_sha256": "cb3a72ec10215337556efbf8961a66fd591d230c2f0928002e8c41bec6a6336c",
+        "sha256": "611113277bf23a31bc14dcf389f132651d57457cf633bf5687989342b7b3667f",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "status": "not-run"
+      },
+      "id": "mean",
+      "machine_certificate": {
+        "reason": "unsupported-word pc=12 word=1099257107",
+        "status": "rejected"
+      },
+      "parse": {
+        "args": [
+          "x"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "5b646287b5eec614f21a3b4c28dffa307b36ce6367cf8b62baf83728954d2c18",
+        "lean_sha256": "f980d077fd14776b08b8ed6f439a15f1733a6e5685ffe89e978b748297c01384",
+        "status": "passed"
+      },
+      "source": "diverse/src/signal.rt",
+      "source_sha256": "0738873229effb6f1ba81ebbfe828fa4fc48d7f064b7f38fcbd127e54f8bdcfd",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_mean"
+    },
+    {
+      "category": "signal",
+      "composition": {
+        "status": "not-run"
+      },
+      "elf": {
+        "bytes": 56,
+        "rust_sha256": "54d67f12d80c239242aeb0bb64c1a66440195ee7a9f8d2799993f7dc525ba950",
+        "sha256": "28c5531ff10312ffe7be0ba2a15da402c781030d46ef4ef0f3ff9fdfe67485f1",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "status": "not-run"
+      },
+      "id": "mul",
+      "machine_certificate": {
+        "reason": "unsupported-word pc=8 word=1099257107",
+        "status": "rejected"
+      },
+      "parse": {
+        "args": [
+          "x",
+          "y"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "f078d11331da7e9b7dac0ce120b20dffdeeb13410857c43222b0463aef6d484e",
+        "lean_sha256": "75f061ee31c9696647c97eb6e494d6da34167b9b8521fb091a0fa37e8e299989",
+        "status": "passed"
+      },
+      "source": "diverse/src/signal.rt",
+      "source_sha256": "0738873229effb6f1ba81ebbfe828fa4fc48d7f064b7f38fcbd127e54f8bdcfd",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_mul"
+    },
+    {
+      "category": "signal",
+      "composition": {
+        "status": "not-run"
+      },
+      "elf": {
+        "bytes": 48,
+        "rust_sha256": "5b61408627bca357328efb4d983a961849c731ef672754c3a3e0a842a6872fdb",
+        "sha256": "4ceae2af28ae04295195466971a0a323acf04d720866c2b6440ee5c08b22299b",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "status": "not-run"
+      },
+      "id": "power",
+      "machine_certificate": {
+        "reason": "unsupported-word pc=12 word=1099290003",
+        "status": "rejected"
+      },
+      "parse": {
+        "args": [
+          "x"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "22ccc766fa072d281eb1d3323eae8a3ddd5d50fc8186faa21ebd5ded184a09c9",
+        "lean_sha256": "47939255447e52e9daa723841faaf2bc7d7b4dd79a7c1e46e97f4fe90c9225fe",
+        "status": "passed"
+      },
+      "source": "diverse/src/signal.rt",
+      "source_sha256": "0738873229effb6f1ba81ebbfe828fa4fc48d7f064b7f38fcbd127e54f8bdcfd",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_power"
+    },
+    {
+      "category": "signal",
+      "composition": {
+        "reason": "source totality or return equivalence not foundational-axiom checked",
+        "status": "blocked"
+      },
+      "elf": {
+        "bytes": 24,
+        "rust_sha256": "017a89701e543117e9578a5319aa418aa3296eec45b3146e669840bb17355972",
+        "sha256": "ce4827584efeb3c9c1fb9a5efb232682c188d15b2882e2bda2b3bad3f20e8092",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "source_equivalence._native.bv_decide.ax_1_23"
+        ],
+        "status": "native-lrat-only"
+      },
+      "id": "quant",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "2a295a96493f856c0f79ba81e06361088cd6a0c57c9e57d27bac6f4b58f851b9",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "x"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "69d907328fb630169dfdabe0330f92ee3d8f37d2826a0e0b5b452195b5d2a193",
+        "lean_sha256": "351429336dbd8c1ea986ecdcdc35c842120d8b14583bc4227c2bd2a7a7a55a91",
+        "status": "passed"
+      },
+      "source": "diverse/src/signal.rt",
+      "source_sha256": "0738873229effb6f1ba81ebbfe828fa4fc48d7f064b7f38fcbd127e54f8bdcfd",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_quant"
+    },
+    {
+      "category": "signal",
+      "composition": {
+        "status": "not-run"
+      },
+      "elf": {
+        "bytes": 32,
+        "rust_sha256": "46340c331758b5c87c0b63ec1dc75d7ec40872437fd67f19aebb3874aaf7d750",
+        "sha256": "37d8920ca37a83d331df9002fa42f3f6c0fd9284b18e598181b1418cb11a567f",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "status": "not-run"
+      },
+      "id": "scale",
+      "machine_certificate": {
+        "reason": "unsupported-word pc=8 word=1099257107",
+        "status": "rejected"
+      },
+      "parse": {
+        "args": [
+          "x",
+          "y"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "1b3bccc633521414a283c45298f9da50653cd8054af9c50b33dc27b415e73b68",
+        "lean_sha256": "aef4c29d52f57dcefa96d004662253b5c96681ca3218317d5323607c4aeafb6e",
+        "status": "passed"
+      },
+      "source": "diverse/src/signal.rt",
+      "source_sha256": "0738873229effb6f1ba81ebbfe828fa4fc48d7f064b7f38fcbd127e54f8bdcfd",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_scale"
+    },
+    {
+      "category": "signal",
+      "composition": {
+        "status": "not-run"
+      },
+      "elf": {
+        "bytes": 68,
+        "rust_sha256": "7a02a852b722abec274cdfe5f4ef853416923265d3ad24e6fa570d1179b09994",
+        "sha256": "c9d796cfeb26f17ccfc1490402d8da370f1d405dcf19c30d725d995555a4c673",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "status": "not-run"
+      },
+      "id": "shift",
+      "machine_certificate": {
+        "reason": "unsupported-word pc=8 word=1099257235",
+        "status": "rejected"
+      },
+      "parse": {
+        "args": [
+          "x"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "a78c6da3b07fbf3a3ab4ab99764ade90c6c5497d5fb8b5767d86ad16d91c1c67",
+        "lean_sha256": "03eebe3484ad6230d5173ce543519df1597b92615545b8a958115eb35618f756",
+        "status": "passed"
+      },
+      "source": "diverse/src/signal.rt",
+      "source_sha256": "0738873229effb6f1ba81ebbfe828fa4fc48d7f064b7f38fcbd127e54f8bdcfd",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_shift"
+    },
+    {
+      "category": "signal",
+      "composition": {
+        "status": "not-run"
+      },
+      "elf": {
+        "bytes": 60,
+        "rust_sha256": "8efa5e6a3f728d3759a3c804bdecec97108ca53bb99fde917f6c552406b44275",
+        "sha256": "78fb5b547f2771aeed11cc238959c66a807bb7b81d15e1ea5dd6f5d875b722a7",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "status": "not-run"
+      },
+      "id": "sub",
+      "machine_certificate": {
+        "reason": "unsupported-word pc=8 word=1099257107",
+        "status": "rejected"
+      },
+      "parse": {
+        "args": [
+          "x",
+          "y"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "5634f6c339fa44e221cbb88dddf34510196d0caf574dfca7faf264175b638155",
+        "lean_sha256": "6d17d1e9958943d2b49988cfe47e70aba4fbf59bba148ed6a9c0e034fdd8d088",
+        "status": "passed"
+      },
+      "source": "diverse/src/signal.rt",
+      "source_sha256": "0738873229effb6f1ba81ebbfe828fa4fc48d7f064b7f38fcbd127e54f8bdcfd",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_sub"
+    },
+    {
+      "category": "structures",
+      "composition": {
+        "reason": "source totality or return equivalence not foundational-axiom checked",
+        "status": "blocked"
+      },
+      "elf": {
+        "bytes": 84,
+        "rust_sha256": "c930039be92bcee939f036fbef44c6d5d8ef81612f0cc0124c4f59c13ee98de6",
+        "sha256": "80715d83cb10ef3c678702e996de35968052e6e9db2defe8fdeaed7fe38a4936",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "source_equivalence._native.bv_decide.ax_1_233"
+        ],
+        "status": "native-lrat-only"
+      },
+      "id": "center",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "6985c6c5ccbf6a2ff11d5f160eebaafc6a68091b276ee1f9b45328d99b177a4c",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "origin",
+          "size"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "95acce683be0cae30cf0fdcbdb2fecedc403b7458e73b85e566606b289814f53",
+        "lean_sha256": "5ab395f69864cb005d958bd50b47a90d62dda0da5d4dd8bbf9f5aa2b6b1ca3f4",
+        "status": "passed"
+      },
+      "source": "diverse/src/structures.rt",
+      "source_sha256": "e5ec3dec8e5abba2170658979d246d58024eb9e78eb0e0f3406f1a5a7a5a8de1",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "src_total._native.bv_decide.ax_1_12"
+        ],
+        "status": "native-lrat-only"
+      },
+      "split": "development",
+      "symbol": "app_center"
+    },
+    {
+      "category": "structures",
+      "composition": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 36,
+        "rust_sha256": "06cccc510408986e5363e06bfa6456e9e59b6e98a52327fb7f9d081cc28d67e4",
+        "sha256": "cd1644f96c44b93d6dceb3c12a45431edd6606e3240bcc10ad3204c86aed5752",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "copy",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "b631b269f214c932b506e08c8730c9378525157f619b5470feb4475c37a20a01",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "data",
+          "src",
+          "dst"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "0a6b0d0ac788ab3b2b5ce4694f3106204f8f89d4d3b41c69a776ffdadd9af89b",
+        "lean_sha256": "6004c034a3b4863289f15d5d8b1b678ef0a06f30734f5c07756e957c0ef2c033",
+        "status": "passed"
+      },
+      "source": "diverse/src/structures.rt",
+      "source_sha256": "e5ec3dec8e5abba2170658979d246d58024eb9e78eb0e0f3406f1a5a7a5a8de1",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_copy"
+    },
+    {
+      "category": "structures",
+      "composition": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 12,
+        "rust_sha256": "fd2d3a6ef920b7e59788a8a6c945a0c2cf7b20f8d3f25f60387e80ea63630107",
+        "sha256": "609f644240f33b25f4da4a3669ca6ca6bd4b43db849bace0e26b7bfa55baa11a",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "difference",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "a021bda2eb67f5df7e9be664bb91ec8ff38b63e1124317ea7fd256416686a945",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "a",
+          "b"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "01c1ec4b3c8b6099227ad6d755a9b8be01853dd19e5dcd00b7fbcd052e8702c7",
+        "lean_sha256": "864978215ca7141172faa0dd3c8942c8c30dba9f999c06b648f4efae87ce0dba",
+        "status": "passed"
+      },
+      "source": "diverse/src/structures.rt",
+      "source_sha256": "e5ec3dec8e5abba2170658979d246d58024eb9e78eb0e0f3406f1a5a7a5a8de1",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_difference"
+    },
+    {
+      "category": "structures",
+      "composition": {
+        "reason": "source totality or return equivalence not foundational-axiom checked",
+        "status": "blocked"
+      },
+      "elf": {
+        "bytes": 36,
+        "rust_sha256": "e1a39d53c2a45df47af805c8ec6262024a210f1729a171afc168900a8b256bab",
+        "sha256": "d4853e8de88913270e915bcdc5b58d3b8b95823965edfaff00748415ad66fa61",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "reason": "./Equiv.lean:12:28: error: The prover found a potentially spurious counterexample:",
+        "status": "lean-failed"
+      },
+      "id": "erase",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "8984cb79bcf4283855d44534daf7a4e3d068bd42f237bd4b90c724ed8ad1de0b",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "data",
+          "index"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "5eb712a5ff33ca044a00cf6919c27af9d182d62cac4b44d6a95cd1468edb4df4",
+        "lean_sha256": "46872f02f90b7b636e00f4c613da7fab5ba0043e07144b8993296659b52571cd",
+        "status": "passed"
+      },
+      "source": "diverse/src/structures.rt",
+      "source_sha256": "e5ec3dec8e5abba2170658979d246d58024eb9e78eb0e0f3406f1a5a7a5a8de1",
+      "source_totality": {
+        "reason": "./Safety.lean:10:28: error: The prover found a potentially spurious counterexample:",
+        "status": "lean-failed"
+      },
+      "split": "development",
+      "symbol": "app_erase"
+    },
+    {
+      "category": "structures",
+      "composition": {
+        "reason": "source totality or return equivalence not foundational-axiom checked",
+        "status": "blocked"
+      },
+      "elf": {
+        "bytes": 48,
+        "rust_sha256": "48e0cf18a1bc5a481438fde6c0ff07689f81f313fca125bf5e448ddde03a6815",
+        "sha256": "fe440680666e7cd1961d88d4932857ee9d6047564ab466eb2882c026bba5abd6",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "reason": "./Equiv.lean:12:28: error: The prover found a potentially spurious counterexample:",
+        "status": "lean-failed"
+      },
+      "id": "insert",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "0145c1679b65e42c49bc840812d906f4569ca462f3ba5390239609e27a9e66e6",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "data",
+          "index",
+          "byte"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "d5c53a44c529e778ac382ed58dab140a70133bdfa4ca1625eeccc056de144acf",
+        "lean_sha256": "cc0c610fd8f47317bb28cca0c432eac6e91a7252efaf6a1e6a27b943e5171acc",
+        "status": "passed"
+      },
+      "source": "diverse/src/structures.rt",
+      "source_sha256": "e5ec3dec8e5abba2170658979d246d58024eb9e78eb0e0f3406f1a5a7a5a8de1",
+      "source_totality": {
+        "reason": "./Safety.lean:10:28: error: The prover found a potentially spurious counterexample:",
+        "status": "lean-failed"
+      },
+      "split": "development",
+      "symbol": "app_insert"
+    },
+    {
+      "category": "structures",
+      "composition": {
+        "reason": "source totality or return equivalence not foundational-axiom checked",
+        "status": "blocked"
+      },
+      "elf": {
+        "bytes": 64,
+        "rust_sha256": "01a785e73962502e12e59b78e5bc6cbd5150b8e6176aad075b9efbb91f7e4edc",
+        "sha256": "11736c85bf64ccc58e6c2a073d936e4f3a316df3df1874bcb48d68e82ef46094",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "source_equivalence._native.bv_decide.ax_1_16"
+        ],
+        "status": "native-lrat-only"
+      },
+      "id": "inside",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "06bf208e72e88655ee612d66fc338caa25259d05c2a586e84c8377b7f1416b0f",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "origin",
+          "size",
+          "point"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "879625736e7edd766060e4126ec330754458388eb2066145cdc36c1938bedec0",
+        "lean_sha256": "32a89e3347ec030bfd9cc7c464c9a83fc2bf1fc57afc963cdc9670f4fa59211d",
+        "status": "passed"
+      },
+      "source": "diverse/src/structures.rt",
+      "source_sha256": "e5ec3dec8e5abba2170658979d246d58024eb9e78eb0e0f3406f1a5a7a5a8de1",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_inside"
+    },
+    {
+      "category": "structures",
+      "composition": {
+        "reason": "source totality or return equivalence not foundational-axiom checked",
+        "status": "blocked"
+      },
+      "elf": {
+        "bytes": 68,
+        "rust_sha256": "d1cf1271ba786c556538361db4e357d0e6c90ac476a329e14880b5332caa64e1",
+        "sha256": "1f7bd839ea48acb29b61ea0e6222702b5f9cadb96167cc79b4ff4a3c3fef0042",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "intersection",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "9d9dbdfcc5bce22ae303a4546736f1fef4664a580e699fffc7299c3a556139c0",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "a",
+          "b"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "0442e30f6ef1b8f171a42c9859540c28a63dd3f560755a47031b167da85cdd13",
+        "lean_sha256": "bb80b89f6802dc58d8219a2d562b9c58378993ead5bd7aa1f416116aeeb558e6",
+        "status": "passed"
+      },
+      "source": "diverse/src/structures.rt",
+      "source_sha256": "e5ec3dec8e5abba2170658979d246d58024eb9e78eb0e0f3406f1a5a7a5a8de1",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "src_total._native.bv_decide.ax_1_12"
+        ],
+        "status": "native-lrat-only"
+      },
+      "split": "development",
+      "symbol": "app_intersection"
+    },
+    {
+      "category": "structures",
+      "composition": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 56,
+        "rust_sha256": "46af1b8f8d03d6b858f6a351d1148e3dfab6edaf20eaf07a4101ccd901c17b73",
+        "sha256": "0aae2902f050f6662fc74c34541c34d57c4aa2df56ed8e74dc64fdc70c205187",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "lookup",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "ea9c6460b4f642e18825801cff45e94506a7fb0d44a7d0a8db08aa9b57bda22f",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "pairs",
+          "key"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "ab3e1327e94bc89b6ed6e386eaea834b5a9e575d5cd0878cfadf90b65d2148c8",
+        "lean_sha256": "92e700f54cb9f9741068dfb8445e294e0fbbd35a982c6248ccf265d48eb441db",
+        "status": "passed"
+      },
+      "source": "diverse/src/structures.rt",
+      "source_sha256": "e5ec3dec8e5abba2170658979d246d58024eb9e78eb0e0f3406f1a5a7a5a8de1",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_lookup"
+    },
+    {
+      "category": "structures",
+      "composition": {
+        "reason": "source totality or return equivalence not foundational-axiom checked",
+        "status": "blocked"
+      },
+      "elf": {
+        "bytes": 44,
+        "rust_sha256": "0e71c264bbb2ab4ee367a061c4ff09ecec638326360ce6ccafd4b285c2d6cc60",
+        "sha256": "0f0e22ae6f5fd0930438fbfdebdfee83fc351020189b056d377655cb92c51daa",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "source_equivalence._native.bv_decide.ax_1_16"
+        ],
+        "status": "native-lrat-only"
+      },
+      "id": "ones",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "633bb3c2e4e5129c7685b3ef7bed8ad3d9d9c9e1a18dc44a07afde73ae781b84",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "value"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "67d3b5f6911a76913f6d16f1694a50d21e0566855aec3c1c48e7242b2e7c13f0",
+        "lean_sha256": "2e3489b7fbcafe6d3aca39617b0daa53d9875eb0d37a192daf11939b88f72562",
+        "status": "passed"
+      },
+      "source": "diverse/src/structures.rt",
+      "source_sha256": "e5ec3dec8e5abba2170658979d246d58024eb9e78eb0e0f3406f1a5a7a5a8de1",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "src_total._native.bv_decide.ax_1_12"
+        ],
+        "status": "native-lrat-only"
+      },
+      "split": "development",
+      "symbol": "app_ones"
+    },
+    {
+      "category": "structures",
+      "composition": {
+        "reason": "source totality or return equivalence not foundational-axiom checked",
+        "status": "blocked"
+      },
+      "elf": {
+        "bytes": 48,
+        "rust_sha256": "37036c64a01e440a88d80f01f96c7f5cbd5087f050059fa7de74ce583d56876b",
+        "sha256": "d28a06cbe72ce9889d419d750c84cb0914647876ed6f14f0673ac20d204212a2",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "source_equivalence._native.bv_decide.ax_1_33"
+        ],
+        "status": "native-lrat-only"
+      },
+      "id": "pop",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "31d546e3bb1a9b15dcc1a3494f90373f1ba1a1b3a9fc8ff2a4dc053dc531f793",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "heap"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "a271422e7abbfbfdb96acf7d9ec95b3752c9bed825be6380be23989361d025e1",
+        "lean_sha256": "26d6dcb3f4bb378c3aef9b57e8ba51b026f52057e18322a6cfeca54590258cfd",
+        "status": "passed"
+      },
+      "source": "diverse/src/structures.rt",
+      "source_sha256": "e5ec3dec8e5abba2170658979d246d58024eb9e78eb0e0f3406f1a5a7a5a8de1",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_pop"
+    },
+    {
+      "category": "structures",
+      "composition": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 24,
+        "rust_sha256": "4fe4bdd9ee6387d50d4938ddd7ca9570727ac32cc20353ec62928a9604c8b3b1",
+        "sha256": "a2e252805896ee5f8b37e622340e010f8859a33b190d6023873ef1fccaea9fff",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "position",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "aa478c2f2f96059df255baa270aaaa4ee6b308f5422ddc9c8815d0b002635ce4",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "index",
+          "hash"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "dda31fe76b342b9223cb4ac66cbf4ce72763f0f80fb4f3686717dbdec5b060bc",
+        "lean_sha256": "014f855fb28ba842372039fdf9aca175f0c6ac4a4fc8008368e7829bbbd6bc8b",
+        "status": "passed"
+      },
+      "source": "diverse/src/structures.rt",
+      "source_sha256": "e5ec3dec8e5abba2170658979d246d58024eb9e78eb0e0f3406f1a5a7a5a8de1",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_position"
+    },
+    {
+      "category": "structures",
+      "composition": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 12,
+        "rust_sha256": "2aabf16d0c48b742194dd46c2a0068b542dc0e64a7e3aa3c94e3779938c87e79",
+        "sha256": "d9a611bdc3462ffdd21e2572ad89f114009736a983dad7c416ec6f6f1b5744bb",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "probe",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "a43f3faef40776ec02362d806d82c910d1eafe2f94aefcabfdc2f7f1ea130be7",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "hash",
+          "pos"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "146b1fd85018054cf698f91d282995d1430df024725c3f8a8eb7bf9fef7ef59e",
+        "lean_sha256": "f032998944209b4f076fe988c9e50563c7ff7d2f05cf35b8f7fe1111bb68873a",
+        "status": "passed"
+      },
+      "source": "diverse/src/structures.rt",
+      "source_sha256": "e5ec3dec8e5abba2170658979d246d58024eb9e78eb0e0f3406f1a5a7a5a8de1",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "split": "development",
+      "symbol": "app_probe"
+    },
+    {
+      "category": "structures",
+      "composition": {
+        "reason": "source totality or return equivalence not foundational-axiom checked",
+        "status": "blocked"
+      },
+      "elf": {
+        "bytes": 56,
+        "rust_sha256": "ac95aed5002a7cff5add5e8495f88c5b0774327b9997c1c987d4e94ea165eae2",
+        "sha256": "d65e0a9928ab331dd2a5243f7b922f5d1f3950276bc550ba9ffd56568b482a59",
+        "status": "passed"
+      },
+      "expression_equivalence": {
+        "reason": "./Equiv.lean:12:28: error: The prover found a potentially spurious counterexample:",
+        "status": "lean-failed"
+      },
+      "id": "toggle",
+      "machine_certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expression_sha256": "4c081a7bb996eb1767d01ff4acc19af4cae792a0616dd600a1b5a57779d0b43a",
+        "status": "kernel"
+      },
+      "parse": {
+        "args": [
+          "data",
+          "a",
+          "b"
+        ],
+        "status": "passed"
+      },
+      "qemu": {
+        "cases": 96,
+        "status": "passed"
+      },
+      "scalar_export": {
+        "ast_sha256": "3841e0085decd7b271795dd3a3b5f9eba8905e9a3f54b6ace2591b3841839b1b",
+        "lean_sha256": "6296025008b532ae01094cfa726011713eea7b6b0cb8089e46826971a4a19a98",
+        "status": "passed"
+      },
+      "source": "diverse/src/structures.rt",
+      "source_sha256": "e5ec3dec8e5abba2170658979d246d58024eb9e78eb0e0f3406f1a5a7a5a8de1",
+      "source_totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext",
+          "src_total._native.bv_decide.ax_1_12"
+        ],
+        "status": "native-lrat-only"
+      },
+      "split": "development",
+      "symbol": "app_toggle"
+    }
+  ],
+  "summary": {
+    "all": {
+      "composition": {
+        "blocked": 35,
+        "kernel": 24,
+        "not-run": 21
+      },
+      "count": 80,
+      "elf": {
+        "passed": 80
+      },
+      "expression_equivalence": {
+        "kernel": 37,
+        "lean-failed": 5,
+        "native-lrat-only": 16,
+        "not-run": 21,
+        "timeout": 1
+      },
+      "machine_certificate": {
+        "kernel": 59,
+        "rejected": 21
+      },
+      "parse": {
+        "passed": 80
+      },
+      "qemu": {
+        "passed": 80
+      },
+      "qemu_vectors": 7680,
+      "scalar_export": {
+        "passed": 80
+      },
+      "source_totality": {
+        "kernel": 47,
+        "lean-failed": 2,
+        "native-lrat-only": 31
+      }
+    },
+    "categories": {
+      "buffers": {
+        "composition": {
+          "blocked": 10,
+          "kernel": 3
+        },
+        "count": 13,
+        "elf": {
+          "passed": 13
+        },
+        "expression_equivalence": {
+          "kernel": 9,
+          "native-lrat-only": 4
+        },
+        "machine_certificate": {
+          "kernel": 13
+        },
+        "parse": {
+          "passed": 13
+        },
+        "qemu": {
+          "passed": 13
+        },
+        "qemu_vectors": 1248,
+        "scalar_export": {
+          "passed": 13
+        },
+        "source_totality": {
+          "kernel": 4,
+          "native-lrat-only": 9
+        }
+      },
+      "control": {
+        "composition": {
+          "blocked": 5,
+          "kernel": 3,
+          "not-run": 5
+        },
+        "count": 13,
+        "elf": {
+          "passed": 13
+        },
+        "expression_equivalence": {
+          "kernel": 5,
+          "native-lrat-only": 3,
+          "not-run": 5
+        },
+        "machine_certificate": {
+          "kernel": 8,
+          "rejected": 5
+        },
+        "parse": {
+          "passed": 13
+        },
+        "qemu": {
+          "passed": 13
+        },
+        "qemu_vectors": 1248,
+        "scalar_export": {
+          "passed": 13
+        },
+        "source_totality": {
+          "kernel": 6,
+          "native-lrat-only": 7
+        }
+      },
+      "network": {
+        "composition": {
+          "blocked": 7,
+          "kernel": 5,
+          "not-run": 1
+        },
+        "count": 13,
+        "elf": {
+          "passed": 13
+        },
+        "expression_equivalence": {
+          "kernel": 8,
+          "lean-failed": 2,
+          "native-lrat-only": 1,
+          "not-run": 1,
+          "timeout": 1
+        },
+        "machine_certificate": {
+          "kernel": 12,
+          "rejected": 1
+        },
+        "parse": {
+          "passed": 13
+        },
+        "qemu": {
+          "passed": 13
+        },
+        "qemu_vectors": 1248,
+        "scalar_export": {
+          "passed": 13
+        },
+        "source_totality": {
+          "kernel": 6,
+          "native-lrat-only": 7
+        }
+      },
+      "scheduling": {
+        "composition": {
+          "blocked": 2,
+          "kernel": 8,
+          "not-run": 4
+        },
+        "count": 14,
+        "elf": {
+          "passed": 14
+        },
+        "expression_equivalence": {
+          "kernel": 9,
+          "native-lrat-only": 1,
+          "not-run": 4
+        },
+        "machine_certificate": {
+          "kernel": 10,
+          "rejected": 4
+        },
+        "parse": {
+          "passed": 14
+        },
+        "qemu": {
+          "passed": 14
+        },
+        "qemu_vectors": 1344,
+        "scalar_export": {
+          "passed": 14
+        },
+        "source_totality": {
+          "kernel": 11,
+          "native-lrat-only": 3
+        }
+      },
+      "signal": {
+        "composition": {
+          "blocked": 3,
+          "not-run": 11
+        },
+        "count": 14,
+        "elf": {
+          "passed": 14
+        },
+        "expression_equivalence": {
+          "native-lrat-only": 3,
+          "not-run": 11
+        },
+        "machine_certificate": {
+          "kernel": 3,
+          "rejected": 11
+        },
+        "parse": {
+          "passed": 14
+        },
+        "qemu": {
+          "passed": 14
+        },
+        "qemu_vectors": 1344,
+        "scalar_export": {
+          "passed": 14
+        },
+        "source_totality": {
+          "kernel": 13,
+          "native-lrat-only": 1
+        }
+      },
+      "structures": {
+        "composition": {
+          "blocked": 8,
+          "kernel": 5
+        },
+        "count": 13,
+        "elf": {
+          "passed": 13
+        },
+        "expression_equivalence": {
+          "kernel": 6,
+          "lean-failed": 3,
+          "native-lrat-only": 4
+        },
+        "machine_certificate": {
+          "kernel": 13
+        },
+        "parse": {
+          "passed": 13
+        },
+        "qemu": {
+          "passed": 13
+        },
+        "qemu_vectors": 1248,
+        "scalar_export": {
+          "passed": 13
+        },
+        "source_totality": {
+          "kernel": 7,
+          "lean-failed": 2,
+          "native-lrat-only": 4
+        }
+      }
+    }
+  }
+}

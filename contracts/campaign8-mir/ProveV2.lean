@@ -15,8 +15,12 @@ elab "kernel_rfl" : tactic => do
 theorem amount32 (b : BitVec 32) (w : Nat) : (num false b % (w : Int)).toNat = b.toNat % w := by
   rw [num_false]; exact_mod_cast Int.toNat_natCast _
 
+theorem amount32' (b : BitVec 32) : (num false b % (32 : Int)).toNat = b.toNat % 32 := amount32 b 32
+
 theorem amountLt (b : BitVec 32) : (decide (0 ≤ num false b ∧ num false b < ((32 : Nat) : Int))) = decide (b < 32#32) := by
   rw [num_false]; congr 1; apply propext; rw [BitVec.lt_def]; simp only [BitVec.toNat_ofNat]; omega
+
+theorem amountLt' (b : BitVec 32) : (decide (0 ≤ num false b ∧ num false b < (32 : Int))) = decide (b < 32#32) := amountLt b
 
 theorem ifw (c : Bool) (a b : W) : (if c = true then a else b) = bif c then a else b := by cases c <;> rfl
 
@@ -39,7 +43,7 @@ theorem shr32 (a b : W) : a >>> (b.toNat % 32) = a >>> (b &&& 31#32) := by
 /-- Unfold both total expressions to plain bit-vector operations on registers. -/
 macro "mir_unfold" "[" ids:ident,* "]" : tactic => `(tactic|
   (simp only [$[$ids:ident],*, TE.eval, TBin.run, TCmp.run, TShift.run, regInputs, BitVec.setWidth_eq,
-    amount32, amountLt, cInput, cLit, cOp, cIte, cSltu, cGeu, cLtu,
+    amount32, amount32', amountLt, amountLt', cInput, cLit, cOp, cIte, cSltu, cGeu, cLtu,
     Campaign6.bin, Campaign6.cmp, Nat.add_zero, Nat.reduceAdd,
     num_true, BitVec.reduceToInt, Int.reduceMod, Int.reduceToNat, Int.cast_ofNat_Int,
     BitVec.reduceToNat, Nat.reduceMod, shl32, shr32]))

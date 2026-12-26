@@ -46,7 +46,8 @@ class Function:
     def __init__(self, fn, number):
         self.fn, self.number = fn, number
         need(fn["has_body"] and fn["entry"]["kind"] == "Start", "resumable entry")
-        need(fn["generics"] == {"parameter_count": 0, "terms": []}, "generic function")
+        # A closed function may list type terms; using one below is rejected by `ty`.
+        need(fn["generics"]["parameter_count"] == 0, "generic function")
         self.types = fn["parameters"] + fn["variables"]
 
     def local(self, i):

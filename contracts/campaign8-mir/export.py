@@ -61,7 +61,40 @@ def compile_all(root):
                 row["artifact_sha256"] = sha(blobs[name])
             record["modules"][name] = row
             print(name, row, p.stdout[-400:] if p.returncode else "", flush=True)
-    return record, blobs
+    return record, blobs, library_text(library_scalars(root, binary))
+
+
+def scalar(ty):
+    return ty["kind"] in ("Int", "Bool")
+
+
+def library_scalars(root, binary):
+    """Every non-generic scalar function body of upstream's own core crate.
+
+    The corpus calls methods such as u32::min by item id only; their bodies are
+    in core's bodies file, produced here by the same pinned compiler."""
+    from build_interfaces import LIBS
+    from rattlec.mir_codec import decode
+    with tempfile.TemporaryDirectory() as temp:
+        out = Path(temp) / "core.rtb"
+        subprocess.run([binary, "bodies", "--library-crates", ",".join(LIBS), "--crate-name", "core",
+                        "--output", out, root / "library/core/src/lib.rt"],
+                       cwd=root, check=True, timeout=600)
+        data = out.read_bytes()
+    print("core.rtb", len(data), sha(data), flush=True)
+    functions = [f for f in decode(data)["functions"] if f["has_body"]
+                 and f["generics"]["parameter_count"] == 0 and scalar(f["result"])
+                 and f["parameters"] and all(map(scalar, f["parameters"]))
+                 and f["name"].startswith("core::num")]
+    print("scalar core::num bodies", len(functions), flush=True)
+    return {"crate": "core", "bodies_sha256": sha(data), "bodies_bytes": len(data),
+            "functions": sorted(functions, key=lambda f: f["name"] + f["id"])}
+
+
+def library_text(library):
+    rows = ",\n".join(json.dumps(f, sort_keys=True, separators=(",", ":")) for f in library["functions"])
+    head = {k: v for k, v in library.items() if k != "functions"}
+    return json.dumps(head, sort_keys=True)[:-1] + ', "functions": [\n' + rows + "\n]}\n"
 
 
 def text(blob):
@@ -75,14 +108,16 @@ def main():
     p.add_argument("dir", type=Path)
     p.add_argument("--rattle-root", type=Path, required=True)
     a = p.parse_args()
-    record, blobs = compile_all(a.rattle_root.resolve())
+    record, blobs, library = compile_all(a.rattle_root.resolve())
     if a.mode == "write":
         a.dir.mkdir(parents=True, exist_ok=True)
         (a.dir / "modules.json").write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")
+        (a.dir / "core-scalars.json").write_text(library)
         for name, blob in blobs.items():
             (a.dir / (name + ".rtb.hex")).write_text(text(blob))
         return
     assert json.loads((a.dir / "modules.json").read_text()) == record, "module record differs"
+    assert (a.dir / "core-scalars.json").read_text() == library, "library bodies differ"
     assert {f.name for f in a.dir.glob("*.rtb.hex")} == {n + ".rtb.hex" for n in blobs}
     for name, blob in blobs.items():
         assert bytes.fromhex((a.dir / (name + ".rtb.hex")).read_text()) == blob, "bytes differ: " + name

@@ -31,6 +31,9 @@ MODEL_PATHS = [
     "contracts/campaign6/Source.lean",
     "contracts/campaign6/StaticLoop.lean",
     "contracts/campaign6-evaluation/ScalarSource.lean",
+    "contracts/campaign8-coverage/BvKernelCore.lean",
+    "contracts/campaign8-coverage/BvKernel.lean",
+    "contracts/campaign8-coverage/EvalRules.lean",
 ]
 SOURCE_MAP = {
     "+": "add", "-": "sub", "*": "mul",
@@ -50,16 +53,18 @@ OPTIONS = """set_option maxRecDepth 32000
 set_option maxHeartbeats 1500000
 set_option linter.unusedSimpArgs false
 """
-# First use independently kernel-checked algebra. LRAT verification in this
-# Lean version may introduce a native axiom; audit it rather than relabel it.
-TACTIC = """  simp [src, value, defined, sourceBin, opDefined, truth, boolean,
+# `bv_kernel` replaces `bv_decide`: its SAT refutation is checked by the kernel
+# itself, so no native axiom appears. The algebraic route is the fallback.
+SIMP = """simp [src, value, defined, sourceBin, opDefined, truth, boolean,
     cert, Campaign6.eval, Campaign6.bin, Campaign6.cmp,
     BitVec.add_comm, BitVec.mul_comm, BitVec.xor_comm, BitVec.and_comm,
-    BitVec.or_comm, BitVec.xor_assoc, BitVec.sub_eq_add_neg] <;>
-    first | omega | grind | bv_decide
+    BitVec.or_comm, BitVec.xor_assoc, BitVec.sub_eq_add_neg] <;> first | omega | grind"""
+TACTIC = f"""  first
+  | (open_eval [src, cert]; bv_kernel)
+  | (open_eval [src, cert]; bv_kernel_ac)
+  | ({SIMP})
 """
-SOURCE_TACTIC = TACTIC.replace("    cert, Campaign6.eval, Campaign6.bin, Campaign6.cmp,\n", "")
-
+SOURCE_TACTIC = TACTIC.replace("    cert, Campaign6.eval, Campaign6.bin, Campaign6.cmp,\n", "").replace("[src, cert]", "[src]")
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
@@ -124,7 +129,7 @@ def command(args, cwd, env=None, timeout=60):
         return 124, (a+b).decode(errors="replace") + "\nprocess timeout\n"
 
 
-def lean_run(work, model, filename, module=False, timeout=45):
+def lean_run(work, model, filename, module=False, timeout=180):
     env = {**os.environ, "LEAN_PATH": os.pathsep.join((str(model), str(work)))}
     args = [LEAN]
     if module:
@@ -210,7 +215,7 @@ def evaluate(job):
         result["source_totality"] = proof_result(rc, log, ["src_total"])
     else:
         (target/"Safety.lean").write_text(
-            "import Scalar\nopen Campaign6 Campaign6.Evaluation\n" + OPTIONS +
+            "import Scalar\nimport EvalRules\nopen Campaign6 Campaign6.Evaluation\n" + OPTIONS +
             "theorem src_total (r : RegFile) : defined r src = true := by\n" + SOURCE_TACTIC +
             "#print axioms src_total\n")
         rc, log = lean_run(target, model, "Safety.lean", module=True)
@@ -258,7 +263,7 @@ def evaluate(job):
         return result
     result["machine_certificate"]["expression_sha256"] = sha(cert.encode())
     (target/"Equiv.lean").write_text(
-        "import Scalar\nimport Machine\nopen Campaign6 Campaign6.Evaluation\n" + OPTIONS +
+        "import Scalar\nimport Machine\nimport EvalRules\nopen Campaign6 Campaign6.Evaluation\n" + OPTIONS +
         "theorem source_equivalence (r : RegFile) : Campaign6.eval r cert = value r src := by\n" +
         TACTIC + "#print axioms source_equivalence\n")
     rc, log = lean_run(target, model, "Equiv.lean", module=True)
@@ -323,7 +328,7 @@ def main():
     audit = ""
     for module in MODEL_MODULES:
         rc, log = lean_run(model,model,module+".lean",module=True,timeout=120)
-        if rc or "sorryAx" in log or "._native." in log:
+        if rc or "sorryAx" in log or "._native." in log or "Lean.ofReduceBool" in log:
             raise RuntimeError("Model proof failed:\n"+log)
         audit += log
     (model/"lean.audit").write_text(audit)

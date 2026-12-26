@@ -438,6 +438,34 @@ theorem shl_toNat {w v} (x : BitVec w) (y : BitVec v) : x <<< y.toNat = x <<< y 
 theorem shr_toNat {w v} (x : BitVec w) (y : BitVec v) : x >>> y.toNat = x >>> y := rfl
 theorem sshr_toNat {w v} (x : BitVec w) (y : BitVec v) : x.sshiftRight y.toNat = x.sshiftRight' y := rfl
 
+theorem umod_and {w} (x y : BitVec w) (h : (!(y == 0#w) && (y &&& (y - 1#w)) == 0#w) = true) :
+    x % y = x &&& (y - 1#w) := by
+  simp only [Bool.and_eq_true, Bool.not_eq_true', beq_eq_false_iff_ne, beq_iff_eq] at h
+  obtain ⟨h0, h1⟩ := h
+  have hp : y.toNat ≠ 0 := fun e => h0 (BitVec.eq_of_toNat_eq (by simpa using e))
+  have hw : 0 < w := by
+    rcases Nat.eq_zero_or_pos w with rfl | h
+    · exact absurd (Subsingleton.elim y 0#0) h0
+    · exact h
+  have hs : (y - 1#w).toNat = y.toNat - 1 := by
+    have h1w : (1#w).toNat = 1 := by simpa using hw
+    rw [BitVec.toNat_sub_of_le (by rw [BitVec.le_def, h1w]; omega), h1w]
+  have hz : y.toNat &&& (y.toNat - 1) = 0 := by
+    have := congrArg BitVec.toNat h1
+    rwa [BitVec.toNat_and, hs, BitVec.toNat_zero] at this
+  obtain ⟨k, hk⟩ : ∃ k, y.toNat = 2 ^ k := (Nat.and_sub_one_eq_zero_iff_isPowerOfTwo hp).mp hz
+  apply BitVec.eq_of_toNat_eq
+  rw [BitVec.toNat_umod, BitVec.toNat_and, hs, hk, Nat.and_two_pow_sub_one_eq_mod]
+
+simproc umodPow2 ((_ : BitVec _) % (_ : BitVec _)) := fun e => do
+  let_expr HMod.hMod _ _ _ _ x y := e | return .continue
+  let some ⟨w, n⟩ ← getBitVecValue? y | return .continue
+  unless n.toNat != 0 && n.toNat &&& (n.toNat - 1) == 0 do return .continue
+  let h := mkApp2 (mkConst ``Eq.refl [1]) (mkConst ``Bool) (mkConst ``Bool.true)
+  let r := toExpr (n - 1#w)
+  let rhs ← mkAppM ``HAnd.hAnd #[x, r]
+  return .visit { expr := rhs, proof? := some (mkApp4 (mkConst ``umod_and) (toExpr w) x (toExpr n) h) }
+
 private def runCore (ac : Bool) : TacticM Unit := do
   let g ← getMainGoal
   g.withContext <| bvKernel g { acNf := ac }
@@ -447,7 +475,7 @@ elab "bv_kernel_core" : tactic => runCore false
 elab "bv_kernel_core_ac" : tactic => runCore true
 
 macro "bv_kernel_shifts" : tactic => `(tactic| try simp only [BVK.ite_bool, BVK.ite_bool',
-  BVK.ite_eq_bv, BVK.ite_ne_bv, BVK.ite_lt_bv, BVK.ite_le_bv,
+  BVK.umodPow2, BVK.ite_eq_bv, BVK.ite_ne_bv, BVK.ite_lt_bv, BVK.ite_le_bv,
   BVK.shl_toNat_mod, BVK.shr_toNat_mod,
   BVK.sshr_toNat_mod, BVK.shl_toNat, BVK.shr_toNat, BVK.sshr_toNat] at *)
 

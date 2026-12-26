@@ -53,8 +53,9 @@ in `evidence/development.json`.
 
 What closed the 56 earlier misses: 21 needed the added instructions, the others
 needed a kernel-only prover or shifts and conditions put in a form it can read.
-The tactics were developed on these 80 programs, so 80 of 80 says nothing about
-new ones. The held-out 20 have not been run with this code.
+The tactics were developed on these 80 programs. The held-out 20 were run once
+with the frozen code: 20 of 20 in both counts, see
+[the results page](../../docs/CAMPAIGN8.md) for what that does and does not show.
 
 Known limits: a quotient by a *variable* is opaque apart from
 `x % y = x - x / y * y`, so a range claim about it can fail. A goal that really

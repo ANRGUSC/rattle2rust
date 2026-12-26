@@ -234,11 +234,14 @@ elab "mir_facts" : tactic => withMainContext do
 
 /-- Split on the conditions of the goal, outermost first. -/
 syntax "mir_split" : tactic
+syntax "mir_split_all" : tactic
 open Lean Elab Tactic Meta in
 elab_rules : tactic
   | `(tactic| mir_split) => do
     let t ← instantiateMVars (← (← getMainGoal).getType)
     unless (subterms t).any (·.isAppOf ``mulhu) do throwError "no high product to split for"
+    evalTactic (← `(tactic| mir_split_all))
+  | `(tactic| mir_split_all) => do
     for _ in [0:12] do
       let gs ← getGoals
       let mut out := []
@@ -253,7 +256,7 @@ elab_rules : tactic
           changed := true
           g.withContext do
             let c ← PrettyPrinter.delab c
-            evalTactic (← `(tactic| (rcases Bool.eq_false_or_eq_true ($c) with h | h <;> simp only [h, Bool.cond_true, Bool.cond_false])))
+            evalTactic (← `(tactic| (rcases Bool.eq_false_or_eq_true ($c) with h | h <;> simp only [h, Bool.cond_true, Bool.cond_false, Bool.not_true, Bool.not_false])))
         out := out ++ (← getGoals)
       setGoals out
       unless changed do break
@@ -409,6 +412,16 @@ elab "mir_sweep" : tactic => do
   let g ← getMainGoal
   if ← (do try withReducible g.refl; return true catch _ => return false) then
     replaceMainGoal []
+
+/-- Replace only the products of two unknowns by unknowns. -/
+elab "mir_cut_products" : tactic => do
+  let mut g ← getMainGoal
+  for e in (← g.withContext do candidates (← instantiateMVars (← g.getType))).reverse do
+    if e.isAppOfArity ``HMul.hMul 6 && !e.appArg!.isAppOf ``BitVec.ofNat && !e.appFn!.appArg!.isAppOf ``BitVec.ofNat then
+      if (subterms (← instantiateMVars (← g.getType))).contains e then
+        let (_, g') ← g.generalize #[{ expr := e }]
+        g := g'
+  replaceMainGoal [g]
 
 elab "mir_cut" : tactic => do
   replaceMainGoal [← cut (← getMainGoal)]

@@ -30,6 +30,7 @@ from r2r.front import parse
 ROSTER = ROOT / "contracts/campaign6-evaluation/roster.json"
 MODEL = ["contracts/campaign5/Composition.lean", "contracts/campaign6/Symbolic.lean",
          "contracts/campaign6/Source.lean", "contracts/campaign6/StaticLoop.lean",
+         "contracts/campaign8-coverage/BvKernelCore.lean", "contracts/campaign8-coverage/BvKernel.lean",
          "contracts/campaign8-mir/MirV2.lean", "contracts/campaign8-mir/NormalizeV2.lean",
          "contracts/campaign8-mir/TranslateV2.lean", "contracts/campaign8-mir/ProveV2.lean"]
 STAGES = ("adapter", "normalization", "elf", "certificate", "totality", "equivalence", "translation")

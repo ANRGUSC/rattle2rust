@@ -1,0 +1,1469 @@
+{
+  "fuel": 512,
+  "implementation": "db6db8ceeff051e75342d78bb89b4ddbed25c221",
+  "implementation_sha256": {
+    "contracts/campaign5/Composition.lean": "4895cc0bc1722386baec90f92609eeb3a51c85e34a832d635d61e8a28db1bb17",
+    "contracts/campaign6-evaluation/roster.json": "7da65ddb58b4bfe71e5ea5176ce1bbe410cc25e51123c131395d67b3938cf960",
+    "contracts/campaign6/Source.lean": "04dc2a52cee290e6f8f91d40450e4e26af965045d7883ea7868dd65e915b3f05",
+    "contracts/campaign6/StaticLoop.lean": "34ca5f6b8547e69a232139323f9f170afd302a2a0397117be857367f9ab37046",
+    "contracts/campaign6/Symbolic.lean": "306165e41a06ffc0d6ecdca7baa24b4e87af95b8666ef95f8564e0d8023e8f56",
+    "contracts/campaign8-coverage/BvKernel.lean": "600daf6609c41c46c3090a0e0cdc6767f23c95e79468270569c085eaaebd40d6",
+    "contracts/campaign8-coverage/BvKernelCore.lean": "013ba1c3cf8704116a96c20b3cce99172989261fc66b04544be9191fc8e417f7",
+    "contracts/campaign8-coverage/DivMagic.lean": "d2978e74671561b6b333232173ee97b67631fa81280e61349fdd3f2628447f3b",
+    "contracts/campaign8-coverage/Linear.lean": "53f8caaedb0a3a455ef3193962c6b62e88fd2e991c7c744871978e8c02b2ff89",
+    "contracts/campaign8-mir/MirV2.lean": "10099a576399b52f889c5b79349ab697b5d9c3508296369f03fded44b78f99e0",
+    "contracts/campaign8-mir/NormalizeV2.lean": "2c275ea1f5784d4fa0b3270407d5bd9b0878af09a7149271265affbeb216bcc6",
+    "contracts/campaign8-mir/ProveV2.lean": "b046c96051629903769898df952133a0d717ea0a5fef6e3e542e9cca4145f9d2",
+    "contracts/campaign8-mir/TranslateV2.lean": "8af6d455f73d689195d539beee1e7150755996a3414a5c48ccda1ce6164d5631",
+    "contracts/campaign8-mir/adapter.py": "49bc0c2a8c51dc3ac9be713c0415882e048401d87160c256ff9c225acb7ceb99",
+    "contracts/campaign8-mir/coverage.py": "aaa4ee5cc601202252fe6d1ddadb0c4350ed6af9f826c6c642e668a2b79fff8b",
+    "contracts/campaign8-mir/snapshots/buffers-remaining.rtb.hex": "bef9ebc93e50e58330479d61e404a8f9acb36ae96c00025de0c8522d09bf08ff",
+    "contracts/campaign8-mir/snapshots/control.rtb.hex": "414f59965095a2d8ec052d009c6cd68c0ad4e622bd46f82ffd70d6842aa6aa0d",
+    "contracts/campaign8-mir/snapshots/core-scalars.json": "c88089cb3e6bd07b3dc54e1a1ea6d84e1c6ce33f62660d7872c145f091bc0bf7",
+    "contracts/campaign8-mir/snapshots/modules.json": "9e2755e5a15fb2442bd3959add8c2ca3134ff4e67d1f7c20004250c1db44d06a",
+    "contracts/campaign8-mir/snapshots/network.rtb.hex": "9e8a36cb5a1e4b55dbdc65f4aad510e3a2591989b2f61a4f8d4249b6d6efdab6",
+    "contracts/campaign8-mir/snapshots/scheduling.rtb.hex": "4ea4279f03824f752dc5da9d64cbdc6b788707d9e905cd7aebee4fc02a5a25a5",
+    "contracts/campaign8-mir/snapshots/signal.rtb.hex": "996d87522de404fb2734b88c7485b8e6e9bf09f17ea4c90507a96d81a4c689a2",
+    "contracts/campaign8-mir/snapshots/structures.rtb.hex": "3cdcce5dc0f18c288cfbb41c3ecf37dad589f1cb2dfb42ea20acf1c49b30589b",
+    "r2r/build.py": "f4f69177eee22601eacaada562a4e34d890c8b27d7fca72ba68dec8f012f5cf1",
+    "r2r/front.py": "50352d7fac1c6a2319e5263a08c7abd5560db5c080aaee40e9d257d9174ac371",
+    "r2r/rust.py": "fd3183d550fdff3b87aedce41e2dac3c6afdba2727d3da100af78d537ffa6534",
+    "r2r/semantics.py": "ff26b295ac95d590ea31d9ac28f4f3719f50f4792baee16205fd806681ff04c1",
+    "rust-toolchain": "5158a1daeb4fc119c5a1c351d9345ab411ac545a6768cb58e84d50dfcd7991d7"
+  },
+  "rows": [
+    {
+      "adapter": {
+        "artifact_sha256": "6319308939a06a1a1912a0933a6c92eecb440267cb2a7d5aaee58f49c21161b9",
+        "bodies_sha256": "8ca8b0def2fe27f73bc4a1a57afe4b4d522e9ac0866bf4b8bd34535c7e82114e",
+        "functions": [
+          {
+            "id": "6b8ef0826a99714f",
+            "name": "rattle_preview::app_depth"
+          },
+          {
+            "id": "f6e14b6c3aaf2b05",
+            "name": "core::cmp::impl-u32::min"
+          }
+        ],
+        "module": "buffers-remaining",
+        "parameters": 3,
+        "status": "accepted"
+      },
+      "category": "buffers",
+      "certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 4524,
+        "sha256": "d710cdf45da693d24372e2e0769cae0818a5b6354ae822ef74c71d5b1c77b530",
+        "status": "built"
+      },
+      "equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "depth",
+      "normalization": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "source": "diverse/src/buffers.rt",
+      "split": "held-out",
+      "symbol": "app_depth",
+      "totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "translation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      }
+    },
+    {
+      "adapter": {
+        "artifact_sha256": "6319308939a06a1a1912a0933a6c92eecb440267cb2a7d5aaee58f49c21161b9",
+        "bodies_sha256": "c406daa0d9a3181d2721155db971c25c21a4502f86dfeb0850fb3442736754a2",
+        "functions": [
+          {
+            "id": "d5d50bc0ef85e5ce",
+            "name": "rattle_preview::app_dequeue"
+          },
+          {
+            "id": "f6e14b6c3aaf2b05",
+            "name": "core::cmp::impl-u32::min"
+          }
+        ],
+        "module": "buffers-remaining",
+        "parameters": 3,
+        "status": "accepted"
+      },
+      "category": "buffers",
+      "certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 4496,
+        "sha256": "496d2c2dd7559ea3c7270320fa18437fd3599bae46de928e0b9ea1e5a4508dc4",
+        "status": "built"
+      },
+      "equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "dequeue",
+      "normalization": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "source": "diverse/src/buffers.rt",
+      "split": "held-out",
+      "symbol": "app_dequeue",
+      "totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "translation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      }
+    },
+    {
+      "adapter": {
+        "artifact_sha256": "6319308939a06a1a1912a0933a6c92eecb440267cb2a7d5aaee58f49c21161b9",
+        "bodies_sha256": "707cde7fa08eaad52a514a33772cb22de5c2a57f98f7cfc1ca28701a6a5a5baf",
+        "functions": [
+          {
+            "id": "2866792075721c8a",
+            "name": "rattle_preview::app_packet"
+          },
+          {
+            "id": "f6e14b6c3aaf2b05",
+            "name": "core::cmp::impl-u32::min"
+          }
+        ],
+        "module": "buffers-remaining",
+        "parameters": 3,
+        "status": "accepted"
+      },
+      "category": "buffers",
+      "certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 4500,
+        "sha256": "95c1ea21019f2cfabdd31244c54f707e7964c9f622a3ed7dbd6a53995bc87e50",
+        "status": "built"
+      },
+      "equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "packet",
+      "normalization": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "source": "diverse/src/buffers.rt",
+      "split": "held-out",
+      "symbol": "app_packet",
+      "totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "translation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      }
+    },
+    {
+      "adapter": {
+        "artifact_sha256": "3d796a805076ca64f660ac0fe3c9d56965cc180e8fafee533917006b30122922",
+        "bodies_sha256": "0ad1bc13900a48810c557830ffc1988feed0517fefa1d456a38685114260fe1e",
+        "functions": [
+          {
+            "id": "a5a6ecb2d120c26e",
+            "name": "rattle_preview::app_bright"
+          }
+        ],
+        "module": "control",
+        "parameters": 1,
+        "status": "accepted"
+      },
+      "category": "control",
+      "certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 4496,
+        "sha256": "30d9279fb9e13ee764414b0bbe2e1545f6eb12cb13bccb9f86090a20fb6ce25e",
+        "status": "built"
+      },
+      "equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "bright",
+      "normalization": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "source": "diverse/src/control.rt",
+      "split": "held-out",
+      "symbol": "app_bright",
+      "totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "translation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      }
+    },
+    {
+      "adapter": {
+        "artifact_sha256": "3d796a805076ca64f660ac0fe3c9d56965cc180e8fafee533917006b30122922",
+        "bodies_sha256": "edf9bcdbde9e32df49359b238377578756227565e92f61bd7317693cb261312c",
+        "functions": [
+          {
+            "id": "a4feb8f7b1662de0",
+            "name": "rattle_preview::app_ease"
+          },
+          {
+            "id": "f6e14b6c3aaf2b05",
+            "name": "core::cmp::impl-u32::min"
+          }
+        ],
+        "module": "control",
+        "parameters": 1,
+        "status": "accepted"
+      },
+      "category": "control",
+      "certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 4528,
+        "sha256": "83be4f5f2b9896bc5653d2e4cf5415a262e342170c3c4afc3f71b78ab08187b6",
+        "status": "built"
+      },
+      "equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "ease",
+      "normalization": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "source": "diverse/src/control.rt",
+      "split": "held-out",
+      "symbol": "app_ease",
+      "totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "translation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      }
+    },
+    {
+      "adapter": {
+        "artifact_sha256": "3d796a805076ca64f660ac0fe3c9d56965cc180e8fafee533917006b30122922",
+        "bodies_sha256": "71592695c4bc448eb46b5399281b18fba19b35ca640bc97c202593cc422b7135",
+        "functions": [
+          {
+            "id": "239736db9c47f5e0",
+            "name": "rattle_preview::app_servo_ticks"
+          },
+          {
+            "id": "f6e14b6c3aaf2b05",
+            "name": "core::cmp::impl-u32::min"
+          },
+          {
+            "id": "3bd4936c61a3b5d7",
+            "name": "core::cmp::impl-u32::max"
+          }
+        ],
+        "module": "control",
+        "parameters": 1,
+        "status": "accepted"
+      },
+      "category": "control",
+      "certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 4508,
+        "sha256": "ff90afe94f091112f9d0e2b2987b17f6c10526dc201f11d963d2a3dc9cfd2d6a",
+        "status": "built"
+      },
+      "equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "servo_ticks",
+      "normalization": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "source": "diverse/src/control.rt",
+      "split": "held-out",
+      "symbol": "app_servo_ticks",
+      "totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "translation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      }
+    },
+    {
+      "adapter": {
+        "artifact_sha256": "c4b65856ddb1fc204323460f4f47baaf6ed8d93009a2baca2740e47fc7c66644",
+        "bodies_sha256": "60e4babc3d9eeca1b8ed7c73b7d817c54f24e4e1001ec3e5f1ceddd2e303ce04",
+        "functions": [
+          {
+            "id": "a3ccc0c85f484706",
+            "name": "rattle_preview::app_fragment"
+          }
+        ],
+        "module": "network",
+        "parameters": 1,
+        "status": "accepted"
+      },
+      "category": "network",
+      "certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 4476,
+        "sha256": "4f1e3a09569c1f03fd018f820b079f3d8d4bba393ab13f7ce78ebf095670ef2b",
+        "status": "built"
+      },
+      "equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "fragment",
+      "normalization": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "source": "diverse/src/network.rt",
+      "split": "held-out",
+      "symbol": "app_fragment",
+      "totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "translation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      }
+    },
+    {
+      "adapter": {
+        "artifact_sha256": "c4b65856ddb1fc204323460f4f47baaf6ed8d93009a2baca2740e47fc7c66644",
+        "bodies_sha256": "fdad7eeaca5cf74625ddfa6337ee9baf5f8f529228ae9d80fdbd843d234fde86",
+        "functions": [
+          {
+            "id": "aa69e97d18a485cc",
+            "name": "rattle_preview::app_security"
+          },
+          {
+            "id": "28a96466288b6de9",
+            "name": "rattle_preview::app_key"
+          }
+        ],
+        "module": "network",
+        "parameters": 2,
+        "status": "accepted"
+      },
+      "category": "network",
+      "certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 4512,
+        "sha256": "e9438cc966aa37e49b7bd28b27b22f8b47b6a761ecfe141bb9d128528c765c9a",
+        "status": "built"
+      },
+      "equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "security",
+      "normalization": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "source": "diverse/src/network.rt",
+      "split": "held-out",
+      "symbol": "app_security",
+      "totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "translation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      }
+    },
+    {
+      "adapter": {
+        "artifact_sha256": "c4b65856ddb1fc204323460f4f47baaf6ed8d93009a2baca2740e47fc7c66644",
+        "bodies_sha256": "1e9f7133fa8c04a57524ab1f507bf4b68ad9eec7c4fde9d1ceda138fd3b8e8a2",
+        "functions": [
+          {
+            "id": "fdcdd4a79ff34bf9",
+            "name": "rattle_preview::app_seq"
+          },
+          {
+            "id": "098a72620a0239a3",
+            "name": "core::num::unsigned::arithmetic::impl-u32::wrapping_sub"
+          }
+        ],
+        "module": "network",
+        "parameters": 2,
+        "status": "accepted"
+      },
+      "category": "network",
+      "certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 4492,
+        "sha256": "44bb99540b65c14b971e7232eedca1cba14d14a9df7aaf2892f938069caab12a",
+        "status": "built"
+      },
+      "equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "seq",
+      "normalization": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "source": "diverse/src/network.rt",
+      "split": "held-out",
+      "symbol": "app_seq",
+      "totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "translation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      }
+    },
+    {
+      "adapter": {
+        "artifact_sha256": "c4b65856ddb1fc204323460f4f47baaf6ed8d93009a2baca2740e47fc7c66644",
+        "bodies_sha256": "ace1a2e553206f890f9bec3d9c85ca0e364f926ae74a37495ae68d5063e05f70",
+        "functions": [
+          {
+            "id": "7d96958c045d3d46",
+            "name": "rattle_preview::app_window"
+          },
+          {
+            "id": "f6e14b6c3aaf2b05",
+            "name": "core::cmp::impl-u32::min"
+          }
+        ],
+        "module": "network",
+        "parameters": 2,
+        "status": "accepted"
+      },
+      "category": "network",
+      "certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 4500,
+        "sha256": "b0c58514480fc6cd960a090506a7ca6ba3f794cff182ec46c2c9c5a53b39796e",
+        "status": "built"
+      },
+      "equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "window",
+      "normalization": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "source": "diverse/src/network.rt",
+      "split": "held-out",
+      "symbol": "app_window",
+      "totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "translation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      }
+    },
+    {
+      "adapter": {
+        "artifact_sha256": "35e2828fdc19a2062ed8039358d2797a78fb53ba26c7e3084a68d0c71ba0ffad",
+        "bodies_sha256": "6ad7d6f45807df4e326a54bb9de611cfd3df7aa766363d8b7bda9d7c7d6a3441",
+        "functions": [
+          {
+            "id": "4c93755f0498eec5",
+            "name": "rattle_preview::app_delay"
+          },
+          {
+            "id": "87c11fd84f1a7908",
+            "name": "core::num::unsigned::arithmetic::impl-u32::wrapping_add"
+          }
+        ],
+        "module": "scheduling",
+        "parameters": 3,
+        "status": "accepted"
+      },
+      "category": "scheduling",
+      "certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 4504,
+        "sha256": "40a4fdc95bd30f53d722220a0c76583375fb48ae34bd3ed6088327634ca22ae2",
+        "status": "built"
+      },
+      "equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "delay",
+      "normalization": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "source": "diverse/src/scheduling.rt",
+      "split": "held-out",
+      "symbol": "app_delay",
+      "totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "translation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      }
+    },
+    {
+      "adapter": {
+        "artifact_sha256": "35e2828fdc19a2062ed8039358d2797a78fb53ba26c7e3084a68d0c71ba0ffad",
+        "bodies_sha256": "669de7c8efe56f533476c4fadede4685aacab58611c4ae176af56e777833f10c",
+        "functions": [
+          {
+            "id": "77d59bd760d813e2",
+            "name": "rattle_preview::app_extend"
+          }
+        ],
+        "module": "scheduling",
+        "parameters": 2,
+        "status": "accepted"
+      },
+      "category": "scheduling",
+      "certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 4496,
+        "sha256": "23d3a7aac63bfbd8bc21084f9711a941b2cd5066b4c175b958498bb54a4d8714",
+        "status": "built"
+      },
+      "equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "extend",
+      "normalization": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "source": "diverse/src/scheduling.rt",
+      "split": "held-out",
+      "symbol": "app_extend",
+      "totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "translation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      }
+    },
+    {
+      "adapter": {
+        "artifact_sha256": "35e2828fdc19a2062ed8039358d2797a78fb53ba26c7e3084a68d0c71ba0ffad",
+        "bodies_sha256": "dfdd4ee910e6b782087f8ed2f4f5d8fb94332ff76e2130eae0cdf48c7adc707d",
+        "functions": [
+          {
+            "id": "fda39319539601d5",
+            "name": "rattle_preview::app_timeout"
+          },
+          {
+            "id": "098a72620a0239a3",
+            "name": "core::num::unsigned::arithmetic::impl-u32::wrapping_sub"
+          }
+        ],
+        "module": "scheduling",
+        "parameters": 3,
+        "status": "accepted"
+      },
+      "category": "scheduling",
+      "certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 4508,
+        "sha256": "f35daa54f21f26caa50a07e9fd4abb9215ac9116a0470557e36da420614959bd",
+        "status": "built"
+      },
+      "equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "timeout",
+      "normalization": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "source": "diverse/src/scheduling.rt",
+      "split": "held-out",
+      "symbol": "app_timeout",
+      "totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "translation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      }
+    },
+    {
+      "adapter": {
+        "artifact_sha256": "8b16cc850a831b0ac59af845a029ecdc0adb85c19da7e08940bf91f909266ebf",
+        "bodies_sha256": "9d356fc848efdd6669dacd368cbd9163ad1b559b07212bb477aa382b1587a6a9",
+        "functions": [
+          {
+            "id": "d0428d12bce476ec",
+            "name": "rattle_preview::app_abs"
+          },
+          {
+            "id": "32e92e599464a6a2",
+            "name": "rattle_preview::_mag"
+          },
+          {
+            "id": "f6e14b6c3aaf2b05",
+            "name": "core::cmp::impl-u32::min"
+          }
+        ],
+        "module": "signal",
+        "parameters": 1,
+        "status": "accepted"
+      },
+      "category": "signal",
+      "certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 4500,
+        "sha256": "c82bfa70837760ad83dd5d650acd58fc4c71bf8f1d14fef4ae43305fea6f6093",
+        "status": "built"
+      },
+      "equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "abs",
+      "normalization": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "source": "diverse/src/signal.rt",
+      "split": "held-out",
+      "symbol": "app_abs",
+      "totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "translation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      }
+    },
+    {
+      "adapter": {
+        "artifact_sha256": "8b16cc850a831b0ac59af845a029ecdc0adb85c19da7e08940bf91f909266ebf",
+        "bodies_sha256": "28420f4fc8476235a7ebcf7be26f70698e1d64208a7ff6f22b8e8cf00064cbba",
+        "functions": [
+          {
+            "id": "2c7483b507266fb6",
+            "name": "rattle_preview::app_absmin"
+          },
+          {
+            "id": "ee57e6596dc2e62b",
+            "name": "rattle_preview::_min"
+          },
+          {
+            "id": "32e92e599464a6a2",
+            "name": "rattle_preview::_mag"
+          },
+          {
+            "id": "f6e14b6c3aaf2b05",
+            "name": "core::cmp::impl-u32::min"
+          }
+        ],
+        "module": "signal",
+        "parameters": 1,
+        "status": "accepted"
+      },
+      "category": "signal",
+      "certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 4628,
+        "sha256": "28781b36954319fd64a5ee7cc56f8504599fb90ea49bf9a8da4be5bd3fa5098d",
+        "status": "built"
+      },
+      "equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "absmin",
+      "normalization": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "source": "diverse/src/signal.rt",
+      "split": "held-out",
+      "symbol": "app_absmin",
+      "totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "translation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      }
+    },
+    {
+      "adapter": {
+        "artifact_sha256": "8b16cc850a831b0ac59af845a029ecdc0adb85c19da7e08940bf91f909266ebf",
+        "bodies_sha256": "606fb3ee57d749afc99758de6b9653d99bd16e05ee108d59a461ea8f9044cc47",
+        "functions": [
+          {
+            "id": "7b05f407bbaac83b",
+            "name": "rattle_preview::app_fir"
+          },
+          {
+            "id": "5539beeb0fae4d89",
+            "name": "rattle_preview::_floor"
+          },
+          {
+            "id": "3bf8e126a49c33f1",
+            "name": "rattle_preview::_clip"
+          },
+          {
+            "id": "5602e9fb157c8c0d",
+            "name": "rattle_preview::app_dot"
+          },
+          {
+            "id": "87c11fd84f1a7908",
+            "name": "core::num::unsigned::arithmetic::impl-u32::wrapping_add"
+          },
+          {
+            "id": "51042214686f8e88",
+            "name": "rattle_preview::_prod"
+          },
+          {
+            "id": "a4f786737b84e7ef",
+            "name": "core::num::unsigned::arithmetic::impl-u32::wrapping_mul"
+          },
+          {
+            "id": "5b8397a603687fd4",
+            "name": "rattle_preview::_s"
+          },
+          {
+            "id": "098a72620a0239a3",
+            "name": "core::num::unsigned::arithmetic::impl-u32::wrapping_sub"
+          }
+        ],
+        "module": "signal",
+        "parameters": 2,
+        "status": "accepted"
+      },
+      "category": "signal",
+      "certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 4548,
+        "sha256": "61e652b8ef9cf1d99b0a7ec7718b3d8de5bc80e82430526805c7caa77c0505ae",
+        "status": "built"
+      },
+      "equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "fir",
+      "normalization": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "source": "diverse/src/signal.rt",
+      "split": "held-out",
+      "symbol": "app_fir",
+      "totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "translation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      }
+    },
+    {
+      "adapter": {
+        "artifact_sha256": "8b16cc850a831b0ac59af845a029ecdc0adb85c19da7e08940bf91f909266ebf",
+        "bodies_sha256": "4a31ca6604785d365f9073305a9f2e286f25086e16e96fc3d3b2f552b9ff24e2",
+        "functions": [
+          {
+            "id": "c851964e7cf84d1b",
+            "name": "rattle_preview::app_minidx"
+          },
+          {
+            "id": "ee57e6596dc2e62b",
+            "name": "rattle_preview::_min"
+          }
+        ],
+        "module": "signal",
+        "parameters": 1,
+        "status": "accepted"
+      },
+      "category": "signal",
+      "certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 4528,
+        "sha256": "b4e3cbc742b07f7538473102e925a6b7deca604a2e97c00e4f7727ddf7bf13a6",
+        "status": "built"
+      },
+      "equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "minidx",
+      "normalization": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "source": "diverse/src/signal.rt",
+      "split": "held-out",
+      "symbol": "app_minidx",
+      "totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "translation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      }
+    },
+    {
+      "adapter": {
+        "artifact_sha256": "e5b6843c43cd56404c80d077bfefc21da5ed5500d4993cb99b717d96146b6f82",
+        "bodies_sha256": "40065aa72140a030e8bebd76dd043f03eb200f9134a36f44ff181b839d38e980",
+        "functions": [
+          {
+            "id": "e82aa6076ce2c1a6",
+            "name": "rattle_preview::app_push"
+          },
+          {
+            "id": "f6e14b6c3aaf2b05",
+            "name": "core::cmp::impl-u32::min"
+          },
+          {
+            "id": "3bd4936c61a3b5d7",
+            "name": "core::cmp::impl-u32::max"
+          }
+        ],
+        "module": "structures",
+        "parameters": 2,
+        "status": "accepted"
+      },
+      "category": "structures",
+      "certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 4516,
+        "sha256": "2fe09b858c8d39504eb56f11b1ec065f897be206d2d027d57db85b7d147c63d1",
+        "status": "built"
+      },
+      "equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "push",
+      "normalization": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "source": "diverse/src/structures.rt",
+      "split": "held-out",
+      "symbol": "app_push",
+      "totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "translation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      }
+    },
+    {
+      "adapter": {
+        "artifact_sha256": "e5b6843c43cd56404c80d077bfefc21da5ed5500d4993cb99b717d96146b6f82",
+        "bodies_sha256": "53cd3c0bc63cfe4c3aab1d9fd5ed504029a34926562290f783a78b99730499fe",
+        "functions": [
+          {
+            "id": "654a311eb51f1524",
+            "name": "rattle_preview::app_subset"
+          }
+        ],
+        "module": "structures",
+        "parameters": 2,
+        "status": "accepted"
+      },
+      "category": "structures",
+      "certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 4480,
+        "sha256": "308d349300164c3a49586ac243d99c3f9a29a6a31ccbb5b8d8d361e6cf5714fd",
+        "status": "built"
+      },
+      "equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "subset",
+      "normalization": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "source": "diverse/src/structures.rt",
+      "split": "held-out",
+      "symbol": "app_subset",
+      "totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "translation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      }
+    },
+    {
+      "adapter": {
+        "artifact_sha256": "e5b6843c43cd56404c80d077bfefc21da5ed5500d4993cb99b717d96146b6f82",
+        "bodies_sha256": "4c58534917f1ec69deca029937907a77b4f75fd0b6e4cb9f6dce6ec52de47001",
+        "functions": [
+          {
+            "id": "bfe6034ba52537a3",
+            "name": "rattle_preview::app_swap"
+          }
+        ],
+        "module": "structures",
+        "parameters": 2,
+        "status": "accepted"
+      },
+      "category": "structures",
+      "certificate": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "elf": {
+        "bytes": 4504,
+        "sha256": "accf246f9e4d75a5fe3ce8f5ec7339dde591e1e9e52e08c2bdb9ef8a706a3e5f",
+        "status": "built"
+      },
+      "equivalence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "id": "swap",
+      "normalization": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "source": "diverse/src/structures.rt",
+      "split": "held-out",
+      "symbol": "app_swap",
+      "totality": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      },
+      "translation": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "status": "kernel"
+      }
+    }
+  ],
+  "split": "held-out",
+  "summary": {
+    "adapter": {
+      "accepted": 20
+    },
+    "certificate": {
+      "kernel": 20
+    },
+    "elf": {
+      "built": 20
+    },
+    "equivalence": {
+      "kernel": 20
+    },
+    "normalization": {
+      "kernel": 20
+    },
+    "totality": {
+      "kernel": 20
+    },
+    "translation": {
+      "kernel": 20
+    }
+  },
+  "timeout_seconds": 600
+}

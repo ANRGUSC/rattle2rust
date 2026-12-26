@@ -83,7 +83,8 @@ four workers), full rows in `evidence/development.json`:
 The other 56 are 21 rejected machine certificates and 35 where totality or
 equivalence was not proved with the foundational axioms alone. Lean limits
 are wall-clock times, so a slower or busier machine can prove fewer rows.
-The held-out 20 have **not** been run through this evaluator. Hosted CI checks
+The held-out 20 had **not** been run at that point; the later results are in
+[docs/CAMPAIGN8.md](../../docs/CAMPAIGN8.md). Hosted CI checks
 the roster only; it does not run this evaluator.
 
 Campaign 8 replaced the native LRAT route with a kernel-only one, added the

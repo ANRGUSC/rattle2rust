@@ -23,8 +23,9 @@ and axioms are in `evidence/development.json`.
 
 The one program without MIR is `free`: the compiler rejects its declaration
 (`app_free`: the literal in `32.wrapping_add(read)` is inferred as `i32`).
-It stays in the denominator. The held-out 20 have not been run here. `slice`
-calls `app_depth`, which is itself a held-out program; its body is only inlined
+It stays in the denominator. The held-out 20 were run once with the frozen
+code: 20 of 20 in both counts, see [the results page](../../docs/CAMPAIGN8.md)
+for what that does and does not show. `slice` calls `app_depth`, which is itself a held-out program; its body is only inlined
 as a helper, as the evaluation rules allow, and has no result of its own.
 
 ## Files

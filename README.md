@@ -8,6 +8,10 @@ Run a scalar subset of Rattle on **32-bit RISC-V**. Rattle2Rust translates funct
 
 [Research report](REPORT.md) · [Coverage and refusals](docs/coverage.md) · [Architecture and trust](docs/architecture.md) · [ESP32-C3](esp32c3/README.md) · [Proof index](evidence/index.json)
 
+## Verified compiler output (Campaign 8)
+
+For the 100 bounded scalar programs of the frozen [six-category study](diverse/README.md), Lean's kernel now proves three separate things for every input: the genuine compiler MIR normalizes (79 of 80 development, 20 of 20 held-out programs), the exact RV32IM ELF returns what that MIR returns (79 of 80, 20 of 20), and the ELF meets the program's written contract (80 of 80, 20 of 20). The held-out programs were run once after a freeze, and they are the project's own ports, not external code. [Results, causes and limits](docs/CAMPAIGN8.md) · [One annotated application certified from contract to ELF](frontends/campaign7-clamp/README.md)
+
 ## Reusable compositional verification (Campaign 5)
 
 The [scalar-fragment verifier](contracts/campaign5/README.md) checks source recognition, typed Rust lowering, and complete linked RV32IM instruction sequences using reusable Lean theorems rather than a separate machine proof for each program. It admits arbitrarily long straight-line sequences of wrapping add/subtract/multiply and three bitwise operations over two `u32` arguments. A successful, fail-closed ELF validation proves the modeled source result for **every** pair of 32-bit inputs, with finite execution to the ABI continuation. Eight compiled fixtures passed the Lean gate and 457 independent QEMU comparisons.

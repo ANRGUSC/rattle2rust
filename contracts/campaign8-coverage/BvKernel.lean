@@ -500,7 +500,7 @@ macro "bv_kernel_shifts" : tactic => `(tactic| try simp only [BVK.ite_bool, BVK.
 /-- Kernel-only decision procedure for bit-vector goals: `bv_decide` without its
     native axiom. Products of two variables and divisions are compared by
     congruence; products are expanded only when that is not enough. -/
-macro "bv_kernel" : tactic => `(tactic| (bv_kernel_shifts; (try simp only [BVK.mulhu] at *); bv_kernel_core))
+macro "bv_kernel" : tactic => `(tactic| (bv_kernel_shifts <;> (try simp only [BVK.mulhu] at *) <;> bv_kernel_core))
 /-- `bv_kernel` after normalizing associative and commutative operations. -/
-macro "bv_kernel_ac" : tactic => `(tactic| (bv_kernel_shifts; (try simp only [BVK.mulhu] at *); bv_kernel_core_ac))
+macro "bv_kernel_ac" : tactic => `(tactic| (bv_kernel_shifts <;> (try simp only [BVK.mulhu] at *) <;> bv_kernel_core_ac))
 end BVK

@@ -1,0 +1,35 @@
+name: Campaign 8 MIR snapshots
+on:
+  push:
+    branches: ['campaign8/mir-coverage']
+    paths: ['contracts/campaign8-mir/export.py', '.github/workflows/campaign8-mir.yml']
+# Temporary: replaced by a read-only comparison once the snapshots are stored.
+permissions:
+  contents: write
+jobs:
+  snapshots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/checkout@v6
+        with:
+          repository: ANRGUSC/rattlec
+          ref: ef9a3c67d6da5f73517715df1ac9d60f8fe9db5c
+          path: _rattlec
+          persist-credentials: false
+      - uses: CS21B043/setup-rattle@243b80176b64ddf5616130a495b682075519e625
+        with:
+          cache-proofs: 'false'
+          swap-gb: '0'
+      - name: Compile and commit snapshots
+        env:
+          PYTHONPATH: ${{ github.workspace }}/_rattlec
+        run: |
+          set -euo pipefail
+          python3 contracts/campaign8-mir/export.py write contracts/campaign8-mir/snapshots --rattle-root "$RATTLE_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add contracts/campaign8-mir/snapshots
+          git commit -m "Store compiler MIR snapshots of the corpus modules"
+          git push origin HEAD:campaign8/mir-coverage

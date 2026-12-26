@@ -39,9 +39,9 @@ What this result does and does not show:
 - The 20 were held out from this campaign's tuning. They are not new external
   programs. The project wrote all 100 ports, and earlier campaigns ran them, so
   this is no estimate for other people's code.
-- Campaign 7 had already published reasons why its older adapter rejected the
-  held-out bodies (17 of 20, the other 3 were not run). The features added here
-  were chosen from development programs.
+- Campaign 7 had already published why its older adapter rejected all 20
+  held-out bodies (17 in its frozen run, the other 3 in a later diagnostic). The
+  features added here were chosen from development programs.
 - `depth`, a held-out program, is called by the development program `slice`, so
   its body was inlined there during development. While searching, the reviewer
   saw one contract line of `abs`. Nothing was changed because of it.

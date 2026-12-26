@@ -67,6 +67,10 @@ TACTIC = f"""  first
   | ({SIMP})
 """
 SOURCE_TACTIC = TACTIC.replace("    cert, Campaign6.eval, Campaign6.bin, Campaign6.cmp,\n", "").replace("[src, cert]", "[src]")
+PROPERTY_TACTIC = """  open_eval [src]; simp only [spec]
+  first | bv_kernel | bv_kernel_ac
+"""
+
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()

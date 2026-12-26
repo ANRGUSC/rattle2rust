@@ -35,6 +35,7 @@ MODEL_PATHS = [
     "contracts/campaign6-evaluation/ScalarSource.lean",
     "contracts/campaign8-coverage/BvKernelCore.lean",
     "contracts/campaign8-coverage/BvKernel.lean",
+    "contracts/campaign8-coverage/Linear.lean",
     "contracts/campaign8-coverage/DivMagic.lean",
     "contracts/campaign8-coverage/EvalRules.lean",
 ]

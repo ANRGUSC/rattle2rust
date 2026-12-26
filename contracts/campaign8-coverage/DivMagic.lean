@@ -1,4 +1,5 @@
 import BvKernel
+import Linear
 
 /-! Division by constants. Compilers turn `x / d` into a high product with a
 "magic" constant; `bv_divs` recognizes such products, proves the bound that
@@ -119,7 +120,7 @@ theorem div_facts {w} (a d m : BitVec w) (hd : (d == 0#w) = false) (hm : (-1#w) 
 
 /-! ### The tactic -/
 private def lit32? (e : Expr) : MetaM (Option Nat) := do
-  let some ⟨w, n⟩ ← getBitVecValue? e | return none
+  let some ⟨w, n⟩ ← getBitVecValue? e | return e.nat?
   if w == 32 then return some n.toNat else return none
 
 private def bv32 (n : Nat) : Expr := toExpr (BitVec.ofNat 32 n)
@@ -173,6 +174,129 @@ private def constArg? (e : Expr) : MetaM (Option (Expr × Nat × Bool)) := do
   if let some n ← lit32? x then return some (y, n, true)
   return none
 
+/-- `fun z => t[z/e]`, by syntactic occurrence (unification would unfold literals). -/
+private def abstractOcc (t e : Expr) : MetaM Expr := do
+  withLocalDeclD `z (← inferType e) fun z => do
+    mkLambdaFVars #[z] (t.replace fun s => if s == e then some z else none)
+
+/-- Rewrite every occurrence of `e` in the target along `h : e = rhs`. -/
+private def rewriteTarget (g : MVarId) (e rhs h : Expr) : MetaM (Option MVarId) := g.withContext do
+  let t ← instantiateMVars (← g.getType)
+  let mot ← abstractOcc t e
+  let t' := mot.beta #[rhs]
+  if t' == t then return none
+  some <$> g.replaceTargetEq t' (← mkCongrArg mot (← mkExpectedTypeHint h (← mkEq e rhs)))
+
+/-- Products of two non-constant 32-bit terms in `t`. -/
+private def varProducts (t : Expr) : MetaM (Array (Expr × Expr × Expr)) := do
+  let mut ps := #[]
+  for e in occs t (·.isAppOfArity ``HMul.hMul 6) do
+    let a := e.appFn!.appArg!; let b := e.appArg!
+    if (← getBitVecValue? a).isSome || (← getBitVecValue? b).isSome then continue
+    unless ← isDefEq (← inferType e) (mkApp (mkConst ``BitVec) (mkNatLit 32)) do continue
+    ps := ps.push (e, a, b)
+  return ps
+
+/-- Signed range of a product: `|a| ≤ A` and `|b| ≤ B` give `|a*b| ≤ A*B`. -/
+theorem mul_range (a b : BitVec 32) (A B : Nat) (h : Nat.ble (2 * (A * B) + 1) (2^32 - 1) = true)
+    (hs : (Nat.ble (2 * A + 1) (2^32 - 1) && Nat.ble (2 * B + 1) (2^32 - 1)) = true)
+    (ha : (a + BitVec.ofNat 32 A).ult (BitVec.ofNat 32 (2 * A + 1)) = true)
+    (hb : (b + BitVec.ofNat 32 B).ult (BitVec.ofNat 32 (2 * B + 1)) = true) :
+    (a * b + BitVec.ofNat 32 (A * B)).ult (BitVec.ofNat 32 (2 * (A * B) + 1)) = true := by
+  simp only [Bool.and_eq_true, Nat.ble_eq] at h hs
+  have lit : ∀ n : Nat, n ≤ 2^32 - 1 → (BitVec.ofNat 32 n).toNat = n := by intro n hn; simp; omega
+  rw [BitVec.ult_eq_decide, decide_eq_true_eq, lit _ (by omega)] at ha hb ⊢
+  have form : ∀ (x : BitVec 32) (N : Nat), x = BitVec.ofInt 32 (((x + BitVec.ofNat 32 N).toNat : Int) - N) := by
+    intro x N
+    rw [Int.sub_eq_add_neg, BitVec.ofInt_add, BitVec.ofInt_natCast, BitVec.ofNat_toNat, BitVec.setWidth_eq,
+      BitVec.ofInt_neg, BitVec.ofInt_natCast, ← BitVec.sub_eq_add_neg, BitVec.add_sub_cancel]
+  generalize hu : (a + BitVec.ofNat 32 A).toNat = u at ha
+  generalize hv : (b + BitVec.ofNat 32 B).toNat = v at hb
+  have ea := form a A; have eb := form b B
+  rw [hu] at ea; rw [hv] at eb
+  have hp : a * b + BitVec.ofNat 32 (A * B) =
+      BitVec.ofInt 32 (((u : Int) - A) * ((v : Int) - B) + (A * B : Nat)) := by
+    rw [BitVec.ofInt_add, BitVec.ofInt_mul, ← ea, ← eb, BitVec.ofInt_natCast]
+  have r1 : -((A : Int) * B) ≤ ((u : Int) - A) * ((v : Int) - B) ∧
+      ((u : Int) - A) * ((v : Int) - B) ≤ (A : Int) * B := by
+    have hx : (((u : Int) - A) * ((v : Int) - B)).natAbs ≤ A * B := by
+      rw [Int.natAbs_mul]; exact Nat.mul_le_mul (by omega) (by omega)
+    have e : ((A * B : Nat) : Int) = (A : Int) * B := by simp
+    omega
+  have e : ((A * B : Nat) : Int) = (A : Int) * B := by simp
+  obtain ⟨n, hn⟩ : ∃ n : Nat, ((u : Int) - A) * ((v : Int) - B) + (A * B : Nat) = n :=
+    ⟨(((u : Int) - A) * ((v : Int) - B) + (A * B : Nat)).toNat, by omega⟩
+  rw [hp, hn, BitVec.ofInt_natCast, lit n (by omega)]
+  omega
+
+/-- Run `bv_kernel` without expanding products; `none` if it fails. -/
+private def tryProve (goal : Expr) : TacticM (Option Expr) := do
+  let m ← mkFreshExprMVar goal
+  let saved ← saveState
+  try
+    let rest ← Tactic.run m.mvarId! (evalTactic (← `(tactic| set_option bv_kernel.expand false in bv_kernel)))
+    if rest.isEmpty then return some (← instantiateMVars m) else saved.restore; return none
+  catch _ => saved.restore; return none
+
+/-- Smallest listed `A` with `|a| ≤ A`, with its proof. -/
+private def signedBound (a : Expr) : TacticM (Option (Nat × Expr)) := do
+  for A in [128, 256, 32768, 65536] do
+    let sum ← mkAppM ``HAdd.hAdd #[a, bv32 A]
+    let goal ← mkEq (mkApp3 (mkConst ``BitVec.ult) (mkNatLit 32) sum (bv32 (2*A+1))) (mkConst ``Bool.true)
+    if let some h ← tryProve goal then return some (A, h)
+  return none
+
+/-- Make provably equal operands of products identical, put factors in one
+    order and abstract each product. Slicing a product differently on the two
+    sides then no longer matters. With `ranges`, keep the signed range of each. -/
+private def products (ranges : Bool) : TacticM Unit := do
+  let g ← getMainGoal
+  let t ← instantiateMVars (← g.getType)
+  let ps ← g.withContext <| varProducts t
+  if ps.isEmpty then throwError "bv_products: no variable product"
+  let ops := ps.foldl (fun s (_, a, b) => (if s.contains a then s else s.push a) |> fun s => if s.contains b then s else s.push b) (#[] : Array Expr)
+  let mut reps : Array Expr := #[]
+  let mut g := g
+  for o in ops do
+    let mut hit := false
+    for r in reps do
+      let some h ← g.withContext do tryProve (← mkEq o r) | continue
+      hit := true
+      if let some g' ← rewriteTarget g o r h then g := g'
+      break
+    unless hit do reps := reps.push o
+  -- one order of factors, then a fresh name for each product
+  let ps ← g.withContext do varProducts (← instantiateMVars (← g.getType))
+  for (e, a, b) in ps do
+    if b.quickLt a then
+      let rhs ← g.withContext <| mkAppM ``HMul.hMul #[b, a]
+      if let some g' ← rewriteTarget g e rhs (mkApp3 (mkConst ``BitVec.mul_comm) (mkNatLit 32) a b) then g := g'
+  let mut known := 0
+  if ranges then
+    let ps ← g.withContext do varProducts (← instantiateMVars (← g.getType))
+    let tt := mkApp2 (mkConst ``Eq.refl [1]) (mkConst ``Bool) (mkConst ``Bool.true)
+    for (_, a, b) in ps do
+      let some (A, ha) ← g.withContext <| signedBound a | continue
+      let some (B, hb) ← g.withContext <| signedBound b | continue
+      if 2 * (A * B) + 1 > 2^32 - 1 then continue
+      let h := mkAppN (mkConst ``mul_range) #[a, b, mkNatLit A, mkNatLit B, tt, tt, ha, hb]
+      let ty ← g.withContext do
+        let sum ← mkAppM ``HAdd.hAdd #[← mkAppM ``HMul.hMul #[a, b], bv32 (A*B)]
+        mkEq (mkApp3 (mkConst ``BitVec.ult) (mkNatLit 32) sum (bv32 (2*(A*B)+1))) (mkConst ``Bool.true)
+      g ← g.assert `hrange ty h
+      known := known + 1
+    if known == 0 then throwError "bv_products: no range found"
+  for _ in [0:16] do
+    let ps ← g.withContext do varProducts (← instantiateMVars (← g.getType))
+    let some (e, _, _) := ps.back? | break
+    let (_, g') ← g.generalize #[{ expr := e, xName? := `p }]
+    g := g'
+  let (_, g') ← g.introNP known
+  replaceMainGoal [g']
+
+elab "bv_products" : tactic => products false
+elab "bv_product_ranges" : tactic => products true
+
 elab "bv_magic" : tactic => do
   for _ in [0:8] do
     let g ← getMainGoal
@@ -197,12 +321,7 @@ elab "bv_magic" : tactic => do
                 mkLambdaFVars #[z] (e.replace fun s => if s == p then some z else none)
               mkEqTrans (← mkCongrArg f c) h
           else pure h
-        let abs := (← kabstract t e)
-        unless abs.hasLooseBVars do continue
-        let t' := abs.instantiate1 rhs
-        let mot := mkLambda `z .default (← inferType e) abs
-        let heq ← mkCongrArg mot (← mkExpectedTypeHint h (← mkEq e rhs))
-        let g' ← g.replaceTargetEq t' heq
+        let some g' ← rewriteTarget g e rhs h | continue
         replaceMainGoal [g']
         return true
       return false
@@ -253,7 +372,7 @@ elab "bv_magic_facts" : tactic => do
       let (ty, h) ← if swap then
           let q := mkApp2 (mkConst ``mulhu) a p.appFn!.appArg!
           let ty ← instantiateMVars ty
-          let mot := mkLambda `z .default (mkApp (mkConst ``BitVec) (n 32)) (← kabstract ty q)
+          let mot ← abstractOcc ty q
           let eq := mkApp2 (mkConst ``mulhu_comm) a p.appFn!.appArg!
           pure ((mkApp mot p).headBeta, ← mkEqMP (← mkCongrArg mot eq) h)
         else pure (ty, h)
@@ -367,6 +486,8 @@ macro "bv_kernel_div_rest" : tactic => `(tactic| (
   (try simp only [BVK.mulhu] at *)
   first
     | (bv_has_div; set_option maxHeartbeats 200000 in grind)
+    | (bv_products; bv_kernel_core)
+    | (bv_product_ranges; bv_kernel_core)
     | bv_kernel_core
     | (bv_div_facts; bv_kernel_core)
     | (bv_mul_facts; bv_kernel_core)))
@@ -386,16 +507,22 @@ simproc reduceMulhu (mulhu _ _) := fun e => do
   let tt := mkApp2 (mkConst ``Eq.refl [1]) (mkConst ``Bool) (mkConst ``Bool.true)
   return .done { expr := bv32 n, proof? := some (mkApp4 (mkConst ``mulhu_lit) x y (mkNatLit n) tt) }
 
+/-- The branch-free absolute value `(x ^ s) - s` with `s = x >> 31`. -/
+theorem xor_sign (x : BitVec 32) : x ^^^ x.sshiftRight' 31#32 =
+    (bif x.slt 0#32 then -x else x) + x.sshiftRight' 31#32 := by bv_kernel
+theorem xor_sign' (x : BitVec 32) : x.sshiftRight' 31#32 ^^^ x =
+    (bif x.slt 0#32 then -x else x) + x.sshiftRight' 31#32 := by bv_kernel
+
 /-- Fold constants, so that divisors and magic numbers become literals. -/
 macro "bv_fold" : tactic => `(tactic| (
-  (try simp (disch := decide) only [BVK.smtUDiv_ne, BVK.reduceMulhu, BitVec.reduceAdd, BitVec.reduceSub, BitVec.reduceAnd,
-    BitVec.reduceXOr, BitVec.reduceHShiftLeft', BitVec.reduceHShiftRight', BitVec.reduceShiftLeft,
-    BitVec.reduceOfNat, BitVec.ofNat_eq_ofNat, BitVec.reduceMul])))
+  (try simp (disch := decide) only [BVK.smtUDiv_ne, BVK.reduceMulhu, BVK.xor_sign, BVK.xor_sign', BitVec.reduceAdd, BitVec.reduceSub, BitVec.reduceAnd,
+    BitVec.reduceXOr, BitVec.reduceShiftLeft, BitVec.reduceOfNat, BitVec.ofNat_eq_ofNat, BitVec.reduceMul])))
 
 /-- Prepare constant divisions, then decide with `bv_kernel`. -/
 macro "bv_kernel_div" : tactic => `(tactic| (
   bv_kernel_shifts
   bv_fold
+  bv_linear
   bv_magic
   first
     | (bv_magic_facts; bv_kernel_core)

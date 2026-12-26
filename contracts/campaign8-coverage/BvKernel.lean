@@ -21,6 +21,10 @@ register_option bv_kernel.timeout : Nat := {
   defValue := 30
   descr := "seconds allowed for one run of the SAT solver in bv_kernel" }
 
+register_option bv_kernel.expand : Bool := {
+  defValue := true
+  descr := "expand products of two variables when congruence is not enough" }
+
 /-- A used clause: an original one or a learned one with its hints. -/
 structure Learned where
   id : Nat
@@ -391,7 +395,7 @@ def prove (g : MVarId) : ReifyM Unit := g.withContext do
   trace[bv_kernel] "{defs.size} shared definitions, {sats.size} facts"
   trace[bv_kernel.goal] "{String.intercalate "\n" (defs.toList.map (·.dfn.show))}\n{sat.bvExpr}"
   trace[bv_kernel.goal] "{hyps.map (·.type)}"
-  for mode in [0, 1] do
+  for mode in (if bv_kernel.expand.get (← getOptions) then [0, 1] else [0]) do
     if let some h ← proveUnsat mode K W (defs.toList.map (·.dfn)) dsE sat.bvExpr sat.expr then
       let f ← ReifyM.atomsAssignmentExpr
       let mut hd := mkConst ``True.intro

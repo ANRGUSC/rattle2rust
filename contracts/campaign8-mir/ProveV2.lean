@@ -85,6 +85,31 @@ theorem shlLit (x : W) (k : Nat) : x <<< BitVec.ofNat 32 k = x <<< (k % 42949672
 theorem shrLit (x : W) (k : Nat) : x >>> BitVec.ofNat 32 k = x >>> (k % 4294967296) := rfl
 theorem sraLit (x : W) (k : Nat) : x.sshiftRight' (BitVec.ofNat 32 k) = x.sshiftRight (k % 4294967296) := rfl
 
+theorem or_self_shift (a : W) : a >>> 0 ||| a <<< 32 = a := by
+  apply BitVec.eq_of_getLsbD_eq; intro i hi
+  simp [hi]
+theorem and31 (x : W) : (x &&& 31#32).toNat = x.toNat % 32 := by
+  rw [BitVec.toNat_and]; exact Nat.and_two_pow_sub_one_eq_mod _ 5
+/-- Rotation as the two shifts that RV32IM uses. -/
+theorem rotrShifts (a : W) (k : Nat) (hk : k < 32) :
+    a.rotateRight k = a >>> k ||| a <<< ((32 - k) % 32) := by
+  rw [BitVec.rotateRight_def, Nat.mod_eq_of_lt hk]
+  rcases Nat.eq_zero_or_pos k with rfl | h
+  · rw [or_self_shift]; simp
+  · rw [Nat.mod_eq_of_lt (show 32 - k < 32 by omega)]
+theorem negAmount (b : W) : ((0#32 - b) &&& 31#32).toNat = (32 - b.toNat % 32) % 32 := by
+  have := b.isLt
+  rw [and31, BitVec.toNat_sub, BitVec.toNat_ofNat]; omega
+theorem rotr32 (a b : W) : a.rotateRight (b.toNat % 32) =
+    a >>> (b &&& 31#32) ||| a <<< ((0#32 - b) &&& 31#32) := by
+  rw [rotrShifts a _ (Nat.mod_lt _ (by decide)), BitVec.ushiftRight_eq', BitVec.shiftLeft_eq', negAmount, and31]
+theorem rotl32 (a b : W) : a.rotateRight ((-(num false b)) % (32 : Int)).toNat =
+    a <<< (b &&& 31#32) ||| a >>> ((0#32 - b) &&& 31#32) := by
+  have e : ((-(num false b)) % (32 : Int)).toNat = (32 - b.toNat % 32) % 32 := by rw [num_false]; omega
+  rw [e, rotrShifts a _ (Nat.mod_lt _ (by decide)), BitVec.ushiftRight_eq', BitVec.shiftLeft_eq', negAmount, and31,
+    BitVec.or_comm]
+  congr 2; omega
+
 /-- Compilers clear high bits with a pair of shifts. -/
 theorem clearHigh (x : W) (k : Nat) : x <<< k >>> k = x &&& (4294967295#32 >>> k) := by
   apply BitVec.eq_of_getLsbD_eq
@@ -100,7 +125,7 @@ macro "mir_unfold" "[" ids:ident,* "]" : tactic => `(tactic|
     bMulhu, bMulh, bMulhsu, bDivu, bRemu, bDiv, bRem, cEq, cNe, cLt, cGe, cLtu, cGeu, Nat.add_zero, Nat.reduceAdd,
     num_true, BitVec.reduceToInt, Int.reduceMod, Int.reduceToNat, Int.cast_ofNat_Int,
     BitVec.reduceToNat, Nat.reduceMod]
-   try simp only [shl32, shr32]
+   try simp only [shl32, shr32, rotr32, rotl32]
    try simp only [shlLit, shrLit, sraLit, Nat.reduceMod, BitVec.zero_add, BitVec.add_zero, BitVec.sub_self, BitVec.sub_zero, BitVec.reduceAdd, BitVec.reduceSub,
     BitVec.reduceXOr, BitVec.reduceAnd, BitVec.reduceOr, BitVec.reduceNot, BitVec.reduceMul, BitVec.reduceULT,
     BitVec.reduceULE, BitVec.reduceShiftLeft, BitVec.reduceUShiftRight, BitVec.reduceHShiftLeft,
@@ -444,4 +469,12 @@ macro "mir_equal" cert:ident nf:ident : tactic => `(tactic|
    | (mir_facts; set_option bv_kernel.timeout 8 in bv_kernel)
    | (mir_split <;> first | (mir_facts; set_option bv_kernel.timeout 8 in bv_kernel) | mir_arith)
    | (mir_facts; mir_sweep; first | done | (mir_cut; bv_kernel) | (bv_product_ranges; bv_kernel) | bv_kernel)))
+
+-- Rotates by an unknown and by a literal amount open to the machine's shifts.
+example (a b : W) : TShift.run .rotl false a b = a <<< (b &&& 31#32) ||| a >>> ((0#32 - b) &&& 31#32) := by
+  simp only [TShift.run, Int.cast_ofNat_Int, rotl32]
+example (a : W) : TShift.run .rotl false a 7#32 = a <<< 7#32 ||| a >>> 25#32 := by
+  simp only [TShift.run, Int.cast_ofNat_Int, rotl32]; bv_kernel
+example (a b : W) : TShift.run .rotr false a b = a >>> (b &&& 31#32) ||| a <<< ((0#32 - b) &&& 31#32) := by
+  simp only [TShift.run, Int.cast_ofNat_Int, amount32', rotr32]
 end Campaign8.Mir

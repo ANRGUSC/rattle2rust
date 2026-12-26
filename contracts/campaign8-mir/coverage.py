@@ -191,8 +191,9 @@ def main():
         p.error("the held-out split needs --implementation and runs whole")
     out = a.out.resolve()
     out.mkdir(parents=True)
-    paths = MODEL + [f"contracts/campaign8-mir/{f}" for f in ("adapter.py", "coverage.py", "snapshots/modules.json",
-                                                             "snapshots/core-scalars.json")] + [str(ROSTER.relative_to(ROOT))]
+    paths = MODEL + [str(ROSTER.relative_to(ROOT)), "rust-toolchain", "r2r/front.py", "r2r/semantics.py", "r2r/rust.py", "r2r/build.py",
+                     "contracts/campaign8-mir/adapter.py", "contracts/campaign8-mir/coverage.py"]
+    paths += sorted(str(x.relative_to(ROOT)) for x in (HERE / "snapshots").iterdir())
     hashes = {x: sha((ROOT / x).read_bytes()) for x in paths}
     if a.implementation:
         for x, digest in hashes.items():

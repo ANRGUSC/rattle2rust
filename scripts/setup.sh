@@ -2,11 +2,21 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source pins.env
+# Overlap the Rust download with Python and Lean setup only on Actions.
+rust_pid=
+if [[ ${GITHUB_ACTIONS:-} == true ]]; then
+    rustup toolchain install 1.90.0 --profile minimal \
+        --target riscv32im-unknown-none-elf,riscv32imc-unknown-none-elf &
+    rust_pid=$!
+    trap 'wait "$rust_pid" || true' EXIT
+fi
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e .
-rustup toolchain install 1.90.0 --profile minimal
-rustup target add --toolchain 1.90.0 riscv32im-unknown-none-elf riscv32imc-unknown-none-elf
+if [[ -z $rust_pid ]]; then
+    rustup toolchain install 1.90.0 --profile minimal
+    rustup target add --toolchain 1.90.0 riscv32im-unknown-none-elf riscv32imc-unknown-none-elf
+fi
 get_source(){
     local url=$1 dir=$2 sha=$3
     if [[ ! -d "$dir" ]]; then
@@ -20,6 +30,10 @@ get_source(){
 rvdir=$PWD/../rv2lean
 get_source https://github.com/ANRGUSC/rv2lean.git "$rvdir" "$RV2LEAN"
 (cd "$rvdir" && lake build RV2Lean.Layout)
+if [[ -n ${rust_pid:-} ]]; then
+    trap - EXIT
+    wait "$rust_pid"
+fi
 if [[ "${1:-}" == --with-rattle || "${1:-}" == --corpus ]]; then
     get_source https://github.com/anthropics/rattle.git "$PWD/../rattle" "$RATTLE"
 fi
